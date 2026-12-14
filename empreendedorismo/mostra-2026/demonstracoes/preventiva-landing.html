@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Preventiva: organize equipamentos e acompanhe os prazos de manutenção antes que os problemas apareçam.">
+  <title>Preventiva | Manutenção sob controle</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #2463eb;
+      --blue-dark: #1748b8;
+      --cyan: #dff3ff;
+      --ink: #172337;
+      --muted: #64748b;
+      --line: #e5eaf1;
+      --surface: #f6f9fc;
+      --white: #ffffff;
+      --green: #15966a;
+      --shadow: 0 18px 55px rgba(20, 43, 74, .12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229,234,241,.85);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.25rem; letter-spacing: -.04em; color: var(--navy); }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: white; background: linear-gradient(145deg, #3479ff, #1748b8);
+      box-shadow: 0 7px 18px rgba(36,99,235,.25);
+    }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #526176; font-size: .94rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--blue); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 12px; padding: 13px 19px; font-weight: 700;
+      background: var(--blue); color: white; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(36,99,235,.2); transition: .2s ease;
+    }
+    .button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .button.secondary { background: white; color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+    .button.secondary:hover { border-color: #b8c9e3; background: #f8fbff; }
+    .hero { overflow: hidden; position: relative; padding: 88px 0 94px; background: linear-gradient(120deg, #f4f9ff 0%, #fff 58%, #edf6ff 100%); }
+    .hero::before {
+      content: ""; position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      right: -190px; top: -230px; background: rgba(74,144,255,.09);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 56px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(21,150,106,.1); }
+    h1 { margin: 18px 0 20px; color: var(--navy); font-size: clamp(2.6rem, 5vw, 4.35rem); line-height: 1.06; letter-spacing: -.055em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 560px; color: #5c6b80; font-size: 1.12rem; margin: 0 0 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .microcopy { display: flex; align-items: center; gap: 8px; color: #77859a; font-size: .85rem; margin-top: 22px; }
+    .microcopy svg { color: var(--green); width: 17px; }
+    .dashboard-wrap { position: relative; }
+    .dashboard {
+      position: relative; padding: 23px; background: rgba(255,255,255,.94);
+      border: 1px solid #e7edf5; border-radius: 24px; box-shadow: var(--shadow);
+      transform: rotate(1deg);
+    }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .dash-title { color: var(--navy); font-weight: 800; font-size: 1.02rem; }
+    .dash-date { color: #8290a3; font-size: .76rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 17px; }
+    .stat { background: #f6f9fd; border: 1px solid #edf1f6; padding: 13px 12px; border-radius: 14px; }
+    .stat strong { display: block; font-size: 1.55rem; color: var(--navy); line-height: 1.2; }
+    .stat small { color: #7a8799; font-size: .72rem; }
+    .equipment { border: 1px solid #edf1f6; border-radius: 15px; padding: 14px; margin-top: 10px; }
+    .equipment-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .equipment-name { display: flex; align-items: center; gap: 10px; font-weight: 750; color: #26364c; font-size: .88rem; }
+    .equip-icon { width: 34px; height: 34px; display: grid; place-items: center; background: #eaf2ff; color: var(--blue); border-radius: 10px; }
+    .equip-icon svg { width: 19px; height: 19px; }
+    .status { font-size: .68rem; font-weight: 800; border-radius: 20px; padding: 5px 9px; white-space: nowrap; }
+    .status.ok { color: #13815d; background: #e6f7f0; }
+    .status.soon { color: #a66b0b; background: #fff4dc; }
+    .equipment-meta { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0 8px 44px; color: #8491a2; font-size: .72rem; }
+    .progress { height: 6px; background: #edf1f6; border-radius: 10px; margin-left: 44px; overflow: hidden; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+    .floating-note {
+      position: absolute; left: -28px; bottom: -25px; display: flex; align-items: center; gap: 11px;
+      padding: 14px 17px; background: white; border: 1px solid #e8edf4; border-radius: 15px;
+      box-shadow: 0 12px 35px rgba(20,43,74,.13); transform: rotate(-2deg);
+    }
+    .bell { width: 37px; height: 37px; display: grid; place-items: center; color: #b87910; background: #fff3d9; border-radius: 11px; }
+    .bell svg { width: 19px; }
+    .floating-note strong { display: block; color: var(--navy); font-size: .8rem; }
+    .floating-note small { color: #8793a4; font-size: .7rem; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 690px; margin: 0 auto 44px; text-align: center; }
+    .section-kicker { color: var(--blue); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    h2 { margin: 10px 0 13px; color: var(--navy); font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.14; letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.03rem; }
+    .problem { background: var(--surface); }
+    .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .info-card { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .card-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 13px; background: #edf4ff; color: var(--blue); margin-bottom: 18px; }
+    .card-icon svg { width: 22px; height: 22px; }
+    .info-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.08rem; }
+    .info-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .solution-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: center; }
+    .solution-copy h2 { max-width: 490px; }
+    .solution-copy > p { color: var(--muted); font-size: 1.02rem; }
+    .check-list { list-style: none; padding: 0; margin: 25px 0 0; display: grid; gap: 14px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 11px; color: #405168; font-weight: 600; }
+    .check { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: var(--green); background: #e7f7f0; font-size: .8rem; font-weight: 900; margin-top: 1px; }
+    .feature-panel { background: linear-gradient(145deg, #142b4a, #1e4778); border-radius: 26px; padding: 30px; color: white; box-shadow: var(--shadow); }
+    .feature-panel h3 { margin: 0 0 20px; font-size: 1.18rem; }
+    .feature-row { display: flex; gap: 14px; padding: 17px 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .feature-row:first-of-type { border-top: 0; }
+    .feature-row .card-icon { flex: 0 0 42px; width: 42px; height: 42px; margin: 0; background: rgba(255,255,255,.12); color: #bcd8ff; }
+    .feature-row strong { display: block; margin-bottom: 3px; }
+    .feature-row p { margin: 0; color: #c2d0e2; font-size: .87rem; }
+    .features { background: #f7faff; }
+    .feature-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature-cards .info-card { min-height: 205px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; counter-reset: step; }
+    .step { position: relative; padding: 10px 12px 10px 0; }
+    .step-number { width: 43px; height: 43px; display: grid; place-items: center; color: white; background: var(--blue); border-radius: 13px; font-weight: 850; margin-bottom: 18px; box-shadow: 0 8px 18px rgba(36,99,235,.2); }
+    .step h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.08rem; }
+    .step p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .cta { padding: 0 0 86px; }
+    .cta-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 43px 48px; border-radius: 26px; color: white; background: linear-gradient(115deg, #1d55c7, #2677ed); }
+    .cta-panel h2 { color: white; max-width: 590px; margin: 0 0 9px; font-size: clamp(1.7rem,3vw,2.35rem); }
+    .cta-panel p { color: #dceaff; margin: 0; }
+    .cta-panel .button { flex-shrink: 0; color: var(--navy); background: white; box-shadow: none; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #8491a2; font-size: .82rem; }
+    .footer-inner .brand { font-size: 1.05rem; }
+    .footer-inner .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
+    @media (max-width: 850px) {
+      .hero-grid, .solution-grid { grid-template-columns: 1fr; gap: 45px; }
+      .hero { padding: 66px 0 78px; }
+      .dashboard-wrap { max-width: 570px; margin: 0 auto; width: 100%; }
+      .problem-grid, .feature-cards { grid-template-columns: 1fr 1fr; }
+      .solution-grid { gap: 32px; }
+      .nav-links { gap: 16px; }
+      .nav-links a:nth-child(2) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; }
+      .nav .button { padding: 10px 13px; font-size: .82rem; }
+      .hero { padding: 54px 0 72px; }
+      h1 { font-size: 2.65rem; }
+      .hero-copy { font-size: 1rem; }
+      .dashboard { padding: 16px; }
+      .stats { gap: 6px; }
+      .stat { padding: 10px 8px; }
+      .stat strong { font-size: 1.25rem; }
+      .floating-note { left: -4px; bottom: -42px; }
+      section { padding: 68px 0; }
+      .problem-grid, .feature-cards, .steps { grid-template-columns: 1fr; }
+      .info-card { padding: 22px; }
+      .cta { padding-bottom: 65px; }
+      .cta-panel { padding: 30px 24px; align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<aside style="background:#173d35;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:9px 16px;text-align:center;"><a href="../index.html" style="color:#fff;font-weight:600">← Mostra de Empreendedorismo</a> &nbsp; | &nbsp; Demonstração acadêmica de 2026. Use apenas dados fictícios.</aside>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Preventiva - início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        </span>
+        Preventiva
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#problema">O problema</a>
+        <a href="#solucao">A solução</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+      <a class="button" href="#como-funciona">Conheça o sistema <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Organização que evita imprevistos</div>
+          <h1>Cuide dos seus equipamentos <span>antes que eles parem.</span></h1>
+          <p class="hero-copy">Com o Preventiva, você registra seus equipamentos, acompanha os prazos e recebe lembretes para não deixar a manutenção passar.</p>
+          <div class="hero-actions">
+            <a class="button" href="#solucao">Descubra como funciona <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#funcionalidades">Ver funcionalidades</a>
+          </div>
+          <div class="microcopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+            Controle simples e organizado da manutenção.
+          </div>
+        </div>
+
+        <div class="dashboard-wrap" aria-label="Ilustração demonstrativa de um painel de equipamentos">
+          <div class="dashboard">
+            <div class="dash-head">
+              <div class="dash-title">Visão geral dos equipamentos</div>
+              <div class="dash-date">Painel demonstrativo</div>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong>08</strong><small>Equipamentos</small></div>
+              <div class="stat"><strong>06</strong><small>Em dia</small></div>
+              <div class="stat"><strong>02</strong><small>Acompanhar</small></div>
+            </div>
+            <div class="equipment">
+              <div class="equipment-top">
+                <div class="equipment-name"><span class="equip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9h8"/></svg></span> Ar-condicionado</div>
+                <span class="status ok">Em dia</span>
+              </div>
+              <div class="equipment-meta"><span>Próxima manutenção</span><strong>10 jan. 2027</strong></div>
+              <div class="progress"><span style="width:68%"></span></div>
+            </div>
+            <div class="equipment">
+              <div class="equipment-top">
+                <div class="equipment-name"><span class="equip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14v13H5zM8 7V4h8v3M8 11h8M8 15h5"/></svg></span> Impressora</div>
+                <span class="status soon">Atenção</span>
+              </div>
+              <div class="equipment-meta"><span>Próxima manutenção</span><strong>Em 7 dias</strong></div>
+              <div class="progress"><span style="width:88%; background:#e5a12a"></span></div>
+            </div>
+            <div class="equipment">
+              <div class="equipment-top">
+                <div class="equipment-name"><span class="equip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11H4zM8 8V5h8v3M8 12h8"/></svg></span> Compressor</div>
+                <span class="status ok">Em dia</span>
+              </div>
+              <div class="equipment-meta"><span>Próxima manutenção</span><strong>22 fev. 2027</strong></div>
+              <div class="progress"><span style="width:35%"></span></div>
+            </div>
+          </div>
+          <div class="floating-note">
+            <span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+            <span><strong>Hora de se preparar!</strong><small>Uma manutenção está se aproximando.</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="problema">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">O desafio</div>
+          <h2>Quando a manutenção é esquecida, o problema aparece.</h2>
+          <p>Sem um acompanhamento organizado, datas importantes podem se perder na rotina e pequenos cuidados acabam sendo adiados.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+            <h3>Informações espalhadas</h3>
+            <p>Datas e registros ficam em planilhas, papéis, mensagens ou apenas na memória de alguém.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Manutenção esquecida</h3>
+            <p>Sem lembretes, pode ser difícil perceber quando está chegando o momento de revisar um equipamento.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></div>
+            <h3>Imprevistos na rotina</h3>
+            <p>Uma falha inesperada pode interromper atividades e gerar custos que poderiam ser evitados ou reduzidos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucao">
+      <div class="container solution-grid">
+        <div class="solution-copy">
+          <div class="section-kicker">A proposta do Preventiva</div>
+          <h2>Mais organização para agir no momento certo.</h2>
+          <p>O Preventiva reúne as informações essenciais dos equipamentos em um só lugar e ajuda o usuário a acompanhar as próximas manutenções.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span>Registre os equipamentos e suas datas importantes.</span></li>
+            <li><span class="check">✓</span><span>Acompanhe a previsão da próxima manutenção.</span></li>
+            <li><span class="check">✓</span><span>Visualize avisos de prazos próximos ou vencidos.</span></li>
+          </ul>
+        </div>
+        <div class="feature-panel">
+          <h3>O que você acompanha</h3>
+          <div class="feature-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16"/></svg></div>
+            <div><strong>Histórico e datas</strong><p>Data de compra e data da última manutenção de cada equipamento.</p></div>
+          </div>
+          <div class="feature-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1M7 17l-2 2M17 17l2 2M12 12l4 2"/></svg></div>
+            <div><strong>Previsão de manutenção</strong><p>Estimativa baseada no intervalo de manutenção informado.</p></div>
+          </div>
+          <div class="feature-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
+            <div><strong>Alertas de prazo</strong><p>Indicação de manutenção próxima e identificação de atrasos.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="funcionalidades">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Funcionalidades</div>
+          <h2>O essencial para manter tudo em dia.</h2>
+          <p>Uma proposta objetiva, pensada para facilitar o controle sem exigir processos complicados.</p>
+        </div>
+        <div class="feature-cards">
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+            <h3>Cadastro de equipamentos</h3><p>Centralize os dados dos equipamentos que precisam de acompanhamento.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Controle de datas</h3><p>Consulte a compra, a última manutenção e a próxima data prevista.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
+            <h3>Lembretes antecipados</h3><p>Receba um aviso quando a manutenção estiver próxima do vencimento.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></div>
+            <h3>Acompanhamento visual</h3><p>Identifique rapidamente quais equipamentos estão em dia ou precisam de atenção.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+            <h3>Prevenção mais simples</h3><p>Tenha informações organizadas para planejar cuidados antes de uma falha.</p>
+          </article>
+          <article class="info-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
+            <h3>Registro acessível</h3><p>Consulte os dados cadastrados em uma interface direta e fácil de entender.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Como funciona</div>
+          <h2>Comece com três passos simples.</h2>
+          <p>O acompanhamento parte de informações que o próprio usuário conhece e consegue registrar.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">01</div><h3>Cadastre o equipamento</h3><p>Informe o nome, a data da compra e os dados de manutenção disponíveis.</p></article>
+          <article class="step"><div class="step-number">02</div><h3>Defina o intervalo</h3><p>Registre o intervalo recomendado ou utilizado para programar a próxima manutenção.</p></article>
+          <article class="step"><div class="step-number">03</div><h3>Acompanhe os avisos</h3><p>Consulte os prazos e veja quando uma manutenção está próxima ou atrasada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-panel">
+          <div><h2>Não espere o equipamento parar para lembrar da manutenção.</h2><p>Organize os registros e tenha mais clareza sobre os próximos cuidados.</p></div>
+          <a class="button" href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✓</span> Preventiva</a>
+      <span>Projeto acadêmico • Protótipo de apresentação</span>
+      <span>© <span id="year"></span> Preventiva</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

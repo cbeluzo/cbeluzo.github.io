@@ -1,0 +1,430 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmácia Consciente | Logística reversa</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#14283f;--muted:#718096;--green:#16835d;--lime:#eaf6ef;--line:#e6ebf0;--bg:#f4f7fa;--white:#fff;--blue:#356dcc;--gold:#d89a35}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:#26364a}.layout{display:flex;min-height:100vh}.sidebar{width:238px;background:#12273d;color:#dce6ef;padding:24px 15px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 27px}.logo{width:36px;height:36px;border-radius:11px;background:#dff3e8;color:#147453;display:grid;place-items:center;font-size:20px}.brand strong{display:block;color:white;font-size:14px}.brand small{color:#9fb1c3;font-size:11px}.navlabel{padding:12px 10px 7px;font-size:10px;letter-spacing:1.2px;color:#91a6b8;font-weight:700}.nav{display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#c9d6e1;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font:inherit}.nav:hover,.nav.active{background:#203a53;color:white}.nav.active{box-shadow:inset 3px 0 #55c89b}.ni{width:18px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #30465b;padding:15px 9px 0;color:#9fb1c3;font-size:11px}.main{min-width:0;flex:1}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 35px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{height:33px;width:33px;border-radius:50%;display:grid;place-items:center;background:#e6f3ed;color:#167653;font-weight:700}.content{max-width:1420px;margin:auto;padding:28px 35px 44px}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:23px}.eyebrow{font-size:10px;color:var(--green);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.heading h1{font-size:25px;letter-spacing:-.5px;color:var(--navy);margin:5px 0}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid #d9e1e8;border-radius:8px;background:white;color:#34465b;padding:9px 13px;font:600 12px inherit;cursor:pointer}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn:hover{filter:brightness(.97)}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 7px #19304a08}.filters{padding:12px 15px;display:flex;gap:10px;align-items:center;margin-bottom:17px}.filters label{font-size:11px;color:var(--muted);font-weight:600}.filters select,.filters input,.search{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:white;color:#36475b;font:12px inherit}.filters .spacer{flex:1}.status{background:#fff8e9;color:#91620d;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.kpi{padding:16px 17px}.kpitop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.kpiicon{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;background:#edf7f1;color:var(--green)}.value{font-size:24px;color:var(--navy);font-weight:750;margin:8px 0 3px}.delta{font-size:10px;color:var(--green)}.delta span{color:var(--muted)}.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-bottom:16px}.chartpanel{padding:18px 18px 15px;min-height:270px}.ptitle{display:flex;justify-content:space-between;align-items:flex-start}.ptitle h2{font-size:14px;color:var(--navy);margin:0 0 3px}.ptitle p{font-size:11px;color:var(--muted);margin:0}.legend{font-size:10px;color:#506073}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;background:#238863;margin-right:5px}.chart{height:185px;width:100%;margin-top:12px}.chart svg{width:100%;height:100%;overflow:visible}.donutwrap{display:flex;align-items:center;justify-content:center;height:190px;gap:25px}.donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(#18835e 0 58%,#4bb88a 58% 84%,#c9e8d8 84% 100%);position:relative}.donut:after{content:'';position:absolute;inset:28px;background:white;border-radius:50%}.donutcenter{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:23px;font-weight:750;color:var(--navy)}.donutcenter small{font-size:9px;color:var(--muted);font-weight:500}.legendlist{font-size:10px;color:#637287;line-height:2}.legendlist b{color:#25384c}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.tablepanel,.offer{padding:17px 18px}.tablehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.tablehead h2{font-size:14px;margin:0;color:var(--navy)}.textlink{border:0;background:none;color:var(--blue);font-size:11px;cursor:pointer}.rows{width:100%;border-collapse:collapse;font-size:11px}.rows th{text-align:left;color:#8390a0;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}.rows td{padding:10px 6px;border-bottom:1px solid #f0f2f5;color:#435368}.pill{border-radius:20px;padding:4px 7px;background:#eaf6ef;color:#17805b;font-size:9px;font-weight:700}.pill.warn{background:#fff5df;color:#a16c12}.offer{background:linear-gradient(135deg,#fff 55%,#eff8f3);position:relative;overflow:hidden}.offer h2{font-size:14px;margin:0 0 7px;color:var(--navy)}.offer .price{font-size:26px;font-weight:750;color:#176f51;margin:10px 0}.offer .price small{font-size:12px;color:#829080;font-weight:500}.offer p{color:var(--muted);font-size:11px;max-width:410px}.offer ul{padding-left:17px;color:#506073;font-size:11px;line-height:1.9}.offer .btn{margin-top:7px}.footnote{color:#8b97a5;font-size:10px;margin-top:14px}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;align-items:center}.tabletools{display:flex;gap:9px;align-items:center;margin-bottom:12px}.tabletools input{flex:1}.datatblwrap{overflow:auto;max-height:520px}.datatbl{border-collapse:collapse;width:100%;white-space:nowrap;font-size:11px}.datatbl th{position:sticky;top:0;background:#f8fafb;text-align:left;color:#738296;padding:10px;border-bottom:1px solid var(--line)}.datatbl td{padding:9px 10px;border-bottom:1px solid #eff2f5}.hint{padding:13px;background:#eff7f2;border-radius:8px;color:#486657;font-size:11px;margin-bottom:14px}.mobilemock{max-width:720px;margin:25px auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.phone{margin:auto;width:260px;height:495px;border:8px solid #172a40;border-radius:31px;background:#f8fafb;padding:16px;box-shadow:0 16px 40px #1a304022}.phonehead{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);font-size:12px;padding:8px 0 18px}.phonecard{background:white;padding:14px;border-radius:12px;margin-bottom:11px;box-shadow:0 3px 12px #21354a0d}.medicine{font-weight:700;color:var(--navy)}.medmeta{font-size:10px;color:var(--muted);margin-top:4px}.callout{padding:17px;background:#e9f5ee;color:#23694d;border-radius:11px;font-size:12px;margin:12px 0}.mapbox{height:100px;border-radius:10px;background:linear-gradient(135deg,#dceee5,#edf3ea);display:grid;place-items:center;color:#318061;font-size:12px}.empty{text-align:center;padding:30px;color:var(--muted)}.modalbg{display:none;position:fixed;inset:0;background:#12273d77;z-index:9;place-items:center}.modalbg.show{display:grid}.modal{background:white;border-radius:14px;padding:25px;width:min(440px,calc(100vw - 30px));box-shadow:0 16px 50px #14283f44}.modal h2{margin:0 0 8px;color:var(--navy);font-size:19px}.modal p{color:var(--muted);font-size:13px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:25px;bottom:25px;background:#17364f;color:white;padding:12px 16px;border-radius:9px;display:none;z-index:11;font-size:12px;box-shadow:0 8px 28px #0c1f3440}.toast.show{display:block}@media(max-width:1000px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,1fr)}.charts,.lower{grid-template-columns:1fr}}@media(max-width:680px){.sidebar{width:60px;padding:16px 7px}.brand{padding:0 5px 20px}.brand>div:last-child,.navlabel,.nav span:last-child,.sidebottom{display:none}.nav{justify-content:center;padding:12px 5px}.topbar{padding:0 15px}.content{padding:20px 14px}.heading{display:block}.actions{margin-top:13px}.filters{flex-wrap:wrap}.filters .spacer{display:none}.grid{gap:9px}.kpi{padding:12px}.value{font-size:20px}.mobilemock{grid-template-columns:1fr}.mobilemock>div:last-child{padding:0 15px}}
+</style>
+<style>
+body.landing-mode .layout{display:none}
+body:not(.landing-mode) .landing{display:none}
+.landing{min-height:100vh;background:#f7faf8;color:#19334a;overflow:hidden}
+.landing-nav{height:76px;max-width:1220px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
+.landing-brand{display:flex;align-items:center;gap:11px;color:#18344a;text-decoration:none}
+.landing-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#e1f3e8;color:#147453;font-size:23px}
+.landing-brand strong{display:block;font-size:14px}.landing-brand small{color:#718096;font-size:11px}
+.landing-links{display:flex;align-items:center;gap:25px}.landing-links a{color:#5d7081;text-decoration:none;font-size:13px;font-weight:600}.landing-links a:hover{color:#16835d}
+.landing-btn{border:0;border-radius:9px;padding:12px 17px;background:#16835d;color:#fff;font:700 13px inherit;cursor:pointer;box-shadow:0 7px 18px #16835d26;transition:transform .2s,box-shadow .2s}
+.landing-btn:hover{transform:translateY(-2px);box-shadow:0 11px 24px #16835d35}
+.landing-btn.secondary{background:#fff;color:#29445a;border:1px solid #dfe9e3;box-shadow:none}
+.hero{max-width:1220px;margin:auto;padding:64px 28px 76px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:48px}
+.hero-copy{animation:rise-in .65s ease both}.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#16835d;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.hero-kicker:before{content:"";width:20px;height:2px;background:#49b88b}
+.hero h1{max-width:650px;margin:17px 0;color:#14283f;font-size:clamp(38px,5.1vw,65px);line-height:1.05;letter-spacing:-2.7px}
+.hero h1 em{color:#16835d;font-style:normal}.hero-copy>p{max-width:530px;color:#697c8b;font-size:16px;line-height:1.75}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.hero-note{margin-top:19px;color:#82919d;font-size:11px}
+.hero-art{min-height:400px;position:relative;display:grid;place-items:center;animation:rise-in .8s .12s ease both}
+.art-halo{position:absolute;width:min(34vw,385px);height:min(34vw,385px);min-width:290px;min-height:290px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#e0f2e7,#d2ecde 58%,#c2e5d4);box-shadow:inset 0 0 0 1px #fff9}
+.art-card{position:relative;width:min(345px,82%);padding:24px;border:1px solid #ffffffc7;border-radius:22px;background:#ffffffed;box-shadow:0 24px 70px #173a3020;transform:rotate(-2deg);backdrop-filter:blur(8px)}
+.art-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;color:#778796;font-size:11px}
+.art-card-top b{color:#18344a;font-size:13px}.art-chip{padding:6px 9px;border-radius:20px;background:#e9f6ee;color:#16835d;font-weight:700}
+.art-item{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid #edf1ee}
+.art-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#edf7f0;color:#17825d;font-size:21px}
+.art-item b{display:block;font-size:13px;color:#213b50}.art-item small{color:#82919d;font-size:11px}
+.art-progress{height:7px;margin-top:20px;border-radius:8px;background:#edf2ef;overflow:hidden}.art-progress span{display:block;width:68%;height:100%;border-radius:8px;background:linear-gradient(90deg,#16835d,#65c69b)}
+.float-leaf{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:#fff;color:#16835d;box-shadow:0 12px 30px #173a3020;font-size:24px;animation:float 4s ease-in-out infinite}
+.float-leaf.one{top:42px;right:9%;transform:rotate(9deg)}.float-leaf.two{bottom:42px;left:8%;width:43px;height:43px;font-size:19px;animation-delay:-1.7s}
+.landing-section{padding:75px 28px}.landing-section.soft{background:#eff6f1}.landing-inner{max-width:1120px;margin:auto}
+.section-heading{text-align:center;max-width:630px;margin:0 auto 34px}.section-heading .eyebrow{font-size:11px}.section-heading h2{margin:8px 0;color:#14283f;font-size:clamp(26px,3vw,37px);letter-spacing:-1px}.section-heading p{margin:0;color:#718096;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step-card{padding:23px;border:1px solid #e6ede8;border-radius:15px;background:#fff;transition:transform .2s,box-shadow .2s}.step-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #1a3b2b0d}
+.step-number{color:#16835d;font-size:11px;font-weight:800;letter-spacing:1px}.step-card h3{margin:14px 0 7px;color:#19334a;font-size:16px}.step-card p{margin:0;color:#718096;font-size:13px;line-height:1.65}
+.audiences{display:grid;grid-template-columns:1fr 1fr;gap:17px}.audience-card{padding:24px;border:1px solid #e2ebe5;border-radius:16px;background:#fff}.audience-card .kpiicon{width:38px;height:38px;font-size:18px}.audience-card h3{color:#19334a;margin:15px 0 7px}.audience-card p{color:#718096;font-size:13px;line-height:1.65}
+.landing-footer{padding:25px 28px;background:#14283f;color:#c5d2dc}.landing-footer .landing-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px}.landing-footer strong{color:#fff}
+.app-back{margin:0 8px 12px;border:1px solid #344d63;background:#182f45;color:#dce6ef;border-radius:8px;padding:9px 11px;text-align:left;font:600 11px inherit;cursor:pointer}.app-back:hover{background:#203a53;color:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#536579}.field input,.field select{width:100%;border:1px solid #dce5e9;border-radius:8px;padding:10px 11px;background:#fff;color:#26364a;font:13px inherit}.field input:focus,.field select:focus{outline:3px solid #16835d24;border-color:#16835d}.form-card{padding:20px}.form-card h2{margin:0 0 5px;color:#14283f;font-size:16px}.form-card>p{margin:0 0 17px;color:#718096;font-size:12px}.citizen-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.point-list{display:grid;gap:10px}.point-item{padding:14px;border:1px solid #e7ecef;border-radius:10px;background:#fff}.point-item b{display:block;color:#19334a;font-size:12px}.point-item small{color:#718096;font-size:11px}.point-item .pill{display:inline-block;margin-top:8px}
+.workflow-note{margin:13px 0 0;padding:12px;border-radius:9px;background:#f0f7f2;color:#536d5e;font-size:11px;line-height:1.55}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.status-select{border:1px solid #e1e8e5;border-radius:20px;padding:5px 8px;background:#f8faf9;color:#3b5f4c;font:600 10px inherit}
+.datatbl td .status-select{min-width:115px}.tabletools{flex-wrap:wrap}
+.dashboard-actions{display:flex;gap:8px;flex-wrap:wrap}
+.landing-mode .toast{z-index:20}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #16835d55;outline-offset:2px}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:18px;padding-top:45px}.hero-copy{max-width:700px}.hero-art{min-height:350px}.art-halo{width:320px;height:320px}.landing-links{gap:13px}.citizen-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.landing-nav{height:66px;padding:0 18px}.landing-links a:not(.landing-btn){display:none}.landing-links{gap:0}.landing-links .landing-btn{padding:10px 12px;font-size:11px}.hero{padding:45px 21px 48px}.hero h1{letter-spacing:-1.6px}.hero-copy>p{font-size:14px}.hero-art{min-height:310px}.art-halo{min-width:255px;min-height:255px;width:255px;height:255px}.art-card{padding:19px}.float-leaf.one{right:1%}.float-leaf.two{left:1%}.landing-section{padding:52px 20px}.steps,.audiences{grid-template-columns:1fr}.landing-footer .landing-inner{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{flex-direction:column-reverse}.form-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="landing-mode">
+<aside style="background:#173d35;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:9px 16px;text-align:center;"><a href="../index.html" style="color:#fff;font-weight:600">← Mostra de Empreendedorismo</a> &nbsp; | &nbsp; Demonstração acadêmica de 2026. Use apenas dados fictícios.</aside>
+<section class="landing" id="landing">
+<header class="landing-nav">
+<a class="landing-brand" href="#landing">
+<span class="landing-mark">♻</span>
+<span><strong>Farmácia Consciente</strong><small>Logística reversa de medicamentos</small></span>
+</a>
+<nav class="landing-links" aria-label="Navegação principal">
+<a href="#como-funciona">Como funciona</a>
+<a href="#para-quem">Para quem</a>
+<button class="landing-btn" type="button" onclick="openApplication('citizen')">Acessar aplicação <span aria-hidden="true">→</span></button>
+</nav>
+</header>
+<div class="landing-main">
+<section class="hero">
+<div class="hero-copy">
+<div class="hero-kicker">Campinas · descarte responsável</div>
+<h1>O descarte certo começa com <em>uma escolha simples.</em></h1>
+<p>Encontre pontos de coleta, registre uma entrega e acompanhe o caminho dos medicamentos — com uma experiência para cidadãos e uma área de gestão para os parceiros.</p>
+<div class="hero-actions">
+<button class="landing-btn" type="button" onclick="openApplication('citizen')">Encontrar um ponto <span aria-hidden="true">→</span></button>
+<button class="landing-btn secondary" type="button" onclick="openApplication('dashboard')">Acessar gestão</button>
+</div>
+<div class="hero-note">Uma plataforma para aproximar pessoas, farmácias e descarte consciente.</div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="art-halo"></div><div class="float-leaf one">✳</div><div class="float-leaf two">♻</div>
+<div class="art-card">
+<div class="art-card-top"><b>Jornada do descarte</b><span class="art-chip">Em acompanhamento</span></div>
+<div class="art-item"><span class="art-icon">⌖</span><span><b>Ponto de coleta</b><small>Escolha uma unidade participante</small></span></div>
+<div class="art-item"><span class="art-icon">＋</span><span><b>Registro simples</b><small>Informe o que será entregue</small></span></div>
+<div class="art-item"><span class="art-icon">✓</span><span><b>Acompanhamento</b><small>Veja a atualização da gestão</small></span></div>
+<div class="art-progress"><span></span></div>
+</div>
+</div>
+</section>
+<section class="landing-section soft" id="como-funciona">
+<div class="landing-inner">
+<div class="section-heading"><div class="eyebrow">Do descarte à destinação</div><h2>Um fluxo claro para todo mundo</h2><p>O cidadão registra a entrega; a equipe parceira recebe e acompanha cada etapa.</p></div>
+<div class="steps">
+<article class="step-card"><div class="step-number">01 · CIDADÃO</div><h3>Encontre e registre</h3><p>Consulte os pontos cadastrados e informe o tipo e a quantidade aproximada que pretende entregar.</p></article>
+<article class="step-card"><div class="step-number">02 · PONTO DE COLETA</div><h3>Receba o material</h3><p>A unidade parceira confere a entrega e registra o andamento no painel de gestão.</p></article>
+<article class="step-card"><div class="step-number">03 · GESTÃO</div><h3>Acompanhe os registros</h3><p>Atualize o status das coletas e mantenha os dados organizados na planilha da operação.</p></article>
+</div>
+</div>
+</section>
+<section class="landing-section" id="para-quem">
+<div class="landing-inner">
+<div class="section-heading"><div class="eyebrow">Uma aplicação, dois caminhos</div><h2>Feita para facilitar cada etapa</h2></div>
+<div class="audiences">
+<article class="audience-card"><span class="kpiicon">⌖</span><h3>Para cidadãos</h3><p>Veja os pontos cadastrados, selecione onde pretende entregar e registre sua intenção de descarte.</p><button class="landing-btn secondary" type="button" onclick="openApplication('citizen')">Ir para o descarte →</button></article>
+<article class="audience-card"><span class="kpiicon">▦</span><h3>Para gestão</h3><p>Registre coletas recebidas, atualize status, consulte os indicadores e salve as alterações no Excel.</p><button class="landing-btn secondary" type="button" onclick="openApplication('dashboard')">Abrir painel de gestão →</button></article>
+</div>
+</div>
+</section>
+</div>
+<footer class="landing-footer"><div class="landing-inner"><strong>Farmácia Consciente</strong><span>Descarte responsável começa com informação.</span></div></footer>
+</section>
+<div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">♻</div><div><strong>Farmácia Consciente</strong><small>Aplicação de logística reversa</small></div></div><button class="app-back" type="button" onclick="returnToLanding()">← Página inicial</button><div class="navlabel">GESTÃO</div><button class="nav active" data-view="dashboard"><span class="ni">▦</span><span>Visão geral</span></button><button class="nav" data-view="points"><span class="ni">⌖</span><span>Pontos de coleta</span></button><button class="nav" data-view="database"><span class="ni">▤</span><span>Registros</span></button><div class="navlabel">CIDADÃO</div><button class="nav" data-view="citizen"><span class="ni">◉</span><span>Registrar descarte</span></button><div class="sidebottom">BASE DE OPERAÇÃO<br>Campinas, SP</div></aside>
+<main class="main"><header class="topbar"><div class="crumb">Projeto / <b id="crumb">Visão geral</b></div><div class="user"><span>Farmácia parceira</span><div class="avatar">FC</div></div></header><div class="content">
+<section id="dashboard" class="view active"><div class="heading"><div><div class="eyebrow">Área de gestão</div><h1>Visão geral</h1><div class="sub">Acompanhe registros e atualize a operação de logística reversa.</div></div><div class="actions"><button class="btn" onclick="openRecordModal()">＋ Registrar coleta</button><button class="btn" onclick="saveSpreadsheet()">▣ Salvar no Excel</button><button class="btn primary" onclick="openImport()">＋ Conectar Excel</button></div></div><div class="panel filters"><label>PERÍODO</label><select id="period"><option>Últimos 30 dias</option><option>Últimos 90 dias</option><option>Este ano</option></select><label>UNIDADE</label><select id="unit"><option value="all">Todas as unidades</option></select><span class="spacer"></span><span class="status">● Dados da operação</span></div>
+<div class="grid"><div class="panel kpi"><div class="kpitop"><span>Medicamentos coletados</span><span class="kpiicon">♻</span></div><div class="value" id="kilos">60,7 kg</div><div class="delta">↑ 18,6% <span>vs. período anterior</span></div></div><div class="panel kpi"><div class="kpitop"><span>Registros de coleta</span><span class="kpiicon">⌖</span></div><div class="value" id="visits">12</div><div class="delta">↑ 12,3% <span>vs. período anterior</span></div></div><div class="panel kpi"><div class="kpitop"><span>Descarte correto</span><span class="kpiicon">✓</span></div><div class="value" id="correct">94,2%</div><div class="delta">↑ 4,1 p.p. <span>vs. período anterior</span></div></div><div class="panel kpi"><div class="kpitop"><span>Impacto estimado na água</span><span class="kpiicon">≈</span></div><div class="value" id="water">27,3 mi L</div><div class="delta"><span>potencialmente protegidos*</span></div></div></div>
+<div class="charts"><div class="panel chartpanel"><div class="ptitle"><div><h2>Volume de coleta</h2><p>Quilos recebidos por mês</p></div><div class="legend"><i></i>Coleta (kg)</div></div><div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><g stroke="#edf0f3" stroke-width="1"><path d="M42 25H590M42 65H590M42 105H590M42 145H590"/></g><g fill="#8996a5" font-size="9"><text x="3" y="28">40 kg</text><text x="3" y="68">30 kg</text><text x="3" y="108">20 kg</text><text x="3" y="148">10 kg</text><text x="45" y="175">Mai</text><text x="130" y="175">Jun</text><text x="215" y="175">Jul</text><text x="300" y="175">Ago</text><text x="385" y="175">Set</text><text x="470" y="175">Out</text><text x="555" y="175">Nov</text></g><path d="M50 118 C82 110 95 128 135 106 S192 112 220 91 S275 98 305 77 S360 93 390 64 S442 81 475 52 S525 58 565 34 L565 155 L50 155 Z" fill="#e6f5ed"/><path d="M50 118 C82 110 95 128 135 106 S192 112 220 91 S275 98 305 77 S360 93 390 64 S442 81 475 52 S525 58 565 34" fill="none" stroke="#20835f" stroke-width="3"/><g fill="#20835f"><circle cx="50" cy="118" r="3.5"/><circle cx="135" cy="106" r="3.5"/><circle cx="220" cy="91" r="3.5"/><circle cx="305" cy="77" r="3.5"/><circle cx="390" cy="64" r="3.5"/><circle cx="475" cy="52" r="3.5"/><circle cx="565" cy="34" r="3.5"/></g></svg></div></div><div class="panel chartpanel"><div class="ptitle"><div><h2>Perfil das entregas</h2><p>Origem dos descartes registrados</p></div><button class="textlink" onclick="toast('Visão demonstrativa com dados sintéticos')">Detalhes</button></div><div class="donutwrap"><div class="donut"><div class="donutcenter">128,4<small>kg no período</small></div></div><div class="legendlist"><div><i class="dot" style="background:#18835e"></i><b>Residencial</b> 58%</div><div><i class="dot" style="background:#4bb88a"></i><b>Visita pelo app</b> 26%</div><div><i class="dot" style="background:#c9e8d8"></i><b>Outros</b> 16%</div></div></div></div></div>
+<div class="lower"><div class="panel tablepanel"><div class="tablehead"><div><h2>Atividade recente</h2><div class="sub" style="font-size:10px">Últimos registros de coleta</div></div><button class="textlink" onclick="showView('database')">Ver base completa →</button></div><table class="rows"><thead><tr><th>DATA</th><th>UNIDADE</th><th>VOLUME</th><th>ORIGEM</th><th>STATUS</th></tr></thead><tbody id="recent"></tbody></table></div><div class="panel offer"><div class="eyebrow">Programa para farmácias</div><h2>Transforme conformidade em valor</h2><div class="price">R$ 150 <small>/ mês</small></div><p>Mostre seu compromisso ambiental e acompanhe os resultados da sua unidade em um só lugar.</p><ul><li>Dashboard mensal de impacto ESG</li><li>Relatório de volume coletado</li><li>Mais visibilidade para o ponto de coleta</li></ul><button class="btn primary" onclick="showView('offer')">Conhecer plano parceiro →</button></div></div><div class="footnote">*Estimativa ilustrativa: referência de até 450 mil litros de água por kg de medicamento. Valores demonstrativos, não representam dados reais de operação.</div></section>
+<section id="points" class="view"><div class="heading"><div><div class="eyebrow">Rede de descarte responsável</div><h1>Pontos de coleta</h1><div class="sub">Unidades e bairros cadastrados na planilha da operação.</div></div><button class="btn primary" onclick="showView('database')">Ver registros →</button></div><div class="hint">Os dados desta lista vêm da planilha. Endereços, horários e disponibilidade do coletor não estão incluídos na base; confirme essas informações diretamente com a unidade.</div><div class="panel tablepanel"><table class="datatbl"><thead><tr><th>UNIDADE</th><th>BAIRRO</th><th>REGISTROS</th><th>VOLUME</th><th>STATUS</th></tr></thead><tbody id="pointsRows"></tbody></table></div></section>
+<section id="database" class="view"><div class="heading"><div><div class="eyebrow">Dados da operação</div><h1>Registros</h1><div class="sub">Consulte, filtre, atualize status e exporte coletas.</div></div><div class="actions"><button class="btn" onclick="downloadCsv()">⇩ Baixar CSV</button><button class="btn" onclick="saveSpreadsheet()">▣ Salvar no Excel</button><button class="btn primary" onclick="openImport()">＋ Conectar Excel</button></div></div><div class="hint">Conecte DataBASE.xlsx para carregar a base e salvar alterações no arquivo original, mediante permissão do navegador. Em navegadores sem gravação direta, será baixada uma cópia atualizada.</div><div class="panel tablepanel"><div class="tabletools"><input id="search" class="search" placeholder="⌕ Buscar unidade, categoria ou origem…" oninput="renderTable()"><select id="filterUnit" class="search" onchange="renderTable()"><option value="all">Todas as unidades</option></select><select id="filterStatus" class="search" onchange="renderTable()"><option value="all">Todos os status</option><option>Coletado</option><option>Agendado</option><option>Em triagem</option></select><span id="rowcount" class="sub" style="white-space:nowrap"></span></div><div class="datatblwrap"><table class="datatbl"><thead><tr><th>DATA</th><th>UNIDADE</th><th>BAIRRO</th><th>CATEGORIA</th><th>VOLUME (KG)</th><th>ORIGEM</th><th>STATUS</th></tr></thead><tbody id="dataRows"></tbody></table></div></div></section>
+<section id="citizen" class="view"><div class="heading"><div><div class="eyebrow">Área do cidadão</div><h1>Registre seu descarte</h1><div class="sub">Consulte os pontos cadastrados e registre uma entrega para acompanhamento.</div></div></div><div class="citizen-layout"><form id="citizenForm" class="panel form-card" onsubmit="submitCitizenRequest(event)"><h2>Nova intenção de descarte</h2><p>O registro entra na operação como agendado; salve no Excel pela área de gestão para persistir.</p><div class="form-grid"><div class="field full"><label for="citizenUnit">Ponto de coleta</label><select id="citizenUnit" required></select></div><div class="field"><label for="citizenCategory">Categoria</label><select id="citizenCategory" required><option>Medicamentos vencidos</option><option>Medicamentos em desuso</option><option>Embalagens de medicamentos</option></select></div><div class="field"><label for="citizenWeight">Quantidade aproximada (kg)</label><input id="citizenWeight" type="number" min="0.1" max="100" step="0.1" placeholder="Ex.: 0.5" required></div></div><div class="workflow-note">A quantidade é uma estimativa informada por você. Confirme horário e recebimento diretamente com o estabelecimento antes de se deslocar; esses dados de contato não constam na planilha.</div><div class="form-actions"><button class="btn primary" type="submit">Registrar intenção</button></div></form><div class="panel form-card"><h2>Pontos cadastrados</h2><p>Unidades e bairros vêm da base da aplicação. Conecte DataBASE.xlsx na gestão para carregar a planilha atual.</p><div class="point-list" id="citizenPoints"></div><div class="workflow-note">A aplicação não usa localização GPS nem confirma disponibilidade em tempo real.</div></div></div></section>
+<section id="offer" class="view"><div class="heading"><div><div class="eyebrow">Plano parceiro</div><h1>Farmácia Consciente</h1><div class="sub">Uma proposta de valor para pontos de coleta que querem dar visibilidade ao seu impacto.</div></div><span class="status">PROPOSTA DEMONSTRATIVA</span></div><div class="panel offer" style="padding:28px;max-width:850px"><div class="eyebrow">Plano ESG parceiro</div><h2 style="font-size:21px">Seu ponto de coleta pode gerar mais valor.</h2><p style="max-width:620px">A plataforma conecta cidadãos a pontos de descarte e oferece à farmácia uma visão simples da movimentação e do impacto ambiental da unidade.</p><div class="price" style="font-size:36px">R$ 150 <small>/ mês por unidade</small></div><div class="grid" style="grid-template-columns:repeat(3,1fr);margin:18px 0"><div class="panel" style="padding:14px"><b>Visibilidade local</b><p>Ajude o cidadão a encontrar um ponto confirmado.</p></div><div class="panel" style="padding:14px"><b>Relatório de impacto</b><p>Acompanhe volume e atividade do coletor.</p></div><div class="panel" style="padding:14px"><b>Selo ESG</b><p>Comunique o compromisso ambiental da unidade.</p></div></div><button class="btn primary" onclick="document.getElementById('interestModal').classList.add('show')">Tenho interesse em conhecer</button><div class="footnote">Ação ilustrativa para apoiar uma conversa de validação. Não registra adesão nem envia dados.</div></div></section>
+<div class="modalbg" id="recordModal" onclick="if(event.target===this)closeRecordModal()"><form class="modal" onsubmit="submitManagerRecord(event)"><h2>Registrar coleta recebida</h2><p>O registro será incluído na operação com status “Em triagem”.</p><div class="form-grid"><div class="field full"><label for="managerUnit">Ponto de coleta</label><select id="managerUnit" required></select></div><div class="field"><label for="managerCategory">Categoria</label><select id="managerCategory"><option>Medicamentos vencidos</option><option>Medicamentos em desuso</option><option>Embalagens de medicamentos</option></select></div><div class="field"><label for="managerWeight">Quantidade recebida (kg)</label><input id="managerWeight" type="number" min="0.1" max="10000" step="0.1" required></div></div><div class="modalfoot"><button class="btn" type="button" onclick="closeRecordModal()">Cancelar</button><button class="btn primary" type="submit">Registrar coleta</button></div></form></div>
+</div></main></div>
+<div class="modalbg" id="interestModal" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal"><h2>Obrigado pelo interesse!</h2><p>Esta demonstração registra apenas uma intenção simulada na tela. Na conversa com gestores, a evidência será a manifestação real de interesse ou uma carta de intenção.</p><div class="modalfoot"><button class="btn" onclick="document.getElementById('interestModal').classList.remove('show')">Fechar</button><button class="btn primary" onclick="document.getElementById('interestModal').classList.remove('show');toast('Interesse simulado — nenhum dado foi enviado.')">Entendi</button></div></div></div><div class="toast" id="toast"></div><input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+<script>
+let loadedFileHandle=null,loadedWorkbook=null,loadedFileName='DataBASE.xlsx';
+let records=[
+{data:'2026-10-29',unidade:'Farmácia Verde - Cambuí',bairro:'Cambuí',categoria:'Medicamentos vencidos',quantidade_kg:8.4,origem:'Visita pelo app',status:'Coletado'},
+{data:'2026-10-28',unidade:'Drogaria Central - Centro',bairro:'Centro',categoria:'Medicamentos vencidos',quantidade_kg:6.2,origem:'Entrega espontânea',status:'Coletado'},
+{data:'2026-10-27',unidade:'Farmácia Verde - Taquaral',bairro:'Taquaral',categoria:'Medicamentos vencidos',quantidade_kg:5.7,origem:'Visita pelo app',status:'Coletado'},
+{data:'2026-10-26',unidade:'Drogaria Saúde - Barão Geraldo',bairro:'Barão Geraldo',categoria:'Medicamentos vencidos',quantidade_kg:4.1,origem:'Entrega espontânea',status:'Coletado'},
+{data:'2026-10-25',unidade:'Farmácia Verde - Cambuí',bairro:'Cambuí',categoria:'Medicamentos em desuso',quantidade_kg:3.8,origem:'Visita pelo app',status:'Coletado'},
+{data:'2026-10-24',unidade:'Drogaria Central - Centro',bairro:'Centro',categoria:'Medicamentos vencidos',quantidade_kg:7.3,origem:'Entrega espontânea',status:'Em triagem'},
+{data:'2026-10-23',unidade:'Farmácia Popular - Sousas',bairro:'Sousas',categoria:'Medicamentos vencidos',quantidade_kg:2.6,origem:'Visita pelo app',status:'Coletado'},
+{data:'2026-10-22',unidade:'Drogaria Saúde - Barão Geraldo',bairro:'Barão Geraldo',categoria:'Medicamentos em desuso',quantidade_kg:4.9,origem:'Entrega espontânea',status:'Coletado'},
+{data:'2026-10-21',unidade:'Farmácia Verde - Taquaral',bairro:'Taquaral',categoria:'Medicamentos vencidos',quantidade_kg:6.1,origem:'Visita pelo app',status:'Agendado'},
+{data:'2026-10-20',unidade:'Drogaria Central - Centro',bairro:'Centro',categoria:'Medicamentos vencidos',quantidade_kg:3.5,origem:'Entrega espontânea',status:'Coletado'},
+{data:'2026-10-19',unidade:'Farmácia Popular - Sousas',bairro:'Sousas',categoria:'Medicamentos vencidos',quantidade_kg:2.9,origem:'Visita pelo app',status:'Coletado'},
+{data:'2026-10-18',unidade:'Farmácia Verde - Cambuí',bairro:'Cambuí',categoria:'Medicamentos em desuso',quantidade_kg:5.2,origem:'Entrega espontânea',status:'Coletado'}];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));let n=document.querySelector('.nav.active span:last-child');document.getElementById('crumb').textContent=n?n.textContent:({offer:'Plano parceiro',citizen:'App do cidadão'}[v]||'');if(v==='database')renderTable()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showView(b.dataset.view));function unitNames(){return [...new Set(records.map(r=>r.unidade))].sort()}function fillUnits(){let opts=unitNames().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');document.getElementById('unit').innerHTML='<option value="all">Todas as unidades</option>'+opts;document.getElementById('filterUnit').innerHTML='<option value="all">Todas as unidades</option>'+opts;renderTable();renderRecent();renderPoints()}
+function renderRecent(){document.getElementById('recent').innerHTML=records.slice(0,4).map(r=>`<tr><td>${esc(r.data)}</td><td>${esc(r.unidade)}</td><td>${Number(r.quantidade_kg).toFixed(1)} kg</td><td>${esc(r.origem)}</td><td><span class="pill ${r.status==='Agendado'?'warn':''}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="5">Sem registros</td></tr>'}
+function renderTable(){let q=(document.getElementById('search')?.value||'').toLowerCase(),u=document.getElementById('filterUnit')?.value||'all',s=document.getElementById('filterStatus')?.value||'all';let f=records.filter(r=>(u==='all'||r.unidade===u)&&(s==='all'||r.status===s)&&Object.values(r).join(' ').toLowerCase().includes(q));document.getElementById('dataRows').innerHTML=f.map(r=>`<tr><td>${esc(r.data)}</td><td>${esc(r.unidade)}</td><td>${esc(r.bairro)}</td><td>${esc(r.categoria)}</td><td>${Number(r.quantidade_kg).toFixed(1)}</td><td>${esc(r.origem)}</td><td><span class="pill ${r.status==='Agendado'?'warn':''}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>';document.getElementById('rowcount').textContent=`${f.length} registros`}
+function renderPoints(){let grouped={};records.forEach(r=>{let g=grouped[r.unidade]||(grouped[r.unidade]={bairro:r.bairro,kg:0,n:0});g.kg+=Number(r.quantidade_kg)||0;g.n++});document.getElementById('pointsRows').innerHTML=Object.entries(grouped).map(([u,g])=>`<tr><td>${esc(u)}</td><td>${esc(g.bairro)}</td><td>${g.n}</td><td>${g.kg.toFixed(1)} kg</td><td><span class="pill">Ativo (simulado)</span></td></tr>`).join('')}
+async function openImport(){if(window.showOpenFilePicker){try{const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:"Planilha Excel",accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"]}}]});loadedFileHandle=handle;const file=await handle.getFile();loadedFileName=file.name;await importFile(file);return}catch(err){if(err.name==="AbortError")return;loadedFileHandle=null;toast("Não foi possível abrir a planilha: "+err.message);return}}document.getElementById("fileInput").click()}async function importFile(file){let rows;if(file.name.toLowerCase().endsWith(".csv")){let txt=await file.text();let lines=txt.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean),headers=lines.shift().split(/[;,]/).map(x=>x.trim().toLowerCase());rows=lines.map(l=>{let c=l.split(/[;,]/);return Object.fromEntries(headers.map((h,i)=>[h,c[i]?.trim()]))});loadedWorkbook=null;loadedFileHandle=null}else{if(!window.XLSX)throw Error("Biblioteca Excel indisponível. Conecte-se à internet ou importe um arquivo CSV.");let buf=await file.arrayBuffer();loadedWorkbook=XLSX.read(buf);let ws=loadedWorkbook.Sheets[loadedWorkbook.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:""})}loadedFileName=file.name;records=rows.map((r,index)=>{let n={};for(let [k,v] of Object.entries(r))n[k.toString().trim().toLowerCase().replace(/\s+/g,"_")]=v;return{id_registro:n.id_registro||n.id||"COL-"+String(index+1).padStart(3,"0"),data:n.data||n.date||"",unidade:n.unidade||n.farmacia||"",bairro:n.bairro||"",categoria:n.categoria||n.tipo||"Medicamentos vencidos",quantidade_kg:Number(String(n.quantidade_kg??n.quantidade??n.kg??0).replace(",","."))||0,origem:n.origem||"Importado",status:n.status||"Coletado"}}).filter(r=>r.unidade);fillUnits();toast(records.length+" registros carregados.")}document.getElementById("fileInput").addEventListener("change",async e=>{let file=e.target.files[0];if(!file)return;loadedFileHandle=null;try{await importFile(file)}catch(err){toast(err.message)}e.target.value=""});
+async function saveSpreadsheet(){if(!window.XLSX){toast("Não foi possível salvar Excel: biblioteca indisponível.");return}let wb=loadedWorkbook;if(!wb){wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(records),"Registros")}else{let first=wb.SheetNames[0]||"Registros";wb.Sheets[first]=XLSX.utils.json_to_sheet(records)}let output=XLSX.write(wb,{bookType:"xlsx",type:"array"});if(loadedFileHandle){try{let permission=await loadedFileHandle.queryPermission({mode:"readwrite"});if(permission!=="granted")permission=await loadedFileHandle.requestPermission({mode:"readwrite"});if(permission==="granted"){let writable=await loadedFileHandle.createWritable();await writable.write(output);await writable.close();loadedWorkbook=wb;toast("Dados salvos na planilha carregada.");return}}catch(err){toast("Gravação direta indisponível; baixando uma cópia atualizada.")}}let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([output],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=loadedFileName.toLowerCase().endsWith(".xlsx")?loadedFileName.replace(/\.xlsx$/i,"_atualizada.xlsx"):"DataBASE_atualizada.xlsx";a.click();URL.revokeObjectURL(a.href);toast("Cópia atualizada da planilha baixada.")}function downloadCsv(){let keys=['data','unidade','bairro','categoria','quantidade_kg','origem','status'],csv=[keys.join(';'),...records.map(r=>keys.map(k=>'"'+String(r[k]??'').replaceAll('"','""')+'"').join(';'))].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='dados_farmacia_consciente.csv';a.click();URL.revokeObjectURL(a.href)}function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}document.getElementById('unit').addEventListener('change',e=>{let u=e.target.value,subset=u==='all'?records:records.filter(r=>r.unidade===u),kg=subset.reduce((a,r)=>a+(Number(r.quantidade_kg)||0),0);document.getElementById('kilos').textContent=kg.toFixed(1).replace('.',',')+' kg';document.getElementById('visits').textContent=String(subset.length);document.getElementById('correct').textContent=(subset.length?94.2:0).toFixed(1).replace('.',',')+'%';document.getElementById('water').textContent=(kg*450000/1000000).toFixed(1).replace('.',',')+' mi L'});fillUnits();
+</script>
+<script>
+let dataDirty=false;
+records=records.map((record,index)=>({...record,id_registro:String(record.id_registro||`COL-${String(index+1).padStart(3,'0')}`)}));
+const importWorkbookFile=window.importFile;
+function localDate(value=new Date()){
+if(value instanceof Date)return `${value.getFullYear()}-${String(value.getMonth()+1).padStart(2,'0')}-${String(value.getDate()).padStart(2,'0')}`;
+if(typeof value==='number'&&Number.isFinite(value))return localDate(new Date(Date.UTC(1899,11,30)+Math.round(value*86400000)));
+const text=String(value??'').trim();
+if(/^\d{4}-\d{2}-\d{2}/.test(text))return text.slice(0,10);
+const br=text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+if(br)return `${br[3]}-${br[2].padStart(2,'0')}-${br[1].padStart(2,'0')}`;
+return text;
+}
+function setSourceStatus(text){
+const status=document.querySelector('#dashboard .filters .status');
+if(status)status.textContent=text;
+}
+function setOptions(select,items,placeholder){
+if(!select)return;
+const previous=select.value;
+select.innerHTML=placeholder+items.map(item=>`<option value="${esc(item)}">${esc(item)}</option>`).join('');
+if(items.includes(previous))select.value=previous;
+}
+function fillUnits(){
+const units=unitNames();
+setOptions(document.getElementById('unit'),units,'<option value="all">Todas as unidades</option>');
+setOptions(document.getElementById('filterUnit'),units,'<option value="all">Todas as unidades</option>');
+setOptions(document.getElementById('citizenUnit'),units,'<option value="">Selecione um ponto cadastrado</option>');
+setOptions(document.getElementById('managerUnit'),units,'<option value="">Selecione um ponto cadastrado</option>');
+}
+function openApplication(view='citizen'){
+document.body.classList.remove('landing-mode');
+showView(view);
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function returnToLanding(){
+document.body.classList.add('landing-mode');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function showView(view){
+const target=document.getElementById(view);
+if(!target)return;
+document.querySelectorAll('.view').forEach(section=>section.classList.toggle('active',section===target));
+document.querySelectorAll('.nav').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
+const activeNav=document.querySelector('.nav.active span:last-child');
+const labels={dashboard:'Visão geral',points:'Pontos de coleta',database:'Registros',citizen:'Registrar descarte'};
+document.getElementById('crumb').textContent=activeNav?.textContent||labels[view]||'';
+document.querySelector('.user span').textContent=view==='citizen'?'Área do cidadão':'Gestão da operação';
+if(view==='database')renderTable();
+if(view==='citizen')renderCitizenPoints();
+}
+function openRecordModal(){
+if(!unitNames().length){toast('Conecte uma planilha com pontos de coleta antes de registrar.');return}
+document.getElementById('recordModal').classList.add('show');
+}
+function closeRecordModal(){document.getElementById('recordModal').classList.remove('show')}
+function nextRecordId(){
+let id;
+do{id=`REG-${Date.now()}-${Math.floor(Math.random()*1000)}`}while(records.some(record=>record.id_registro===id));
+return id;
+}
+function markChanged(){
+dataDirty=true;
+setSourceStatus('● Alterações pendentes de salvar');
+}
+function addRecord(record){
+records.unshift({...record,id_registro:nextRecordId()});
+markChanged();
+fillUnits();
+renderApplication();
+}
+function submitCitizenRequest(event){
+event.preventDefault();
+const unit=document.getElementById('citizenUnit').value;
+const existing=records.find(record=>record.unidade===unit);
+const weight=Number(document.getElementById('citizenWeight').value);
+if(!unit||!existing||!Number.isFinite(weight)||weight<=0){toast('Confira o ponto e a quantidade informada.');return}
+addRecord({data:localDate(),unidade:unit,bairro:existing.bairro,categoria:document.getElementById('citizenCategory').value,quantidade_kg:weight,origem:'App do cidadão',status:'Agendado'});
+document.getElementById('citizenForm').reset();
+toast('Intenção registrada. A unidade poderá atualizar o status após receber a entrega.');
+}
+function submitManagerRecord(event){
+event.preventDefault();
+const unit=document.getElementById('managerUnit').value;
+const existing=records.find(record=>record.unidade===unit);
+const weight=Number(document.getElementById('managerWeight').value);
+if(!unit||!existing||!Number.isFinite(weight)||weight<=0){toast('Confira o ponto e a quantidade informada.');return}
+addRecord({data:localDate(),unidade:unit,bairro:existing.bairro,categoria:document.getElementById('managerCategory').value,quantidade_kg:weight,origem:'Registro da gestão',status:'Em triagem'});
+document.querySelector('#recordModal form').reset();
+closeRecordModal();
+toast('Coleta registrada na operação.');
+}
+function updateStatus(id,status){
+const allowed=['Agendado','Em triagem','Coletado'];
+const record=records.find(item=>item.id_registro===id);
+if(!record||!allowed.includes(status)){toast('Não foi possível atualizar o status deste registro.');return}
+record.status=status;
+markChanged();
+renderApplication();
+toast('Status atualizado. Salve a planilha para gravar a alteração.');
+}
+function getFilteredRecords(){
+const unit=document.getElementById('unit')?.value||'all';
+const period=document.getElementById('period')?.value||'';
+const days=period.includes('30')?30:period.includes('90')?90:null;
+const cutoff=days?new Date():null;
+if(cutoff)cutoff.setDate(cutoff.getDate()-days);
+return records.filter(record=>{
+if(unit!=='all'&&record.unidade!==unit)return false;
+if(cutoff){
+const date=localDate(record.data);
+const parsed=/^\d{4}-\d{2}-\d{2}$/.test(date)?new Date(`${date}T00:00:00`):null;
+if(parsed&&parsed<cutoff)return false;
+}
+return true;
+});
+}
+function renderRecent(){
+const rows=[...records].sort((a,b)=>localDate(b.data).localeCompare(localDate(a.data))).slice(0,4);
+document.getElementById('recent').innerHTML=rows.map(record=>`<tr><td>${esc(localDate(record.data))}</td><td>${esc(record.unidade)}</td><td>${Number(record.quantidade_kg||0).toFixed(1)} kg</td><td>${esc(record.origem)}</td><td><span class="pill ${record.status==='Agendado'?'warn':''}">${esc(record.status)}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum registro cadastrado.</td></tr>';
+}
+function renderTable(){
+const query=(document.getElementById('search')?.value||'').toLowerCase();
+const unit=document.getElementById('filterUnit')?.value||'all';
+const status=document.getElementById('filterStatus')?.value||'all';
+const filtered=records.filter(record=>(unit==='all'||record.unidade===unit)&&(status==='all'||record.status===status)&&Object.values(record).join(' ').toLowerCase().includes(query));
+const statuses=['Agendado','Em triagem','Coletado'];
+document.getElementById('dataRows').innerHTML=filtered.map(record=>`<tr><td>${esc(localDate(record.data))}</td><td>${esc(record.unidade)}</td><td>${esc(record.bairro)}</td><td>${esc(record.categoria)}</td><td>${Number(record.quantidade_kg||0).toFixed(1)}</td><td>${esc(record.origem)}</td><td><select class="status-select" aria-label="Atualizar status de ${esc(record.id_registro)}" data-status-id="${esc(record.id_registro)}">${statuses.map(option=>`<option${option===record.status?' selected':''}>${option}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>';
+document.getElementById('rowcount').textContent=`${filtered.length} registros`;
+}
+function renderPoints(){
+const grouped=new Map();
+records.forEach(record=>{
+const point=grouped.get(record.unidade)||{bairro:record.bairro,kg:0,count:0};
+point.kg+=Number(record.quantidade_kg)||0;
+point.count++;
+grouped.set(record.unidade,point);
+});
+document.getElementById('pointsRows').innerHTML=[...grouped.entries()].map(([unit,point])=>`<tr><td>${esc(unit)}</td><td>${esc(point.bairro)}</td><td>${point.count}</td><td>${point.kg.toFixed(1)} kg</td><td><span class="pill">Cadastrado</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum ponto cadastrado na planilha.</td></tr>';
+}
+function renderCitizenPoints(){
+const grouped=new Map();
+records.forEach(record=>{if(!grouped.has(record.unidade))grouped.set(record.unidade,record.bairro)});
+const target=document.getElementById('citizenPoints');
+if(!target)return;
+target.innerHTML=[...grouped.entries()].map(([unit,neighborhood])=>`<div class="point-item"><b>${esc(unit)}</b><small>${esc(neighborhood||'Bairro não informado')}</small><span class="pill">Cadastrado</span></div>`).join('')||'<div class="empty">Nenhum ponto cadastrado. Conecte DataBASE.xlsx para carregar a lista.</div>';
+}
+function renderDashboard(){
+const filtered=getFilteredRecords();
+const kg=filtered.reduce((sum,record)=>sum+(Number(record.quantidade_kg)||0),0);
+const completed=filtered.filter(record=>record.status==='Coletado').length;
+const pending=filtered.filter(record=>record.status!=='Coletado').length;
+const cards=document.querySelectorAll('#dashboard .kpi');
+const values=[`${kg.toFixed(1).replace('.',',')} kg`,String(filtered.length),String(completed),String(pending)];
+const labels=['Volume registrado','Registros na base','Coletas concluídas','Registros pendentes'];
+cards.forEach((card,index)=>{
+card.querySelector('.kpitop span:first-child').textContent=labels[index];
+card.querySelector('.value').textContent=values[index];
+card.querySelector('.delta').textContent=['Soma das quantidades da base','Total de registros filtrados','Status “Coletado”','Agendados ou em triagem'][index];
+});
+const monthly=new Map();
+filtered.forEach(record=>{
+const date=localDate(record.data);
+if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+const key=date.slice(0,7);
+monthly.set(key,(monthly.get(key)||0)+(Number(record.quantidade_kg)||0));
+});
+const months=[...monthly.entries()].sort(([a],[b])=>a.localeCompare(b)).slice(-7);
+const chart=document.querySelector('#dashboard .chart');
+if(!months.length)chart.innerHTML='<div class="empty">Não há datas válidas para montar o gráfico.</div>';
+else{
+const points=months.map(([,value],index)=>({x:months.length===1?300:48+(index*(520/(months.length-1))),y:148-(value/Math.max(...months.map(item=>item[1]),1))*112,value}));
+const path=points.map(point=>`${point.x},${point.y}`).join(' ');
+const labelsSvg=months.map(([key],index)=>{const date=new Date(`${key}-01T00:00:00`);const label=new Intl.DateTimeFormat('pt-BR',{month:'short'}).format(date);return `<text x="${points[index].x}" y="176" text-anchor="middle">${esc(label)}</text>`}).join('');
+const circles=points.map(point=>`<circle cx="${point.x}" cy="${point.y}" r="4" fill="#20835f"><title>${point.value.toFixed(1)} kg</title></circle>`).join('');
+const chartData=months.length===1?`<rect x="280" y="${points[0].y}" width="40" height="${148-points[0].y}" rx="7" fill="#4bb88a"/><text x="300" y="${Math.max(20,points[0].y-8)}" text-anchor="middle" fill="#536579" font-size="11">${points[0].value.toFixed(1)} kg</text>`:`<polyline points="${path}" fill="none" stroke="#20835f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}`;
+chart.innerHTML=`<svg viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Volume mensal registrado"><g stroke="#edf0f3"><path d="M42 35H590M42 75H590M42 115H590M42 155H590"/></g>${chartData}${labelsSvg}</svg>`;
+}
+const origins=new Map();
+filtered.forEach(record=>origins.set(record.origem,(origins.get(record.origem)||0)+(Number(record.quantidade_kg)||0)));
+const segments=[...origins.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4);
+const originTotal=segments.reduce((sum,item)=>sum+item[1],0);
+const colors=['#18835e','#4bb88a','#c9e8d8','#d89a35'];
+const donut=document.querySelector('#dashboard .donut');
+if(originTotal){
+let stop=0;
+const slices=segments.map(([,value],index)=>{const start=stop;stop+=value/originTotal*100;return `${colors[index]} ${start.toFixed(1)}% ${stop.toFixed(1)}%`});
+donut.style.background=`conic-gradient(${slices.join(',')})`;
+document.querySelector('.donutcenter').innerHTML=`${originTotal.toFixed(1).replace('.',',')}<small>kg registrados</small>`;
+document.querySelector('.legendlist').innerHTML=segments.map(([origin,value],index)=>`<div><i class="dot" style="background:${colors[index]}"></i><b>${esc(origin)}</b> ${Math.round(value/originTotal*100)}%</div>`).join('');
+}else{
+donut.style.background='#e8eeea';
+document.querySelector('.donutcenter').innerHTML='0,0<small>kg registrados</small>';
+document.querySelector('.legendlist').innerHTML='<div>Sem dados para exibir</div>';
+}
+}
+function renderApplication(){
+renderRecent();
+renderTable();
+renderPoints();
+renderCitizenPoints();
+renderDashboard();
+}
+function replaceLegacyPromo(){
+const card=document.querySelector('#dashboard .offer');
+if(card)card.innerHTML=`<div class="eyebrow">Próxima etapa</div><h2>Facilite o descarte responsável</h2><p>Consulte os pontos cadastrados ou registre uma intenção de descarte para atualizar a base da operação.</p><button class="btn primary" onclick="showView('citizen')">Abrir área do cidadão →</button>`;
+const oldOffer=document.getElementById('offer');
+if(oldOffer)oldOffer.remove();
+const oldInterestModal=document.getElementById('interestModal');
+if(oldInterestModal)oldInterestModal.remove();
+const details=document.querySelector('#dashboard .chartpanel .textlink');
+if(details)details.remove();
+const chartSubtitle=document.querySelector('#dashboard .chartpanel p');
+if(chartSubtitle)chartSubtitle.textContent='Quilos registrados por mês';
+const footnote=document.querySelector('#dashboard .footnote');
+if(footnote)footnote.textContent='Indicadores e gráficos calculados a partir dos registros atualmente carregados.';
+}
+document.getElementById('dataRows').addEventListener('change',event=>{
+const select=event.target.closest('[data-status-id]');
+if(select)updateStatus(select.dataset.statusId,select.value);
+});
+document.getElementById('unit').addEventListener('change',renderDashboard);
+document.getElementById('period').addEventListener('change',renderDashboard);
+document.querySelectorAll('.nav').forEach(button=>button.onclick=()=>showView(button.dataset.view));
+window.importFile=async function(file){
+await importWorkbookFile(file);
+records=records.map((record,index)=>({...record,id_registro:String(record.id_registro||`COL-${String(index+1).padStart(3,'0')}`),data:localDate(record.data)}));
+dataDirty=false;
+setSourceStatus(loadedFileHandle?`● ${loadedFileName} conectado`:`● ${loadedFileName} carregado · salvar baixará uma cópia`);
+renderApplication();
+};
+window.saveSpreadsheet=async function(){
+if(!window.XLSX){toast('Não foi possível salvar Excel: biblioteca indisponível.');return}
+let workbook=loadedWorkbook;
+if(!workbook){workbook=XLSX.utils.book_new();XLSX.utils.book_append_sheet(workbook,XLSX.utils.json_to_sheet(records),'Registros')}
+else{const first=workbook.SheetNames[0]||'Registros';workbook.Sheets[first]=XLSX.utils.json_to_sheet(records)}
+const output=XLSX.write(workbook,{bookType:'xlsx',type:'array'});
+if(loadedFileHandle){
+try{
+let permission=await loadedFileHandle.queryPermission({mode:'readwrite'});
+if(permission!=='granted')permission=await loadedFileHandle.requestPermission({mode:'readwrite'});
+if(permission==='granted'){
+const writable=await loadedFileHandle.createWritable();
+await writable.write(output);
+await writable.close();
+loadedWorkbook=workbook;
+dataDirty=false;
+setSourceStatus(`● Alterações salvas em ${loadedFileName}`);
+toast('Alterações gravadas no arquivo Excel original.');
+return;
+}
+}catch(error){toast(`Não foi possível gravar no arquivo original: ${error.message}. Uma cópia atualizada será baixada.`)}
+}
+const anchor=document.createElement('a');
+anchor.href=URL.createObjectURL(new Blob([output],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+anchor.download=loadedFileName.toLowerCase().endsWith('.xlsx')?loadedFileName.replace(/\.xlsx$/i,'_atualizada.xlsx'):'DataBASE_atualizada.xlsx';
+anchor.click();
+setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
+dataDirty=false;
+setSourceStatus(`● Cópia atualizada baixada: ${anchor.download}`);
+toast(`Cópia atualizada baixada: ${anchor.download}`);
+};
+const oldSaveButton=document.querySelector('#dashboard .actions .btn:nth-child(2)');
+if(oldSaveButton)oldSaveButton.textContent='▣ Salvar no Excel';
+document.querySelectorAll('.nav').forEach(button=>button.onclick=()=>showView(button.dataset.view));
+const pointHint=document.querySelector('#points .hint');
+if(pointHint)pointHint.textContent='Os dados desta lista vêm da planilha. Endereços, horários e disponibilidade do coletor não estão incluídos na base; confirme essas informações diretamente com a unidade.';
+replaceLegacyPromo();
+fillUnits();
+setSourceStatus('● Base inicial carregada · conecte DataBASE.xlsx para sincronizar');
+renderApplication();
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeRecordModal()});
+</script></body></html>

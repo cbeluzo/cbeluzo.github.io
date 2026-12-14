@@ -2,6 +2,7 @@ Empreendedorismo
 --
 
 - [**Desafios**](Desafios)
+- [**Mostra de Empreendedorismo — Trabalhos finais de TADS 2026**](https://cbeluzo.github.io/empreendedorismo/mostra-2026/)
 
 - [Aula_01_Introducao_ao_Empreendedorismo](Aula_01_Introducao_ao_Empreendedorismo.pdf)
 - [Aula_02_Empreendedorismo_Startups_Competencias](Aula_2_Empreendedorismo_Startups_Competencias.pdf)

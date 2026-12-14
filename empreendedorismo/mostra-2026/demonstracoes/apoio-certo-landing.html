@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apoio Certo: encontre o apoio certo para o seu negócio</title>
+  <meta name="description" content="Reunimos oportunidades de crédito, capacitação e programas públicos para micro e pequenos empreendedores, com a fonte de cada informação.">
+  
+  
+  
+  <style>
+    :root {
+      --bg: #F3F4EF;
+      --ink: #12302B;
+      --accent: #E8A33D;
+      --muted: #5C6B66;
+      --line: #C9D0CA;
+      --card: #FFFFFF;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1248px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.25rem);
+      margin-bottom: 1.25rem;
+    }
+
+    p { color: var(--muted); }
+
+    /* Cabeçalho */
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover { background: #1d4a42; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 17px;
+      padding: 16px 30px;
+    }
+
+    .btn-accent:hover { background: #d98f2a; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+      padding: 56px 0 96px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 3.6rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p.lead {
+      font-size: 19px;
+      max-width: 36em;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .text-link {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Ficha de exemplo */
+    .ficha {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 32px 32px 28px;
+    }
+
+    .ficha .exemplo {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .ficha h3 {
+      font-size: 1.75rem;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .ficha dl > div {
+      margin-bottom: 18px;
+    }
+
+    .ficha dt {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ficha dd {
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .ficha .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .ficha .aviso {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    /* Problema e etapas */
+    section { padding: 88px 0; }
+
+    .problema p.corpo {
+      max-width: 46em;
+      font-size: 18px;
+    }
+
+    .etapas {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+      margin-top: 64px;
+    }
+
+    .etapas::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: 10%;
+      right: 10%;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .etapas li {
+      position: relative;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .etapas li::before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .etapas li:last-child::before { background: var(--accent); }
+
+    .etapas strong {
+      display: block;
+      font-family: var(--sans);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .etapas span {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Números */
+    .numeros {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 72px 0;
+    }
+
+    .numeros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .numero {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .numero.destaque { color: var(--accent); }
+
+    .numeros p {
+      color: #C9D0CA;
+      font-size: 17px;
+    }
+
+    .fonte {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .numeros .fonte { color: #9FB0A9; }
+
+    /* Como funciona */
+    .colunas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    .colunas article {
+      border-top: 2px solid var(--ink);
+      padding-top: 22px;
+    }
+
+    .colunas h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .colunas p { font-size: 16px; }
+
+    /* Transparência */
+    .transparencia {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .transparencia ul {
+      list-style: none;
+    }
+
+    .transparencia li {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .transparencia li:last-child { border-bottom: 1px solid var(--line); }
+
+    /* Para quem */
+    .publico {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .publico div {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .publico h3 {
+      font-family: var(--sans);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .publico p { font-size: 16px; }
+
+    /* CTA */
+    .cta {
+      background: var(--accent);
+      padding: 80px 0;
+    }
+
+    .cta h2 { color: var(--ink); }
+
+    .cta p {
+      color: var(--ink);
+      margin-bottom: 32px;
+      max-width: 40em;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      max-width: 760px;
+    }
+
+    .cta-form label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .cta-form input {
+      flex: 1 1 320px;
+      font: inherit;
+      font-size: 16px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .cta-form input::placeholder { color: var(--muted); }
+
+    .cta-form button {
+      flex: 0 0 auto;
+    }
+
+    .cta-status {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--ink);
+      min-height: 1.5em;
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 56px;
+    }
+
+    footer p {
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    footer p:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 0;
+    }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-bottom: 72px; }
+      .etapas { grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
+      .etapas::before { top: 0; bottom: 0; left: 11px; right: auto; width: 1.5px; height: auto; }
+      .etapas li { text-align: left; padding: 0 0 0 52px; }
+      .etapas li::before { position: absolute; left: 0; top: 0; margin: 0; }
+      .numeros-grid { grid-template-columns: 1fr; gap: 36px; }
+      .colunas { grid-template-columns: 1fr; gap: 36px; }
+      .transparencia { grid-template-columns: 1fr; gap: 32px; }
+      .publico { grid-template-columns: repeat(2, 1fr); gap: 36px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      nav ul { gap: 18px; }
+      nav li:not(:last-child) { display: none; }
+      .publico { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<aside style="background:#173d35;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:9px 16px;text-align:center;"><a href="../index.html" style="color:#fff;font-weight:600">← Mostra de Empreendedorismo</a> &nbsp; | &nbsp; Demonstração acadêmica de 2026. Use apenas dados fictícios.</aside>
+
+  <div class="wrap">
+    <header class="top">
+      <a href="#inicio" class="logo">Apoio Certo</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#para-quem">Para quem</a></li>
+          <li><a href="#fontes">Fontes</a></li>
+          <li><a href="#participar" class="btn">Participar do teste</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <h1>Encontre o apoio certo para o seu negócio sem perder a semana pesquisando.</h1>
+        <p class="lead">Reunimos oportunidades de crédito, capacitação e programas públicos e mostramos, com a fonte de cada informação, o que pode servir ao seu negócio e o que você precisa para pedir.</p>
+        <div class="hero-actions">
+          <a href="#participar" class="btn btn-accent">Quero testar a versão inicial</a>
+          <a href="#como-funciona" class="text-link">Ver como funciona</a>
+        </div>
+      </div>
+
+      <aside class="ficha" aria-label="Exemplo de ficha de oportunidade">
+        <p class="exemplo">Exemplo ilustrativo de ficha</p>
+        <h3>Curso de gestão financeira</h3>
+        <dl>
+          <div>
+            <dt>Quem pode participar</dt>
+            <dd>Microempresas e MEIs com CNPJ ativo</dd>
+          </div>
+          <div>
+            <dt>Documentos mencionados</dt>
+            <dd>CNPJ e documento de identidade</dd>
+          </div>
+          <div>
+            <dt>Fonte oficial</dt>
+            <dd>Sebrae, página do programa</dd>
+          </div>
+        </dl>
+        <span class="badge">Verificar requisitos</span>
+        <p class="aviso">Informação orientativa. Não é promessa de concessão.</p>
+      </aside>
+    </div>
+
+    <section class="problema">
+      <div class="wrap">
+        <h2>Encontrar uma oportunidade não é o mesmo que conseguir acessá-la.</h2>
+        <p class="corpo">Para aproveitar uma oportunidade, o empreendedor precisa encontrá-la, entender os critérios, verificar se o negócio é elegível e decidir se vale a pena seguir. Cada etapa consome tempo que uma equipe enxuta raramente tem.</p>
+
+        <ol class="etapas">
+          <li><strong>Encontrar</strong><span>Onde está?</span></li>
+          <li><strong>Entender</strong><span>Serve para mim?</span></li>
+          <li><strong>Verificar</strong><span>Quais documentos?</span></li>
+          <li><strong>Comparar</strong><span>Qual cabe melhor?</span></li>
+          <li><strong>Decidir</strong><span>Vale a pena?</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="numeros" aria-label="Dados de mercado">
+      <div class="wrap">
+        <div class="numeros-grid">
+          <div>
+            <p class="numero">23,3 milhões</p>
+            <p>de pequenos negócios no Brasil</p>
+          </div>
+          <div>
+            <p class="numero">52%</p>
+            <p>estão concentrados no Sudeste</p>
+          </div>
+          <div>
+            <p class="numero destaque">451.595</p>
+            <p>pequenos negócios na região de Campinas (22 municípios), mercado inicial de validação</p>
+          </div>
+        </div>
+        <p class="fonte">Fontes: Sebrae e IBGE.</p>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="wrap">
+        <h2>Como funciona</h2>
+        <div class="colunas">
+          <article>
+            <h3>Descubra</h3>
+            <p>Reúne crédito, capacitação e programas em um só lugar, com a fonte oficial de cada informação.</p>
+          </article>
+          <article>
+            <h3>Compare</h3>
+            <p>Mostra requisitos lado a lado, em linguagem simples, para ver o que cabe no seu negócio.</p>
+          </article>
+          <article>
+            <h3>Decida com clareza</h3>
+            <p>Aponta o que falta verificar e quais documentos reunir. A concessão de crédito continua com a instituição.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fontes" style="padding-top: 0;">
+      <div class="wrap transparencia">
+        <h2>Sem promessa de crédito. Sem dados financeiros desnecessários.</h2>
+        <ul>
+          <li>Cada oportunidade mostra a fonte e a data da consulta.</li>
+          <li>Pedimos só o necessário para comparar, como porte e cidade.</li>
+          <li>Você decide se quer enviar qualquer informação.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="para-quem" style="padding-top: 0;">
+      <div class="wrap">
+        <h2>Para quem é</h2>
+        <div class="publico">
+          <div>
+            <h3>Microempreendedores</h3>
+            <p>MEIs formalizados e sem equipe para pesquisar oportunidades.</p>
+          </div>
+          <div>
+            <h3>Pequenos negócios</h3>
+            <p>Microempresas e pequenas empresas que buscam crédito ou capacitação.</p>
+          </div>
+          <div>
+            <h3>Contadores</h3>
+            <p>Profissionais que orientam clientes e precisam indicar opções rápido.</p>
+          </div>
+          <div>
+            <h3>Agentes locais</h3>
+            <p>Incubadoras, associações e agentes de desenvolvimento local.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="participar">
+      <div class="wrap">
+        <h2>Ajude a testar a versão inicial.</h2>
+        <p>Demonstração do formulário com um e-mail fictício. Nenhum dado será enviado.</p>
+        <form class="cta-form" id="form-teste">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="exemplo@dominio.invalid" required autocomplete="email">
+          <button type="submit" class="btn">Quero participar</button>
+        </form>
+        <p class="cta-status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Apoio Certo, projeto acadêmico de Análise e Desenvolvimento de Sistemas</p>
+      <p>Desenvolvido pela equipe do projeto.</p>
+      <p>Inspirado no desafio da Plataforma Desafios da Enap. Informações orientativas, sem promessa de concessão.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Demonstração: o formulário ainda não envia dados para lugar nenhum.
+    // Para coletar e-mails de verdade, troque este bloco por uma integração
+    // (por exemplo, Google Forms, Mailchimp ou um endpoint próprio).
+    document.getElementById('form-teste').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('status').textContent =
+        'Simulação concluída. Nenhum endereço foi enviado ou armazenado.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

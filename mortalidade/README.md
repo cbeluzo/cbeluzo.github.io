@@ -41,3 +41,18 @@ A distinção entre taxa por mil nascidos vivos e por mil habitantes, os grupos 
 Nos CSVs de 2020 e 2021, o contador está na última coluna, ao contrário dos anos 2022–2025. A auditoria exclui a coluna correta ao comparar registros. Nas edições SIM 2022 e 2023 foram suprimidos zeros iniciais em campos numéricos; o procedimento de normalização restaura zeros à esquerda em datas de sete dígitos e idades de 0–59 minutos com um ou dois dígitos, quando presentes, nas edições 2020–2023. O cabeçalho é normalizado para maiúsculas e as quantidades efetivamente tratadas são auditadas na página.
 
 O ranking mantém categorias CID-10 de três caracteres. Em 2020–2022, a categoria B34 não deve ser interpretada como contagem exclusiva de COVID-19: as orientações do Ministério da Saúde para B34.2 e os marcadores U07.1/U07.2 encontram-se referenciadas no relatório. Os três capítulos selecionados de maior frequência em cada perfil incluem a possibilidade de doenças infecciosas e parasitárias (A/B).
+
+## Idiomas / Languages / Idiomas
+
+O relatório está disponível em português (padrão, `index.html`), inglês (`en/index.html`) e espanhol (`es/index.html`). Os links de idioma preservam os parâmetros `ano` e `grupo`. As três versões compartilham os mesmos arquivos anuais em `dados/`, sem duplicação ou alteração dos resultados numéricos.
+
+As descrições das categorias CID-10, os textos analíticos e os títulos das referências nas versões em inglês e espanhol são traduções do relatório em português, não edições oficiais independentes da classificação. As fontes e os códigos permanecem os mesmos.
+
+Para manter as traduções, atualize `translations.tsv` (interface e metodologia) e `locale_data.js` (descrições, grupos e análises) quando houver mudanças no relatório principal ou novas categorias. A partir da raiz do repositório, execute:
+
+```sh
+python mortalidade/build_locales.py
+node mortalidade/test_locales.cjs
+```
+
+O teste verifica os seis anos e os 26 perfis de cada idioma, a equivalência dos campos numéricos, a navegação entre idiomas, a exportação CSV e a geração do conteúdo de impressão.

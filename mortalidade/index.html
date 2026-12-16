@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Relatório técnico-científico sobre causas básicas de morte, grupos etários e mortalidade infantil e neonatal no Brasil, com dados do SIM e SINASC de 2024 e 2025 e projeções do IBGE.">
+<meta name="description" content="Relatório técnico-científico sobre causas básicas de morte, grupos etários e mortalidade infantil e neonatal no Brasil, com dados do SIM e SINASC de 2023 a 2025 e projeções do IBGE.">
 <title>Mortalidade no Brasil | Relatório técnico-científico</title>
 <style>
 :root{--ink:#173142;--text:#344a56;--muted:#667d88;--teal:#126b75;--teal2:#0e5660;--pale:#e8f3f2;--paper:#f4f7f8;--white:#fff;--line:#d8e4e7;--navy:#123348;--gold:#a6612b;--shadow:0 8px 25px rgba(26,53,67,.06);--radius:15px}
@@ -52,6 +52,7 @@
 </main>
 <footer class="footer"><div class="shell"><div id="footerYear">Relatório técnico-científico · Mortalidade no Brasil<br>SIM, SINASC, IBGE e CID-10. Elaboração própria.</div><a class="back" href="../">Voltar ao site</a></div></footer>
 <noscript><div class="shell note warning">Ative o JavaScript para visualizar os rankings e perfis interativos. A metodologia e as referências continuam disponíveis.</div></noscript>
+<script src="dados/2023.js"></script>
 <script src="dados/2024.js"></script>
 <script src="dados/2025.js"></script>
 <script>
@@ -78,8 +79,8 @@ function renderYear(year,updateUrl=true){
  el('heroYear').textContent='Relatório técnico-científico · Brasil · '+data.year;
  document.title='Mortalidade no Brasil | Relatório '+data.year;
  el('heroSummary').textContent='Análise nacional de '+fmt(data.total)+' óbitos não fetais registrados no Sistema de Informações sobre Mortalidade (SIM), com denominadores do SINASC e das projeções populacionais do IBGE.';
- el('yearStatus').textContent=data.status+' · Versão 2.0 · 16/12/2026';
- el('yearStatus').className='status'+(data.year===2024?' published':'');
+ el('yearStatus').textContent=data.status+' · Versão 2.1 · 16/12/2026';
+ el('yearStatus').className='status'+(data.year!==2025?' published':'');
  el('kTotal').textContent=fmt(data.total);el('kBirths').textContent=fmt(data.births);
  el('kInfant').textContent=dec(pById.infantil.rate);el('kNeo').textContent=dec(pById.neonatal.rate);
  document.querySelectorAll('.currentYear').forEach(e=>e.textContent=data.year);
@@ -98,13 +99,14 @@ el('hashes').innerHTML=Object.entries(data.hashes).map(([k,v])=>'<div><strong>'+
  const q=data.quality, invalid=data.invalidCount||0, missing=data.missingCause||0;
  const unm=Object.entries(data.unmatchedCategories||{}).map(([k,n])=>esc(k)+' ('+fmt(n)+')').join(', ');
  el('auditDetail').innerHTML='<p><strong>Causa básica:</strong> '+fmt(missing)+' registro(s) sem causa básica e '+fmt(invalid)+' código(s) fora do padrão estrutural. Os códigos inválidos foram preservados na categoria residual INV, sem recodificação como diagnóstico válido; registros sem causa, se presentes, formam a categoria SEM. '+fmt(data.unmatched)+' registro(s) com categoria estruturalmente válida ausente da referência de 2008'+(unm?' — '+unm:'')+'. A edição antiga não constitui validação dos códigos mais recentes. '+fmt(data.subflags)+' registro(s) com código integral não encontrado na lista antiga.</p>'
+ +(data.year===2023?'<p><strong>Normalização de formato (2023):</strong> a distribuição dos campos numéricos no CSV indica supressão de zeros à esquerda. Restauraram-se os oito dígitos de '+fmt(q.death_date_zeropad||0)+' datas de óbito e '+fmt(q.birth_date_zeropad||0)+' datas de nascimento com sete dígitos, além de '+fmt(q.age_zeropad||0)+' idades numéricas de um ou dois dígitos (0–59 minutos, código de três caracteres). A normalização é determinística, não imputação de valores; idades e datas foram posteriormente validadas conforme a regra usual.</p>':'')
  +'<p><strong>Idade:</strong> '+fmt(data.unknown)+' registros ignorados, dos quais '+fmt(data.unknownRecoverable||0)+' recuperável(is) a partir das datas válidas. Entre '+fmt(q.both_ages||0)+' registros com idades confrontáveis, '+fmt(q.age_year_diff||0)+' divergiram em anos completos e '+fmt(q.group_diff||0)+' cruzaram faixa quinquenal. A análise principal preserva IDADE; a alternativa adota a idade reconstruída quando válida. '+fmt(q.age120plus||0)+' registros com 120+ anos foram sinalizados e mantidos. Datas de nascimento vazias/inválidas: '+fmt(q.invalid_or_missing_birthdate||0)+'.</p>'
  +'<p><strong>Repetições e subperíodos:</strong> '+fmt(q.counter_duplicates||0)+' valores de contador repetidos; '+fmt(q.identical_except_counter||0)+' linhas adicionais idênticas ao excluir o contador foram sinalizadas, não excluídas por falta de identificação da DO. '+fmt(data.infantUnknown)+' óbito(s) infantil(is) não tiveram idade em dias suficiente para definir subperíodo. O capítulo XVIII é definição operacional das causas mal definidas ('+fmt(data.cmd)+' óbitos); não representa a lista completa de garbage codes. R99: '+fmt(data.r99)+'.</p>';
- el('auditLimit').innerHTML='<strong>Limitação central:</strong> '+(data.year===2025?'os dados de 2025 ainda são preliminares e podem mudar com a consolidação.':'a edição de 2024 não está identificada como preliminar no catálogo consultado; não se presume ausência de sub-registro ou revisões.')+' Não se aplicou ajuste arbitrário de cobertura. Os IC95% e cenários não corrigem viés sistemático.';
+ el('auditLimit').innerHTML='<strong>Limitação central:</strong> '+(data.year===2025?'os dados de 2025 ainda são preliminares e podem mudar com a consolidação.':'a edição de '+data.year+' não está identificada como preliminar no catálogo consultado; não se presume ausência de sub-registro ou revisões.')+' Não se aplicou ajuste arbitrário de cobertura. Os IC95% e cenários não corrigem viés sistemático.';
  el('olderShare').textContent=percent(age.filter(p=>Number(p.id)>=60).reduce((a,p)=>a+p.total,0),data.total);
- const simId=data.year===2024?'f0bdf83f-708e-4de9-9582-959055844ae9':null,sinaId=data.year===2024?'61145247-d2bb-463a-befc-01dd5a86ff34':'7f63d984-97aa-44da-891d-72b1dd6c5122';
+ const simId={2023:'2a7269c5-91b2-4569-8b36-3ab775328555',2024:'f0bdf83f-708e-4de9-9582-959055844ae9'}[data.year],sinaId={2024:'61145247-d2bb-463a-befc-01dd5a86ff34',2025:'7f63d984-97aa-44da-891d-72b1dd6c5122'}[data.year];
  el('simRef').innerHTML='<a href="https://dadosabertos.saude.gov.br/dataset/sim'+(simId?'/resource/'+simId:'')+'">Ministério da Saúde. SIM — Mortalidade Geral '+data.year+' ('+esc(data.status)+').</a> <a href="https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_'+data.year+'_csv.zip">Arquivo CSV compactado</a>.';
- el('sinascRef').innerHTML='<a href="https://dadosabertos.saude.gov.br/dataset/sistema-de-informacao-sobre-nascidos-vivos-sinasc/resource/'+sinaId+'">Ministério da Saúde. SINASC — Nascidos Vivos '+data.year+' ('+esc(data.status)+').</a> <a href="https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_'+data.year+'_csv.zip">Arquivo CSV compactado</a>.';
+ el('sinascRef').innerHTML='<a href="https://dadosabertos.saude.gov.br/dataset/sistema-de-informacao-sobre-nascidos-vivos-sinasc'+(sinaId?'/resource/'+sinaId:'')+'">Ministério da Saúde. SINASC — Nascidos Vivos '+data.year+' ('+esc(data.status)+').</a> <a href="https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_'+data.year+'_csv.zip">Arquivo CSV compactado</a>.';
  el('footerYear').innerHTML='Relatório técnico-científico · Mortalidade no Brasil, '+data.year+'<br>SIM, SINASC, IBGE e CID-10. Elaboração própria. '+esc(data.status)+'.';
  el('printProfiles').innerHTML='';
  setProfile(pById[active]?active:'0');

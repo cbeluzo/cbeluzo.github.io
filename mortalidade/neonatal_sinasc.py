@@ -7,11 +7,12 @@ C=collections.Counter
 uf={11,12,13,14,15,16,17,21,22,23,24,25,26,27,28,29,31,32,33,35,41,42,43,50,51,52,53}
 def br(x):return len(x)>=2 and x[:2].isdigit() and int(x[:2]) in uf
 def date(x):
+ if Y==2023 and len(x)==7 and x.isdigit():x=x.zfill(8)
  try:return datetime.date(int(x[4:]),int(x[2:4]),int(x[:2]))
  except:return None
 bn=C()
 with zipfile.ZipFile(f'SINASC_{Y}.zip') as z,z.open(z.namelist()[0]) as f:
- r=csv.reader(io.TextIOWrapper(f,encoding='latin1'),delimiter=';');h=next(r);i=h.index('DTNASC');j=h.index('CODMUNRES')
+ r=csv.reader(io.TextIOWrapper(f,encoding='latin1'),delimiter=';');h=[k.upper() for k in next(r)];i=h.index('DTNASC');j=h.index('CODMUNRES')
  for row in r:
   bn['total']+=1
   if row[i][-4:]!=str(Y):bn['other_year']+=1;continue
@@ -21,10 +22,11 @@ with zipfile.ZipFile(f'SINASC_{Y}.zip') as z,z.open(z.namelist()[0]) as f:
 print('Births',bn,flush=True)
 gp=collections.defaultdict(C); sx=collections.defaultdict(C); qual=collections.defaultdict(C); aq=C()
 with zipfile.ZipFile(f'SIM_{Y}.zip') as z,z.open(z.namelist()[0]) as f:
- r=csv.reader(io.TextIOWrapper(f,encoding='latin1'),delimiter=';');h=next(r);i={k:h.index(k) for k in ['TIPOBITO','DTOBITO','CODMUNRES','IDADE','DTNASC','CAUSABAS','SEXO']}
+ r=csv.reader(io.TextIOWrapper(f,encoding='latin1'),delimiter=';');h=[k.upper() for k in next(r)];i={k:h.index(k) for k in ['TIPOBITO','DTOBITO','CODMUNRES','IDADE','DTNASC','CAUSABAS','SEXO']}
  for row in r:
   if row[i['TIPOBITO']]!='2' or row[i['DTOBITO']][-4:]!=str(Y) or not br(row[i['CODMUNRES']]):continue
   x=row[i['IDADE']]
+  if Y==2023 and 1<=len(x)<3 and x.isdigit() and int(x)<=59:x=x.zfill(3)
   if len(x)!=3 or not x.isdigit() or (x[0] not in '0123' and x!='400'):continue
   if x[0] in '0123' and int(x[1:])>{'0':59,'1':23,'2':29,'3':11}[x[0]]:continue
   code=row[i['CAUSABAS']].strip().upper().replace('.','');c='SEM' if not code else code[:3] if re.fullmatch('[A-Z][0-9]{2}[0-9]?',code) else 'INV'; u=int(x[0]);n=int(x[1:]);d=None

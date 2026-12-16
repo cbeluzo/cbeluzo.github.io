@@ -1,5 +1,10 @@
 import csv,zipfile,io,collections,json,datetime,hashlib,re,openpyxl
 from pathlib import Path
+import argparse
+parser=argparse.ArgumentParser(description="Auditoria anual do SIM")
+parser.add_argument("ano", type=int, nargs="?", default=2025)
+Y=parser.parse_args().ano
+UF={"11","12","13","14","15","16","17","21","22","23","24","25","26","27","28","29","31","32","33","35","41","42","43","50","51","52","53"}
 C=collections.Counter
 with zipfile.ZipFile('CID10CSV.zip') as z:
  def read(n): return list(csv.DictReader(io.TextIOWrapper(z.open(n),encoding='latin1'),delimiter=';'))
@@ -7,7 +12,7 @@ with zipfile.ZipFile('CID10CSV.zip') as z:
  sub={r['SUBCAT']:r for r in read('CID-10-SUBCATEGORIAS.CSV')}
 pop={}; s=openpyxl.load_workbook('ibge_2024_quinquenal.xlsx',read_only=True,data_only=True).active
 for row in s.iter_rows(min_row=6,values_only=True):
- if row[0]=='GRUPO ETÁRIO': col=row.index(2025);continue
+ if row[0]=='GRUPO ETÁRIO': col=row.index(Y);continue
  if row[1]=='Ambos' and row[3]=='BR': pop[int(row[0].strip()[:2])]=int(row[col])
 def age(x):
  if len(x)!=3 or not x.isdigit():return None
@@ -28,23 +33,28 @@ def age_dob(d,b):
 groups=collections.defaultdict(C); alt=collections.defaultdict(C); rec=collections.defaultdict(C)
 sex=collections.defaultdict(C); q=collections.defaultdict(C); totals=C(); invalid=C(); unmatched=C(); causes=C(); subflags=C(); digestset=set(); ids=set()
 residence=C()
-with zipfile.ZipFile('SIM_2025.zip') as z, z.open(z.namelist()[0]) as f:
+with zipfile.ZipFile(f'SIM_{Y}.zip') as z, z.open(z.namelist()[0]) as f:
  header=f.readline().decode('latin1'); h=next(csv.reader([header],delimiter=';')); ix={k:h.index(k) for k in ['contador','TIPOBITO','DTOBITO','DTNASC','IDADE','CAUSABAS','SEXO','CODMUNRES']}; t=0
  for line in f:
   row=next(csv.reader([line.decode('latin1')],delimiter=';'));t+=1
   if len(row)!=len(h): totals['ragged_row']+=1;continue
   totals['records']+=1
   if row[ix['TIPOBITO']]!='2':totals['not_nonfetal']+=1;continue
-  if row[ix['DTOBITO']][-4:]!='2025':totals['not_year']+=1;continue
+  if row[ix['DTOBITO']][-4:]!=str(Y):totals['not_year']+=1;continue
+  if row[ix['CODMUNRES']][:2] not in UF:totals['outside_or_unknown']+=1;continue
   totals['eligible']+=1
   record_id=row[ix['contador']]; totals['counter_duplicates']+=record_id in ids;ids.add(record_id)
   hh=hashlib.blake2b(line.split(b';',1)[1],digest_size=16).digest()
   totals['identical_except_counter']+=hh in digestset;digestset.add(hh)
-  a=age(row[ix['IDADE']]);g=dg(a); code=row[ix['CAUSABAS']].strip().upper().replace('.',''); c=code[:3] if code else 'SEM'
-  if not code:totals['empty_cause']+=1
-  if not re.fullmatch('[A-Z][0-9]{2}[0-9]?',code):invalid[code]+=1
-  if c not in cats:unmatched[c]+=1
-  if code not in sub:subflags[code]+=1
+  a=age(row[ix['IDADE']]);g=dg(a); code=row[ix['CAUSABAS']].strip().upper().replace('.','')
+  if not code:
+   totals['empty_cause']+=1;c='SEM'
+  elif not re.fullmatch('[A-Z][0-9]{2}[0-9]?',code):
+   invalid[code]+=1;c='INV'
+  else:
+   c=code[:3]
+   if c not in cats:unmatched[c]+=1
+   if code not in sub:subflags[code]+=1
   if a is None:totals['unknown_age']+=1
   if a is not None and a>=120:totals['age120plus']+=1;q[g]['age120plus']+=1
   d=date(row[ix['DTOBITO']]); b=date(row[ix['DTNASC']]); aa=age_dob(d,b); gg=dg(aa)
@@ -60,5 +70,5 @@ with zipfile.ZipFile('SIM_2025.zip') as z, z.open(z.namelist()[0]) as f:
   residence[row[ix['CODMUNRES']][:2]]+=1
   if t%500000==0:print('processed',t,flush=True)
 print('AUDIT',totals);print('categories unmatched',unmatched,'subcat unmatched',subflags,'invalid',invalid,'population',pop);print('quality',dict(q));print('residence',residence);print('sex',dict(sex))
-out={'groups':groups,'alt':alt,'recovered':rec,'sex':sex,'quality':q,'totals':totals,'invalid':invalid,'unmatched':unmatched,'subflags':subflags,'causes':causes,'cats':cats,'pop':pop,'residence':residence,'sha256':{p.name:hashlib.file_digest(open(p,'rb'),'sha256').hexdigest() for p in [Path('SIM_2025.zip'),Path('CID10CSV.zip'),Path('ibge_2024_quinquenal.xlsx')]}}
-json.dump(out,open('sim_audit.json','w'),ensure_ascii=False)
+out={'groups':groups,'alt':alt,'recovered':rec,'sex':sex,'quality':q,'totals':totals,'invalid':invalid,'unmatched':unmatched,'subflags':subflags,'causes':causes,'cats':cats,'pop':pop,'residence':residence,'sha256':{p.name:hashlib.file_digest(open(p,'rb'),'sha256').hexdigest() for p in [Path(f'SIM_{Y}.zip'),Path('CID10CSV.zip'),Path('ibge_2024_quinquenal.xlsx')]}}
+json.dump(out,open(f'sim_audit_{Y}.json','w'),ensure_ascii=False)

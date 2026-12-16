@@ -1,4 +1,4 @@
-Relatório técnico-científico sobre causas básicas de morte, grupos etários e mortalidade infantil e neonatal no Brasil, com dados do SIM e SINASC de 2020 a 2025 e projeções do IBGE.	Technical and scientific report on underlying causes of death, age groups, and infant and neonatal mortality in Brazil, using SIM and SINASC data from 2020 to 2025 and IBGE population projections.	Informe técnico-científico sobre causas básicas de defunción, grupos etarios y mortalidad infantil y neonatal en Brasil, con datos del SIM y SINASC de 2020 a 2025 y proyecciones del IBGE.
+Relatório técnico-científico sobre causas básicas de morte, grupos etários e mortalidade infantil e neonatal no Brasil, com dados do SIM e SINASC de 2015 a 2025 e projeções do IBGE.	Technical and scientific report on underlying causes of death, age groups, and infant and neonatal mortality in Brazil, using SIM and SINASC data from 2015 to 2025 and IBGE population projections.	Informe técnico-científico sobre causas básicas de defunción, grupos etarios y mortalidad infantil y neonatal en Brasil, con datos del SIM y SINASC de 2015 a 2025 y proyecciones del IBGE.
 Mortalidade no Brasil | Relatório técnico-científico	Mortality in Brazil | Technical and scientific report	Mortalidad en Brasil | Informe técnico-científico
 Navegação do relatório	Report navigation	Navegación del informe
 Visão geral	Overview	Visión general
@@ -129,7 +129,7 @@ Sexo registrado: masculino 	Recorded sex: male 	Sexo registrado: masculino
 Mortalidade no Brasil | Relatório 	Mortality in Brazil | Report 	Mortalidad en Brasil | Informe 
 Análise nacional de 	National analysis of 	Análisis nacional de 
  óbitos não fetais registrados no Sistema de Informações sobre Mortalidade (SIM), com denominadores do SINASC e das projeções populacionais do IBGE.	 non-fetal deaths recorded in the Mortality Information System (SIM), with denominators from SINASC and IBGE population projections.	 defunciones no fetales registradas en el Sistema de Información sobre Mortalidad (SIM), con denominadores del SINASC y de las proyecciones poblacionales del IBGE.
- · Versão 2.3 · 16/12/2026	 · Version 2.3 · 16 Dec 2026	 · Versión 2.3 · 16/12/2026
+ · Versão 2.4 · 16/12/2026	 · Version 2.4 · 16 Dec 2026	 · Versión 2.4 · 16/12/2026
 Os <strong>	The <strong>	Las <strong>
  óbitos infantis incluem 	 infant deaths include 	 defunciones infantiles incluyen 
  neonatais, 	 neonatal deaths, 	 neonatales, 
@@ -198,3 +198,8 @@ CID-10	ICD-10	CIE-10
  óbitos;	 deaths;	 defunciones;
  óbitos	 deaths	 defunciones
 Óbitos	Deaths	Defunciones
+Contador histórico:	Historical counter:	Contador histórico:
+o campo CONTADOR apresenta valores repetidos em grande escala nestas edições. Ele não é uma chave única de óbito; a repetição do contador não constitui evidência de duplicidade individual. Nenhum registro foi eliminado por esse critério.	The CONTADOR field contains repeated values on a large scale in these editions. It is not a unique death identifier; repetition of the counter is not evidence of individual duplication. No record was removed on this basis.	El campo CONTADOR presenta valores repetidos a gran escala en estas ediciones. No es una clave única de defunción; la repetición del contador no constituye evidencia de duplicidad individual. No se eliminó ningún registro por este criterio.
+Ministério da Saúde. Saúde Brasil 2020/2021, tabela 1: totais de nascidos vivos por região, 2013–2018, p. 21.	Brazilian Ministry of Health. Saúde Brasil 2020/2021, table 1: live births by region, 2013–2018, p. 21.	Ministerio de Salud de Brasil. Saúde Brasil 2020/2021, tabla 1: nacidos vivos por región, 2013–2018, p. 21.
+Verificação do denominador (2015):	Denominator verification (2015):	Verificación del denominador (2015):
+Foi utilizado o arquivo SINASC_2015_csv.zip, com 3.017.668 nascidos vivos, valor coincidente com o total oficial publicado [15]. O arquivo alternativo DNBR2015_csv.zip apresentou 2.786.524 linhas válidas e uma linha incompleta; foi descartado por divergência de cobertura. Não houve imputação de nascimentos.	The SINASC_2015_csv.zip file was used, containing 3,017,668 live births, matching the published official total [15]. The alternative DNBR2015_csv.zip file contained 2,786,524 valid rows and one incomplete row; it was discarded due to the coverage discrepancy. No births were imputed.	Se utilizó el archivo SINASC_2015_csv.zip, con 3.017.668 nacidos vivos, cifra que coincide con el total oficial publicado [15]. El archivo alternativo DNBR2015_csv.zip presentó 2.786.524 filas válidas y una fila incompleta; se descartó por la discrepancia de cobertura. No se imputaron nacimientos.

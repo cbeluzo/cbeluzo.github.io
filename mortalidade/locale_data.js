@@ -66,6 +66,18 @@ const codes={
  X99:['Assault by sharp object','Agresión con objeto cortante o penetrante'],
  Y34:['Unspecified event, undetermined intent','Evento no especificado, de intención no determinada'],
  Y35:['Legal intervention','Intervención legal'],
+ Y24:["Other and unspecified firearm discharge, undetermined intent", "Disparo de otras armas de fuego y de las no especificadas, de intención no determinada"],
+ I69:["Sequelae of cerebrovascular disease", "Secuelas de enfermedades cerebrovasculares"],
+ I11:["Hypertensive heart disease", "Enfermedad cardíaca hipertensiva"],
+ P28:["Other respiratory conditions originating in the perinatal period", "Otras afecciones respiratorias originadas en el período perinatal"],
+ V49:["Car occupant injured in other and unspecified transport accidents", "Ocupante de automóvil lesionado en otros accidentes de transporte y en los no especificados"],
+ Y00:["Assault by blunt object", "Agresión con objeto contundente"],
+ K74:["Fibrosis and cirrhosis of liver", "Fibrosis y cirrosis del hígado"],
+ R98:["Unattended death", "Muerte sin asistencia"],
+ Y09:["Assault by unspecified means", "Agresión por medios no especificados"],
+ C16:["Malignant neoplasm of stomach", "Tumor maligno del estómago"],
+ C61:["Malignant neoplasm of prostate", "Tumor maligno de la próstata"],
+ W84:["Unspecified threat to breathing", "Riesgo no especificado para la respiración"],
  INV:['Invalid or malformed code','Código inválido o mal formado'],
  SEM:['Missing underlying cause','Causa básica ausente']
 };

@@ -12,9 +12,18 @@ def date(x):
  except:return None
 bn=C()
 with zipfile.ZipFile(f'SINASC_{Y}.zip') as z,z.open(z.namelist()[0]) as f:
- r=csv.reader(io.TextIOWrapper(f,encoding='latin1'),delimiter=';');h=[k.upper() for k in next(r)];i=h.index('DTNASC');j=h.index('CODMUNRES')
+ src=io.TextIOWrapper(f,encoding='latin1',newline='')
+ header=src.readline()
+ # A edição de 2010–2013 usa vírgulas; reconhecer os campos pelo cabeçalho,
+ # sem depender da posição, inclusive quando há uma coluna de índice.
+ for delimiter in (';', ','):
+  h=[k.strip().upper() for k in next(csv.reader([header],delimiter=delimiter))]
+  if 'DTNASC' in h and 'CODMUNRES' in h:break
+ else:raise ValueError('Cabeçalho SINASC não reconhecido')
+ r=csv.reader(src,delimiter=delimiter);i=h.index('DTNASC');j=h.index('CODMUNRES')
  for row in r:
   bn['total']+=1
+  if len(row)!=len(h):bn['ragged_row']+=1;continue
   if row[i][-4:]!=str(Y):bn['other_year']+=1;continue
   if not br(row[j]):bn['outside_or_unknown']+=1;continue
   bn['eligible']+=1

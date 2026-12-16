@@ -1,13 +1,18 @@
-# Mortalidade no Brasil — 2015 a 2025
+# Mortalidade no Brasil — 2010 a 2025
 
-Relatório interativo estático em HTML, CSS e JavaScript. Selecione o ano no cabeçalho ou acesse `?ano=2015` a `?ano=2025`. Os arquivos anuais `dados/2015.js` a `dados/2025.js` contêm apenas indicadores agregados e rankings; não incluem microdados.
+Relatório interativo estático em HTML, CSS e JavaScript. Selecione o ano no cabeçalho ou acesse `?ano=2010` a `?ano=2025`. Os arquivos anuais `dados/2010.js` a `dados/2025.js` contêm apenas indicadores agregados e rankings; não incluem microdados.
 
-- 2015 a 2024: edição publicada no Portal de Dados Abertos do SUS, sem identificação de preliminar.
+- 2010 a 2024: edição publicada no Portal de Dados Abertos do SUS, sem identificação de preliminar.
 - 2025: edição preliminar.
 
 ## Reprodução
 
 Em um diretório de trabalho separado do repositório, baixe e nomeie os arquivos:
+- SIM_2010.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2010_csv.zip
+- SIM_2011.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2011_csv.zip
+- SIM_2012.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2012_csv.zip
+- SIM_2013.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2013_csv.zip
+- SIM_2014.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2014_csv.zip
 - SIM_2015.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2015_csv.zip
 - SIM_2016.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2016_csv.zip
 - SIM_2017.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2017_csv.zip
@@ -19,6 +24,11 @@ Em um diretório de trabalho separado do repositório, baixe e nomeie os arquivo
 - SIM_2023.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2023_csv.zip
 - SIM_2024.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2024_csv.zip
 - SIM_2025.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2025_csv.zip
+- SINASC_2010.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2010_csv.zip
+- SINASC_2011.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2011_csv.zip
+- SINASC_2012.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2012_csv.zip
+- SINASC_2013.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2013_csv.zip
+- SINASC_2014.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2014_csv.zip
 - SINASC_2015.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2015_csv.zip
 - SINASC_2016.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2016_csv.zip
 - SINASC_2017.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2017_csv.zip
@@ -33,13 +43,15 @@ Em um diretório de trabalho separado do repositório, baixe e nomeie os arquivo
 - CID10CSV.zip: http://www2.datasus.gov.br/cid10/V2008/downloads/CID10CSV.zip
 - ibge_2024_quinquenal.xlsx: https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab2_grupo_quinquenal.xlsx
 
+**Verificação de 2010–2014.** Os totais anuais calculados do SIM coincidem com a tabela de mortalidade geral de [Dados para Vigilância, p. 119](https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigilancia/dados-para-vigilancia-perfis-das-bases-de-dados-produzidas-pela-vigilancia-em-saude-no-brasil#page=119). Os totais do SINASC coincidem com a figura 1 de [Saúde Brasil 2023, p. 46](https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-cronicas-nao-transmissiveis-dcnt/saude-brasil-2023-analise-da-situacao-de-saude-com-enfoque-nas-criancas-brasileiras#page=46). Os CSVs SINASC 2010–2013 são separados por vírgulas, e os de 2014 em diante, por ponto e vírgula. O script reconhece o delimitador pelo cabeçalho e contabiliza linhas com número de campos incompatível; não houve linhas assim nos cinco anos acrescentados.
+
 **Controle de integridade de 2015.** O arquivo oficial [SINASC_2015_csv.zip](https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2015_csv.zip) contém 3.017.668 registros elegíveis, em concordância com a [tabela 1 de Saúde Brasil 2020/2021, p. 21](https://bvsms.saude.gov.br/bvs/publicacoes/saude_brasil_2020_2021_situacao_saude.pdf#page=22). O arquivo alternativo DNBR2015_csv.zip, disponível no mesmo repositório de dados, possuía 2.786.524 linhas válidas e uma linha incompleta; não foi utilizado devido à discrepância de cobertura. SHA-256 do arquivo descartado: `ea73be3b9056a65e555d2b3f44ed3122919d1b5877540afcc6b17182dfb42245`. Não houve imputação de nascimentos.
 
 Copie os três scripts para esse diretório. Use Python 3.11+ com openpyxl e scipy:
 
 ```sh
 pip install openpyxl scipy
-for ano in 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025; do
+for ano in 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025; do
   python audit_sim.py "$ano"
   python neonatal_sinasc.py "$ano"
   python build_data.py "$ano"
@@ -50,7 +62,7 @@ São produzidos JSONs intermediários de auditoria por ano e os arquivos JavaScr
 
 A distinção entre taxa por mil nascidos vivos e por mil habitantes, os grupos sem denominador específico a partir de 90 anos, o IC95% condicional de Poisson e os cenários de sensibilidade estão documentados no relatório. Os registros de causa ausente e estruturalmente inválida permanecem nos totais sob categorias residuais SEM e INV, não substantivas da CID-10.
 
-Nos CSVs de 2018–2021, o contador está na última coluna, ao contrário dos anos 2015–2017 e 2022–2025. A auditoria encontra o campo pelo cabeçalho e exclui a coluna correta ao comparar registros. Nos arquivos de 2015–2017, o campo CONTADOR contém valores repetidos em larga escala e não pode ser usado como chave única de óbito; não se elimina nenhum registro por esse critério. Nas edições SIM 2022 e 2023 foram suprimidos zeros iniciais em campos numéricos; o procedimento de normalização restaura zeros à esquerda em datas de sete dígitos e idades de 0–59 minutos com um ou dois dígitos, quando presentes, nas edições 2020–2023. O cabeçalho é normalizado para maiúsculas e as quantidades efetivamente tratadas são auditadas na página.
+Nos CSVs de 2018–2021, o contador está na última coluna, ao contrário dos anos 2010–2017 e 2022–2025. A auditoria encontra o campo pelo cabeçalho e exclui a coluna correta ao comparar registros. Nos arquivos de 2010–2017, o campo CONTADOR contém valores repetidos em larga escala e não pode ser usado como chave única de óbito; não se elimina nenhum registro por esse critério. Nas edições SIM 2022 e 2023 foram suprimidos zeros iniciais em campos numéricos; o procedimento de normalização restaura zeros à esquerda em datas de sete dígitos e idades de 0–59 minutos com um ou dois dígitos, quando presentes, nas edições 2020–2023. O cabeçalho é normalizado para maiúsculas e as quantidades efetivamente tratadas são auditadas na página.
 
 O ranking mantém categorias CID-10 de três caracteres. Em 2020–2022, a categoria B34 não deve ser interpretada como contagem exclusiva de COVID-19: as orientações do Ministério da Saúde para B34.2 e os marcadores U07.1/U07.2 encontram-se referenciadas no relatório. Os três capítulos selecionados de maior frequência em cada perfil incluem a possibilidade de doenças infecciosas e parasitárias (A/B).
 
@@ -67,4 +79,4 @@ python mortalidade/build_locales.py
 node mortalidade/test_locales.cjs
 ```
 
-O teste verifica os onze anos e os 26 perfis de cada idioma, a equivalência dos campos numéricos, a navegação entre idiomas, a exportação CSV e a geração do conteúdo de impressão.
+O teste verifica os dezesseis anos e os 26 perfis de cada idioma, a equivalência dos campos numéricos, a navegação entre idiomas, a exportação CSV e a geração do conteúdo de impressão.

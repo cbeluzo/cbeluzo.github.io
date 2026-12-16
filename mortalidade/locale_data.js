@@ -78,6 +78,10 @@ const codes={
  C16:["Malignant neoplasm of stomach", "Tumor maligno del estómago"],
  C61:["Malignant neoplasm of prostate", "Tumor maligno de la próstata"],
  W84:["Unspecified threat to breathing", "Riesgo no especificado para la respiración"],
+ V09:["Pedestrian injured in other and unspecified transport accidents", "Peatón lesionado en otros accidentes de transporte y en los no especificados"],
+ P39:["Other infections specific to the perinatal period", "Otras infecciones específicas del período perinatal"],
+ E46:["Unspecified protein-energy malnutrition", "Desnutrición proteicoenergética no especificada"],
+ P23:["Congenital pneumonia", "Neumonía congénita"],
  INV:['Invalid or malformed code','Código inválido o mal formado'],
  SEM:['Missing underlying cause','Causa básica ausente']
 };

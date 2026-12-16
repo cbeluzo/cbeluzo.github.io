@@ -1,0 +1,200 @@
+Relatório técnico-científico sobre causas básicas de morte, grupos etários e mortalidade infantil e neonatal no Brasil, com dados do SIM e SINASC de 2020 a 2025 e projeções do IBGE.	Technical and scientific report on underlying causes of death, age groups, and infant and neonatal mortality in Brazil, using SIM and SINASC data from 2020 to 2025 and IBGE population projections.	Informe técnico-científico sobre causas básicas de defunción, grupos etarios y mortalidad infantil y neonatal en Brasil, con datos del SIM y SINASC de 2020 a 2025 y proyecciones del IBGE.
+Mortalidade no Brasil | Relatório técnico-científico	Mortality in Brazil | Technical and scientific report	Mortalidad en Brasil | Informe técnico-científico
+Navegação do relatório	Report navigation	Navegación del informe
+Visão geral	Overview	Visión general
+Infantil e neonatal	Infant and neonatal	Infantil y neonatal
+Perfis etários	Age profiles	Perfiles etarios
+Metodologia	Methodology	Metodología
+Referências	References	Referencias
+Relatório técnico-científico · Brasil	Technical and scientific report · Brazil	Informe técnico-científico · Brasil
+Mortalidade por causas básicas	Mortality by underlying cause	Mortalidad por causas básicas
+e grupos etários	and age group	y grupos etarios
+Análise nacional dos registros de óbito do SIM, com denominadores do SINASC e das projeções populacionais do IBGE.	National analysis of SIM mortality records, using denominators from SINASC and IBGE population projections.	Análisis nacional de los registros de defunción del SIM, con denominadores del SINASC y de las proyecciones poblacionales del IBGE.
+Ano de análise	Analysis year	Año de análisis
+Selecionar ano da análise	Select analysis year	Seleccionar año de análisis
+Idioma do relatório	Report language	Idioma del informe
+>Idioma<	>Language<	>Idioma<
+Explorar perfis etários	Explore age profiles	Explorar perfiles etarios
+Exportar resultados CSV	Export results (CSV)	Exportar resultados CSV
+Imprimir relatório / PDF	Print report / PDF	Imprimir informe / PDF
+Indicadores nacionais	National indicators	Indicadores nacionales
+Óbitos registrados	Registered deaths	Defunciones registradas
+SIM · óbitos não fetais	SIM · non-fetal deaths	SIM · defunciones no fetales
+Nascidos vivos	Live births	Nacidos vivos
+SINASC · residentes	SINASC · residents	SINASC · residentes
+Mortalidade infantil	Infant mortality	Mortalidad infantil
+Mortalidade neonatal	Neonatal mortality	Mortalidad neonatal
+por mil nascidos vivos	per 1,000 live births	por mil nacidos vivos
+Distribuição dos óbitos observados por idade e causa básica, sem ajuste para sub-registro.	Distribution of observed deaths by age and underlying cause, without adjustment for underregistration.	Distribución de las defunciones observadas por edad y causa básica, sin ajuste por subregistro.
+Óbitos por grupo etário	Deaths by age group	Defunciones por grupo etario
+Grupos quinquenais do Censo 2022. Selecione uma barra para abrir o perfil correspondente.	Five-year age groups from the 2022 Census. Select a bar to open the corresponding profile.	Grupos quinquenales del Censo 2022. Seleccione una barra para abrir el perfil correspondiente.
+Gráfico de óbitos por faixa etária	Chart of deaths by age group	Gráfico de defunciones por grupo etario
+Dez causas mais frequentes — Brasil	Ten most frequent causes — Brazil	Diez causas más frecuentes — Brasil
+Categoria CID-10, três caracteres · número de óbitos.	Three-character ICD-10 category · number of deaths.	Categoría CIE-10 de tres caracteres · número de defunciones.
+Leitura dos indicadores:	Interpreting the indicators:	Interpretación de los indicadores:
+as frequências e proporções descrevem os óbitos registrados. Não são probabilidades de morrer, nem estimativas corrigidas de risco. As bases podem ser atualizadas; a versão de cada ano está indicada no cabeçalho.	frequencies and proportions describe registered deaths. They are not probabilities of dying or adjusted risk estimates. Data may be updated; the release status for each year is indicated in the header.	las frecuencias y proporciones describen las defunciones registradas. No son probabilidades de morir ni estimaciones corregidas de riesgo. Las bases pueden actualizarse; la versión de cada año se indica en el encabezado.
+Mortalidade infantil e neonatal	Infant and neonatal mortality	Mortalidad infantil y neonatal
+Taxas diretas por mil nascidos vivos em 	Direct rates per 1,000 live births in 	Tasas directas por mil nacidos vivos en 
+Os componentes neonatal precoce e tardio formam o total neonatal; os perfis são subconjuntos, não categorias independentes.	The early and late neonatal components make up the neonatal total; profiles are subsets, not independent categories.	Los componentes neonatal precoz y tardío forman el total neonatal; los perfiles son subconjuntos, no categorías independientes.
+Perfis por faixa etária	Profiles by age group	Perfiles por grupo etario
+21 grupos quinquenais e cinco perfis infantis/neonatais. Cada perfil apresenta os dez principais códigos, taxas observadas, incerteza e qualidade da informação.	21 five-year age groups and five infant/neonatal profiles. Each profile presents the ten leading codes, observed rates, uncertainty and data quality.	21 grupos quinquenales y cinco perfiles infantiles/neonatales. Cada perfil presenta los diez códigos principales, las tasas observadas, la incertidumbre y la calidad de la información.
+Grupo etário ou componente de mortalidade	Age group or mortality component	Grupo etario o componente de mortalidad
+Exportar CSV deste perfil	Export this profile (CSV)	Exportar CSV de este perfil
+← Perfil anterior	← Previous profile	← Perfil anterior
+Próximo perfil →	Next profile →	Siguiente perfil →
+Estudo descritivo transversal de registros administrativos, ano de ocorrência de 	Cross-sectional descriptive study of administrative records for events occurring in 	Estudio descriptivo transversal de registros administrativos, año de ocurrencia 
+Seleção e classificação	Selection and classification	Selección y clasificación
+Unidade: declaração de óbito não fetal. O CSV nacional de 	Unit: non-fetal death certificate. The national CSV for 	Unidad: certificado de defunción no fetal. El CSV nacional de 
+do SIM [1] foi lido em Latin-1, separado por ponto e vírgula. Critérios: TIPOBITO = 2, DTOBITO no ano selecionado, registros com código de residência de uma das 27 UFs brasileiras. A causa básica foi extraída de CAUSABAS, reduzida à categoria CID-10 de três caracteres [4], sem substituição por causa imediata ou múltipla.	from SIM [1] was read using Latin-1 encoding and semicolon delimiters. Criteria: TIPOBITO = 2, DTOBITO in the selected year, and residence code in one of Brazil’s 27 federal units. The underlying cause was taken from CAUSABAS and reduced to the three-character ICD-10 category [4], without substitution by immediate or multiple causes.	del SIM [1] se leyó con codificación Latin-1 y delimitador de punto y coma. Criterios: TIPOBITO = 2, DTOBITO en el año seleccionado y código de residencia en una de las 27 unidades federativas de Brasil. La causa básica se extrajo de CAUSABAS y se redujo a la categoría CIE-10 de tres caracteres [4], sin sustituirla por una causa inmediata o múltiple.
+A IDADE codifica unidade e quantidade: prefixos 0–3 (minutos, horas, dias, meses) foram convertidos em zero ano completo; prefixo 4 em anos completos; prefixo 5 em 100 mais os dois dígitos finais. Idade ignorada foi separada das faixas, mas mantida no total nacional. Desempate por código CID-10 alfanumérico crescente.	IDADE encodes the unit and quantity: prefixes 0–3 (minutes, hours, days, months) were converted to zero completed years; prefix 4 to completed years; prefix 5 to 100 plus the last two digits. Unknown age was separated from age groups but retained in the national total. Ties were resolved by ascending alphanumeric ICD-10 code.	IDADE codifica la unidad y la cantidad: los prefijos 0–3 (minutos, horas, días, meses) se convirtieron en cero años cumplidos; el prefijo 4 en años cumplidos; el prefijo 5 en 100 más los dos dígitos finales. La edad ignorada se separó de los grupos, pero se mantuvo en el total nacional. Los empates se resolvieron por código CIE-10 alfanumérico ascendente.
+Denominadores e medidas	Denominators and measures	Denominadores y medidas
+e projeções IBGE revisão 2024, tabela 2, Brasil, ambos os sexos, coluna do ano correspondente [6]. Para mortalidade infantil, neonatal, pós-neonatal e 0–4 anos, usa-se método direto por mil nascidos vivos. Nos grupos de 5 anos ou mais, o denominador é a população projetada da mesma faixa.	and IBGE population projections, 2024 revision, table 2, Brazil, both sexes, column for the corresponding year [6]. For infant, neonatal, post-neonatal and ages 0–4 mortality, the direct method per 1,000 live births is used. For groups aged 5 or older, the denominator is the projected population of the same age group.	y proyecciones del IBGE, revisión 2024, tabla 2, Brasil, ambos sexos, columna del año correspondiente [6]. Para la mortalidad infantil, neonatal, posneonatal y de 0–4 años, se utiliza el método directo por mil nacidos vivos. Para los grupos de 5 años o más, el denominador es la población proyectada del mismo grupo.
+Mortalidade proporcional = 100 × D(g,c) / D(g)	Proportional mortality = 100 × D(g,c) / D(g)	Mortalidad proporcional = 100 × D(g,c) / D(g)
+Taxa por mil = 1.000 × D(g,c) / denominador	Rate per 1,000 = 1,000 × D(g,c) / denominator	Tasa por mil = 1.000 × D(g,c) / denominador
+A tabela de projeções do IBGE agrega 90+; não foram inventados denominadores para os grupos 90–94, 95–99 e 100+. A taxa agregada de 90+ é apresentada nos respectivos perfis.	The IBGE projection table combines ages 90 and older; no denominators were fabricated for ages 90–94, 95–99 and 100+. The combined rate for ages 90+ is presented in the corresponding profiles.	La tabla de proyecciones del IBGE agrupa las edades de 90 años o más; no se inventaron denominadores para los grupos 90–94, 95–99 y 100+. La tasa agregada de 90+ se presenta en los perfiles correspondientes.
+Incerteza e intervalos de confiança	Uncertainty and confidence intervals	Incertidumbre e intervalos de confianza
+Como se trata de registros administrativos e não de amostra probabilística, as contagens observadas não têm margem de erro amostral convencional. O IC95% da taxa total é o intervalo exato de Garwood [13] para a contagem sob modelo de Poisson, considerando o denominador fixo.	As these are administrative records rather than a probability sample, observed counts have no conventional sampling margin of error. The 95% CI for the total rate is the exact Garwood interval [13] for a count under a Poisson model, with the denominator treated as fixed.	Al tratarse de registros administrativos y no de una muestra probabilística, los recuentos observados no tienen un margen de error muestral convencional. El IC del 95% de la tasa total es el intervalo exacto de Garwood [13] para el recuento bajo un modelo de Poisson, considerando fijo el denominador.
+LI = 0,5 × χ²(0,025; 2D) × 1.000 / den.	LL = 0.5 × χ²(0.025; 2D) × 1,000 / den.	LI = 0,5 × χ²(0,025; 2D) × 1.000 / den.
+LS = 0,5 × χ²(0,975; 2D+2) × 1.000 / den.	UL = 0.5 × χ²(0.975; 2D+2) × 1,000 / den.	LS = 0,5 × χ²(0,975; 2D+2) × 1.000 / den.
+Esses limites modelam variabilidade aleatória condicional; não incorporam sub-registro, atraso, erro na CID-10 ou incerteza da projeção populacional.	These limits model conditional random variation; they do not account for underregistration, reporting delays, ICD-10 coding errors or uncertainty in population projections.	Estos límites modelan la variabilidad aleatoria condicional; no incorporan subregistro, retrasos, errores en la CIE-10 ni incertidumbre de las proyecciones poblacionales.
+Sensibilidade e redistribuição	Sensitivity and redistribution	Sensibilidad y redistribución
+Para a causa líder de cada perfil, com U óbitos de idade ignorada e u(c) registros dessa causa, mostram-se limites extremos de participação com alocação hipotética:	For the leading cause in each profile, with U deaths of unknown age and u(c) records of that cause, extreme bounds of its proportion are shown under hypothetical allocation:	Para la causa principal de cada perfil, con U defunciones de edad ignorada y u(c) registros de esa causa, se muestran límites extremos de su proporción bajo una asignación hipotética:
+LI = 100D(g,c)	LL = 100D(g,c)	LI = 100D(g,c)
+LS = 100[D(g,c)+u(c)]	UL = 100[D(g,c)+u(c)]	LS = 100[D(g,c)+u(c)]
+Cenário de redistribuição das causas do capítulo XVIII:	Redistribution scenario for Chapter XVIII causes:	Escenario de redistribución de las causas del capítulo XVIII:
+para categorias não R. A hipótese de distribuição proporcional é apenas uma análise de sensibilidade, não a correção observada [8,9,12]. Não excluímos causas mal definidas do ranking principal.	for non-R categories. The proportional distribution assumption is a sensitivity analysis only, not an observed correction [8,9,12]. Ill-defined causes are not excluded from the main ranking.	para categorías distintas de R. La hipótesis de distribución proporcional es solo un análisis de sensibilidad, no una corrección observada [8,9,12]. No se excluyeron causas mal definidas de la clasificación principal.
+Auditoria da qualidade dos dados	Data quality audit	Auditoría de la calidad de los datos
+Considerações epidemiológicas	Epidemiological considerations	Consideraciones epidemiológicas
+Os indivíduos com 60 anos ou mais concentram 	Individuals aged 60 and older account for 	Las personas de 60 años o más concentran 
+dos óbitos registrados. A distribuição não equivale à prevalência de doenças, nem representa todas as condições clínicas concomitantes.	of registered deaths. The distribution is not equivalent to disease prevalence and does not represent all coexisting clinical conditions.	de las defunciones registradas. La distribución no equivale a la prevalencia de enfermedades ni representa todas las afecciones clínicas coexistentes.
+Comparações territoriais ou temporais exigem padronização por idade, avaliação da cobertura, qualidade da classificação e eventualmente métodos validados de redistribuição. Não se fez correção arbitrária de sub-registro nem de todos os códigos pouco úteis. A análise é descritiva, não causal.	Geographical or temporal comparisons require age standardisation, assessment of coverage and classification quality, and, where appropriate, validated redistribution methods. No arbitrary adjustment for underregistration or all garbage codes was applied. The analysis is descriptive, not causal.	Las comparaciones territoriales o temporales requieren estandarización por edad, evaluación de la cobertura y de la calidad de la clasificación y, cuando corresponda, métodos validados de redistribución. No se aplicó una corrección arbitraria del subregistro ni de todos los códigos poco útiles. El análisis es descriptivo, no causal.
+Elaboração técnica e redação assistidas por inteligência artificial, com cálculos reproduzíveis em Python. A revisão científica humana e as responsabilidades de autoria devem ser definidas pelos responsáveis. Não se trata de publicação oficial do Ministério da Saúde ou do IBGE.	Technical development and writing assisted by artificial intelligence, with reproducible calculations in Python. Human scientific review and authorship responsibilities must be defined by the persons responsible. This is not an official publication of the Brazilian Ministry of Health or IBGE.	Elaboración técnica y redacción asistidas por inteligencia artificial, con cálculos reproducibles en Python. La revisión científica humana y las responsabilidades de autoría deben ser definidas por las personas responsables. No es una publicación oficial del Ministerio de Salud de Brasil ni del IBGE.
+Fontes e reprodutibilidade	Sources and reproducibility	Fuentes y reproducibilidad
+Fontes consultadas em 16 de dezembro de 2026. O ano, as versões e os arquivos correspondem à seleção atual. O relatório publica apenas resultados agregados, sem microdados individuais.	Sources accessed on 16 December 2026. The year, releases and files correspond to the current selection. Only aggregated results are published; individual microdata are not included.	Fuentes consultadas el 16 de diciembre de 2026. El año, las versiones y los archivos corresponden a la selección actual. Solo se publican resultados agregados, sin microdatos individuales.
+IBGE. Censo Demográfico 2022: população por idade e sexo, resultados do universo.	IBGE. 2022 Population Census: population by age and sex, universe results.	IBGE. Censo Demográfico 2022: población por edad y sexo, resultados del universo.
+DATASUS. Classificação Estatística Internacional de Doenças, CID-10, versão 2008.	DATASUS. International Statistical Classification of Diseases, ICD-10, 2008 edition.	DATASUS. Clasificación Estadística Internacional de Enfermedades, CIE-10, versión 2008.
+Ministério da Saúde. Saúde Brasil 2022, método direto de mortalidade infantil e na infância, p. 54.	Brazilian Ministry of Health. Saúde Brasil 2022, direct method for infant and childhood mortality, p. 54.	Ministerio de Salud de Brasil. Saúde Brasil 2022, método directo de mortalidad infantil y en la niñez, p. 54.
+IBGE. Projeções da População, revisão 2024, tabela 2: população por sexo e grupos quinquenais.	IBGE. Population Projections, 2024 revision, table 2: population by sex and five-year age group.	IBGE. Proyecciones de Población, revisión 2024, tabla 2: población por sexo y grupos quinquenales.
+WHO. Under-five mortality rate (SDG 3.2.1): definição e método.	WHO. Under-five mortality rate (SDG 3.2.1): definition and method.	OMS. Tasa de mortalidad de menores de cinco años (ODS 3.2.1): definición y método.
+França E. et al. Causas mal definidas de óbito no Brasil: método de redistribuição baseado na investigação do óbito.	França E. et al. Ill-defined causes of death in Brazil: redistribution method based on death investigation.	França E. et al. Causas mal definidas de defunción en Brasil: método de redistribución basado en la investigación de la defunción.
+Ministério da Saúde. Saúde Brasil 2019: análise da situação de saúde.	Brazilian Ministry of Health. Saúde Brasil 2019: health situation analysis.	Ministerio de Salud de Brasil. Saúde Brasil 2019: análisis de la situación de salud.
+DATASUS. Painéis de monitoramento (SVS).	DATASUS. Surveillance dashboards (SVS).	DATASUS. Paneles de monitoreo (SVS).
+Ministério da Saúde. Dicionário de dados do SIM, tabela DO.	Brazilian Ministry of Health. SIM data dictionary, death certificate table.	Ministerio de Salud de Brasil. Diccionario de datos del SIM, tabla DO.
+Ministério da Saúde. Manual de Vigilância do Óbito de Causa Natural Inespecífica no Brasil.	Brazilian Ministry of Health. Manual for surveillance of unspecified natural causes of death in Brazil.	Ministerio de Salud de Brasil. Manual de vigilancia de defunciones de causa natural inespecífica en Brasil.
+Ministério da Saúde. Orientações para codificação das causas de morte no contexto da COVID-19. SVS/MS, 2020.	Brazilian Ministry of Health. Guidelines for coding causes of death in the context of COVID-19. SVS/MS, 2020.	Ministerio de Salud de Brasil. Orientaciones para la codificación de causas de defunción en el contexto de la COVID-19. SVS/MS, 2020.
+Identificação das versões dos arquivos (SHA-256)	File version identification (SHA-256)	Identificación de las versiones de archivos (SHA-256)
+Os arquivos de origem podem ser atualizados nos mesmos endereços. Compare os hashes para reproduzir exatamente esta versão.	Source files may be updated at the same addresses. Compare hashes to reproduce this version exactly.	Los archivos de origen pueden actualizarse en las mismas direcciones. Compare los hashes para reproducir exactamente esta versión.
+Script de auditoria SIM	SIM audit script	Script de auditoría SIM
+Script SINASC e neonatal	SINASC and neonatal script	Script SINASC y neonatal
+Gerador de agregados	Aggregate data generator	Generador de agregados
+Exportar rankings CSV	Export rankings (CSV)	Exportar clasificaciones CSV
+Relatório técnico-científico · Mortalidade no Brasil	Technical and scientific report · Mortality in Brazil	Informe técnico-científico · Mortalidad en Brasil
+SIM, SINASC, IBGE e CID-10. Elaboração própria.	SIM, SINASC, IBGE and ICD-10. Authors’ calculations.	SIM, SINASC, IBGE y CIE-10. Elaboración propia.
+Voltar ao site	Back to website	Volver al sitio
+Ative o JavaScript para visualizar os rankings e perfis interativos. A metodologia e as referências continuam disponíveis.	Enable JavaScript to view interactive rankings and profiles. Methodology and references remain available.	Active JavaScript para visualizar las clasificaciones y perfiles interactivos. La metodología y las referencias siguen disponibles.
+IBGE: população somente 90+	IBGE: population only for ages 90+	IBGE: población solo de 90+
+90+ agregado:	Combined ages 90+:	90+ agregado:
+ por mil habitantes. Não há denominador publicado especificamente para esta faixa de idade.	 per 1,000 inhabitants. No separate denominator is published for this age group.	 por mil habitantes. No hay denominador publicado específicamente para este grupo etario.
+Total de óbitos	Total deaths	Total de defunciones
+ do total nacional	 of the national total	 del total nacional
+Taxa total	Total rate	Tasa total
+IC95% Poisson	95% Poisson CI	IC 95% de Poisson
+Intervalo exato, condicional ao denominador	Exact interval conditional on the denominator	Intervalo exacto, condicional al denominador
+Taxa específica indisponível	Specific rate unavailable	Tasa específica no disponible
+Dez principais categorias de causa básica	Ten leading underlying-cause categories	Diez principales categorías de causa básica
+>Pos.<	>Rank<	>Pos.<
+>Categoria<	>Category<	>Categoría<
+>Óbitos<	>Deaths<	>Defunciones<
+>Taxa*<	>Rate*<	>Tasa*<
+* Taxa por mil 	* Rate per 1,000 	* Tasa por mil 
+; denominador 	; denominator 	; denominador 
+Interpretação epidemiológica	Epidemiological interpretation	Interpretación epidemiológica
+Três maiores participações entre os capítulos selecionados.	Three largest shares among the selected chapters.	Tres mayores proporciones entre los capítulos seleccionados.
+Qualidade e análise de sensibilidade	Quality and sensitivity analysis	Calidad y análisis de sensibilidad
+Capítulo XVIII (causas mal definidas em definição operacional):	Chapter XVIII (operational definition of ill-defined causes):	Capítulo XVIII (definición operativa de causas mal definidas):
+Se as CMD fossem redistribuídas proporcionalmente, 	If ill-defined causes were proportionally redistributed, 	Si las causas mal definidas se redistribuyeran proporcionalmente, 
+ passaria de 	 would increase from 	 pasaría de 
+' a '+dec(r[2])	' to '+dec(r[2])	' a '+dec(r[2])
+ óbitos estimados. Trata-se de cenário, não de correção observada.	 estimated deaths. This is a scenario, not an observed correction.	 defunciones estimadas. Es un escenario, no una corrección observada.
+A participação da causa líder 	The proportion of the leading cause 	La proporción de la causa principal 
+ apresenta limites extremos de 	 has extreme bounds of 	 presenta límites extremos de 
+'% a '+dec(p.sensitivity[1])	'% to '+dec(p.sensitivity[1])	'% a '+dec(p.sensitivity[1])
+% na alocação hipotética das idades ignoradas.	% under hypothetical allocation of unknown ages.	% en la asignación hipotética de las edades ignoradas.
+A idade calculada pelas datas produz total alternativo de 	Age reconstructed from dates yields an alternative total of 	La edad calculada a partir de las fechas produce un total alternativo de 
+ (diferença 	 (difference 	 (diferencia 
+ óbito(s) infantil(is) não foram atribuídos a subperíodo. 	 infant death(s) could not be assigned to a subperiod. 	 defunción(es) infantil(es) no se asignaron a un subperíodo. 
+Sexo registrado: masculino 	Recorded sex: male 	Sexo registrado: masculino 
+, feminino 	, female 	, femenino 
+, ignorado/outro 	, unknown/other 	, ignorado/otro 
+Mortalidade no Brasil | Relatório 	Mortality in Brazil | Report 	Mortalidad en Brasil | Informe 
+Análise nacional de 	National analysis of 	Análisis nacional de 
+ óbitos não fetais registrados no Sistema de Informações sobre Mortalidade (SIM), com denominadores do SINASC e das projeções populacionais do IBGE.	 non-fetal deaths recorded in the Mortality Information System (SIM), with denominators from SINASC and IBGE population projections.	 defunciones no fetales registradas en el Sistema de Información sobre Mortalidad (SIM), con denominadores del SINASC y de las proyecciones poblacionales del IBGE.
+ · Versão 2.3 · 16/12/2026	 · Version 2.3 · 16 Dec 2026	 · Versión 2.3 · 16/12/2026
+Os <strong>	The <strong>	Las <strong>
+ óbitos infantis incluem 	 infant deaths include 	 defunciones infantiles incluyen 
+ neonatais, 	 neonatal deaths, 	 neonatales, 
+ pós-neonatais e 	 post-neonatal deaths and 	 posneonatales y 
+ sem idade detalhada suficiente para classificação do componente. A razão de óbitos em 0–4 anos por mil nascidos vivos não equivale à probabilidade de morte antes dos cinco anos calculada por tábua de mortalidade.	 without sufficient age detail to classify the component. The ratio of deaths at ages 0–4 per 1,000 live births is not equivalent to the probability of dying before age five calculated using a life table.	 sin detalle suficiente de edad para clasificar el componente. La razón de defunciones de 0–4 años por mil nacidos vivos no equivale a la probabilidad de morir antes de los cinco años calculada mediante una tabla de mortalidad.
+ óbitos com idade ignorada (	 deaths of unknown age (	 defunciones de edad ignorada (
+) foram mantidos no total e separados dos grupos etários.	) were retained in the total and separated from the age groups.	) se mantuvieron en el total y se separaron de los grupos etarios.
+Interpretação de B34 no período pandêmico:	Interpreting B34 during the pandemic:	Interpretación de B34 durante la pandemia:
+conforme orientação do Ministério da Saúde [14], a causa básica B34.2 (infecção por coronavírus de localização não especificada) podia ser associada aos marcadores U07.1/U07.2. Este ranking considera categorias de três caracteres: B34 agrega diferentes subcategorias e não corresponde, isoladamente, a uma contagem específica de óbitos por COVID-19. A estimação específica exigiria examinar subcategorias e marcadores.	according to Ministry of Health guidance [14], the underlying cause B34.2 (coronavirus infection, unspecified site) could be associated with markers U07.1/U07.2. This ranking uses three-character categories: B34 combines several subcategories and does not, by itself, represent a specific count of COVID-19 deaths. A specific estimate would require examination of subcategories and markers.	según las orientaciones del Ministerio de Salud [14], la causa básica B34.2 (infección por coronavirus de sitio no especificado) podía asociarse a los marcadores U07.1/U07.2. Esta clasificación considera categorías de tres caracteres: B34 agrupa distintas subcategorías y no corresponde, por sí sola, a un recuento específico de defunciones por COVID-19. Una estimación específica exigiría examinar las subcategorías y los marcadores.
+As dez primeiras categorias somam 	The top ten categories account for 	Las diez primeras categorías suman 
+R99 identifica causa mal definida, não uma doença específica.	R99 denotes an ill-defined cause, not a specific disease.	R99 identifica una causa mal definida, no una enfermedad específica.
+Na infância (0–4 anos)	Childhood (ages 0–4)	En la niñez (0–4 años)
+ óbitos · por mil NV	 deaths · per 1,000 live births	 defunciones · por mil NV
+Grupos quinquenais (IBGE)	Five-year age groups (IBGE)	Grupos quinquenales (IBGE)
+Idades ignoradas	Unknown ages	Edades ignoradas
+Causas do capítulo XVIII	Chapter XVIII causes	Causas del capítulo XVIII
+Registros idênticos adicionais	Additional identical records	Registros idénticos adicionales
+Divergências entre faixas	Age-group discrepancies	Discrepancias entre grupos etarios
+Causa básica:	Underlying cause:	Causa básica:
+ registro(s) sem causa básica e 	 record(s) with missing underlying cause and 	 registro(s) sin causa básica y 
+ código(s) fora do padrão estrutural. Os códigos inválidos foram preservados na categoria residual INV, sem recodificação como diagnóstico válido; registros sem causa, se presentes, formam a categoria SEM. 	 structurally invalid code(s). Invalid codes were retained in residual category INV without recoding as valid diagnoses; missing causes, if present, form category SEM. 	 código(s) fuera del patrón estructural. Los códigos inválidos se conservaron en la categoría residual INV, sin recodificarlos como diagnósticos válidos; los registros sin causa, si los hay, forman la categoría SEM. 
+ registro(s) com categoria estruturalmente válida ausente da referência de 2008	 record(s) with a structurally valid category missing from the 2008 reference	 registro(s) con categoría estructuralmente válida ausente de la referencia de 2008
+A edição antiga não constitui validação dos códigos mais recentes. 	The older edition does not validate newer codes. 	La edición antigua no valida los códigos más recientes. 
+ registro(s) com código integral não encontrado na lista antiga.	 record(s) with full code absent from the older list.	 registro(s) con código completo ausente de la lista antigua.
+Normalização de formato (	Format normalisation (	Normalización de formato (
+a distribuição dos campos numéricos no CSV indica supressão de zeros à esquerda. Restauraram-se os oito dígitos de 	the distribution of numeric fields in the CSV indicates that leading zeros were removed. Eight-digit formatting was restored for 	la distribución de los campos numéricos del CSV indica la supresión de ceros a la izquierda. Se restauraron los ocho dígitos de 
+ datas de óbito e 	 death dates and 	 fechas de defunción y 
+ datas de nascimento com sete dígitos, além de 	 seven-digit birth dates, as well as 	 fechas de nacimiento de siete dígitos, además de 
+ idades numéricas de um ou dois dígitos (0–59 minutos, código de três caracteres). A normalização é determinística, não imputação de valores; idades e datas foram posteriormente validadas conforme a regra usual.	 one- or two-digit numeric ages (0–59 minutes, three-character code). Normalisation is deterministic, not value imputation; ages and dates were subsequently validated under the usual rule.	 edades numéricas de uno o dos dígitos (0–59 minutos, código de tres caracteres). La normalización es determinista, no una imputación de valores; las edades y fechas se validaron posteriormente según la regla habitual.
+Idade:	Age:	Edad:
+ registros ignorados, dos quais 	 records of unknown age, of which 	 registros de edad ignorada, de los cuales 
+ recuperável(is) a partir das datas válidas. Entre 	 could be recovered from valid dates. Among 	 recuperable(s) a partir de fechas válidas. Entre 
+ registros com idades confrontáveis, 	 records with comparable ages, 	 registros con edades comparables, 
+ divergiram em anos completos e 	 differed in completed years and 	 discreparon en años cumplidos y 
+ cruzaram faixa quinquenal. A análise principal preserva IDADE; a alternativa adota a idade reconstruída quando válida. 	 crossed a five-year age-group boundary. The main analysis retains IDADE; the alternative uses reconstructed age when valid. 	 cambiaron de grupo quinquenal. El análisis principal conserva IDADE; la alternativa utiliza la edad reconstruida cuando es válida. 
+ registros com 120+ anos foram sinalizados e mantidos. Datas de nascimento vazias/inválidas: 	 records with ages 120 or older were flagged and retained. Missing or invalid birth dates: 	 registros de 120 años o más se señalaron y conservaron. Fechas de nacimiento vacías o inválidas: 
+Repetições e subperíodos:	Duplicates and subperiods:	Repeticiones y subperíodos:
+ valores de contador repetidos; 	 repeated counter values; 	 valores de contador repetidos; 
+ linhas adicionais idênticas ao excluir o contador foram sinalizadas, não excluídas por falta de identificação da DO. 	 additional rows identical after removing the counter were flagged, not excluded, as certificate identity could not be established. 	 filas adicionales idénticas al excluir el contador fueron señaladas, no eliminadas por no poder identificar el certificado. 
+ óbito(s) infantil(is) não tiveram idade em dias suficiente para definir subperíodo. O capítulo XVIII é definição operacional das causas mal definidas (	 infant death(s) lacked sufficient age-in-days information to define a subperiod. Chapter XVIII is the operational definition of ill-defined causes (	 defunción(es) infantil(es) no disponían de edad en días suficiente para definir el subperíodo. El capítulo XVIII es la definición operativa de causas mal definidas (
+ óbitos); não representa a lista completa de garbage codes.	 deaths); it does not represent the full list of garbage codes.	 defunciones); no representa la lista completa de códigos poco útiles (garbage codes).
+Limitação central:	Key limitation:	Limitación principal:
+os dados de 2025 ainda são preliminares e podem mudar com a consolidação.	the 2025 data are still preliminary and may change as they are finalised.	los datos de 2025 aún son preliminares y pueden cambiar con la consolidación.
+a edição de 	the edition for 	la edición de 
+ não está identificada como preliminar no catálogo consultado; não se presume ausência de sub-registro ou revisões.	 is not labelled preliminary in the catalogue consulted; absence of underregistration or revisions is not assumed.	 no figura como preliminar en el catálogo consultado; no se presume ausencia de subregistro ni de revisiones.
+Não se aplicou ajuste arbitrário de cobertura. Os IC95% e cenários não corrigem viés sistemático.	No arbitrary coverage adjustment was applied. The 95% CIs and scenarios do not correct systematic bias.	No se aplicó un ajuste arbitrario de cobertura. Los IC del 95% y los escenarios no corrigen el sesgo sistemático.
+A composição das causas básicas varia por idade. Em 	The composition of underlying causes varies by age. In 	La composición de las causas básicas varía por edad. En 
+, as categorias líderes foram 	, the leading categories were 	, las categorías principales fueron 
+) entre 0 e 4 anos; 	) at ages 0–4; 	) entre 0 y 4 años; 
+) entre 15 e 19 anos; 	) at ages 15–19; 	) entre 15 y 19 años; 
+) entre 40 e 44 anos; e 	) at ages 40–44; and 	) entre 40 y 44 años; y 
+) entre 80 e 84 anos.	) at ages 80–84.	) entre 80 y 84 años.
+Ministério da Saúde. SIM — Mortalidade Geral 	Brazilian Ministry of Health. SIM — General mortality 	Ministerio de Salud de Brasil. SIM — Mortalidad general 
+Ministério da Saúde. SINASC — Nascidos Vivos 	Brazilian Ministry of Health. SINASC — Live births 	Ministerio de Salud de Brasil. SINASC — Nacidos vivos 
+Arquivo CSV compactado	Compressed CSV file	Archivo CSV comprimido
+ · preliminar	 · preliminary	 · preliminar
+ · publicada	 · published	 · publicada
+Não foi possível carregar os dados anuais. Atualize a página.	Annual data could not be loaded. Refresh the page.	No se pudieron cargar los datos anuales. Actualice la página.
+'ano','grupo','componente','posicao','cid10','descricao','obitos','total_grupo','percentual','denominador','unidade_taxa','taxa_por_mil'	'year','group','component','rank','icd10','description','deaths','group_total','percentage','denominator','rate_unit','rate_per_1000'	'anio','grupo','componente','posicion','cie10','descripcion','defunciones','total_grupo','porcentaje','denominador','unidad_tasa','tasa_por_mil'
+'mortalidade_'+data.year	'mortality_en_'+data.year	'mortalidad_es_'+data.year
+'_rankings.csv'	'_rankings.csv'	'_clasificaciones.csv'
+'por mil '+p.unit	'per 1,000 '+p.unit	'por mil '+p.unit
+'n/d'	'n/a'	'n/d'
+CID-10	ICD-10	CIE-10
+ óbitos (	 deaths (	 defunciones (
+ óbitos;	 deaths;	 defunciones;
+ óbitos	 deaths	 defunciones
+Óbitos	Deaths	Defunciones

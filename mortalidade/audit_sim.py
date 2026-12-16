@@ -15,7 +15,7 @@ for row in s.iter_rows(min_row=6,values_only=True):
  if row[0]=='GRUPO ETÁRIO': col=row.index(Y);continue
  if row[1]=='Ambos' and row[3]=='BR': pop[int(row[0].strip()[:2])]=int(row[col])
 def age(x):
- if Y==2023 and 1<=len(x)<3 and x.isdigit() and int(x)<=59:x=x.zfill(3)
+ if 2020<=Y<=2023 and 1<=len(x)<3 and x.isdigit() and int(x)<=59:x=x.zfill(3)
  if len(x)!=3 or not x.isdigit():return None
  u,n=int(x[0]),int(x[1:])
  if u in (0,1,2,3) and n<={0:59,1:23,2:29,3:11}[u]:return 0
@@ -24,7 +24,7 @@ def age(x):
  return None
 def dg(a):return -1 if a is None else min(100,a//5*5)
 def date(x):
- if Y==2023 and len(x)==7 and x.isdigit():x=x.zfill(8)
+ if 2020<=Y<=2023 and len(x)==7 and x.isdigit():x=x.zfill(8)
  if not x or len(x)!=8 or not x.isdigit(): return None
  try:return datetime.date(int(x[4:]),int(x[2:4]),int(x[:2]))
  except ValueError:return None
@@ -46,10 +46,11 @@ with zipfile.ZipFile(f'SIM_{Y}.zip') as z, z.open(z.namelist()[0]) as f:
   if row[ix['CODMUNRES']][:2] not in UF:totals['outside_or_unknown']+=1;continue
   totals['eligible']+=1
   record_id=row[ix['contador']]; totals['counter_duplicates']+=record_id in ids;ids.add(record_id)
-  hh=hashlib.blake2b(line.split(b';',1)[1],digest_size=16).digest()
+  raw_without_counter=line.split(b';',1)[1] if ix['contador']==0 else line.rsplit(b';',1)[0] if ix['contador']==len(h)-1 else repr(row[:ix['contador']]+row[ix['contador']+1:]).encode('utf-8')
+  hh=hashlib.blake2b(raw_without_counter,digest_size=16).digest()
   totals['identical_except_counter']+=hh in digestset;digestset.add(hh)
   raw_age=row[ix['IDADE']]; raw_death=row[ix['DTOBITO']]; raw_birth=row[ix['DTNASC']]
-  if Y==2023:
+  if 2020<=Y<=2023:
    totals['age_zeropad']+=1<=len(raw_age)<3 and raw_age.isdigit() and int(raw_age)<=59
    totals['death_date_zeropad']+=len(raw_death)==7 and raw_death.isdigit()
    totals['birth_date_zeropad']+=len(raw_birth)==7 and raw_birth.isdigit()

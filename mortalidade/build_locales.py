@@ -1,0 +1,29 @@
+"""Generate English and Spanish HTML from the Portuguese canonical HTML.
+The language-specific displays share the original annual JS data."""
+from pathlib import Path
+import re
+ROOT=Path(__file__).resolve().parent
+template=(ROOT/'index.html').read_text()
+entries=[line.split('\t') for line in (ROOT/'translations.tsv').read_text().splitlines() if line]
+assert all(len(row)==3 for row in entries)
+for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
+ mapping={row[0]:row[i] for row in entries}
+ # One pass ensures translated fragments cannot be translated a second time.
+ pattern=re.compile('|'.join(re.escape(x) for x in sorted(mapping,key=len,reverse=True)))
+ result=pattern.sub(lambda m:mapping[m.group()],template)
+ result=result.replace('<html lang="pt-BR">',f'<html lang="{attr}">',1)
+ result=result.replace('href="../"','href="../../"')
+ result=result.replace('href="index.html" hreflang="pt-BR" lang="pt-BR" aria-current="page"','href="../index.html" hreflang="pt-BR" lang="pt-BR"')
+ result=result.replace('href="en/index.html" hreflang="en" lang="en"', 'href="../en/index.html" hreflang="en" lang="en"'+(' aria-current="page"' if lang=='en' else ''))
+ result=result.replace('href="es/index.html" hreflang="es" lang="es"', 'href="../es/index.html" hreflang="es" lang="es"'+(' aria-current="page"' if lang=='es' else ''))
+ result=result.replace("const languagePaths={pt:'index.html',en:'en/index.html',es:'es/index.html'};", "const languagePaths={pt:'../index.html',en:'../en/index.html',es:'../es/index.html'};")
+ result=result.replace("Intl.NumberFormat('pt-BR')", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}')").replace("Intl.NumberFormat('pt-BR',", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}',")
+ result=result.replace('src="dados/','src="../dados/')
+ for file in ('audit_sim.py','neonatal_sinasc.py','build_data.py'):
+  result=result.replace(f'href="{file}"',f'href="../{file}"')
+ result=result.replace('<script>\n(()=>', '<script src="../locale_data.js"></script>\n<script>\n(()=>')
+ result=result.replace('const datasets=window.MORTALIDADE_DATA||{};',f"const datasets=window.localizeMortalityData(window.MORTALIDADE_DATA||{{}},'{lang}');")
+ note={'en':'Category descriptions, analytical text and reference titles are translations of the Portuguese report; source documents remain in their original language. ICD-10 codes and all numerical results are unchanged.','es':'Las descripciones de categorías, los textos analíticos y los títulos de referencias son traducciones del informe en portugués; los documentos fuente conservan su idioma original. Los códigos CIE-10 y todos los resultados numéricos no cambian.'}[lang]
+ result=result.replace('<article class="panel refs"><ol>',f'<article class="panel refs"><p class="muted">{note}</p><ol>')
+ folder=ROOT/lang;folder.mkdir(exist_ok=True);(folder/'index.html').write_text(result)
+ print(lang,len(result.encode()))

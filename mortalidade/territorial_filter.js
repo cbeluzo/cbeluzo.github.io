@@ -1,10 +1,10 @@
-/* Territorial selection and preview. Detailed territorial reports are a separate stage. */
+/* Geographic selection; explicit uf=0 uses territorial Brazil, absent uf preserves national v2.5. */
 (function(root,factory){
   const api=factory();
   if(typeof module==='object'&&module.exports)module.exports=api;
   else {
     root.MortalidadeGeography=api;
-    api.mount({window:root,document:root.document,loaderFactory:()=>root.MortalidadeTerritorial.createLoader()});
+    api.mount({window:root,document:root.document,loaderFactory:()=>root.MortalidadeTerritorial.createLoader(),reportFactory:root.MortalidadeReport.mount});
   }
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
@@ -22,7 +22,7 @@
     pt:{locale:'pt-BR',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sul','Centro-Oeste'],regionGroup:'Grandes regiões',stateGroup:'Unidades da Federação',
       choose:'Selecione um território',heading:'Consulta territorial',eyebrow:'Relatório técnico-científico',
       summary:'Indicadores por território de residência, com dados do SIM, SINASC e IBGE.',
-      loading:'Carregando e verificando os dados territoriais…',ready:'Dados territoriais verificados · prévia dos indicadores.',
+      loading:'Carregando e verificando os dados territoriais…',ready:'Dados territoriais verificados · relatório completo.',
       invalid:'O território informado na URL não está disponível. Selecione uma opção válida.',
       failed:'Não foi possível carregar ou verificar os dados deste território. Tente novamente; nenhum resultado nacional foi usado como substituto.',
       unsupported:'Este navegador não oferece os recursos necessários para descompactar ou verificar os dados territoriais. Use um navegador compatível.',
@@ -30,7 +30,7 @@
     en:{locale:'en-US',br:'Brazil',regions:['North','Northeast','Southeast','South','Central-West'],regionGroup:'Major regions',stateGroup:'Federative units',
       choose:'Select a territory',heading:'Territorial query',eyebrow:'Technical and scientific report',
       summary:'Indicators by territory of residence, using SIM, SINASC and IBGE data.',
-      loading:'Loading and verifying territorial data…',ready:'Territorial data verified · indicator preview.',
+      loading:'Loading and verifying territorial data…',ready:'Territorial data verified · full report.',
       invalid:'The territory in the URL is unavailable. Select a valid option.',
       failed:'Territorial data could not be loaded or verified. Try again; no national results were substituted.',
       unsupported:'This browser cannot decompress or verify territorial data. Use a compatible browser.',
@@ -38,7 +38,7 @@
     es:{locale:'es-ES',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],regionGroup:'Grandes regiones',stateGroup:'Unidades de la Federación',
       choose:'Seleccione un territorio',heading:'Consulta territorial',eyebrow:'Informe técnico-científico',
       summary:'Indicadores por territorio de residencia, con datos del SIM, SINASC e IBGE.',
-      loading:'Cargando y verificando los datos territoriales…',ready:'Datos territoriales verificados · vista previa de los indicadores.',
+      loading:'Cargando y verificando los datos territoriales…',ready:'Datos territoriales verificados · informe completo.',
       invalid:'El territorio indicado en la URL no está disponible. Seleccione una opción válida.',
       failed:'No se pudieron cargar o verificar los datos del territorio. Intente de nuevo; no se sustituyeron por resultados nacionales.',
       unsupported:'Este navegador no puede descomprimir o verificar los datos territoriales. Utilice un navegador compatible.',
@@ -58,7 +58,7 @@
       +'<optgroup label="'+escape(l.regionGroup)+'">'+items.filter(x=>x.kind==='region').map(opt).join('')+'</optgroup>'
       +'<optgroup label="'+escape(l.stateGroup)+'">'+items.filter(x=>x.kind==='uf').map(opt).join('')+'</optgroup>';
   }
-  function mount({window:w,document:d,loaderFactory}){
+  function mount({window:w,document:d,loaderFactory,reportFactory}){
     const el=id=>d.getElementById(id);
     const select=el('geoSelect'),yearSelect=el('yearSelect');
     if(!select||!yearSelect||yearSelect.disabled)return null;
@@ -68,20 +68,21 @@
     const fmt=n=>n==null?'—':nf.format(n),dec=n=>n==null?'—':df.format(n);
     const hideIds=['nationalMain','nationalNav','nationalActions','nationalFooter'];
     const showNational=visible=>{hideIds.forEach(id=>{el(id).hidden=!visible;});el('territorialMain').hidden=visible;d.documentElement.classList?.remove('territory-pending');};
-    let loader=null,generation=0,lastCode='0';
+    let loader=null,generation=0,lastCode=null,desiredGroup=new URL(w.location.href).searchParams.get('grupo')||w.MortalidadeNational?.profile()||'0';
+    const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);}});
     select.innerHTML=optionHTML(lang);
     function getLoader(){return loader||(loader=loaderFactory());}
     function query(){return new URL(w.location.href);}
     function persist(year,code){
       const u=query();
       u.searchParams.set('ano',String(year));
-      u.searchParams.set('uf',code);
-      const group=w.MortalidadeNational?.profile()||el('profileSelect')?.value;
+      if(code===null)u.searchParams.delete('uf');else u.searchParams.set('uf',code);
+      const group=code===null?(w.MortalidadeNational?.profile()||el('profileSelect')?.value):desiredGroup;
       if(group)u.searchParams.set('grupo',group);
       w.history.replaceState(null,'',u.pathname+u.search+u.hash);
       for(const id of ['langPt','langEn','langEs']){
         const a=el(id),target=new URL(a.href,w.location.href);
-        target.searchParams.set('ano',String(year));target.searchParams.set('uf',code);
+        target.searchParams.set('ano',String(year));if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
         if(group)target.searchParams.set('grupo',group);
         a.href=target.href;
       }
@@ -91,6 +92,7 @@
       box.setAttribute('role',error?'alert':'status');
     }
     function clearPreview(){
+      report.clear();
       el('territorialStats').hidden=true;
       el('territorialRetry').hidden=true;
       for(const id of ['territorialDeaths','territorialBirths','territorialInfant','territorialNeo'])el(id).textContent='—';
@@ -104,16 +106,19 @@
       d.title=l.title+' | '+(geo?geo.name+' · ':'')+year;
     }
     async function apply(rawCode,{write=true}={}){
-      const code=String(rawCode),year=String(yearSelect.value),request=++generation;
+      const code=rawCode===null?null:String(rawCode),year=String(yearSelect.value),request=++generation;
+      if(lastCode===null)desiredGroup=w.MortalidadeNational?.profile()||desiredGroup;
       lastCode=code;
       const geo=Object.prototype.hasOwnProperty.call(byCode,code)?byCode[code]:null;
-      select.value=geo?code:'';
+      select.value=code===null?'0':geo?code:'';
       if(write)persist(year,code);
-      if(code==='0'){
+      if(code===null){
         if(loader)loader.cancel();
         clearPreview();showNational(true);
         w.MortalidadeNational?.refresh();
-        // The national renderer rewrites links; ensure selection remains explicit.
+        w.MortalidadeNational?.selectProfile(desiredGroup==='all'||desiredGroup==='90+'?'0':desiredGroup);
+        desiredGroup=w.MortalidadeNational?.profile()||'0';
+        // Remove uf from the legacy links.
         if(write)persist(year,code);
         return null;
       }
@@ -133,7 +138,9 @@
         el('territorialBirths').textContent=fmt(t.births);
         el('territorialInfant').textContent=dec(profiles.infantil.rate);
         el('territorialNeo').textContent=dec(profiles.neonatal.rate);
+        report.show(payload,geo.name,desiredGroup);desiredGroup=report.group();
         el('territorialStats').hidden=false;status(l.ready);
+        persist(year,code);
         return payload;
       }catch(error){
         if(request!==generation||error?.name==='AbortError')return null;
@@ -142,6 +149,8 @@
       }
     }
     select.addEventListener('change',()=>apply(select.value));
+    el('territorialBrazil').addEventListener('click',()=>apply('0'));
+    el('territorialLegacy').addEventListener('click',()=>apply(null));
     yearSelect.addEventListener('change',()=>apply(lastCode));
     el('territorialRetry').addEventListener('click',()=>apply(lastCode));
     w.addEventListener('popstate',()=>{
@@ -151,12 +160,14 @@
         w.MortalidadeNational?.refresh();
       }
       const group=u.searchParams.get('grupo');
-      if(group)w.MortalidadeNational?.selectProfile(group);
-      apply(u.searchParams.get('uf')??'0',{write:false});
+      if(group){desiredGroup=group;w.MortalidadeNational?.selectProfile(group);}
+      lastCode=u.searchParams.get('uf');
+      apply(lastCode,{write:false});
     });
     const initial=query().searchParams.get('uf');
     // Preserve the legacy national URL when no UF parameter was supplied.
-    const ready=apply(initial??'0',{write:initial!==null});
+    if(initial!==null)lastCode=initial; // retain explicitly requested supplemental profile
+    const ready=apply(initial,{write:initial!==null});
     return {apply,ready};
   }
   return {catalogue,optionHTML,mount};

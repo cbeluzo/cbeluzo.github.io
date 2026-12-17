@@ -1,5 +1,7 @@
 # Etapa 07 — Seleção geográfica e persistência da consulta
 
+> Registro histórico do commit 07. O commit 08 mantém o seletor, mas `uf=0` passa a consultar a base territorial do Brasil; a URL sem `uf` preserva a versão 2.5. Veja [TERRITORIAL_REPORTS.md](TERRITORIAL_REPORTS.md).
+
 O filtro **Território de análise** complementa o seletor de ano existente nas versões em português, inglês e espanhol. O catálogo possui 33 opções: Brasil (código 0), cinco grandes regiões (1–5) e 27 UFs (códigos IBGE). As regiões e UFs são agrupadas e identificadas por nome; as UFs incluem sigla. Os nomes dos estados seguem a grafia oficial brasileira. O índice territorial da etapa 06 continua sendo a fonte dos dados.
 
 ## URL, idiomas e navegação

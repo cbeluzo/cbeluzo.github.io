@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const http=require('node:http');
+const {spawnSync}=require('node:child_process');
 const {chromium}=require('playwright');
 const {catalogue,optionHTML}=require('./territorial_filter.js');
 const root=path.resolve(__dirname,'..');
@@ -58,6 +59,8 @@ async function run(){
     await page.selectOption('#geoSelect','35');
     await waitFor(page,'#territorialBirths','478.216');
     await shown(page,'territorialStats');await hidden(page,'nationalMain');await hidden(page,'exportAll');
+    await shown(page,'territorialReport');
+    await waitFor(page,'#territorialProfile','Mortalidade neonatal');
     await waitFor(page,'#territorialInfant','10,87');
     await checkURL(page,2025,'35');
     assert.equal(new URL(page.url()).searchParams.get('grupo'),'neonatal');
@@ -83,9 +86,34 @@ async function run(){
     await waitFor(page,'#territorialInfant','11,38');
     assert.equal(await page.locator('#territorialTitle').textContent(),'Sudeste · 2025');
 
-    // Returning to Brazil must restore the original national report and its controls.
-    await page.selectOption('#geoSelect','0');await shown(page,'nationalMain');await hidden(page,'territorialMain');
-    await checkURL(page,2025,'0');await shown(page,'exportAll');
+    // Explicit Brazil uses the same territorial schema; legacy has its own action.
+    await page.selectOption('#geoSelect','0');await waitFor(page,'#territorialStatus','verificados');
+    await shown(page,'territorialReport');await hidden(page,'nationalMain');await checkURL(page,2025,'0');
+    await page.selectOption('#territorialProfileSelect','90+');
+    assert.equal(new URL(page.url()).searchParams.get('grupo'),'90+');
+    await waitFor(page,'#territorialProfile','90 anos ou mais (agregado)');
+    const downloadPromise=page.waitForEvent('download');
+    await page.locator('#territorialSelectedCSV').click();
+    const download=await downloadPromise;
+    assert.equal(download.suggestedFilename(),'mortalidade_territorial_2025_uf0_90+.csv');
+    const printed=await page.evaluate(()=>{window.dispatchEvent(new Event('beforeprint'));return document.querySelectorAll('#territorialPrint .tr-print-page').length;});
+    assert.equal(printed,28);
+    // Chromium print layout: each profile starts a fresh page and retains its last source/limitation paragraph.
+    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+    const extracted=spawnSync('pdftotext',['-layout','-','-'],{input:pdf,encoding:'utf8'});
+    if(!extracted.error){
+      assert.equal(extracted.status,0);
+      const pages=extracted.stdout.split('\f');
+      const profilePages=pages.filter(p=>p.includes('Qualidade e sensibilidade'));
+      assert.equal(profilePages.length,28);
+      for(const p of profilePages){
+        assert.equal((p.match(/Qualidade e sensibilidade/g)||[]).length,1);
+        assert(p.includes('Cenários independentes'));
+      }
+    }
+    await page.selectOption('#territorialProfileSelect','neonatal');
+    await page.locator('#territorialLegacy').click();await shown(page,'nationalMain');await hidden(page,'territorialMain');
+    assert.equal(new URL(page.url()).searchParams.get('uf'),null);await shown(page,'exportAll');
     assert.equal(await page.locator('#kTotal').textContent(),'1.534.588');
     assert.equal(await page.locator('#profileSelect').inputValue(),'neonatal');
 
@@ -111,7 +139,7 @@ async function run(){
     await waitFor(page,'#territorialStatus','não está disponível');
     await hidden(page,'nationalMain');await hidden(page,'territorialStats');
     assert.equal(await page.locator('#geoSelect').inputValue(),'');
-    await page.selectOption('#geoSelect','0');await shown(page,'nationalMain');
+    await page.selectOption('#geoSelect','0');await waitFor(page,'#territorialStatus','verificados');await shown(page,'territorialReport');
     await page.setViewportSize({width:1280,height:900});
     await page.selectOption('#geoSelect','35');await waitFor(page,'#territorialBirths','478.216');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);

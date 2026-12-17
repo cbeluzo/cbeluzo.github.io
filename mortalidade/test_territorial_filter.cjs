@@ -153,6 +153,57 @@ async function run(){
     assert.equal(new URL(page.url()).searchParams.get('cmp_map'),null);
     await page.locator('#cmpToggle').click();
 
+    // Historical trends: independently activate years for one territory, with explicit gaps.
+    assert.equal(requests.filter(p=>p.includes('/territorial/v1/2010/35.json')).length,0);
+    await page.route('**/2016/35.json',r=>r.abort());
+    await page.locator('#trendToggle').click();await waitFor(page,'#trendStatus','Anos indisponíveis: 1');
+    assert.equal(await page.locator('#trendResult tbody tr').count(),16);
+    assert.equal(await page.locator('#trendResult g[data-trend-year]').count(),15);
+    assert.equal(await page.locator('#trendResult .trend-line.trend-prelim').count(),1);
+    await waitFor(page,'#trendResult tr[data-series-year="2016"]','Não verificado');
+    await page.unroute('**/2016/35.json');await page.locator('#trendRetry').click();
+    await waitFor(page,'#trendStatus','Série histórica verificada');
+    assert.equal(await page.locator('#trendResult g[data-trend-year]').count(),16);
+    await page.selectOption('#trendMetric','count');
+    assert.equal(new URL(page.url()).searchParams.get('serie_ind'),'count');
+    assert.equal(await page.locator('#trendResult .trend-ci').count(),0);
+    await page.selectOption('#trendMetric','share');
+    assert.equal(new URL(page.url()).searchParams.get('serie_ind'),'share');
+    await page.selectOption('#trendCause','A97');await waitFor(page,'#trendStatus','Série histórica verificada');
+    assert.equal(new URL(page.url()).searchParams.get('serie_cid'),'A97');
+    const trendDownload=page.waitForEvent('download');
+    await page.locator('#trendExport').click();
+    assert.equal((await trendDownload).suggestedFilename(),'mortalidade_serie_2010_2025_uf35_neonatal_A97_share_pt.csv');
+    await page.selectOption('#trendMetric','rate');
+    assert.equal(await page.locator('#trendResult .trend-ci').count(),16);
+    await page.locator('#trendResult g[data-trend-year="2018"]').press('Enter');
+    await page.waitForSelector('#trendResult g[data-trend-year="2018"][aria-pressed="true"]');
+    await checkURL(page,2018,'35');
+    await page.selectOption('#trendYear','2025');
+    await page.waitForSelector('#trendResult g[data-trend-year="2025"][aria-pressed="true"]');
+    await checkURL(page,2025,'35');
+    await page.selectOption('#trendCause','total');await waitFor(page,'#trendStatus','Série histórica verificada');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'series does not overflow mobile');
+    if(process.env.TREND_SCREENSHOT){await page.locator('#trendResult').screenshot({path:process.env.TREND_SCREENSHOT});await page.setViewportSize({width:1280,height:900});await page.locator('#trendResult').screenshot({path:process.env.TREND_SCREENSHOT.replace(/\.png$/,'-desktop.png')});await page.setViewportSize({width:390,height:844});}
+    for(const [link,lang,ready,heading,note] of [['langEn','en','Time series verified','Mortality time series','Sources: SIM'],['langEs','es','Serie histórica verificada','Serie histórica de mortalidad','Fuentes: SIM'],['langPt','pt','Série histórica verificada','Série histórica de mortalidade','Fontes: SIM']]){
+      await page.locator('#'+link).click();await waitFor(page,'#trendStatus',ready);
+      assert.equal(new URL(page.url()).searchParams.get('serie'),'1');
+      assert.equal(await page.locator('#trendResult tbody tr').count(),16);
+      await page.emulateMedia({media:'print'});await shown(page,'trendResult');await hidden(page,'trendToggle');
+      const trendPDF=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+      if(process.env.DEBUG_PDF_DIR)await fs.writeFile(path.join(process.env.DEBUG_PDF_DIR,'trend-'+lang+'.pdf'),trendPDF);
+      const t=spawnSync('pdftotext',['-layout','-','-'],{input:trendPDF,encoding:'utf8'});
+      if(!t.error){
+        assert.equal(t.status,0);const pages=t.stdout.split('\f');
+        const seriesPages=pages.filter(p=>p.includes(heading)&&p.includes(note));assert.equal(seriesPages.length,1,'series fits one page in '+lang);
+        const {locale}=require('./territorial_report.js');assert(!seriesPages[0].includes(locale(lang).t('methodsHeading')),'methodology starts after series');
+        assert.equal(pages.filter(p=>p.includes(locale(lang).t('qualityHeading'))).length,28);
+      }
+      await page.emulateMedia({media:null});
+    }
+    await page.locator('#trendToggle').click();await hidden(page,'trendResult');
+    assert.equal(new URL(page.url()).searchParams.get('serie'),null);
+
     // New year keeps the selected UF, not Brasil.
     await page.selectOption('#yearSelect','2024');
     await waitFor(page,'#territorialStatus','verificados');
@@ -231,7 +282,7 @@ async function run(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     if(process.env.FILTER_SCREENSHOT)await page.screenshot({path:process.env.FILTER_SCREENSHOT,fullPage:true});
     assert.deepEqual(errors,[]);
-    console.log('Browser: 33 territories, interactive map, 3 languages, mobile/desktop, URL/reload, physical PDF, lazy fetch, retry, cancellation and national regression verified.');
+    console.log('Browser: 33 territories, interactive map, 16-year trends, 3 languages, mobile/desktop, URL/reload, physical PDF, lazy fetch, retry, cancellation and national regression verified.');
   }finally{await browser.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections?.();server.close();});

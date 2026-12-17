@@ -19,7 +19,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace("const languagePaths={pt:'index.html',en:'en/index.html',es:'es/index.html'};", "const languagePaths={pt:'../index.html',en:'../en/index.html',es:'../es/index.html'};")
  result=result.replace("Intl.NumberFormat('pt-BR')", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}')").replace("Intl.NumberFormat('pt-BR',", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}',")
  result=result.replace('src="dados/','src="../dados/')
- for file in ('territorial_loader.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','territorial_map.js','territorial_comparison.js','territorial_filter.js'):
+ for file in ('territorial_loader.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','territorial_filter.js'):
   result=result.replace(f'src="{file}"',f'src="../{file}"')
  for file in ('audit_sim.py','neonatal_sinasc.py','build_data.py'):
   result=result.replace(f'href="{file}"',f'href="../{file}"')

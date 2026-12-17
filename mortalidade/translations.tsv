@@ -235,3 +235,13 @@ Taxa observada	Observed rate	Tasa observada
 Abrir perfil da UF	Open federative unit profile	Abrir perfil de la UF
 O mapa inclui as 27 UFs e utiliza a causa selecionada na comparação.	The map includes all 27 federative units and uses the cause selected in the comparison.	El mapa incluye las 27 UFs y utiliza la causa seleccionada en la comparación.
 Tentar carregar a malha novamente	Retry boundary loading	Volver a cargar los límites
+Série histórica de mortalidade	Mortality time series	Serie histórica de mortalidad
+Consultar série histórica	View time series	Consultar serie histórica
+Causa da série	Series cause	Causa de la serie
+Indicador da série	Series indicator	Indicador de la serie
+Mortalidade proporcional (% dos óbitos do grupo)	Proportional mortality (% of group deaths)	Mortalidad proporcional (% de defunciones del grupo)
+Abrir relatório do ano	Open annual report	Abrir informe anual
+Exportar série histórica (CSV)	Export time series (CSV)	Exportar serie histórica (CSV)
+Tentar carregar novamente	Try again	Intentar de nuevo
+Selecione um ponto, ano na tabela ou ano no seletor para abrir o relatório correspondente.	Select a point, year in the table or year in the selector to open its report.	Seleccione un punto, año en la tabla o año en el selector para abrir su informe.
+Deslize o gráfico ou a tabela para consultar todos os anos.	Scroll the chart or table to view every year.	Desplace el gráfico o la tabla para consultar todos los años.

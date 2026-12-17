@@ -240,7 +240,7 @@
     el('cmpClear').addEventListener('click',()=>{state.extras=[];return changed();});
     el('cmpChips').addEventListener('click',e=>{const b=e.target.closest('[data-cmp-remove]');if(b){state.extras=state.extras.filter(c=>c!==b.dataset.cmpRemove);return changed();}});
     el('cmpRetry').addEventListener('click',refresh);el('cmpExport').addEventListener('click',download);
-    return {show,clear,reset,restore,updateGroup,appendParams:(params,enabled)=>writeParams(params,state,enabled),ready:()=>pending,rows:()=>rows,map};
+    return {show,clear,reset,restore,updateGroup,appendParams:(params,enabled)=>writeParams(params,state,enabled),ready:()=>pending,rows:()=>rows,map,loadLimits};
   }
   return {mount,defaults,comparisonCodes,readParams,writeParams,assertComparable,measure,needsLimits,relativeToBrazil,createLimitsLoader,tableHTML,exportCSV,columns,LOOKUP_SHA,MANIFEST_SHA,L};
 });

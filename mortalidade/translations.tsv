@@ -210,3 +210,8 @@ Validação dos totais históricos:	Validation of historical totals:	Validación
  nascidos vivos coincidem com os totais anuais publicados pelo Ministério da Saúde [16, 17]. 	 live births match the annual totals published by the Brazilian Ministry of Health [16, 17]. 	 nacidos vivos coinciden con los totales anuales publicados por el Ministerio de Salud de Brasil [16, 17]. 
 O CSV do SINASC usa vírgula como delimitador; os campos foram identificados pelo cabeçalho, sem alterar valores.	The SINASC CSV uses commas as delimiters; fields were identified by the header, without changing values.	El CSV del SINASC utiliza comas como delimitador; los campos se identificaron por el encabezado, sin modificar valores.
 O CSV do SINASC usa ponto e vírgula como delimitador.	The SINASC CSV uses semicolons as delimiters.	El CSV del SINASC utiliza punto y coma como delimitador.
+Território de análise	Territory of analysis	Territorio de análisis
+Selecionar território da análise	Select analysis territory	Seleccionar territorio del análisis
+Indicadores territoriais	Territorial indicators	Indicadores territoriales
+Tentar novamente	Try again	Intentar de nuevo
+Prévia dos indicadores territoriais. Os relatórios detalhados por faixa etária, rankings e exportações serão integrados na próxima etapa. O relatório nacional continua disponível ao selecionar Brasil.	Preview of territorial indicators. Detailed age profiles, rankings and exports will be integrated in the next stage. The national report remains available when Brazil is selected.	Vista previa de los indicadores territoriales. Los perfiles detallados por edad, las clasificaciones y las exportaciones se integrarán en la próxima etapa. El informe nacional sigue disponible al seleccionar Brasil.

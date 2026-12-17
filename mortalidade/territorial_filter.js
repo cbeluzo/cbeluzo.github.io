@@ -1,0 +1,163 @@
+/* Territorial selection and preview. Detailed territorial reports are a separate stage. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else {
+    root.MortalidadeGeography=api;
+    api.mount({window:root,document:root.document,loaderFactory:()=>root.MortalidadeTerritorial.createLoader()});
+  }
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const REGIONS=['1','2','3','4','5'];
+  const STATES=[
+    ['12','AC','Acre'],['27','AL','Alagoas'],['16','AP','Amapá'],['13','AM','Amazonas'],
+    ['29','BA','Bahia'],['23','CE','Ceará'],['53','DF','Distrito Federal'],['32','ES','Espírito Santo'],
+    ['52','GO','Goiás'],['21','MA','Maranhão'],['51','MT','Mato Grosso'],['50','MS','Mato Grosso do Sul'],
+    ['31','MG','Minas Gerais'],['15','PA','Pará'],['25','PB','Paraíba'],['41','PR','Paraná'],
+    ['26','PE','Pernambuco'],['22','PI','Piauí'],['33','RJ','Rio de Janeiro'],['24','RN','Rio Grande do Norte'],
+    ['43','RS','Rio Grande do Sul'],['11','RO','Rondônia'],['14','RR','Roraima'],['42','SC','Santa Catarina'],
+    ['35','SP','São Paulo'],['28','SE','Sergipe'],['17','TO','Tocantins']
+  ];
+  const L={
+    pt:{locale:'pt-BR',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sul','Centro-Oeste'],regionGroup:'Grandes regiões',stateGroup:'Unidades da Federação',
+      choose:'Selecione um território',heading:'Consulta territorial',eyebrow:'Relatório técnico-científico',
+      summary:'Indicadores por território de residência, com dados do SIM, SINASC e IBGE.',
+      loading:'Carregando e verificando os dados territoriais…',ready:'Dados territoriais verificados · prévia dos indicadores.',
+      invalid:'O território informado na URL não está disponível. Selecione uma opção válida.',
+      failed:'Não foi possível carregar ou verificar os dados deste território. Tente novamente; nenhum resultado nacional foi usado como substituto.',
+      unsupported:'Este navegador não oferece os recursos necessários para descompactar ou verificar os dados territoriais. Use um navegador compatível.',
+      preliminary:'Dados preliminares',published:'Edição publicada',version:'Base territorial v1',title:'Mortalidade por território'},
+    en:{locale:'en-US',br:'Brazil',regions:['North','Northeast','Southeast','South','Central-West'],regionGroup:'Major regions',stateGroup:'Federative units',
+      choose:'Select a territory',heading:'Territorial query',eyebrow:'Technical and scientific report',
+      summary:'Indicators by territory of residence, using SIM, SINASC and IBGE data.',
+      loading:'Loading and verifying territorial data…',ready:'Territorial data verified · indicator preview.',
+      invalid:'The territory in the URL is unavailable. Select a valid option.',
+      failed:'Territorial data could not be loaded or verified. Try again; no national results were substituted.',
+      unsupported:'This browser cannot decompress or verify territorial data. Use a compatible browser.',
+      preliminary:'Preliminary data',published:'Published edition',version:'Territorial data v1',title:'Mortality by territory'},
+    es:{locale:'es-ES',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],regionGroup:'Grandes regiones',stateGroup:'Unidades de la Federación',
+      choose:'Seleccione un territorio',heading:'Consulta territorial',eyebrow:'Informe técnico-científico',
+      summary:'Indicadores por territorio de residencia, con datos del SIM, SINASC e IBGE.',
+      loading:'Cargando y verificando los datos territoriales…',ready:'Datos territoriales verificados · vista previa de los indicadores.',
+      invalid:'El territorio indicado en la URL no está disponible. Seleccione una opción válida.',
+      failed:'No se pudieron cargar o verificar los datos del territorio. Intente de nuevo; no se sustituyeron por resultados nacionales.',
+      unsupported:'Este navegador no puede descomprimir o verificar los datos territoriales. Utilice un navegador compatible.',
+      preliminary:'Datos preliminares',published:'Edición publicada',version:'Base territorial v1',title:'Mortalidad por territorio'}
+  };
+  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function catalogue(lang='pt'){
+    const l=L[lang]||L.pt;
+    return [{code:'0',name:l.br,kind:'country'},
+      ...REGIONS.map((code,i)=>({code,name:l.regions[i],kind:'region'})),
+      ...STATES.map(([code,abbr,name])=>({code,abbr,name,kind:'uf'}))];
+  }
+  function optionHTML(lang){
+    const l=L[lang]||L.pt,items=catalogue(lang);
+    const opt=g=>'<option value="'+g.code+'">'+escape(g.name+(g.abbr?' ('+g.abbr+')':''))+'</option>';
+    return '<option value="" disabled hidden>'+escape(l.choose)+'</option>'+opt(items[0])
+      +'<optgroup label="'+escape(l.regionGroup)+'">'+items.filter(x=>x.kind==='region').map(opt).join('')+'</optgroup>'
+      +'<optgroup label="'+escape(l.stateGroup)+'">'+items.filter(x=>x.kind==='uf').map(opt).join('')+'</optgroup>';
+  }
+  function mount({window:w,document:d,loaderFactory}){
+    const el=id=>d.getElementById(id);
+    const select=el('geoSelect'),yearSelect=el('yearSelect');
+    if(!select||!yearSelect||yearSelect.disabled)return null;
+    const lang=(d.documentElement.lang||'pt').split('-')[0],l=L[lang]||L.pt;
+    const byCode=Object.fromEntries(catalogue(lang).map(g=>[g.code,g]));
+    const nf=new Intl.NumberFormat(l.locale),df=new Intl.NumberFormat(l.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const fmt=n=>n==null?'—':nf.format(n),dec=n=>n==null?'—':df.format(n);
+    const hideIds=['nationalMain','nationalNav','nationalActions','nationalFooter'];
+    const showNational=visible=>{hideIds.forEach(id=>{el(id).hidden=!visible;});el('territorialMain').hidden=visible;d.documentElement.classList?.remove('territory-pending');};
+    let loader=null,generation=0,lastCode='0';
+    select.innerHTML=optionHTML(lang);
+    function getLoader(){return loader||(loader=loaderFactory());}
+    function query(){return new URL(w.location.href);}
+    function persist(year,code){
+      const u=query();
+      u.searchParams.set('ano',String(year));
+      u.searchParams.set('uf',code);
+      const group=w.MortalidadeNational?.profile()||el('profileSelect')?.value;
+      if(group)u.searchParams.set('grupo',group);
+      w.history.replaceState(null,'',u.pathname+u.search+u.hash);
+      for(const id of ['langPt','langEn','langEs']){
+        const a=el(id),target=new URL(a.href,w.location.href);
+        target.searchParams.set('ano',String(year));target.searchParams.set('uf',code);
+        if(group)target.searchParams.set('grupo',group);
+        a.href=target.href;
+      }
+    }
+    function status(message,error=false){
+      const box=el('territorialStatus');box.textContent=message;
+      box.setAttribute('role',error?'alert':'status');
+    }
+    function clearPreview(){
+      el('territorialStats').hidden=true;
+      el('territorialRetry').hidden=true;
+      for(const id of ['territorialDeaths','territorialBirths','territorialInfant','territorialNeo'])el(id).textContent='—';
+    }
+    function previewContext(year,geo){
+      el('heroYear').textContent=l.eyebrow+' · '+(geo?geo.name:l.heading)+' · '+year;
+      el('heroSummary').textContent=l.summary;
+      el('yearStatus').textContent=(Number(year)===2025?l.preliminary:l.published)+' · '+l.version;
+      el('yearStatus').className='status'+(Number(year)===2025?'':' published');
+      el('territorialTitle').textContent=geo?geo.name+' · '+year:l.heading;
+      d.title=l.title+' | '+(geo?geo.name+' · ':'')+year;
+    }
+    async function apply(rawCode,{write=true}={}){
+      const code=String(rawCode),year=String(yearSelect.value),request=++generation;
+      lastCode=code;
+      const geo=Object.prototype.hasOwnProperty.call(byCode,code)?byCode[code]:null;
+      select.value=geo?code:'';
+      if(write)persist(year,code);
+      if(code==='0'){
+        if(loader)loader.cancel();
+        clearPreview();showNational(true);
+        w.MortalidadeNational?.refresh();
+        // The national renderer rewrites links; ensure selection remains explicit.
+        if(write)persist(year,code);
+        return null;
+      }
+      showNational(false);clearPreview();previewContext(year,geo);
+      if(!geo){
+        if(loader)loader.cancel();
+        status(l.invalid,true);
+        return null;
+      }
+      status(l.loading);
+      try{
+        const payload=await getLoader().select(year,code);
+        if(request!==generation)return null;
+        if(String(payload.year)!==year||payload.code!==code)throw new Error('Incorrect territorial identity');
+        const t=payload.territory,profiles=Object.fromEntries(t.profiles.map(p=>[p.id,p]));
+        el('territorialDeaths').textContent=fmt(t.deaths);
+        el('territorialBirths').textContent=fmt(t.births);
+        el('territorialInfant').textContent=dec(profiles.infantil.rate);
+        el('territorialNeo').textContent=dec(profiles.neonatal.rate);
+        el('territorialStats').hidden=false;status(l.ready);
+        return payload;
+      }catch(error){
+        if(request!==generation||error?.name==='AbortError')return null;
+        clearPreview();status(['UNSUPPORTED_CRYPTO','UNSUPPORTED_COMPRESSION','UNSUPPORTED_FETCH'].includes(error?.code)?l.unsupported:l.failed,true);
+        el('territorialRetry').hidden=false;return null;
+      }
+    }
+    select.addEventListener('change',()=>apply(select.value));
+    yearSelect.addEventListener('change',()=>apply(lastCode));
+    el('territorialRetry').addEventListener('click',()=>apply(lastCode));
+    w.addEventListener('popstate',()=>{
+      const u=query(),y=u.searchParams.get('ano');
+      if(y&&Array.from(yearSelect.options).some(o=>o.value===y)){
+        yearSelect.value=y;
+        w.MortalidadeNational?.refresh();
+      }
+      const group=u.searchParams.get('grupo');
+      if(group)w.MortalidadeNational?.selectProfile(group);
+      apply(u.searchParams.get('uf')??'0',{write:false});
+    });
+    const initial=query().searchParams.get('uf');
+    // Preserve the legacy national URL when no UF parameter was supplied.
+    const ready=apply(initial??'0',{write:initial!==null});
+    return {apply,ready};
+  }
+  return {catalogue,optionHTML,mount};
+});

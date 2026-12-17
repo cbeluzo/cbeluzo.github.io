@@ -1,0 +1,123 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const http=require('node:http');
+const {chromium}=require('playwright');
+const {catalogue,optionHTML}=require('./territorial_filter.js');
+const root=path.resolve(__dirname,'..');
+const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8'};
+const requests=[];
+const server=http.createServer(async(req,res)=>{
+  try{
+    const pathname=new URL(req.url,'http://localhost').pathname;
+    const name=pathname.endsWith('/')?pathname+'index.html':pathname;
+    const full=path.resolve(root,'.'+name);
+    if(!full.startsWith(root+path.sep))throw new Error('invalid path');
+    requests.push(name);
+    const data=await fs.readFile(full);
+    res.writeHead(200,{'content-type':types[path.extname(full)]||'application/octet-stream','cache-control':'no-store'});
+    res.end(data);
+  }catch{res.writeHead(404);res.end();}
+});
+const waitFor=async(page,selector,expected)=>{
+  await page.waitForFunction(({selector,expected})=>document.querySelector(selector)?.textContent.includes(expected),{selector,expected});
+};
+const shown=async(page,id)=>assert.equal(await page.locator('#'+id).isVisible(),true,id+' visible');
+const hidden=async(page,id)=>assert.equal(await page.locator('#'+id).isVisible(),false,id+' hidden');
+async function checkURL(page,y,c){
+  const u=new URL(page.url());assert.equal(u.searchParams.get('ano'),String(y));assert.equal(u.searchParams.get('uf'),c);
+  for(const id of ['langPt','langEn','langEs']){
+    const href=await page.locator('#'+id).getAttribute('href');
+    const link=new URL(href,page.url());assert.equal(link.searchParams.get('ano'),String(y));assert.equal(link.searchParams.get('uf'),c);
+  }
+}
+async function run(){
+  const manifest=JSON.parse(await fs.readFile(path.join(__dirname,'dados/territorial/v1/manifest.json'),'utf8'));
+  for(const lang of ['pt','en','es']){
+    const entries=catalogue(lang);
+    assert.equal(entries.length,33);
+    assert.deepEqual(new Set(entries.map(x=>x.code)),new Set(Object.keys(manifest.territories)));
+    assert.equal(entries.filter(x=>x.kind==='region').length,5);
+    assert.equal(entries.filter(x=>x.kind==='uf').length,27);
+    assert.equal((optionHTML(lang).match(/<option/g)||[]).length,34);
+  }
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const url='http://127.0.0.1:'+server.address().port+'/mortalidade/';
+  const opts={headless:true,args:['--no-sandbox']};
+  if(process.env.CHROMIUM_PATH)opts.executablePath=process.env.CHROMIUM_PATH;
+  const browser=await chromium.launch(opts);
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];page.on('pageerror',err=>errors.push(err.message));
+  try{
+    await page.goto(url+'?ano=2025&grupo=neonatal');
+    await shown(page,'nationalMain');await hidden(page,'territorialMain');
+    assert.equal(await page.locator('#geoSelect option').count(),34);
+    assert.equal(await page.locator('#geoSelect').inputValue(),'0');
+    assert.equal(requests.filter(p=>p.includes('/territorial/v1/')).length,0,'default national view does not fetch territorial files');
+    await page.selectOption('#geoSelect','35');
+    await waitFor(page,'#territorialBirths','478.216');
+    await shown(page,'territorialStats');await hidden(page,'nationalMain');await hidden(page,'exportAll');
+    await waitFor(page,'#territorialInfant','10,87');
+    await checkURL(page,2025,'35');
+    assert.equal(new URL(page.url()).searchParams.get('grupo'),'neonatal');
+    assert.equal(await page.locator('#territorialTitle').textContent(),'São Paulo · 2025');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no mobile horizontal overflow');
+
+    // New year keeps the selected UF, not Brasil.
+    await page.selectOption('#yearSelect','2024');
+    await waitFor(page,'#territorialStatus','verificados');
+    await checkURL(page,2024,'35');
+    assert.equal(await page.locator('#territorialTitle').textContent(),'São Paulo · 2024');
+    await page.reload();await waitFor(page,'#territorialStatus','verificados');await checkURL(page,2024,'35');
+
+    // Switch to English and Spanish; do not change geography or selected profile.
+    await page.locator('#langEn').click();
+    await waitFor(page,'#territorialStatus','verified');await checkURL(page,2024,'35');
+    assert.equal(await page.locator('#territorialTitle').textContent(),'São Paulo · 2024');
+    await page.locator('#langEs').click();
+    await waitFor(page,'#territorialStatus','verificados');await checkURL(page,2024,'35');
+    await page.locator('#langPt').click();await waitFor(page,'#territorialStatus','verificados');
+    await page.selectOption('#yearSelect','2025');await waitFor(page,'#territorialBirths','478.216');
+    await page.selectOption('#geoSelect','3');await waitFor(page,'#territorialBirths','923.942');await checkURL(page,2025,'3');
+    await waitFor(page,'#territorialInfant','11,38');
+    assert.equal(await page.locator('#territorialTitle').textContent(),'Sudeste · 2025');
+
+    // Returning to Brazil must restore the original national report and its controls.
+    await page.selectOption('#geoSelect','0');await shown(page,'nationalMain');await hidden(page,'territorialMain');
+    await checkURL(page,2025,'0');await shown(page,'exportAll');
+    assert.equal(await page.locator('#kTotal').textContent(),'1.534.588');
+    assert.equal(await page.locator('#profileSelect').inputValue(),'neonatal');
+
+    // Network error: no stale or national metrics; retry loads exactly the chosen UF.
+    await page.goto(url+'?ano=2024&uf=35&grupo=neonatal');await waitFor(page,'#territorialStatus','verificados');
+    await page.route('**/2024/33.json',r=>r.abort());
+    await page.selectOption('#geoSelect','33');await waitFor(page,'#territorialStatus','Não foi possível');
+    await hidden(page,'territorialStats');await hidden(page,'nationalMain');await shown(page,'territorialRetry');
+    await checkURL(page,2024,'33');
+    await page.unroute('**/2024/33.json');await page.locator('#territorialRetry').click();
+    await waitFor(page,'#territorialStatus','verificados');await shown(page,'territorialStats');
+
+    // Ignore an older, delayed response when the selection changes.
+    await page.goto(url+'?ano=2025');
+    await page.route('**/2025/35.json',async r=>{await new Promise(x=>setTimeout(x,250));try{await r.continue();}catch{}});
+    await page.selectOption('#geoSelect','35');
+    await page.selectOption('#geoSelect','3');await waitFor(page,'#territorialBirths','923.942');
+    await page.waitForTimeout(350);assert.equal(await page.locator('#territorialTitle').textContent(),'Sudeste · 2025');
+    await page.unroute('**/2025/35.json');
+
+    // Invalid URL selection must not silently fall back to Brazil.
+    await page.goto(url+'?ano=2025&uf=99');
+    await waitFor(page,'#territorialStatus','não está disponível');
+    await hidden(page,'nationalMain');await hidden(page,'territorialStats');
+    assert.equal(await page.locator('#geoSelect').inputValue(),'');
+    await page.selectOption('#geoSelect','0');await shown(page,'nationalMain');
+    await page.setViewportSize({width:1280,height:900});
+    await page.selectOption('#geoSelect','35');await waitFor(page,'#territorialBirths','478.216');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    if(process.env.FILTER_SCREENSHOT)await page.screenshot({path:process.env.FILTER_SCREENSHOT,fullPage:true});
+    assert.deepEqual(errors,[]);
+    console.log('Browser: 33 territories, 3 languages, mobile/desktop, URL/reload, zero eager fetch, no national fallback, retry, cancellation and national regression verified.');
+  }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections?.();server.close();});

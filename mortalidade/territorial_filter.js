@@ -4,7 +4,7 @@
   if(typeof module==='object'&&module.exports)module.exports=api;
   else {
     root.MortalidadeGeography=api;
-    api.mount({window:root,document:root.document,loaderFactory:()=>root.MortalidadeTerritorial.createLoader(),reportFactory:root.MortalidadeReport.mount});
+    api.mount({window:root,document:root.document,loaderFactory:()=>root.MortalidadeTerritorial.createLoader(),reportFactory:root.MortalidadeReport.mount,comparisonFactory:root.MortalidadeComparison?.mount});
   }
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
@@ -58,7 +58,7 @@
       +'<optgroup label="'+escape(l.regionGroup)+'">'+items.filter(x=>x.kind==='region').map(opt).join('')+'</optgroup>'
       +'<optgroup label="'+escape(l.stateGroup)+'">'+items.filter(x=>x.kind==='uf').map(opt).join('')+'</optgroup>';
   }
-  function mount({window:w,document:d,loaderFactory,reportFactory}){
+  function mount({window:w,document:d,loaderFactory,reportFactory,comparisonFactory}){
     const el=id=>d.getElementById(id);
     const select=el('geoSelect'),yearSelect=el('yearSelect');
     if(!select||!yearSelect||yearSelect.disabled)return null;
@@ -69,7 +69,8 @@
     const hideIds=['nationalMain','nationalNav','nationalActions','nationalFooter'];
     const showNational=visible=>{hideIds.forEach(id=>{el(id).hidden=!visible;});el('territorialMain').hidden=visible;d.documentElement.classList?.remove('territory-pending');};
     let loader=null,generation=0,lastCode=null,desiredGroup=new URL(w.location.href).searchParams.get('grupo')||w.MortalidadeNational?.profile()||'0';
-    const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);}});
+    const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);comparison?.updateGroup(id);}});
+    const comparison=comparisonFactory?.({window:w,document:d,getLoader,catalogue,onChange:()=>persist(yearSelect.value,lastCode)});
     select.innerHTML=optionHTML(lang);
     function getLoader(){return loader||(loader=loaderFactory());}
     function query(){return new URL(w.location.href);}
@@ -79,11 +80,13 @@
       if(code===null)u.searchParams.delete('uf');else u.searchParams.set('uf',code);
       const group=code===null?(w.MortalidadeNational?.profile()||el('profileSelect')?.value):desiredGroup;
       if(group)u.searchParams.set('grupo',group);
+      comparison?.appendParams(u.searchParams,code!==null);
       w.history.replaceState(null,'',u.pathname+u.search+u.hash);
       for(const id of ['langPt','langEn','langEs']){
         const a=el(id),target=new URL(a.href,w.location.href);
         target.searchParams.set('ano',String(year));if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
         if(group)target.searchParams.set('grupo',group);
+        comparison?.appendParams(target.searchParams,code!==null);
         a.href=target.href;
       }
     }
@@ -92,7 +95,7 @@
       box.setAttribute('role',error?'alert':'status');
     }
     function clearPreview(){
-      report.clear();
+      report.clear();comparison?.clear();
       el('territorialStats').hidden=true;
       el('territorialRetry').hidden=true;
       for(const id of ['territorialDeaths','territorialBirths','territorialInfant','territorialNeo'])el(id).textContent='—';
@@ -114,7 +117,7 @@
       if(write)persist(year,code);
       if(code===null){
         if(loader)loader.cancel();
-        clearPreview();showNational(true);
+        clearPreview();comparison?.reset();showNational(true);
         w.MortalidadeNational?.refresh();
         w.MortalidadeNational?.selectProfile(desiredGroup==='all'||desiredGroup==='90+'?'0':desiredGroup);
         desiredGroup=w.MortalidadeNational?.profile()||'0';
@@ -140,7 +143,7 @@
         el('territorialNeo').textContent=dec(profiles.neonatal.rate);
         report.show(payload,geo.name,desiredGroup);desiredGroup=report.group();
         el('territorialStats').hidden=false;status(l.ready);
-        persist(year,code);
+        persist(year,code);comparison?.show(payload,desiredGroup);
         return payload;
       }catch(error){
         if(request!==generation||error?.name==='AbortError')return null;
@@ -155,6 +158,7 @@
     el('territorialRetry').addEventListener('click',()=>apply(lastCode));
     w.addEventListener('popstate',()=>{
       const u=query(),y=u.searchParams.get('ano');
+      comparison?.restore(u);
       if(y&&Array.from(yearSelect.options).some(o=>o.value===y)){
         yearSelect.value=y;
         w.MortalidadeNational?.refresh();
@@ -168,7 +172,7 @@
     // Preserve the legacy national URL when no UF parameter was supplied.
     if(initial!==null)lastCode=initial; // retain explicitly requested supplemental profile
     const ready=apply(initial,{write:initial!==null});
-    return {apply,ready};
+    return {apply,ready,comparison};
   }
   return {catalogue,optionHTML,mount};
 });

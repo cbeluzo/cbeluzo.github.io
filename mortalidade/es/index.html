@@ -22,6 +22,10 @@
 
 #territorialReport[hidden]{display:none!important}.tr-actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tr-age-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px}.tr-age-grid button{font:inherit;text-align:left;border:1px solid #b8d1d3;border-radius:8px;background:white;padding:10px;color:var(--ink);cursor:pointer;min-width:0}.tr-age-grid button:hover,.tr-age-grid button:focus-visible{border-color:var(--teal);background:var(--pale)}.tr-age-grid button strong,.tr-age-grid button span{display:block;font-size:13px}.tr-age-grid button span{color:var(--muted);font-size:12px}.tr-profile-head h3{font-size:24px;margin:5px 0}.tr-profile h4{margin:13px 0 4px}.tr-profile p{margin:5px 0 10px}.tr-profile .profile-stats{margin:12px 0}.tr-profile .stat .value{font-size:23px}.tr-profile .stat .detail{font-size:12px}.tr-ranking caption{text-align:left;color:var(--muted);font-size:12px;padding:4px 0}.tr-ranking .num{white-space:nowrap}.tr-ranking{min-width:570px}.tr-small{font-size:12px;color:var(--muted)}.tr-warning{border-left:3px solid #bb782c;padding:7px 10px;background:#fff7e8;color:#6f4718;font-size:13px}.tr-hashes{font-size:12px;overflow-wrap:anywhere}.tr-methods{margin-top:20px}.tr-methods h3{margin-top:0}#territorialLegacy{margin-top:10px}
 @media print{#territorialLegacy,#territorialNotice,#territorialStatus,.tr-screen-profile,.tr-screen-overview{display:none!important}#territorialReport .print-only{display:block}#territorialPrint{display:block}.tr-print-page{break-before:page;page-break-before:always;break-inside:avoid}.tr-profile{font-size:9pt;line-height:1.25}.tr-profile-head h3{font-size:16pt;margin:2mm 0}.tr-profile .profile-stats{gap:2mm;margin:2mm 0;grid-template-columns:repeat(3,1fr)}.tr-profile .stat{padding:2mm}.tr-profile .stat .value{font-size:14pt}.tr-profile .stat .detail,.tr-profile .stat .label,.tr-ranking caption,.tr-small,.tr-warning{font-size:8pt}.tr-profile h4{margin:2mm 0 1mm;font-size:10pt}.tr-profile p{margin:1mm 0 2mm}.tr-ranking{min-width:0;width:100%;font-size:8pt;table-layout:auto}.tr-ranking td,.tr-ranking th{padding:1.4mm 1mm;line-height:1.2}.tr-profile .table-wrap{overflow:visible}.tr-methods{font-size:9pt;line-height:1.4;break-inside:auto}.tr-hashes{font-size:8pt}.tr-warning{padding:1mm 2mm}}
+
+#comparisonHost[hidden],#cmpPanel[hidden],#cmpResult[hidden],#cmpRetry[hidden]{display:none!important}.cmp-heading{align-items:flex-end;gap:12px}.cmp-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 16px}.cmp-controls label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}.cmp-controls select{width:100%;max-width:100%;padding:10px;border:1px solid #b8d1d3;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.cmp-buttons,.cmp-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}.cmp-chips button{background:var(--pale);border:1px solid #b8d1d3;border-radius:16px;color:var(--ink);padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}.cmp-table{min-width:820px}.cmp-table caption{text-align:left;color:var(--muted);font-size:12px;padding:5px 0}.cmp-table small{display:block;color:var(--muted);line-height:1.3;font-size:11px}.cmp-table .num{white-space:nowrap}.cmp-selected{background:var(--pale)}.cmp-failed{color:var(--gold)}.cmp-bar{display:block;background:#d8e4e7;height:5px;width:100%;margin-top:5px;border-radius:3px;overflow:hidden}.cmp-bar>span{display:block;background:var(--teal);height:100%;border-radius:3px}.cmp-context{margin:0 0 8px}.cmp-content p.tr-small{margin:10px 0}.cmp-content h3{margin:0 0 5px}
+@media(max-width:600px){.cmp-controls{grid-template-columns:minmax(0,1fr)}.cmp-heading{display:flex;flex-wrap:wrap;align-items:flex-start}.cmp-controls .btn{white-space:normal}}
+@media print{#comparisonHost:not(.cmp-ready){display:none!important}.cmp-section{break-before:page;page-break-before:always}.cmp-table{min-width:0;width:100%;font-size:8pt}.cmp-table .num{white-space:normal}.cmp-table th,.cmp-table td{padding:1.4mm 1mm}.cmp-table tr{break-inside:avoid}.cmp-table thead{display:table-header-group}.cmp-content .table-wrap{overflow:visible}.cmp-section .panel{padding:0;border:0;box-shadow:none}.cmp-content .tr-small,.cmp-table small{font-size:8pt}.cmp-bar{height:3px}}
 </style>
 </head>
 <body>
@@ -80,6 +84,19 @@
 <div class="tr-actions screen-only"><button type="button" class="btn" id="territorialCSV">Exportar CSV completo</button><button type="button" class="btn" id="territorialPrintBtn">Imprimir informe territorial / PDF</button></div>
 <section class="section tr-screen-overview screen-only"><div class="section-heading"><div><h2>Defunciones por grupo etario</h2><p>Seleccione un grupo para consultar las causas principales, las tasas y la calidad de los registros.</p></div></div><div id="territorialOverview"></div></section>
 <section class="section tr-screen-profile"><div class="selector screen-only"><div><label for="territorialProfileSelect">Grupo etario o componente de mortalidad</label><select id="territorialProfileSelect"></select></div><button class="btn" id="territorialSelectedCSV" type="button">Exportar CSV de este perfil</button></div><div class="panel" id="territorialProfile" aria-live="polite"></div><div class="pager screen-only"><button class="btn" type="button" id="territorialPrev">← Perfil anterior</button><button class="btn" type="button" id="territorialNext">Siguiente perfil →</button></div></section>
+<section id="comparisonHost" class="section cmp-section" hidden>
+<div class="section-heading cmp-heading screen-only"><div><h2>Comparación geográfica</h2><p>Compare el mismo grupo etario y causa entre territorios.</p></div><button type="button" class="btn" id="cmpToggle" aria-expanded="false" aria-controls="cmpPanel">Comparar territorios</button></div>
+<div id="cmpPanel" class="panel" hidden>
+<div class="cmp-controls screen-only">
+<div><label for="cmpCause">Causa de muerte</label><select id="cmpCause"></select></div>
+<div><label for="cmpAdd">Añadir territorio</label><select id="cmpAdd"></select></div>
+<div class="cmp-buttons"><button type="button" class="btn" id="cmpAll">Añadir todas las UFs</button><button type="button" class="btn" id="cmpClear">Quitar adicionales</button></div>
+<div id="cmpChips" class="cmp-chips"></div>
+<div class="cmp-buttons"><button type="button" class="btn" id="cmpExport" disabled>Exportar comparación (CSV)</button><button type="button" class="btn" id="cmpRetry" hidden>Intentar de nuevo</button></div>
+</div>
+<p class="status-line screen-only" id="cmpStatus" role="status" aria-live="polite"></p><div id="cmpResult" hidden></div>
+</div>
+</section>
 <div id="territorialMethods"></div><div class="print-only" id="territorialPrint"></div>
 </div>
 
@@ -196,5 +213,6 @@ window.MortalidadeNational={refresh:()=>renderYear(el('yearSelect').value,false)
 <script src="../territorial_cid_locales.js"></script>
 <script src="../territorial_texts.js"></script>
 <script src="../territorial_report.js"></script>
+<script src="../territorial_comparison.js"></script>
 <script src="../territorial_filter.js"></script>
 </body></html>

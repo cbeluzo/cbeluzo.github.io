@@ -85,6 +85,33 @@ async function run(){
     assert.equal(await page.locator('#territorialTitle').textContent(),'São Paulo · 2025');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no mobile horizontal overflow');
 
+    // Comparison is lazy, uses the same selected profile and supports one cause outside the top ten.
+    assert.equal(requests.filter(p=>p.includes('/territorial/comparison_v1/')).length,0);
+    await page.locator('#cmpToggle').click();
+    await waitFor(page,'#cmpStatus','Comparação de taxas observadas');
+    assert.equal(await page.locator('#cmpResult tbody tr').count(),3);
+    await page.selectOption('#cmpCause','A97');
+    await waitFor(page,'#cmpStatus','Comparação de taxas observadas');
+    assert.equal(requests.filter(p=>p.includes('/territorial/comparison_v1/')).length,1);
+    await page.selectOption('#cmpAdd','33');
+    await waitFor(page,'#cmpStatus','Comparação de taxas observadas');
+    assert.equal(await page.locator('#cmpResult tbody tr').count(),4);
+    const cmpDownload=page.waitForEvent('download');
+    await page.locator('#cmpExport').click();
+    assert.equal((await cmpDownload).suggestedFilename(),'mortalidade_comparacao_2025_uf35_neonatal_A97_pt.csv');
+    assert.equal(new URL(page.url()).searchParams.get('cmp_cid'),'A97');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'comparison does not overflow mobile');
+    await page.locator('#langEn').click();await waitFor(page,'#cmpStatus','Comparison of observed rates');
+    assert.equal(await page.locator('#cmpCause').inputValue(),'A97');
+    assert.equal(await page.locator('#cmpResult tbody tr').count(),4);
+    await page.locator('#langEs').click();await waitFor(page,'#cmpStatus','Comparación de tasas observadas');
+    assert.equal(await page.locator('#cmpResult tbody tr').count(),4);
+    await page.locator('#langPt').click();await waitFor(page,'#cmpStatus','Comparação de taxas observadas');
+    await page.emulateMedia({media:'print'});
+    await shown(page,'cmpResult');await page.emulateMedia({media:'screen'});
+    await page.locator('#cmpToggle').click();await hidden(page,'cmpResult');
+    assert.equal(new URL(page.url()).searchParams.get('cmp'),null);
+
     // New year keeps the selected UF, not Brasil.
     await page.selectOption('#yearSelect','2024');
     await waitFor(page,'#territorialStatus','verificados');

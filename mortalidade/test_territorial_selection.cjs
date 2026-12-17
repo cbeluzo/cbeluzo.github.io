@@ -5,6 +5,8 @@ const path=require('node:path');
 const {createLoader}=require('./territorial_loader.js');
 const {catalogue,optionHTML,mount}=require('./territorial_filter.js');
 const reportFactory=require('./territorial_report.js').mount;
+const C=require('./territorial_comparison.js');
+const {webcrypto}=require('node:crypto');
 const dir=path.join(__dirname,'dados','territorial','v1');
 
 function Node(id){
@@ -42,7 +44,13 @@ async function setup(lang,url,config={}){
     if(blocked.has(name))return new Response('',{status:503});
     return new Response(await fs.readFile(path.join(dir,name)),{status:200});
   }});
-  const controller=mount({window:win,document:doc,loaderFactory:()=>loader,reportFactory});
+  const comparisonFactory=config.comparison?args=>C.mount({...args,loadLimits:C.createLimitsLoader({
+    baseUrl:'https://example.test/comparison/',cryptoImpl:webcrypto,fetchImpl:async()=>{
+      const name='poisson_counts.json';requests.push(name);
+      if(blocked.has(name))return new Response('',{status:503});
+      return new Response(await fs.readFile(path.join(dir,'../comparison_v1',name)),{status:200});
+    }})}):undefined;
+  const controller=mount({window:win,document:doc,loaderFactory:()=>loader,reportFactory,comparisonFactory});
   await controller.ready;
   return {controller,nodes,win,events,requests,blocked,delayed,downloads,blobs};
 }
@@ -123,6 +131,59 @@ async function run(){
     assert.equal(invalid.nodes.geoSelect.value,'');assert.equal(invalid.nodes.territorialStatus.attrs.role,'alert');
     assert.deepEqual(invalid.requests,[]);
   }
+  const cmp=await setup('pt','https://example.test/mortalidade/?ano=2025&grupo=infantil&uf=35',{comparison:true});
+  const comparison=cmp.controller.comparison,rows=()=>comparison.rows();
+  assert.deepEqual(cmp.requests,['manifest.json','2025/35.json']);
+  await cmp.nodes.cmpToggle.events.click();
+  assert.deepEqual(rows().map(r=>r.code),['35','3','0']);
+  assert.equal(rows()[0].count,5197);assert.equal(rows()[0].denominator,478216);
+  assert.equal(rows()[0].rate,1000*5197/478216);
+  assert(!cmp.requests.includes('poisson_counts.json'));
+  cmp.nodes.cmpCause.value='A97';await cmp.nodes.cmpCause.events.change();
+  assert.equal(cmp.requests.filter(r=>r==='poisson_counts.json').length,1);
+  assert(rows().every(r=>r.status==='verified'&&r.ci95[1]>0));
+  cmp.nodes.cmpAdd.value='33';await cmp.nodes.cmpAdd.events.change();
+  assert.deepEqual(rows().map(r=>r.code),['35','3','0','33']);
+  const q=()=>new URL(cmp.win.location.href).searchParams;
+  assert.equal(q().get('cmp'),'1');assert.equal(q().get('cmp_uf'),'33');assert.equal(q().get('cmp_cid'),'A97');
+  for(const id of ['langPt','langEn','langEs']){
+    const u=new URL(cmp.nodes[id].href);assert.equal(u.searchParams.get('cmp_uf'),'33');assert.equal(u.searchParams.get('cmp_cid'),'A97');
+  }
+  cmp.nodes.cmpExport.events.click();
+  assert.equal(cmp.downloads.at(-1),'mortalidade_comparacao_2025_uf35_infantil_A97_pt.csv');
+  assert((await cmp.blobs.at(-1).text()).includes('"verified"'));
+  assert(cmp.nodes.comparisonHost.className.includes('cmp-ready'));
+  cmp.blocked.add('2024/33.json');cmp.nodes.yearSelect.value='2024';
+  await cmp.nodes.yearSelect.events.change();await comparison.ready();
+  assert.equal(rows().find(r=>r.code==='33').status,'unavailable');
+  assert(rows().filter(r=>r.code!=='33').every(r=>r.status==='verified'));
+  assert.equal(cmp.nodes.cmpRetry.hidden,false);
+  cmp.nodes.cmpExport.events.click();assert((await cmp.blobs.at(-1).text()).includes('"unavailable"'));
+  cmp.blocked.clear();await cmp.nodes.cmpRetry.events.click();assert(rows().every(r=>r.status==='verified'));
+  cmp.nodes.territorialProfileSelect.value='90';cmp.nodes.territorialProfileSelect.events.change();await comparison.ready();
+  assert(rows().length===4&&rows().every(r=>r.status==='verified'&&r.rate===null&&r.ci95===null));
+  assert(cmp.nodes.cmpResult.innerHTML.includes('Sem denominador específico'));
+  cmp.nodes.territorialProfileSelect.value='infantil';cmp.nodes.territorialProfileSelect.events.change();await comparison.ready();
+  await cmp.nodes.cmpChips.events.click({target:{closest:()=>({dataset:{cmpRemove:'33'}})}});assert.equal(rows().length,3);
+  await cmp.nodes.cmpAll.events.click();assert.equal(rows().length,29);assert.equal(new Set(rows().map(r=>r.code)).size,29);
+  await cmp.nodes.cmpClear.events.click();assert.equal(rows().length,3);
+  await cmp.nodes.cmpToggle.events.click();assert.equal(q().get('cmp'),null);assert.equal(rows().length,0);
+  await cmp.nodes.cmpToggle.events.click();assert.equal(rows().length,3);
+  await cmp.nodes.territorialLegacy.events.click();assert.equal(q().get('cmp'),null);assert.equal(cmp.nodes.comparisonHost.hidden,true);
+  for(const lang of ['en','es']){
+    const a=await setup(lang,'https://example.test/mortalidade/?ano=2025&uf=35&grupo=infantil&cmp=1&cmp_uf=33&cmp_cid=A97',{comparison:true});
+    await a.controller.comparison.ready();assert.equal(a.controller.comparison.rows().length,4);
+    assert(a.nodes.cmpStatus.textContent.includes(C.L[lang].ready));
+    a.nodes.cmpExport.events.click();assert(a.downloads.at(-1).endsWith('_'+lang+'.csv'));
+  }
+  const retry=await setup('pt','https://example.test/mortalidade/?ano=2025&uf=35&grupo=infantil',{comparison:true});
+  await retry.nodes.cmpToggle.events.click();retry.blocked.add('poisson_counts.json');
+  retry.nodes.cmpCause.value='A97';await retry.nodes.cmpCause.events.change();
+  assert(retry.controller.comparison.rows().some(r=>r.status==='unavailable'));
+  assert.equal(retry.nodes.cmpRetry.hidden,false);
+  retry.blocked.clear();await retry.nodes.cmpRetry.events.click();
+  assert(retry.controller.comparison.rows().every(r=>r.status==='verified'));
+  console.log('Integrated geographic comparison: on-demand loading, URL and language, 27 UFs, zero/missing, partial failure, CSV, retry and legacy passed.');
   console.log('Territorial selection: 33 codes, three languages, real data loader, URL, reports, CSV, print, retry, cancellation, invalid URL and legacy national view passed.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

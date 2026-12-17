@@ -76,10 +76,10 @@
 <button type="button" class="btn" id="territorialRetry" hidden>Tentar novamente</button>
 <button type="button" class="btn" id="territorialLegacy">Versão nacional 2.5 (legado)</button>
 <div id="territorialReport" hidden>
-<p class="note" id="territorialNotice">Relatórios territoriais em português nesta etapa. A tradução integral dos relatórios e das descrições CID-10 será concluída na etapa de internacionalização. Os números não dependem do idioma.</p>
+<p class="note" id="territorialNotice">Os resultados numéricos são iguais nos três idiomas. As descrições CID-10 utilizam referências por idioma; o CSV mantém cabeçalhos e códigos estáveis.</p>
 <div class="tr-actions screen-only"><button type="button" class="btn" id="territorialCSV">Exportar CSV completo</button><button type="button" class="btn" id="territorialPrintBtn">Imprimir relatório territorial / PDF</button></div>
-<section class="section tr-screen-overview screen-only"><div class="section-heading"><div><h2>Óbitos por grupo etário</h2><p>Selecione um grupo para consultar as principais causas, as taxas e a qualidade dos registros.</p></div></div><div id="territorialOverview" lang="pt-BR"></div></section>
-<section class="section tr-screen-profile"><div class="selector screen-only"><div><label for="territorialProfileSelect">Grupo etário ou componente de mortalidade</label><select id="territorialProfileSelect" lang="pt-BR"></select></div><button class="btn" id="territorialSelectedCSV" type="button">Exportar CSV deste perfil</button></div><div class="panel" id="territorialProfile" aria-live="polite"></div><div class="pager screen-only"><button class="btn" type="button" id="territorialPrev">← Perfil anterior</button><button class="btn" type="button" id="territorialNext">Próximo perfil →</button></div></section>
+<section class="section tr-screen-overview screen-only"><div class="section-heading"><div><h2>Óbitos por grupo etário</h2><p>Selecione um grupo para consultar as principais causas, as taxas e a qualidade dos registros.</p></div></div><div id="territorialOverview"></div></section>
+<section class="section tr-screen-profile"><div class="selector screen-only"><div><label for="territorialProfileSelect">Grupo etário ou componente de mortalidade</label><select id="territorialProfileSelect"></select></div><button class="btn" id="territorialSelectedCSV" type="button">Exportar CSV deste perfil</button></div><div class="panel" id="territorialProfile" aria-live="polite"></div><div class="pager screen-only"><button class="btn" type="button" id="territorialPrev">← Perfil anterior</button><button class="btn" type="button" id="territorialNext">Próximo perfil →</button></div></section>
 <div id="territorialMethods"></div><div class="print-only" id="territorialPrint"></div>
 </div>
 
@@ -192,6 +192,8 @@ window.MortalidadeNational={refresh:()=>renderYear(el('yearSelect').value,false)
 </script>
 <script src="territorial_loader.js"></script>
 <script src="territorial_cid_pt.js"></script>
+<script src="territorial_cid_locales.js"></script>
+<script src="territorial_texts.js"></script>
 <script src="territorial_report.js"></script>
 <script src="territorial_filter.js"></script>
 </body></html>

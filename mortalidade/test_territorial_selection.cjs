@@ -18,11 +18,12 @@ async function setup(lang,url,config={}){
   assert(html.includes('id="territorialMain" hidden'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_filter.js"'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_loader.js"'));
+  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
   const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   const nodes=Object.fromEntries(ids.map(x=>[x,Node(x)]));
   const location={href:url};
   const events={},downloads=[],blobs=[];
-  const win={location,MortalidadeCidPT:require('./territorial_cid_pt.js'),history:{replaceState(a,b,url){location.href=new URL(url,location.href).href;}},
+  const win={location,MortalidadeCidPT:require('./territorial_cid_pt.js'),MortalidadeCidLocales:require('./territorial_cid_locales.js'),history:{replaceState(a,b,url){location.href=new URL(url,location.href).href;}},
     addEventListener(name,f){(events[name]??=[]).push(f);},URL:{createObjectURL(b){blobs.push(b);return 'blob:test';},revokeObjectURL(){}},Blob,setTimeout(fn){fn();},print(){for(const f of events.beforeprint||[])f();}};
   win.MortalidadeNational={refresh(){nodes.heroYear.textContent='NATIONAL '+nodes.yearSelect.value;},profile:()=>nodes.profileSelect.value,
     selectProfile(id){nodes.profileSelect.value=id;}};
@@ -65,7 +66,17 @@ async function run(){
     assert.equal(s.nodes.territorialTitle.textContent,'São Paulo · 2025');
     assert.equal(s.nodes.territorialStats.hidden,false);
     assert.equal(s.nodes.territorialReport.hidden,false);
-    assert(s.nodes.territorialProfile.innerHTML.includes('Mortalidade neonatal'));
+    const i=require('./territorial_report.js').locale(lang);
+    assert(s.nodes.territorialProfile.innerHTML.includes(i.title('neonatal')));
+    assert(s.nodes.territorialMethods.innerHTML.includes(i.t('methodsHeading')));
+    assert(s.nodes.territorialProfile.innerHTML.includes('lang="'+i.htmlLang+'"'));
+    assert(s.nodes.territorialOverview.innerHTML.includes(i.title('90+')));
+    s.nodes.territorialSelectedCSV.events.click();
+    assert.equal(s.downloads.at(-1),'mortalidade_territorial_2025_uf35_neonatal'+(lang==='pt'?'':'_'+lang)+'.csv');
+    assert((await s.blobs.at(-1).text()).includes('"'+i.title('neonatal')+'"'));
+    s.nodes.territorialPrintBtn.events.click();
+    assert.equal((s.nodes.territorialPrint.innerHTML.match(/class="tr-print-page"/g)||[]).length,28);
+    assert.equal((s.nodes.territorialPrint.innerHTML.match(new RegExp('lang="'+i.htmlLang+'"','g'))||[]).length,28);
     assert.equal(s.nodes.nationalMain.hidden,true);
     assert.equal(s.nodes.nationalActions.hidden,true);
     assert.equal(s.nodes.territorialBirths.textContent,new Intl.NumberFormat(lang==='pt'?'pt-BR':lang==='en'?'en-US':'es-ES').format(478216));

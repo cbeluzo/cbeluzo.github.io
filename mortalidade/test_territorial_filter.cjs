@@ -33,6 +33,24 @@ async function checkURL(page,y,c){
     const link=new URL(href,page.url());assert.equal(link.searchParams.get('ano'),String(y));assert.equal(link.searchParams.get('uf'),c);
   }
 }
+async function verifyPrint(page,lang){
+  const {locale}=require('./territorial_report.js'),i=locale(lang);
+  const printed=await page.evaluate(()=>{window.dispatchEvent(new Event('beforeprint'));return [...document.querySelectorAll('#territorialPrint .tr-print-page .tr-profile')].map(x=>x.lang);});
+  assert.equal(printed.length,28);assert(printed.every(x=>x===i.htmlLang));
+  // Physical pagination: each profile has its quality section and closing source note on a single page.
+  const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+  const extracted=spawnSync('pdftotext',['-layout','-','-'],{input:pdf,encoding:'utf8'});
+  if(!extracted.error){
+    assert.equal(extracted.status,0);
+    const pages=extracted.stdout.split('\f');
+    const profilePages=pages.filter(p=>p.includes(i.t('qualityHeading')));
+    assert.equal(profilePages.length,28);
+    for(const p of profilePages){
+      assert.equal(p.split(i.t('qualityHeading')).length-1,1);
+      assert(p.includes(i.t('profileFooter',{year:2025}).split(',')[0]));
+    }
+  }
+}
 async function run(){
   const manifest=JSON.parse(await fs.readFile(path.join(__dirname,'dados/territorial/v1/manifest.json'),'utf8'));
   for(const lang of ['pt','en','es']){
@@ -78,8 +96,22 @@ async function run(){
     await page.locator('#langEn').click();
     await waitFor(page,'#territorialStatus','verified');await checkURL(page,2024,'35');
     assert.equal(await page.locator('#territorialTitle').textContent(),'São Paulo · 2024');
+    await waitFor(page,'#territorialProfile','Neonatal mortality');
+    await waitFor(page,'#territorialMethods','Methodology, audit and sources');
+    assert.equal(await page.locator('#territorialProfileSelect').inputValue(),'neonatal');
+    const enDownload=page.waitForEvent('download');
+    await page.locator('#territorialSelectedCSV').click();
+    assert.equal((await enDownload).suggestedFilename(),'mortalidade_territorial_2024_uf35_neonatal_en.csv');
+    await verifyPrint(page,'en');
     await page.locator('#langEs').click();
     await waitFor(page,'#territorialStatus','verificados');await checkURL(page,2024,'35');
+    await waitFor(page,'#territorialProfile','Mortalidad neonatal');
+    await waitFor(page,'#territorialMethods','Metodología, auditoría y fuentes');
+    assert.equal(await page.locator('#territorialProfileSelect').inputValue(),'neonatal');
+    const esDownload=page.waitForEvent('download');
+    await page.locator('#territorialSelectedCSV').click();
+    assert.equal((await esDownload).suggestedFilename(),'mortalidade_territorial_2024_uf35_neonatal_es.csv');
+    await verifyPrint(page,'es');
     await page.locator('#langPt').click();await waitFor(page,'#territorialStatus','verificados');
     await page.selectOption('#yearSelect','2025');await waitFor(page,'#territorialBirths','478.216');
     await page.selectOption('#geoSelect','3');await waitFor(page,'#territorialBirths','923.942');await checkURL(page,2025,'3');
@@ -96,21 +128,7 @@ async function run(){
     await page.locator('#territorialSelectedCSV').click();
     const download=await downloadPromise;
     assert.equal(download.suggestedFilename(),'mortalidade_territorial_2025_uf0_90+.csv');
-    const printed=await page.evaluate(()=>{window.dispatchEvent(new Event('beforeprint'));return document.querySelectorAll('#territorialPrint .tr-print-page').length;});
-    assert.equal(printed,28);
-    // Chromium print layout: each profile starts a fresh page and retains its last source/limitation paragraph.
-    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
-    const extracted=spawnSync('pdftotext',['-layout','-','-'],{input:pdf,encoding:'utf8'});
-    if(!extracted.error){
-      assert.equal(extracted.status,0);
-      const pages=extracted.stdout.split('\f');
-      const profilePages=pages.filter(p=>p.includes('Qualidade e sensibilidade'));
-      assert.equal(profilePages.length,28);
-      for(const p of profilePages){
-        assert.equal((p.match(/Qualidade e sensibilidade/g)||[]).length,1);
-        assert(p.includes('Cenários independentes'));
-      }
-    }
+    await verifyPrint(page,'pt');
     await page.selectOption('#territorialProfileSelect','neonatal');
     await page.locator('#territorialLegacy').click();await shown(page,'nationalMain');await hidden(page,'territorialMain');
     assert.equal(new URL(page.url()).searchParams.get('uf'),null);await shown(page,'exportAll');

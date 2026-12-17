@@ -1,5 +1,7 @@
 # Etapa 08 — Relatórios territoriais
 
+> Registro histórico da etapa 08. A etapa 09 internacionaliza os relatórios, a impressão e os campos textuais dos CSVs; veja [TERRITORIAL_LOCALES.md](TERRITORIAL_LOCALES.md).
+
 ## Escopo e compatibilidade
 
 Implementação de relatórios técnicos para 33 territórios, 2010–2025. A base de cálculo é exclusivamente o produto territorial-v1, validado nas etapas 05 e 06. Não foram alterados os arquivos anuais nacionais, a extração SIM/SINASC/IBGE nem os 528 arquivos territoriais. A interface utiliza os dados verificados do carregador e não usa a base nacional como substituta se ocorrer erro de carregamento.

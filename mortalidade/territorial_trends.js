@@ -78,7 +78,7 @@
     const m=locale(lang),i=R.locale(lang),v=value(row,metric);
     return row.year+' · '+m[row.edition]+' · '+(row.status!=='verified'?m.unavailable:v===null?(metric==='rate'?m.noDen:m.nd):numeric(v,lang,metric)+(metric==='rate'?' '+i.unit(unit):metric==='share'?'%':'')+(metric==='rate'&&row.ci95?' · '+m.ci+': '+row.ci95.map(x=>numeric(x,lang)).join(' – '):'')+(row.count===0?' · '+m.zero:row.count<20?' · '+m.small:''));
   }
-  function renderChart(payload,rows,group,metric,lang){
+  function renderChart(payload,rows,group,metric,lang,labels={}){
     const m=locale(lang),p=profile(payload,group),n=Number(payload.year),a=axis(rows,metric);
     if(!rows.some(r=>value(r,metric)!==null))return '<p class="tr-warning">'+esc(m.noValue)+'</p>';
     const W=760,H=300,left=83,right=30,top=22,bottom=45,pw=W-left-right,ph=H-top-bottom;
@@ -96,9 +96,9 @@
       return '<g class="trend-point'+(r.edition==='preliminary'?' trend-point-prelim':'')+(r.year===n?' trend-point-current':'')+'" role="button" tabindex="0" data-trend-year="'+r.year+'" aria-label="'+esc(label)+'" aria-pressed="'+String(r.year===n)+'"><title>'+esc(label)+'</title><circle class="trend-hit" cx="'+at+'" cy="'+v+'" r="13"/><circle class="trend-dot" cx="'+at+'" cy="'+v+'" r="4.7"/></g>';
     }).join('');
     const ticks=YEARS.map(year=>'<text class="trend-tick trend-x'+(year===2025?' trend-x-prelim':'')+(year===n?' trend-x-current':'')+'" x="'+round(x(year))+'" y="'+(H-bottom+22)+'">'+year+'</text>').join('');
-    return '<div class="trend-chart-wrap"><svg class="trend-chart" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+esc(m.heading)+'">'+shade+grid+selected+whiskers+lines+points+ticks+'</svg></div>'+
+    return '<div class="trend-chart-wrap"><svg class="trend-chart" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+esc(labels.heading||m.heading)+'">'+shade+grid+selected+whiskers+lines+points+ticks+'</svg></div>'+
       '<div class="trend-legend"><span><i class="trend-key"></i>'+esc(m.solid)+'</span><span><i class="trend-key trend-key-prelim"></i>'+esc(m.dash)+'</span>'+
-      (metric==='rate'?'<span><i class="trend-key trend-key-ci"></i>'+esc(m.whisker)+'</span>':'')+'<span><i class="trend-key trend-key-selected"></i>'+esc(m.selected)+'</span></div>';
+      (metric==='rate'?'<span><i class="trend-key trend-key-ci"></i>'+esc(labels.whisker||m.whisker)+'</span>':'')+'<span><i class="trend-key trend-key-selected"></i>'+esc(m.selected)+'</span></div>';
   }
   function tableHTML(payload,rows,group,metric,lang){
     const i=R.locale(lang),m=locale(lang),p=profile(payload,group);

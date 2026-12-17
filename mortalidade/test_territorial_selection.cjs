@@ -8,6 +8,7 @@ const reportFactory=require('./territorial_report.js').mount;
 const C=require('./territorial_comparison.js');
 const M=require('./territorial_map.js');
 const T=require('./territorial_trends.js');
+const S=require('./territorial_standardized.js');
 const {webcrypto}=require('node:crypto');
 const dir=path.join(__dirname,'dados','territorial','v1');
 
@@ -22,7 +23,7 @@ async function setup(lang,url,config={}){
   assert(html.includes('id="territorialMain" hidden'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_filter.js"'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_loader.js"'));
-  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
+  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js','standard_population.js','territorial_standardized.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
   const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   const nodes=Object.fromEntries(ids.map(x=>[x,Node(x)]));
   const location={href:url};
@@ -56,7 +57,7 @@ async function setup(lang,url,config={}){
       if(blocked.has(name))return new Response('',{status:503});
       return new Response(await fs.readFile(path.join(dir,'../comparison_v1',name)),{status:200});
     }})}):undefined;
-  const controller=mount({window:win,document:doc,loaderFactory:()=>loader,reportFactory,comparisonFactory,trendFactory:config.trend?T.mount:undefined});
+  const controller=mount({window:win,document:doc,loaderFactory:()=>loader,reportFactory,comparisonFactory,trendFactory:config.trend?T.mount:undefined,standardFactory:config.standard?S.mount:undefined});
   await controller.ready;
   return {controller,nodes,win,events,requests,blocked,delayed,downloads,blobs};
 }
@@ -291,6 +292,53 @@ async function run(){
     a.nodes.trendExport.events.click();assert(a.downloads.at(-1).endsWith('_'+lang+'.csv'));
   }
   console.log('Historical trends: lazy 16-year series, gaps, retry, metrics, exact cause, export, year and territory changes, language and legacy passed.');
+  // All-age standardized rates are independent of the current age profile.
+  const std=await setup('pt','https://example.test/mortalidade/?ano=2025&uf=35&grupo=neonatal',{comparison:true,trend:true,standard:true});
+  const st=std.controller.standard, sn=std.nodes, sq=()=>new URL(std.win.location.href).searchParams;
+  assert.deepEqual(std.requests,['manifest.json','2025/35.json']);
+  assert.equal((sn.stdWeights.innerHTML.match(/<tbody>[\s\S]*?<\/tbody>/)||[]).length,1);
+  std.blocked.add('2025/3.json');await sn.stdToggle.events.click();
+  assert.equal(sq().get('pad'),'1');assert.equal(st.rows().length,3);
+  assert.equal(st.rows().find(r=>r.code==='3').status,'unavailable');assert.equal(sn.stdRetry.hidden,false);
+  std.blocked.clear();await sn.stdRetry.events.click();
+  assert(st.rows().every(r=>r.status==='verified'));assert.equal(st.rows().find(r=>r.code==='0').ratio,1);
+  assert(sn.stdResult.innerHTML.includes('Todas as idades'));
+  const original=st.rows()[0].rate,requests=std.requests.length;
+  sn.territorialProfileSelect.value='90';sn.territorialProfileSelect.events.change();assert.equal(st.rows()[0].rate,original);assert.equal(std.requests.length,requests);
+  sn.stdCause.value='A97';await sn.stdCause.events.change();assert.equal(sq().get('pad_cid'),'A97');
+  assert(st.rows().every(r=>r.status==='verified'));assert.equal(std.requests.length,requests);
+  assert(!std.requests.includes('poisson_counts.json'));
+  sn.stdScope.value='all';await sn.stdScope.events.change();assert.equal(st.rows().length,29);
+  assert.equal(st.rows().filter(r=>r.code.length===2).length,27);
+  sn.stdExport.events.click();
+  assert.equal(std.downloads.at(-1),'mortalidade_padronizada_2025_uf35_A97_geo_pt.csv');
+  assert((await std.blobs.at(-1).text()).includes('BR2022_IBGE2024_19'));
+  sn.stdStrataCSV.events.click();assert.equal(std.downloads.at(-1),'mortalidade_padronizada_estratos_2025_uf35_A97_geo_pt.csv');assert.equal((await std.blobs.at(-1).text()).split('\r\n').length,29*19+1);
+  sn.stdWeightsCSV.events.click();assert.equal(std.downloads.at(-1),'mortalidade_padrao_BR2022_pt.csv');
+  assert.equal((await std.blobs.at(-1).text()).split('\r\n').length,20);
+  sn.stdView.value='series';std.blocked.add('2016/35.json');await sn.stdView.events.change();
+  assert.equal(sq().get('pad_view'),'series');assert.equal(st.rows().length,16);
+  assert.equal(st.rows().find(r=>r.year===2016).status,'unavailable');assert.equal(T.segments(st.rows(),'rate').length,13);
+  assert(sn.stdResult.innerHTML.includes('IC95% (Fay–Feuer)'));assert(!sn.stdResult.innerHTML.includes('Garwood'));
+  std.blocked.clear();await sn.stdRetry.events.click();assert(st.rows().every(r=>r.status==='verified'));
+  await sn.stdResult.events.keydown({key:'Enter',preventDefault(){},target:{closest:()=>({dataset:{trendYear:'2022'}})}});
+  await st.ready();assert.equal(sq().get('ano'),'2022');
+  sn.stdView.value='geo';await sn.stdView.events.change();
+  await sn.stdResult.events.click({target:{closest:()=>({dataset:{stdCode:'0'}})}});
+  await st.ready();assert.equal(sq().get('uf'),'0');
+  const br=st.rows().find(r=>r.code==='0');assert.equal(br.rate,br.crudeKnown);
+  for(const id of ['langPt','langEn','langEs'])assert.equal(new URL(sn[id].href).searchParams.get('pad_cid'),'A97');
+  await sn.stdToggle.events.click();assert.equal(sq().get('pad'),null);assert.equal(sn.stdResult.hidden,true);
+  await sn.stdToggle.events.click();assert.equal(st.rows().length,33);
+  await sn.territorialLegacy.events.click();assert.equal(sq().get('pad'),null);assert.equal(sn.stdHost.hidden,true);
+  for(const lang of ['en','es']){
+    const a=await setup(lang,'https://example.test/mortalidade/?ano=2025&uf=3&grupo=neonatal&pad=1&pad_cid=I21&pad_view=series',{comparison:true,trend:true,standard:true});
+    await a.controller.standard.ready();assert.equal(a.controller.standard.rows().length,16);
+    assert(a.nodes.stdStatus.textContent.includes(S.L[lang].ready));
+    assert(a.nodes.stdResult.innerHTML.includes(S.L[lang].ci));assert(!a.nodes.stdResult.innerHTML.includes('Garwood'));
+    a.nodes.stdExport.events.click();assert(a.downloads.at(-1).endsWith('_'+lang+'.csv'));
+  }
+  console.log('Standardized mortality: on-demand geographies and time series, all-age independence, exact method, missing data, weights, CSV, navigation and languages passed.');
   console.log('Integrated geographic comparison: on-demand loading, URL and language, 27 UFs, zero/missing, partial failure, CSV, retry and legacy passed.');
   console.log('Territorial selection: 33 codes, three languages, real data loader, URL, reports, CSV, print, retry, cancellation, invalid URL and legacy national view passed.');
 }

@@ -204,6 +204,62 @@ async function run(){
     await page.locator('#trendToggle').click();await hidden(page,'trendResult');
     assert.equal(new URL(page.url()).searchParams.get('serie'),null);
 
+    // Age-standardized all-age rates: no implicit age-group or neonatal denominator changes.
+    await page.goto(url+'?ano=2025&uf=35&grupo=neonatal');await waitFor(page,'#territorialStatus','verificados');
+    const standardRequests=requests.length;await page.route('**/2025/3.json',r=>r.abort());
+    await page.locator('#stdToggle').click();await waitFor(page,'#stdStatus','Observações indisponíveis: 1');
+    assert.equal(await page.locator('#stdResult tbody tr').count(),3);
+    assert.equal(new URL(page.url()).searchParams.get('pad'),'1');
+    assert.equal(await page.locator('#territorialProfileSelect').inputValue(),'neonatal');
+    await page.unroute('**/2025/3.json');await page.locator('#stdRetry').click();
+    await waitFor(page,'#stdStatus','Taxas padronizadas verificadas');
+    assert.equal(await page.locator('#stdWeights tbody tr').count(),19);
+    const primaryValue=await page.locator('#stdResult tr[data-standard-code="35"] .std-rate').textContent();
+    await page.selectOption('#territorialProfileSelect','90');
+    assert.equal(await page.locator('#stdResult tr[data-standard-code="35"] .std-rate').textContent(),primaryValue);
+    await page.selectOption('#territorialProfileSelect','neonatal');
+    await page.selectOption('#stdCause','I21');await waitFor(page,'#stdStatus','Taxas padronizadas verificadas');
+    await page.selectOption('#stdScope','all');await waitFor(page,'#stdStatus','Taxas padronizadas verificadas');
+    assert.equal(await page.locator('#stdResult tbody tr').count(),29);
+    const stdDownload=page.waitForEvent('download');await page.locator('#stdExport').click();
+    assert.equal((await stdDownload).suggestedFilename(),'mortalidade_padronizada_2025_uf35_I21_geo_pt.csv');
+    const strataDownload=page.waitForEvent('download');await page.locator('#stdStrataCSV').click();
+    assert.equal((await strataDownload).suggestedFilename(),'mortalidade_padronizada_estratos_2025_uf35_I21_geo_pt.csv');
+    await page.locator('.std-details summary').click();await shown(page,'stdWeights');
+    const weightsDownload=page.waitForEvent('download');await page.locator('#stdWeightsCSV').click();
+    assert.equal((await weightsDownload).suggestedFilename(),'mortalidade_padrao_BR2022_pt.csv');
+    await page.locator('.std-details summary').click();
+    await page.selectOption('#stdView','series');await waitFor(page,'#stdStatus','Taxas padronizadas verificadas');
+    assert.equal(await page.locator('#stdResult tbody tr').count(),16);
+    assert.equal(await page.locator('#stdResult .trend-line.trend-prelim').count(),1);
+    assert((await page.locator('#stdResult').textContent()).includes('IC95% (Fay–Feuer)'));
+    assert(!(await page.locator('#stdResult').textContent()).includes('Garwood'));
+    await page.locator('#stdResult g[data-trend-year="2022"]').press('Enter');
+    await page.waitForSelector('#stdResult g[data-trend-year="2022"][aria-pressed="true"]');await checkURL(page,2022,'35');
+    await page.locator('#stdResult button[data-trend-year="2025"]').click();
+    await page.waitForSelector('#stdResult g[data-trend-year="2025"][aria-pressed="true"]');await checkURL(page,2025,'35');
+    await page.selectOption('#stdCause','total');await waitFor(page,'#stdStatus','Taxas padronizadas verificadas');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'standardized rate view does not overflow mobile');
+    if(process.env.STD_SCREENSHOT){await page.locator('#stdResult').screenshot({path:process.env.STD_SCREENSHOT});await page.setViewportSize({width:1280,height:900});await page.locator('#stdResult').screenshot({path:process.env.STD_SCREENSHOT.replace(/\.png$/,'-desktop.png')});await page.setViewportSize({width:390,height:844});}
+    for(const [link,lang,ready,heading] of [['langEn','en','Standardized rates verified','Age-standardized mortality'],['langEs','es','Tasas estandarizadas verificadas','Mortalidad estandarizada por edad'],['langPt','pt','Taxas padronizadas verificadas','Mortalidade padronizada por idade']]){
+      await page.locator('#'+link).click();await waitFor(page,'#stdStatus',ready);
+      assert.equal(new URL(page.url()).searchParams.get('pad_view'),'series');
+      assert.equal(await page.locator('#stdResult tbody tr').count(),16);
+      await page.emulateMedia({media:'print'});await shown(page,'stdResult');await hidden(page,'stdToggle');
+      const stdPDF=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+      if(process.env.DEBUG_PDF_DIR)await fs.writeFile(path.join(process.env.DEBUG_PDF_DIR,'standard-'+lang+'.pdf'),stdPDF);
+      const t=spawnSync('pdftotext',['-layout','-','-'],{input:stdPDF,encoding:'utf8'});
+      if(!t.error){
+        assert.equal(t.status,0);const pages=t.stdout.split('\f');
+        const stdPages=pages.filter(p=>p.includes(heading));assert.equal(stdPages.length,1);
+        assert(stdPages[0].includes('Fay')&&stdPages[0].includes('2025'));
+        const {locale}=require('./territorial_report.js');assert.equal(pages.filter(p=>p.includes(locale(lang).t('qualityHeading'))).length,28);
+      }
+      await page.emulateMedia({media:null});
+    }
+    await page.locator('#stdToggle').click();await hidden(page,'stdResult');
+    assert.equal(new URL(page.url()).searchParams.get('pad'),null);
+
     // New year keeps the selected UF, not Brasil.
     await page.selectOption('#yearSelect','2024');
     await waitFor(page,'#territorialStatus','verificados');
@@ -282,7 +338,7 @@ async function run(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     if(process.env.FILTER_SCREENSHOT)await page.screenshot({path:process.env.FILTER_SCREENSHOT,fullPage:true});
     assert.deepEqual(errors,[]);
-    console.log('Browser: 33 territories, interactive map, 16-year trends, 3 languages, mobile/desktop, URL/reload, physical PDF, lazy fetch, retry, cancellation and national regression verified.');
+    console.log('Browser: 33 territories, interactive map, 16-year trends, age-standardized rates, 3 languages, mobile/desktop, URL/reload, physical PDF, lazy fetch, retry, cancellation and national regression verified.');
   }finally{await browser.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections?.();server.close();});

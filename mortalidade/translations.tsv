@@ -245,3 +245,16 @@ Exportar série histórica (CSV)	Export time series (CSV)	Exportar serie histór
 Tentar carregar novamente	Try again	Intentar de nuevo
 Selecione um ponto, ano na tabela ou ano no seletor para abrir o relatório correspondente.	Select a point, year in the table or year in the selector to open its report.	Seleccione un punto, año en la tabla o año en el selector para abrir su informe.
 Deslize o gráfico ou a tabela para consultar todos os anos.	Scroll the chart or table to view every year.	Desplace el gráfico o la tabla para consultar todos los años.
+Mortalidade padronizada por idade	Age-standardized mortality	Mortalidad estandarizada por edad
+Consultar taxas padronizadas	View standardized rates	Consultar tasas estandarizadas
+A padronização utiliza todas as idades, independentemente do grupo etário selecionado acima. Não é aplicável às taxas neonatal e infantil por nascidos vivos.	Standardization uses all ages, regardless of the age group selected above. It does not apply to neonatal and infant rates per live births.	La estandarización utiliza todas las edades, independientemente del grupo seleccionado arriba. No se aplica a las tasas neonatal e infantil por nacidos vivos.
+Causa da padronização	Standardization cause	Causa de la estandarización
+Análise da padronização	Standardization analysis	Análisis de la estandarización
+Série histórica (2010–2025)	Time series (2010–2025)	Serie histórica (2010–2025)
+Territórios da comparação	Comparison territories	Territorios de comparación
+Território, região e Brasil	Territory, region and Brazil	Territorio, región y Brasil
+Todas as UFs e referências	All federative units and references	Todas las UFs y referencias
+Exportar taxas padronizadas (CSV)	Export standardized rates (CSV)	Exportar tasas estandarizadas (CSV)
+População-padrão e pesos etários	Standard population and age weights	Población estándar y pesos por edad
+Exportar pesos (CSV)	Export weights (CSV)	Exportar pesos (CSV)
+Exportar estratos (CSV)	Export strata (CSV)	Exportar estratos (CSV)

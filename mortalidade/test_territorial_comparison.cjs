@@ -20,7 +20,7 @@ assert.deepEqual(C.defaults('0'),['0','1','2','3','4','5']);assert.deepEqual(C.d
 assert.deepEqual(C.comparisonCodes('35',['0','35','33','33','99'],cat),['35','3','0','33']);
 assert.equal(C.comparisonCodes('0',codes,cat).length,33);
 const state=C.readParams(new URLSearchParams('cmp=1&cmp_uf=33,33,99,__proto__,12&cmp_cid=I21'),cat,dict.pt);
-assert.deepEqual(state,{active:true,extras:['33','12'],cause:'I21'});
+assert.deepEqual(state,{active:true,extras:['33','12'],cause:'I21',map:false,metric:'rate'});
 assert.equal(C.readParams(new URLSearchParams('cmp=1&cmp_cid=__proto__'),cat,dict.pt).cause,'total');
 const out=new URLSearchParams('ano=2025&cmp=1&cmp_uf=99');C.writeParams(out,state);assert.equal(out.get('cmp_uf'),'33,12');assert.equal(out.get('cmp_cid'),'I21');C.writeParams(out,state,false);assert.equal(out.toString(),'ano=2025');
 

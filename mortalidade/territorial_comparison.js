@@ -2,9 +2,9 @@
 (function(root,factory){
   const browser=typeof module!=='object'||!module.exports;
   const base=browser&&root.document?.currentScript?new URL('dados/territorial/comparison_v1/',root.document.currentScript.src).href:null;
-  const api=factory(browser?root.MortalidadeReport:require('./territorial_report.js'),base);
+  const api=factory(browser?root.MortalidadeReport:require('./territorial_report.js'),base,browser?root.MortalidadeMap:require('./territorial_map.js'));
   if(browser)root.MortalidadeComparison=api;else module.exports=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(reportAPI,defaultBase){
+})(typeof globalThis!=='undefined'?globalThis:this,function(reportAPI,defaultBase,mapAPI){
   'use strict';
   const LOOKUP_SHA='b33277acc5f545c48a442de892ba3a82b157d7947ece79c30babfd25d80126f5';
   const MANIFEST_SHA='d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28';
@@ -32,17 +32,19 @@
   }
   function readParams(params,catalogue,dict){
     const valid=new Set(catalogue.map(x=>x.code)),active=params.get('cmp')==='1';
-    if(!active)return {active:false,extras:[],cause:'total'};
+    if(!active)return {active:false,extras:[],cause:'total',map:false,metric:'rate'};
     const extras=[...new Set((params.get('cmp_uf')||'').split(','))].filter(c=>valid.has(c));
     const raw=params.get('cmp_cid');
-    return {active,extras,cause:raw&&Object.hasOwn(dict,raw)?raw:'total'};
+    const map=params.get('cmp_map')==='1';
+    return {active,extras,cause:raw&&Object.hasOwn(dict,raw)?raw:'total',map,metric:map&&params.get('cmp_metric')==='count'?'count':'rate'};
   }
   function writeParams(params,state,enabled=true){
-    for(const k of ['cmp','cmp_uf','cmp_cid'])params.delete(k);
+    for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric'])params.delete(k);
     if(enabled&&state.active){
       params.set('cmp','1');
       if(state.extras.length)params.set('cmp_uf',state.extras.join(','));
       if(state.cause!=='total')params.set('cmp_cid',state.cause);
+      if(state.map){params.set('cmp_map','1');if(state.metric==='count')params.set('cmp_metric','count');}
     }
   }
   function assertComparable(base,other,id,code){
@@ -140,19 +142,27 @@
     await Promise.all(Array.from({length:Math.min(items.length,limit)},async()=>{while(next<items.length){const j=next++;out[j]=await fn(items[j]);}}));
     return out;
   }
-  function mount({window:w,document:d,getLoader,catalogue,onChange,loadLimits=createLimitsLoader()}){
+  function mount({window:w,document:d,getLoader,catalogue,onChange,onSelectTerritory,loadLimits=createLimitsLoader(),loadGeometry}){
     const el=id=>d.getElementById(id),lang=reportAPI.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=(k,v)=>message(lang,k,v);
     const items=catalogue(lang),byCode=Object.fromEntries(items.map(x=>[x.code,x]));
     const dict=reportAPI.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
     let state=readParams(new URL(w.location.href).searchParams,items,dict),context=null,rows=[],sequence=0,controller=null,cacheYear=null,cache=new Map(),pending=Promise.resolve([]);
+    const map=mapAPI?.mount({window:w,document:d,catalogue,loadGeometry,onSelect:onSelectTerritory,
+      onToggle:()=>{state.map=!state.map;if(state.map)state.active=true;return changed();},
+      onMetric:metric=>{state.metric=metric;onChange?.();if(context&&rows.length&&state.map)return showMap();}});
+    const effectiveExtras=()=>state.map?[...state.extras,...items.filter(x=>x.kind==='uf').map(x=>x.code)]:state.extras;
+    function showMap(){
+      if(!map||!context||!state.active||!state.map)return;
+      return map.show({...context,rows,causeLabel:state.cause==='total'?m('total'):state.cause+' — '+dict[state.cause],metric:state.metric});
+    }
     function status(text,error=false){el('cmpStatus').textContent=text;el('cmpStatus').setAttribute('role',error?'alert':'status');}
-    function clearResult(){rows=[];el('cmpResult').innerHTML='';el('cmpResult').hidden=true;el('cmpExport').disabled=true;el('cmpRetry').hidden=true;el('comparisonHost').className='section cmp-section';}
+    function clearResult(){map?.clear();rows=[];el('cmpResult').innerHTML='';el('cmpResult').hidden=true;el('cmpExport').disabled=true;el('cmpRetry').hidden=true;el('comparisonHost').className='section cmp-section';}
     function cancel(){sequence++;if(controller)controller.abort();controller=null;}
     function controls(){
       if(!context)return;
-      el('cmpToggle').textContent=m(state.active?'close':'open');el('cmpToggle').setAttribute('aria-expanded',String(state.active));el('cmpPanel').hidden=!state.active;
+      el('cmpToggle').textContent=m(state.active?'close':'open');el('cmpToggle').setAttribute('aria-expanded',String(state.active));el('cmpPanel').hidden=!state.active;map?.configure(state.active&&state.map,state.metric,context.payload.code);
       if(!state.active)return;
-      const p=findProfile(context.payload,context.group),used=new Set(comparisonCodes(context.payload.code,state.extras,items));
+      const p=findProfile(context.payload,context.group),used=new Set(comparisonCodes(context.payload.code,effectiveExtras(),items));
       const top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top),other=Object.keys(dict).filter(k=>!topSet.has(k)).sort();
       const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('cmpCause').innerHTML='<option value="total">'+esc(m('total'))+'</option>'+ (top.length?'<optgroup label="'+esc(m('top'))+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m('other'))+'">'+other.map(opt).join('')+'</optgroup>';
@@ -169,7 +179,7 @@
       if(!state.active||!context){pending=Promise.resolve([]);return pending;}
       const {payload,group}=context,cause=state.cause,current=++sequence;
       const abort=new AbortController();controller=abort;
-      const codes=comparisonCodes(payload.code,state.extras,items);
+      const codes=comparisonCodes(payload.code,effectiveExtras(),items);
       status(m('loading'));
       pending=(async()=>{
         const packets=await parallel(codes,5,async code=>{
@@ -199,6 +209,7 @@
         el('cmpResult').innerHTML=tableHTML(payload,group,cause,dict,rows,lang);el('cmpResult').hidden=false;
         el('comparisonHost').className='section cmp-section'+(failed<rows.length?' cmp-ready':'');
         el('cmpExport').disabled=failed===rows.length;el('cmpRetry').hidden=failed===0;
+        showMap();
         return rows;
       })().catch(()=>{
         if(current===sequence){clearResult();status(m('fail'),true);el('cmpRetry').hidden=false;}return [];
@@ -211,8 +222,8 @@
       context={payload,group};cache.set(payload.code,payload);
       el('comparisonHost').hidden=false;return refresh();
     }
-    function clear(){cancel();clearResult();context=null;el('comparisonHost').hidden=true;}
-    function reset(){clear();state={active:false,extras:[],cause:'total'};cache.clear();cacheYear=null;}
+    function clear(){cancel();map?.configure(false,state.metric,null);clearResult();context=null;el('comparisonHost').hidden=true;}
+    function reset(){clear();state={active:false,extras:[],cause:'total',map:false,metric:'rate'};cache.clear();cacheYear=null;}
     function restore(url){state=readParams(url.searchParams,items,dict);}
     function updateGroup(group){if(context){context={...context,group};return refresh();}}
     function download(){
@@ -222,14 +233,14 @@
       a.href=url;a.download='mortalidade_comparacao_'+payload.year+'_uf'+payload.code+'_'+group+'_'+state.cause+'_'+lang+'.csv';
       d.body.appendChild(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);
     }
-    el('cmpToggle').addEventListener('click',()=>{state.active=!state.active;return changed();});
+    el('cmpToggle').addEventListener('click',()=>{state.active=!state.active;if(!state.active)state.map=false;return changed();});
     el('cmpCause').addEventListener('change',()=>{const c=el('cmpCause').value;state.cause=Object.hasOwn(dict,c)?c:'total';return changed();});
-    el('cmpAdd').addEventListener('change',()=>{const c=el('cmpAdd').value;if(Object.hasOwn(byCode,c)&&context&&!comparisonCodes(context.payload.code,state.extras,items).includes(c)){state.extras.push(c);return changed();}});
+    el('cmpAdd').addEventListener('change',()=>{const c=el('cmpAdd').value;if(Object.hasOwn(byCode,c)&&context&&!comparisonCodes(context.payload.code,effectiveExtras(),items).includes(c)){state.extras.push(c);return changed();}});
     el('cmpAll').addEventListener('click',()=>{if(context){state.extras=[...new Set([...state.extras,...items.filter(x=>x.kind==='uf').map(x=>x.code)])];return changed();}});
     el('cmpClear').addEventListener('click',()=>{state.extras=[];return changed();});
     el('cmpChips').addEventListener('click',e=>{const b=e.target.closest('[data-cmp-remove]');if(b){state.extras=state.extras.filter(c=>c!==b.dataset.cmpRemove);return changed();}});
     el('cmpRetry').addEventListener('click',refresh);el('cmpExport').addEventListener('click',download);
-    return {show,clear,reset,restore,updateGroup,appendParams:(params,enabled)=>writeParams(params,state,enabled),ready:()=>pending,rows:()=>rows};
+    return {show,clear,reset,restore,updateGroup,appendParams:(params,enabled)=>writeParams(params,state,enabled),ready:()=>pending,rows:()=>rows,map};
   }
   return {mount,defaults,comparisonCodes,readParams,writeParams,assertComparable,measure,needsLimits,relativeToBrazil,createLimitsLoader,tableHTML,exportCSV,columns,LOOKUP_SHA,MANIFEST_SHA,L};
 });

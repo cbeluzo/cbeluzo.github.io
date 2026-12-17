@@ -70,7 +70,7 @@
     const showNational=visible=>{hideIds.forEach(id=>{el(id).hidden=!visible;});el('territorialMain').hidden=visible;d.documentElement.classList?.remove('territory-pending');};
     let loader=null,generation=0,lastCode=null,desiredGroup=new URL(w.location.href).searchParams.get('grupo')||w.MortalidadeNational?.profile()||'0';
     const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);comparison?.updateGroup(id);}});
-    const comparison=comparisonFactory?.({window:w,document:d,getLoader,catalogue,onChange:()=>persist(yearSelect.value,lastCode)});
+    const comparison=comparisonFactory?.({window:w,document:d,getLoader,catalogue,onSelectTerritory:code=>apply(code),onChange:()=>persist(yearSelect.value,lastCode)});
     select.innerHTML=optionHTML(lang);
     function getLoader(){return loader||(loader=loaderFactory());}
     function query(){return new URL(w.location.href);}

@@ -6,6 +6,7 @@ const {createLoader}=require('./territorial_loader.js');
 const {catalogue,optionHTML,mount}=require('./territorial_filter.js');
 const reportFactory=require('./territorial_report.js').mount;
 const C=require('./territorial_comparison.js');
+const M=require('./territorial_map.js');
 const {webcrypto}=require('node:crypto');
 const dir=path.join(__dirname,'dados','territorial','v1');
 
@@ -20,7 +21,7 @@ async function setup(lang,url,config={}){
   assert(html.includes('id="territorialMain" hidden'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_filter.js"'));
   assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_loader.js"'));
-  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
+  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
   const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   const nodes=Object.fromEntries(ids.map(x=>[x,Node(x)]));
   const location={href:url};
@@ -44,7 +45,11 @@ async function setup(lang,url,config={}){
     if(blocked.has(name))return new Response('',{status:503});
     return new Response(await fs.readFile(path.join(dir,name)),{status:200});
   }});
-  const comparisonFactory=config.comparison?args=>C.mount({...args,loadLimits:C.createLimitsLoader({
+  const comparisonFactory=config.comparison?args=>C.mount({...args,loadGeometry:M.createLoader({baseUrl:'https://example.test/map/',cryptoImpl:webcrypto,fetchImpl:async()=>{
+    const name='uf_paths.json'; requests.push(name);
+    if(blocked.has(name))return new Response('',{status:503});
+    return new Response(await fs.readFile(path.join(dir,'../map_v1',name)),{status:200});
+  }}),loadLimits:C.createLimitsLoader({
     baseUrl:'https://example.test/comparison/',cryptoImpl:webcrypto,fetchImpl:async()=>{
       const name='poisson_counts.json';requests.push(name);
       if(blocked.has(name))return new Response('',{status:503});
@@ -183,6 +188,57 @@ async function run(){
   assert.equal(retry.nodes.cmpRetry.hidden,false);
   retry.blocked.clear();await retry.nodes.cmpRetry.events.click();
   assert(retry.controller.comparison.rows().every(r=>r.status==='verified'));
+  // Lazy map over exactly the comparison's verified rows, independent of additional territories.
+  const mapTest=await setup('pt','https://example.test/mortalidade/?ano=2025&uf=35&grupo=infantil',{comparison:true});
+  const c=mapTest.controller.comparison, mapCtl=c.map, n=mapTest.nodes, params=()=>new URL(mapTest.win.location.href).searchParams;
+  assert.deepEqual(mapTest.requests,['manifest.json','2025/35.json']);
+  await n.mapToggle.events.click();await mapCtl.ready();
+  assert.equal(c.rows().filter(r=>r.code.length===2).length,27);
+  assert.equal(c.rows().length,29);
+  assert.equal(mapTest.requests.filter(r=>r==='uf_paths.json').length,1);
+  assert.equal(params().get('cmp_map'),'1');assert.equal(params().get('cmp'),'1');
+  assert.equal(n.mapResult.hidden,false);assert.equal((n.mapResult.innerHTML.match(/class="uf-map-shape"/g)||[]).length,27);
+  assert(n.mapResult.innerHTML.includes('São Paulo'));
+  assert.equal(n.cmpAll.disabled,true);
+  n.mapMetric.value='count';await n.mapMetric.events.change();await mapCtl.ready();
+  assert.equal(params().get('cmp_metric'),'count');
+  assert(n.mapResult.innerHTML.includes('Óbitos registrados'));
+  n.cmpCause.value='A97';await n.cmpCause.events.change();await mapCtl.ready();
+  assert(n.mapResult.innerHTML.includes('Zero registrado'));
+  n.territorialProfileSelect.value='90';n.territorialProfileSelect.events.change();await c.ready();await mapCtl.ready();
+  n.mapMetric.value='rate';await n.mapMetric.events.change();await mapCtl.ready();
+  assert(n.mapResult.innerHTML.includes('Este grupo não tem denominador específico'));
+  assert.equal((n.mapResult.innerHTML.match(/fill="url\(#mapNoDen\)"/g)||[]).length,28); // 27 states + DF marker
+  n.mapSelect.value='33';await n.mapSelect.events.change();await c.ready();await mapCtl.ready();
+  assert.equal(params().get('uf'),'33');assert.equal(params().get('grupo'),'90');
+  assert(n.mapResult.innerHTML.includes('aria-pressed="true"'));
+  assert.equal(mapTest.requests.filter(r=>r==='uf_paths.json').length,1);
+  await n.mapResult.events.keydown({key:'Enter',preventDefault(){},target:{closest:()=>({dataset:{mapUf:'53'}})}});
+  await c.ready();await mapCtl.ready();assert.equal(params().get('uf'),'53');
+  await n.mapToggle.events.click();assert.equal(n.mapHost.hidden,true);
+  assert.equal(params().get('cmp_map'),null);assert.equal(c.rows().length,3);
+  assert.equal(n.cmpPanel.hidden,false);
+  await n.mapToggle.events.click();await mapCtl.ready();assert.equal(c.rows().length,29);
+  n.yearSelect.value='2024';mapTest.blocked.add('2024/12.json');
+  await n.yearSelect.events.change();await c.ready();await mapCtl.ready();
+  assert(n.mapResult.innerHTML.includes('Dado não verificado'));assert.equal(c.rows().find(r=>r.code==='12').status,'unavailable');
+  mapTest.blocked.clear();await n.cmpRetry.events.click();await mapCtl.ready();
+  assert(c.rows().every(r=>r.status==='verified'));
+  for(const id of ['langPt','langEn','langEs'])assert.equal(new URL(n[id].href).searchParams.get('cmp_map'),'1');
+  await n.territorialLegacy.events.click();assert.equal(params().get('cmp_map'),null);assert.equal(n.mapHost.hidden,true);
+  const failedMap=await setup('pt','https://example.test/mortalidade/?ano=2025&uf=35&grupo=infantil',{comparison:true});
+  failedMap.blocked.add('uf_paths.json');await failedMap.nodes.mapToggle.events.click();await failedMap.controller.comparison.map.ready();
+  assert.equal(failedMap.nodes.mapResult.hidden,true);assert.equal(failedMap.nodes.mapRetry.hidden,false);
+  assert.equal(failedMap.nodes.cmpResult.hidden,false);assert.equal(failedMap.controller.comparison.rows().length,29);
+  failedMap.blocked.clear();await failedMap.nodes.mapRetry.events.click();assert.equal(failedMap.nodes.mapResult.hidden,false);
+  for(const lang of ['en','es']){
+    const a=await setup(lang,'https://example.test/mortalidade/?ano=2025&uf=35&grupo=neonatal&cmp=1&cmp_map=1&cmp_metric=count&cmp_cid=A97',{comparison:true});
+    await a.controller.comparison.ready();await a.controller.comparison.map.ready();
+    assert.equal(a.nodes.mapMetric.value,'count');
+    assert(a.nodes.mapResult.innerHTML.includes(M.L[lang].heading));
+    assert(a.nodes.mapResult.innerHTML.includes(M.L[lang].zero));
+  }
+  console.log('Interactive map: lazy fetch, metric and cause, missing denominator, 27 UFs, keyboard navigation, URL/locales, data and boundary retry passed.');
   console.log('Integrated geographic comparison: on-demand loading, URL and language, 27 UFs, zero/missing, partial failure, CSV, retry and legacy passed.');
   console.log('Territorial selection: 33 codes, three languages, real data loader, URL, reports, CSV, print, retry, cancellation, invalid URL and legacy national view passed.');
 }

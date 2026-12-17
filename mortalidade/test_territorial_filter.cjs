@@ -38,7 +38,10 @@ async function verifyPrint(page,lang){
   const printed=await page.evaluate(()=>{window.dispatchEvent(new Event('beforeprint'));return [...document.querySelectorAll('#territorialPrint .tr-print-page .tr-profile')].map(x=>x.lang);});
   assert.equal(printed.length,28);assert(printed.every(x=>x===i.htmlLang));
   // Physical pagination: each profile has its quality section and closing source note on a single page.
+  await page.emulateMedia({media:'print'});
   const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+  await page.emulateMedia({media:null});
+  if(process.env.DEBUG_PDF_DIR)await fs.writeFile(path.join(process.env.DEBUG_PDF_DIR,'report-'+lang+'.pdf'),pdf);
   const extracted=spawnSync('pdftotext',['-layout','-','-'],{input:pdf,encoding:'utf8'});
   if(!extracted.error){
     assert.equal(extracted.status,0);
@@ -108,9 +111,47 @@ async function run(){
     assert.equal(await page.locator('#cmpResult tbody tr').count(),4);
     await page.locator('#langPt').click();await waitFor(page,'#cmpStatus','Comparação de taxas observadas');
     await page.emulateMedia({media:'print'});
-    await shown(page,'cmpResult');await page.emulateMedia({media:'screen'});
+    await shown(page,'cmpResult');await page.emulateMedia({media:null});
     await page.locator('#cmpToggle').click();await hidden(page,'cmpResult');
     assert.equal(new URL(page.url()).searchParams.get('cmp'),null);
+
+    // The map opens the verified comparison, loads all UFs only on request and preserves the selection.
+    assert.equal(requests.filter(p=>p.includes('/territorial/map_v1/')).length,0);
+    await page.locator('#mapToggle').click();await waitFor(page,'#mapStatus','Mapa disponível');
+    await shown(page,'mapResult');
+    assert.equal(await page.locator('#mapResult path.uf-map-shape').count(),27);
+    assert.equal(await page.locator('#cmpResult tbody tr').count(),29);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'map does not overflow mobile');
+    assert.equal(requests.filter(p=>p.includes('/territorial/map_v1/')).length,1);
+    assert.equal(new URL(page.url()).searchParams.get('cmp_map'),'1');
+    await page.selectOption('#mapMetric','count');await waitFor(page,'#mapResult','Óbitos registrados');
+    assert.equal(new URL(page.url()).searchParams.get('cmp_metric'),'count');
+    await page.locator('#mapResult path[data-map-uf="53"]').press('Enter');await waitFor(page,'#mapStatus','Mapa disponível');
+    await checkURL(page,2025,'53');
+    assert.equal(await page.locator('#mapResult path[data-map-uf="53"]').getAttribute('aria-pressed'),'true');
+    await page.selectOption('#mapSelect','35');await waitFor(page,'#mapStatus','Mapa disponível');
+    await checkURL(page,2025,'35');
+    await page.selectOption('#mapMetric','rate');await waitFor(page,'#mapStatus','Mapa disponível');
+    await page.selectOption('#cmpCause','A97');await waitFor(page,'#mapStatus','Mapa disponível');
+    await waitFor(page,'#mapResult','Zero registrado');
+    await page.locator('#langEn').click();await waitFor(page,'#mapStatus','Map available');
+    assert.equal(await page.locator('#mapResult path.uf-map-shape').count(),27);
+    assert.equal(await page.locator('#cmpCause').inputValue(),'A97');
+    await verifyPrint(page,'en');
+    await page.locator('#langEs').click();await waitFor(page,'#mapStatus','Mapa disponible');
+    await verifyPrint(page,'es');
+    await page.locator('#langPt').click();await waitFor(page,'#mapStatus','Mapa disponível');
+    await page.emulateMedia({media:'print'});
+    await shown(page,'mapResult');await hidden(page,'mapToggle');
+    const mapPDF=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+    if(process.env.DEBUG_PDF_DIR)await fs.writeFile(path.join(process.env.DEBUG_PDF_DIR,'map.pdf'),mapPDF);
+    const mapText=spawnSync('pdftotext',['-layout','-','-'],{input:mapPDF,encoding:'utf8'});
+    if(!mapText.error){assert.equal(mapText.status,0);const pages=mapText.stdout.split('\f');assert.equal(pages.filter(p=>p.includes('Mapa de mortalidade por UF')&&p.includes('Malha IBGE 2024')).length,1);assert.equal(pages.filter(p=>p.includes('Qualidade e sensibilidade')).length,28);}
+    await page.emulateMedia({media:null});
+    if(process.env.MAP_SCREENSHOT){await page.locator('#mapResult').screenshot({path:process.env.MAP_SCREENSHOT});await page.setViewportSize({width:1280,height:900});await page.selectOption('#cmpCause','total');await waitFor(page,'#mapStatus','Mapa disponível');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);await page.locator('#mapResult').screenshot({path:process.env.MAP_SCREENSHOT.replace(/\.png$/,'-desktop.png')});await page.setViewportSize({width:390,height:844});}
+    await page.locator('#mapToggle').click();await hidden(page,'mapHost');
+    assert.equal(new URL(page.url()).searchParams.get('cmp_map'),null);
+    await page.locator('#cmpToggle').click();
 
     // New year keeps the selected UF, not Brasil.
     await page.selectOption('#yearSelect','2024');
@@ -190,7 +231,7 @@ async function run(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     if(process.env.FILTER_SCREENSHOT)await page.screenshot({path:process.env.FILTER_SCREENSHOT,fullPage:true});
     assert.deepEqual(errors,[]);
-    console.log('Browser: 33 territories, 3 languages, mobile/desktop, URL/reload, zero eager fetch, no national fallback, retry, cancellation and national regression verified.');
+    console.log('Browser: 33 territories, interactive map, 3 languages, mobile/desktop, URL/reload, physical PDF, lazy fetch, retry, cancellation and national regression verified.');
   }finally{await browser.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections?.();server.close();});

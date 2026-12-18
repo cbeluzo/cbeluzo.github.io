@@ -45,7 +45,8 @@
       sourceFranca:'França et al. Causas mal definidas de óbito no Brasil. Rev Saúde Pública, 48, 671–681, 2014.',francaNote:'Contexto para redistribuição; o cenário deste relatório não reproduz o método baseado em investigação.',
       sourceCovid:'Ministério da Saúde — Orientações de codificação no contexto da COVID-19.',
       hashes:'SHA-256 das fontes',hashPT:'CID-10 · CSV português (espelho)',hashEN08:'CID-10 · ZIP OMS 2008',hashEN19:'CID-10 · ZIP OMS 2019',hashES:'CIE-10 · CSV espanhol (referência secundária)',
-      credits:'Elaboração técnica própria, assistida por IA. Não é publicação oficial do Ministério da Saúde ou IBGE. Consulte a documentação de reprodução do repositório; necessária revisão científica humana antes da publicação.'
+      documentationLink:'Metodologia e reprodução',auditLink:'Auditoria da edição (JSON)',
+      credits:'Elaboração técnica própria, assistida por IA. Não é publicação oficial do Ministério da Saúde ou IBGE. Necessária revisão científica humana antes da publicação.'
     },
     en:{
       locale:'en-US',htmlLang:'en',nd:'n/a',preliminary:'Preliminary data',published:'Published edition',base:'Territorial data v1',
@@ -86,7 +87,8 @@
       sourceFranca:'França et al. Ill-defined causes of death in Brazil. Rev Saúde Pública, 48, 671–681, 2014.',francaNote:'Redistribution context; the scenario in this report does not reproduce the investigation-based method.',
       sourceCovid:'Brazilian Ministry of Health — Coding guidance in the context of COVID-19.',
       hashes:'Source SHA-256 hashes',hashPT:'ICD-10 · Portuguese CSV (mirror)',hashEN08:'ICD-10 · WHO 2008 ZIP',hashEN19:'ICD-10 · WHO 2019 ZIP',hashES:'ICD-10 · Spanish CSV (secondary reference)',
-      credits:'Independent technical work, assisted by AI. This is not an official publication of the Brazilian Ministry of Health or IBGE. See the repository reproduction documentation; human scientific review is required before publication.'
+      documentationLink:'Methodology and reproducibility',auditLink:'Release audit (JSON)',
+      credits:'Independent technical work, assisted by AI. This is not an official publication of the Brazilian Ministry of Health or IBGE. Human scientific review is required before publication.'
     },
     es:{
       locale:'es-ES',htmlLang:'es',nd:'n/d',preliminary:'Datos preliminares',published:'Edición publicada',base:'Base territorial v1',
@@ -127,7 +129,8 @@
       sourceFranca:'França et al. Causas mal definidas de defunción en Brasil. Rev Saúde Pública, 48, 671–681, 2014.',francaNote:'Contexto para la redistribución; el escenario del informe no reproduce el método basado en investigación.',
       sourceCovid:'Ministerio de Salud de Brasil — Orientaciones de codificación en el contexto de COVID-19.',
       hashes:'SHA-256 de las fuentes',hashPT:'CIE-10 · CSV portugués (copia)',hashEN08:'CIE-10 · ZIP OMS 2008',hashEN19:'CIE-10 · ZIP OMS 2019',hashES:'CIE-10 · CSV español (referencia secundaria)',
-      credits:'Elaboración técnica propia, asistida por IA. No es una publicación oficial del Ministerio de Salud de Brasil ni del IBGE. Véase la documentación de reproducción del repositorio; se requiere revisión científica humana antes de publicar.'
+      documentationLink:'Metodología y reproducibilidad',auditLink:'Auditoría de la edición (JSON)',
+      credits:'Elaboración técnica propia, asistida por IA. No es una publicación oficial del Ministerio de Salud de Brasil ni del IBGE. Se requiere revisión científica humana antes de publicar.'
     }
   };
 });

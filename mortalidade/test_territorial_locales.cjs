@@ -45,6 +45,9 @@ for(const [year,y] of Object.entries(manifest.years))for(const [code,entry] of O
   for(const lang of langs){
     const i=locales[lang],dict=dicts[lang],name=geo[lang][code];
     const method=methodsHTML(payload,lang);assert(method.includes('lang="'+i.htmlLang+'"'));assert(method.includes(i.t('methodsHeading')));
+    assert(method.includes('https://github.com/cbeluzo/cbeluzo.github.io/blob/master/mortalidade/TERRITORIAL_METHODOLOGY.md'));
+    assert(method.includes('https://github.com/cbeluzo/cbeluzo.github.io/blob/master/mortalidade/territorial_release_audit.json'));
+    assert(method.includes(i.t('documentationLink'))&&method.includes(i.t('auditLink')));
     for(const hash of [...Object.values(SOURCE),...Object.values(payload.source_hashes)])assert(method.includes(hash));
     const rows=parse(exportCSV(payload,all,dict,lang,name));
     if(lang==='pt')canonical=rows;else{

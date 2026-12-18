@@ -1,0 +1,855 @@
+{
+  "annual_national": [
+    {
+      "date_age_group_disagreement": 25,
+      "deaths": 1136947,
+      "ill_defined_cause": 79622,
+      "infant_deaths": 39874,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 6886,
+      "live_births": 2861868,
+      "missing_cause": 0,
+      "neonatal_deaths": 27691,
+      "population": 194749329,
+      "sim_source_audit": {
+        "eligible": 1136947,
+        "records": 1136947,
+        "source_rows": 1136947
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2861868,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2861868
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "304e577de1e87f5f0eb8db9af3e8550722679a61758d7cb86b3744462d25fdc9",
+        "sinasc": "f48d8f06cfc24cf98a893e38b0f49af65d3392823041df120481488a4a5a96ca"
+      },
+      "status": "published",
+      "unknown_age": 3963,
+      "unknown_infant_subperiod": 18,
+      "unknown_sex": 432,
+      "year": 2010
+    },
+    {
+      "date_age_group_disagreement": 1,
+      "deaths": 1170498,
+      "ill_defined_cause": 78363,
+      "infant_deaths": 39716,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 6973,
+      "live_births": 2913160,
+      "missing_cause": 0,
+      "neonatal_deaths": 27534,
+      "population": 196158610,
+      "sim_source_audit": {
+        "eligible": 1170498,
+        "records": 1170498,
+        "source_rows": 1170498
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2913160,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2913160
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "78b21b2868c802ff9b2e6ec651777d10778b8a63ee263ba349e0655d2e5b9aa2",
+        "sinasc": "0d400e836b05bdcd851a65c5b153aaaedfbf3f5cb411f8aa9b082dcacd1bb197"
+      },
+      "status": "published",
+      "unknown_age": 4150,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 532,
+      "year": 2011
+    },
+    {
+      "date_age_group_disagreement": 7,
+      "deaths": 1181166,
+      "ill_defined_cause": 74935,
+      "infant_deaths": 39123,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 6382,
+      "live_births": 2905789,
+      "missing_cause": 0,
+      "neonatal_deaths": 27113,
+      "population": 197670620,
+      "sim_source_audit": {
+        "eligible": 1181166,
+        "records": 1181166,
+        "source_rows": 1181166
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2905789,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2905789
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "31fe02bbd54e275e1fff6eafcc509af4804f6cf8ac5787782a9b4c8d7283f8ce",
+        "sinasc": "8f8663a11c8937cddc87c34fa5d1a56a62a33c0e3b461d5405e0a80f75f9f7f5"
+      },
+      "status": "published",
+      "unknown_age": 3766,
+      "unknown_infant_subperiod": 4,
+      "unknown_sex": 538,
+      "year": 2012
+    },
+    {
+      "date_age_group_disagreement": 0,
+      "deaths": 1210474,
+      "ill_defined_cause": 71804,
+      "infant_deaths": 38966,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 6366,
+      "live_births": 2904027,
+      "missing_cause": 0,
+      "neonatal_deaths": 26730,
+      "population": 199226702,
+      "sim_source_audit": {
+        "eligible": 1210474,
+        "records": 1210474,
+        "source_rows": 1210474
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2904027,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2904027
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "98491e61587590667ca88acf63af47e3ad3755aabd082380cfd831c70f7b6a29",
+        "sinasc": "b85baa385e78c3cd014601a1f2158dd93aab1e0e88d013746755b2e75c2ecc60"
+      },
+      "status": "published",
+      "unknown_age": 3841,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 611,
+      "year": 2013
+    },
+    {
+      "date_age_group_disagreement": 0,
+      "deaths": 1227039,
+      "ill_defined_cause": 71191,
+      "infant_deaths": 38432,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 6060,
+      "live_births": 2979259,
+      "missing_cause": 0,
+      "neonatal_deaths": 26746,
+      "population": 200811131,
+      "sim_source_audit": {
+        "eligible": 1227039,
+        "records": 1227039,
+        "source_rows": 1227039
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2979259,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2979259
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "a66f562380838d050e0460c10d18b01e534f2b206a86de322fe5cace512d0d1a",
+        "sinasc": "892ab530ea218354fb8e6a2c7a00dfcd83fac4d05debc6b93de5ea1339ca6a52"
+      },
+      "status": "published",
+      "unknown_age": 3609,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 755,
+      "year": 2014
+    },
+    {
+      "date_age_group_disagreement": 5,
+      "deaths": 1264175,
+      "ill_defined_cause": 71713,
+      "infant_deaths": 37501,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 5048,
+      "live_births": 3017668,
+      "missing_cause": 0,
+      "neonatal_deaths": 26500,
+      "population": 202403642,
+      "sim_source_audit": {
+        "eligible": 1264175,
+        "records": 1264175,
+        "source_rows": 1264175
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 3017668,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 3017668
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "4a7c1cc3444c730cfecfbbe0f682072a5efb36e7dafa5ab0f88348766a6d29d4",
+        "sinasc": "0e35031cccc7a26fa73da1ad1f8991e2fc38cd9b6f49bde281ba63ce97cc0fad"
+      },
+      "status": "published",
+      "unknown_age": 3280,
+      "unknown_infant_subperiod": 0,
+      "unknown_sex": 675,
+      "year": 2015
+    },
+    {
+      "date_age_group_disagreement": 6,
+      "deaths": 1309774,
+      "ill_defined_cause": 75869,
+      "infant_deaths": 36350,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 4773,
+      "live_births": 2857800,
+      "missing_cause": 0,
+      "neonatal_deaths": 25130,
+      "population": 203871925,
+      "sim_source_audit": {
+        "eligible": 1309774,
+        "records": 1309774,
+        "source_rows": 1309774
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2857800,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2857800
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "55476c5591858484db259fdf469bf3787e6042aec96f323eccdb3e35528abb17",
+        "sinasc": "a25e4d65e0ebd91ae48530c0ebdebba581e60b71f381d530564598a5d7390a87"
+      },
+      "status": "published",
+      "unknown_age": 3179,
+      "unknown_infant_subperiod": 9,
+      "unknown_sex": 573,
+      "year": 2016
+    },
+    {
+      "date_age_group_disagreement": 5,
+      "deaths": 1312663,
+      "ill_defined_cause": 71822,
+      "infant_deaths": 36223,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 4422,
+      "live_births": 2923535,
+      "missing_cause": 0,
+      "neonatal_deaths": 25608,
+      "population": 205211557,
+      "sim_source_audit": {
+        "eligible": 1312663,
+        "records": 1312663,
+        "source_rows": 1312663
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2923535,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2923535
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "c2ab78d74faeefecb2d6546f1992b14522666684e9e0177a67e0d04df9232893",
+        "sinasc": "6a526a0245e68085c3a9f39a7420782c952a9f14f98284d1bb2a1b9921f4e8ce"
+      },
+      "status": "published",
+      "unknown_age": 2967,
+      "unknown_infant_subperiod": 6,
+      "unknown_sex": 621,
+      "year": 2017
+    },
+    {
+      "date_age_group_disagreement": 5,
+      "deaths": 1316719,
+      "ill_defined_cause": 70505,
+      "infant_deaths": 35864,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 4069,
+      "live_births": 2944932,
+      "missing_cause": 0,
+      "neonatal_deaths": 25140,
+      "population": 206529038,
+      "sim_source_audit": {
+        "eligible": 1316719,
+        "records": 1316719,
+        "source_rows": 1316719
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2944932,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2944932
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "9d9807bde1a745562504473332add042031b43212792d8aba7d746e11b6dd1f4",
+        "sinasc": "1367ac0d8350e74128c752b896f98d7ba88f3720a7ff850ebb3f4c528f137315"
+      },
+      "status": "published",
+      "unknown_age": 2773,
+      "unknown_infant_subperiod": 7,
+      "unknown_sex": 646,
+      "year": 2018
+    },
+    {
+      "date_age_group_disagreement": 23,
+      "deaths": 1349801,
+      "ill_defined_cause": 74972,
+      "infant_deaths": 35293,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 3791,
+      "live_births": 2849146,
+      "missing_cause": 0,
+      "neonatal_deaths": 24504,
+      "population": 207900099,
+      "sim_source_audit": {
+        "eligible": 1349801,
+        "records": 1349801,
+        "source_rows": 1349801
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2849146,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2849146
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "66501b7348ad77d8e88bcb6306d86dc555496fe65258333440998f2472c66480",
+        "sinasc": "4d528a8b6338ac3d811ee311e443f55366cbbef2e50dae1e0edd905c9d27d373"
+      },
+      "status": "published",
+      "unknown_age": 2358,
+      "unknown_infant_subperiod": 1,
+      "unknown_sex": 557,
+      "year": 2019
+    },
+    {
+      "date_age_group_disagreement": 11,
+      "deaths": 1556824,
+      "ill_defined_cause": 90345,
+      "infant_deaths": 31439,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 3744,
+      "live_births": 2730145,
+      "missing_cause": 0,
+      "neonatal_deaths": 22577,
+      "population": 209164889,
+      "sim_source_audit": {
+        "eligible": 1556824,
+        "records": 1556824,
+        "source_rows": 1556824
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2730145,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2730145
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "ac626dff18876eaa572f724966fb05cd5f42529fc6bdd5507ce5dfbd08146142",
+        "sinasc": "d06af4961ab021cf5b55bf913672036bd45280b87d73256f4fca8bf48f90104c"
+      },
+      "status": "published",
+      "unknown_age": 2387,
+      "unknown_infant_subperiod": 7,
+      "unknown_sex": 630,
+      "year": 2020
+    },
+    {
+      "date_age_group_disagreement": 7,
+      "deaths": 1832649,
+      "ill_defined_cause": 94134,
+      "infant_deaths": 31856,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 3548,
+      "live_births": 2677101,
+      "missing_cause": 0,
+      "neonatal_deaths": 22455,
+      "population": 210103642,
+      "sim_source_audit": {
+        "eligible": 1832649,
+        "records": 1832649,
+        "source_rows": 1832649
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2677101,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2677101
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "6a8fe8077cf11cbf2ae8d783d4b786968de4e7606ca52c2a04c97d864aa89e4f",
+        "sinasc": "240eb1f03aa9cb5e9af3369b747b2ad67bda6b2e0c094f9d156b2e65e68ea802"
+      },
+      "status": "published",
+      "unknown_age": 2377,
+      "unknown_infant_subperiod": 6,
+      "unknown_sex": 683,
+      "year": 2021
+    },
+    {
+      "date_age_group_disagreement": 17,
+      "deaths": 1544266,
+      "ill_defined_cause": 82597,
+      "infant_deaths": 32257,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 3342,
+      "live_births": 2561922,
+      "missing_cause": 0,
+      "neonatal_deaths": 21712,
+      "population": 210862983,
+      "sim_source_audit": {
+        "eligible": 1544266,
+        "records": 1544266,
+        "source_rows": 1544266
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2561922,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2561922
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "b8fb61ab39b2408b1eebaeae9ed9d7917122746325352a5ea24cd251b7a7eb90",
+        "sinasc": "89e6f791a24705889bfaae4ba7cfc834e68630361d99c276f377c0837bdefbf5"
+      },
+      "status": "published",
+      "unknown_age": 2337,
+      "unknown_infant_subperiod": 0,
+      "unknown_sex": 626,
+      "year": 2022
+    },
+    {
+      "date_age_group_disagreement": 7,
+      "deaths": 1465610,
+      "ill_defined_cause": 71128,
+      "infant_deaths": 32017,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 2794,
+      "live_births": 2537576,
+      "missing_cause": 0,
+      "neonatal_deaths": 21582,
+      "population": 211695158,
+      "sim_source_audit": {
+        "eligible": 1465610,
+        "records": 1465610,
+        "source_rows": 1465610
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2537576,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2537576
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "4409b41e945506fb46b35864f2f2a846e05ba6b650422d69f2fba853b4985621",
+        "sinasc": "c4ce57f7aa539023e915b6820a466047466f87d48c81f8c1714ae21c21be510e"
+      },
+      "status": "published",
+      "unknown_age": 1873,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 526,
+      "year": 2023
+    },
+    {
+      "date_age_group_disagreement": 7,
+      "deaths": 1527369,
+      "ill_defined_cause": 72457,
+      "infant_deaths": 29843,
+      "invalid_cause_format": 3,
+      "invalid_or_missing_birthdate": 2745,
+      "live_births": 2389325,
+      "missing_cause": 0,
+      "neonatal_deaths": 19953,
+      "population": 212583750,
+      "sim_source_audit": {
+        "eligible": 1527369,
+        "records": 1527369,
+        "source_rows": 1527369
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2389325,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2389325
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "a68437fc88d7e3be42466aa14d8d766b9855c360f121afc1392ac9f1ff7a795d",
+        "sinasc": "27e55de6359e1b1914301dc1d752d78e9535a7a52cc0640931dd94876aca6027"
+      },
+      "status": "published",
+      "unknown_age": 1849,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 522,
+      "year": 2024
+    },
+    {
+      "date_age_group_disagreement": 6,
+      "deaths": 1534588,
+      "ill_defined_cause": 69172,
+      "infant_deaths": 29904,
+      "invalid_cause_format": 0,
+      "invalid_or_missing_birthdate": 2434,
+      "live_births": 2456688,
+      "missing_cause": 0,
+      "neonatal_deaths": 20381,
+      "population": 213421037,
+      "sim_source_audit": {
+        "eligible": 1534588,
+        "records": 1534588,
+        "source_rows": 1534588
+      },
+      "sinasc_source_audit": {
+        "date_zeropad": 0,
+        "eligible": 2456688,
+        "invalid_date": 0,
+        "legacy_date_validity_diff": 0,
+        "residence_format_flag": 0,
+        "strict_invalid_date": 0,
+        "total": 2456688
+      },
+      "source_hashes": {
+        "ibge": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+        "sim": "70a7565b49192516b75afc7f4026277183d9d996c0cc4589d7fcf564a03b0909",
+        "sinasc": "f2b262e60da79e8c611a8b7fd19735e9b8bf0674711793e80cb32bfc0c8b7143"
+      },
+      "status": "preliminary",
+      "unknown_age": 1525,
+      "unknown_infant_subperiod": 2,
+      "unknown_sex": 501,
+      "year": 2025
+    }
+  ],
+  "frozen_artifact_sha256": {
+    "dados/territorial/comparison_v1/poisson_counts.json": "b33277acc5f545c48a442de892ba3a82b157d7947ece79c30babfd25d80126f5",
+    "dados/territorial/map_v1/uf_paths.json": "dc045f5b9aa1e644f9500a18fe80ba15dad3a05600794c6b9ccc99061fb68a58",
+    "dados/territorial/v1/manifest.json": "d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28",
+    "standard_population.js": "06045a045d7ef9b8b8131e18f5745fb7edeb4e65f64a34580884973ad38b379a"
+  },
+  "historical_source_audits_sha256": {
+    "territorial_ibge_audit.json": "e6a58e8a0942409220a5e4026cd1ccb211dadc33ca4288e45785e059ac630a09",
+    "territorial_indicators_audit.json": "dca16fe495626b5e8204d27c5103af85680d79ff689c49f82fe0f0f66082d06c",
+    "territorial_sim_audit.json": "ceb11f3230f557b8a8c9db3d7e21da5c228b88cd3cc2d2cdb47370dca1d8a8a0",
+    "territorial_sinasc_audit.json": "b4508c1bb3532e9de5e41b8a5e125ba5f96992acca8da5a34dde4104686c050e"
+  },
+  "national_reference_commit": "b734c3f1acc38a5261fd01f3947ab73308bd169f",
+  "release": "territorial-v1",
+  "schema_version": 1,
+  "scope": "Checks of frozen published aggregates, not a new microdata extraction or scientific certification.",
+  "sources": [
+    {
+      "filename": "SIM_2010.zip",
+      "sha256": "304e577de1e87f5f0eb8db9af3e8550722679a61758d7cb86b3744462d25fdc9",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2010_csv.zip",
+      "year": 2010
+    },
+    {
+      "filename": "SINASC_2010.zip",
+      "sha256": "f48d8f06cfc24cf98a893e38b0f49af65d3392823041df120481488a4a5a96ca",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2010_csv.zip",
+      "year": 2010
+    },
+    {
+      "filename": "SIM_2011.zip",
+      "sha256": "78b21b2868c802ff9b2e6ec651777d10778b8a63ee263ba349e0655d2e5b9aa2",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2011_csv.zip",
+      "year": 2011
+    },
+    {
+      "filename": "SINASC_2011.zip",
+      "sha256": "0d400e836b05bdcd851a65c5b153aaaedfbf3f5cb411f8aa9b082dcacd1bb197",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2011_csv.zip",
+      "year": 2011
+    },
+    {
+      "filename": "SIM_2012.zip",
+      "sha256": "31fe02bbd54e275e1fff6eafcc509af4804f6cf8ac5787782a9b4c8d7283f8ce",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2012_csv.zip",
+      "year": 2012
+    },
+    {
+      "filename": "SINASC_2012.zip",
+      "sha256": "8f8663a11c8937cddc87c34fa5d1a56a62a33c0e3b461d5405e0a80f75f9f7f5",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2012_csv.zip",
+      "year": 2012
+    },
+    {
+      "filename": "SIM_2013.zip",
+      "sha256": "98491e61587590667ca88acf63af47e3ad3755aabd082380cfd831c70f7b6a29",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2013_csv.zip",
+      "year": 2013
+    },
+    {
+      "filename": "SINASC_2013.zip",
+      "sha256": "b85baa385e78c3cd014601a1f2158dd93aab1e0e88d013746755b2e75c2ecc60",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2013_csv.zip",
+      "year": 2013
+    },
+    {
+      "filename": "SIM_2014.zip",
+      "sha256": "a66f562380838d050e0460c10d18b01e534f2b206a86de322fe5cace512d0d1a",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2014_csv.zip",
+      "year": 2014
+    },
+    {
+      "filename": "SINASC_2014.zip",
+      "sha256": "892ab530ea218354fb8e6a2c7a00dfcd83fac4d05debc6b93de5ea1339ca6a52",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2014_csv.zip",
+      "year": 2014
+    },
+    {
+      "filename": "SIM_2015.zip",
+      "sha256": "4a7c1cc3444c730cfecfbbe0f682072a5efb36e7dafa5ab0f88348766a6d29d4",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2015_csv.zip",
+      "year": 2015
+    },
+    {
+      "filename": "SINASC_2015.zip",
+      "sha256": "0e35031cccc7a26fa73da1ad1f8991e2fc38cd9b6f49bde281ba63ce97cc0fad",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2015_csv.zip",
+      "year": 2015
+    },
+    {
+      "filename": "SIM_2016.zip",
+      "sha256": "55476c5591858484db259fdf469bf3787e6042aec96f323eccdb3e35528abb17",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2016_csv.zip",
+      "year": 2016
+    },
+    {
+      "filename": "SINASC_2016.zip",
+      "sha256": "a25e4d65e0ebd91ae48530c0ebdebba581e60b71f381d530564598a5d7390a87",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2016_csv.zip",
+      "year": 2016
+    },
+    {
+      "filename": "SIM_2017.zip",
+      "sha256": "c2ab78d74faeefecb2d6546f1992b14522666684e9e0177a67e0d04df9232893",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2017_csv.zip",
+      "year": 2017
+    },
+    {
+      "filename": "SINASC_2017.zip",
+      "sha256": "6a526a0245e68085c3a9f39a7420782c952a9f14f98284d1bb2a1b9921f4e8ce",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2017_csv.zip",
+      "year": 2017
+    },
+    {
+      "filename": "SIM_2018.zip",
+      "sha256": "9d9807bde1a745562504473332add042031b43212792d8aba7d746e11b6dd1f4",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2018_csv.zip",
+      "year": 2018
+    },
+    {
+      "filename": "SINASC_2018.zip",
+      "sha256": "1367ac0d8350e74128c752b896f98d7ba88f3720a7ff850ebb3f4c528f137315",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2018_csv.zip",
+      "year": 2018
+    },
+    {
+      "filename": "SIM_2019.zip",
+      "sha256": "66501b7348ad77d8e88bcb6306d86dc555496fe65258333440998f2472c66480",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2019_csv.zip",
+      "year": 2019
+    },
+    {
+      "filename": "SINASC_2019.zip",
+      "sha256": "4d528a8b6338ac3d811ee311e443f55366cbbef2e50dae1e0edd905c9d27d373",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2019_csv.zip",
+      "year": 2019
+    },
+    {
+      "filename": "SIM_2020.zip",
+      "sha256": "ac626dff18876eaa572f724966fb05cd5f42529fc6bdd5507ce5dfbd08146142",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2020_csv.zip",
+      "year": 2020
+    },
+    {
+      "filename": "SINASC_2020.zip",
+      "sha256": "d06af4961ab021cf5b55bf913672036bd45280b87d73256f4fca8bf48f90104c",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2020_csv.zip",
+      "year": 2020
+    },
+    {
+      "filename": "SIM_2021.zip",
+      "sha256": "6a8fe8077cf11cbf2ae8d783d4b786968de4e7606ca52c2a04c97d864aa89e4f",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2021_csv.zip",
+      "year": 2021
+    },
+    {
+      "filename": "SINASC_2021.zip",
+      "sha256": "240eb1f03aa9cb5e9af3369b747b2ad67bda6b2e0c094f9d156b2e65e68ea802",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2021_csv.zip",
+      "year": 2021
+    },
+    {
+      "filename": "SIM_2022.zip",
+      "sha256": "b8fb61ab39b2408b1eebaeae9ed9d7917122746325352a5ea24cd251b7a7eb90",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2022_csv.zip",
+      "year": 2022
+    },
+    {
+      "filename": "SINASC_2022.zip",
+      "sha256": "89e6f791a24705889bfaae4ba7cfc834e68630361d99c276f377c0837bdefbf5",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2022_csv.zip",
+      "year": 2022
+    },
+    {
+      "filename": "SIM_2023.zip",
+      "sha256": "4409b41e945506fb46b35864f2f2a846e05ba6b650422d69f2fba853b4985621",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2023_csv.zip",
+      "year": 2023
+    },
+    {
+      "filename": "SINASC_2023.zip",
+      "sha256": "c4ce57f7aa539023e915b6820a466047466f87d48c81f8c1714ae21c21be510e",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2023_csv.zip",
+      "year": 2023
+    },
+    {
+      "filename": "SIM_2024.zip",
+      "sha256": "a68437fc88d7e3be42466aa14d8d766b9855c360f121afc1392ac9f1ff7a795d",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2024_csv.zip",
+      "year": 2024
+    },
+    {
+      "filename": "SINASC_2024.zip",
+      "sha256": "27e55de6359e1b1914301dc1d752d78e9535a7a52cc0640931dd94876aca6027",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2024_csv.zip",
+      "year": 2024
+    },
+    {
+      "filename": "SIM_2025.zip",
+      "sha256": "70a7565b49192516b75afc7f4026277183d9d996c0cc4589d7fcf564a03b0909",
+      "system": "SIM",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2025_csv.zip",
+      "year": 2025
+    },
+    {
+      "filename": "SINASC_2025.zip",
+      "sha256": "f2b262e60da79e8c611a8b7fd19735e9b8bf0674711793e80cb32bfc0c8b7143",
+      "system": "SINASC",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2025_csv.zip",
+      "year": 2025
+    },
+    {
+      "filename": "ibge_2024_quinquenal.xlsx",
+      "revision": 2024,
+      "sha256": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+      "system": "IBGE",
+      "url": "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab2_grupo_quinquenal.xlsx"
+    }
+  ],
+  "status": "publication_candidate",
+  "summary": {
+    "cause_categories_in_complete_counts": 1600,
+    "date_age_group_disagreement": 132,
+    "deaths": 21940562,
+    "ill_defined_cause": 1220629,
+    "infant_deaths": 564658,
+    "invalid_cause_format": 3,
+    "invalid_or_missing_birthdate": 73377,
+    "live_births": 44509941,
+    "missing_cause": 0,
+    "national_legacy_files": 16,
+    "neonatal_deaths": 391356,
+    "parent_profile_reconciliations": 2688,
+    "profile_rank_rows": 147815,
+    "profiles": 14784,
+    "profiles_positive_under_20": 37,
+    "profiles_without_denominator": 1584,
+    "shards": 528,
+    "territories": 33,
+    "unknown_age": 46234,
+    "unknown_infant_subperiod": 70,
+    "unknown_sex": 9428,
+    "years": 16
+  },
+  "territorial_data_parent_commit": "12ca6cf88151066b9347195e8ee1df6b77f47614"
+}

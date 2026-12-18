@@ -1,5 +1,7 @@
 # Etapa 08 — Relatórios territoriais
 
+> **Atualização da etapa 14:** os bloqueios de navegador descritos neste registro histórico foram superados; o teste real com Chromium e a verificação física de PDF nos três idiomas passaram. Ver [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md) e [DEVELOPMENT.md](DEVELOPMENT.md).
+
 > Registro histórico da etapa 08. A etapa 09 internacionaliza os relatórios, a impressão e os campos textuais dos CSVs; veja [TERRITORIAL_LOCALES.md](TERRITORIAL_LOCALES.md).
 
 ## Escopo e compatibilidade

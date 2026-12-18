@@ -1,11 +1,34 @@
-# Mortalidade no Brasil — 2010 a 2025
+# Observatório da Mortalidade — Brasil, 2010 a 2025
+
+**Edição territorial-v1 — candidata à publicação.** Relatório técnico-científico interativo de mortalidade por causas básicas CID-10, com dados agregados do SIM, SINASC e IBGE para Brasil, cinco Grandes Regiões e 27 UFs, 2010–2025, em português, inglês e espanhol. A edição 2025 é preliminar. Não é publicação oficial do Ministério da Saúde ou IBGE.
+
+## Documentação da versão territorial
+
+- [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
+- [Reprodução da base, extração independente, testes e operação](REPRODUCIBILITY.md).
+- [Auditoria verificável da edição (JSON)](territorial_release_audit.json): 33 insumos identificados por SHA-256, dados nacionais anuais, 528 arquivos e 14.784 perfis.
+- [Plano e controle de commits](DEVELOPMENT.md): 14 etapas técnicas e 2 etapas editoriais adicionais planejadas, em commits isolados na branch de desenvolvimento; integração posterior à aprovação.
+
+Selecione ano e território. Exemplo: `?ano=2025&uf=35&grupo=neonatal` (São Paulo). `uf=0` abre o Brasil territorial; sem `uf`, a versão nacional 2.5 continua preservada. Os perfis territorial-v1 incluem rankings, taxas apropriadas, IC95% condicionais, qualidade e sensibilidade; comparação geográfica, mapa, série e padronização por idade são módulos complementares. As taxas infantil/neonatal usam nascidos vivos; as taxas gerais e por faixa etária usam habitantes. A diferença de denominador de 0–4 em relação ao legado está documentada. Nenhum microdado é publicado.
+
+Verifique os agregados sem baixar fontes ou alterar arquivos (raiz do repositório):
+
+```sh
+python mortalidade/audit_territorial_release.py --verify
+```
+
+Os documentos específicos de cada etapa preservam decisões e evidências históricas; em caso de divergência sobre a versão candidata, consultar a consolidação. A validação técnica está sujeita a revisão científica humana.
+
+## Documentação histórica — versão nacional 2.5 e fontes anuais
+
+O material abaixo preserva o procedimento de elaboração original, os links de aquisição e as ressalvas históricas; não é o roteiro da expansão territorial. Para reproduzir a edição territorial, seguir [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 Relatório interativo estático em HTML, CSS e JavaScript. Selecione o ano no cabeçalho ou acesse `?ano=2010` a `?ano=2025`. Os arquivos anuais `dados/2010.js` a `dados/2025.js` contêm apenas indicadores agregados e rankings; não incluem microdados.
 
 - 2010 a 2024: edição publicada no Portal de Dados Abertos do SUS, sem identificação de preliminar.
 - 2025: edição preliminar.
 
-## Reprodução
+### Reprodução do legado (não reproduz a base territorial)
 
 Em um diretório de trabalho separado do repositório, baixe e nomeie os arquivos:
 - SIM_2010.zip: https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2010_csv.zip
@@ -66,7 +89,7 @@ Nos CSVs de 2018–2021, o contador está na última coluna, ao contrário dos a
 
 O ranking mantém categorias CID-10 de três caracteres. Em 2020–2022, a categoria B34 não deve ser interpretada como contagem exclusiva de COVID-19: as orientações do Ministério da Saúde para B34.2 e os marcadores U07.1/U07.2 encontram-se referenciadas no relatório. Os três capítulos selecionados de maior frequência em cada perfil incluem a possibilidade de doenças infecciosas e parasitárias (A/B).
 
-## Idiomas / Languages / Idiomas
+### Idiomas / Languages / Idiomas — legado
 
 O relatório está disponível em português (padrão, `index.html`), inglês (`en/index.html`) e espanhol (`es/index.html`). As bandeiras no cabeçalho identificam os três idiomas. Os links de idioma preservam os parâmetros `ano` e `grupo`. As três versões compartilham os mesmos arquivos anuais em `dados/`, sem duplicação ou alteração dos resultados numéricos.
 

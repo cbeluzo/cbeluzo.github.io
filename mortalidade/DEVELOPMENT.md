@@ -10,6 +10,8 @@
 - Após cada entrega, apresentar o SHA, arquivos alterados, evidências dos testes, resultados metodológicos ou limitações e solicitação de aprovação.
 - Em caso de rejeição, reverter o commit com `git revert <sha>`. Se houver commits dependentes, reavaliar ou reverter também esses commits na ordem inversa, sem reescrever o histórico.
 
+O plano original de 14 etapas foi ampliado em 18/12/2026, a pedido do responsável, com duas funcionalidades editoriais antes da integração. A aprovação das etapas 15–16 e revisão dos textos de autoria/citação precedem o deploy.
+
 A integração deve preservar os commits por funcionalidade; evitar squash ou force-push. Não publicar microdados, chaves ou arquivos intermediários contendo registros individuais.
 
 ## Teste de regressão obrigatório
@@ -25,9 +27,9 @@ O manifesto `baseline-v2.5.json` contém os SHA-256 originais dos dezesseis arqu
 - `test_multiyear.cjs`: 416 perfis nacionais, totais anuais, denominadores, taxas, completude dos componentes infantis, exportação, impressão, fontes e ressalvas metodológicas.
 - `test_locales.cjs`: 16 anos × 26 perfis × 3 idiomas (1.248 combinações), equivalência de resultados, tradução e navegação, exportação e impressão.
 
-As novas funcionalidades territoriais deverão acrescentar suas próprias verificações sem eliminar a cobertura nacional. Uma correção científica intencional dos dados nacionais exige um commit separado, com justificativa, comparação antes/depois e atualização documentada da referência. Uma diferença de SHA-256 demonstra alteração de bytes; não demonstra, por si só, erro científico.
+As novas funcionalidades territoriais acrescentaram suas próprias verificações sem eliminar a cobertura nacional; veja a suíte de aceitação consolidada em [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Uma correção científica intencional dos dados nacionais exige um commit separado, com justificativa, comparação antes/depois e atualização documentada da referência. Uma diferença de SHA-256 demonstra alteração de bytes; não demonstra, por si só, erro científico.
 
-Este controle verifica a preservação dos produtos nacionais já publicados. A reexecução integral do ETL a partir dos microdados e a validação territorial são etapas posteriores; não estão incluídas neste teste.
+Este controle verifica a preservação dos produtos nacionais já publicados. A reexecução integral do ETL a partir dos microdados e a validação territorial não estão incluídas neste teste. A validação territorial é executada separadamente; a extração integral foi executada nas etapas 02–05, não repetida no fechamento da etapa 14.
 
 ## Plano de implementação
 
@@ -47,7 +49,47 @@ Este controle verifica a preservação dos produtos nacionais já publicados. A 
 | 12 | `feat: add historical trends` | Séries por território, indicador e causa, com distinção das edições preliminares. |
 | 13 | `feat: add age-standardized mortality rates` | População-padrão, método, grupos e limitações documentados. |
 | 14 | `docs: consolidate territorial methodology` | Documentação da reprodução, fontes, auditorias, limitações e critérios de comparação. |
+| 15 | `feat: add about page` | Página Sobre o Observatório, perfil do responsável, trajetória de pesquisa, motivação e propósito científico; fontes públicas verificáveis e texto PT/EN/ES; menu nas duas edições. |
+| 16 | `feat: add citation page` | Página Como citar, referência da edição e do relatório consultado em ABNT (NBR 6023), IEEE, APA 7 e Vancouver; BibTeX/RIS e cópia de referência; PT/EN/ES, parâmetros de consulta, versões e data de acesso. |
 
 ## Princípios científicos
 
 Utilizar residência, e não ocorrência, para os numeradores e a residência materna para SINASC. Somar numeradores e denominadores para construir regiões; nunca calcular a média simples de taxas estaduais. Explicitar UF e idade desconhecidas, causas ausentes ou inválidas e denominadores indisponíveis. Manter a distinção entre taxas por mil nascidos vivos e por mil habitantes. Não imputar registros sem metodologia aprovada. Tratar intervalos estatísticos como condicionais ao modelo, não como correção de sub-registro ou de cobertura. Identificar a edição de 2025 como preliminar e não interpretar taxas de células pequenas sem sinalização de instabilidade.
+
+
+## Registro de entrega e aceite (17/12/2026)
+
+Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qual com um único predecessor. O commit 14 consolida os documentos, adiciona a auditoria determinística e links à metodologia no relatório territorial. Não muda os indicadores, a base congelada nem os arquivos nacionais. O SHA do próprio commit 14 é identificável por `git log -1`, sem autorreferência impossível no conteúdo do commit.
+
+| Etapa | Commit efetivo | Evidência |
+| --- | --- | --- |
+| 01 | [`da06344`](https://github.com/cbeluzo/cbeluzo.github.io/commit/da0634461e01fcb171043434d8209ed281e41125) | [baseline-v2.5.json](baseline-v2.5.json) |
+| 02 | [`a8d9b2c`](https://github.com/cbeluzo/cbeluzo.github.io/commit/a8d9b2ce64ff3ed87cbc365dac3c1ac22cda9381) | [TERRITORIAL_SIM.md](TERRITORIAL_SIM.md) |
+| 03 | [`148c999`](https://github.com/cbeluzo/cbeluzo.github.io/commit/148c9991d5bf1442c2adb12e2f2e981c35d1a5c6) | [TERRITORIAL_SINASC.md](TERRITORIAL_SINASC.md) |
+| 04 | [`155e1d6`](https://github.com/cbeluzo/cbeluzo.github.io/commit/155e1d6fb3708d4ee99b52bad5ebb587bfcaedb1) | [TERRITORIAL_IBGE.md](TERRITORIAL_IBGE.md) |
+| 05 | [`68ba7ef`](https://github.com/cbeluzo/cbeluzo.github.io/commit/68ba7ef9ae54d678f65ee3d0628f977edc087317) | [TERRITORIAL_INDICATORS.md](TERRITORIAL_INDICATORS.md) |
+| 06 | [`ac9e593`](https://github.com/cbeluzo/cbeluzo.github.io/commit/ac9e593427dfbd22846d67793b8b5acd363de638) | [TERRITORIAL_STORAGE.md](TERRITORIAL_STORAGE.md) |
+| 07 | [`e6985cd`](https://github.com/cbeluzo/cbeluzo.github.io/commit/e6985cd6d590091f6866a81e072e915920d101ed) | [TERRITORIAL_FILTER.md](TERRITORIAL_FILTER.md) |
+| 08 | [`879b638`](https://github.com/cbeluzo/cbeluzo.github.io/commit/879b63852c393a91c4a76a39eff037266e26ba5a) | [TERRITORIAL_REPORTS.md](TERRITORIAL_REPORTS.md) |
+| 09 | [`5f0d8d4`](https://github.com/cbeluzo/cbeluzo.github.io/commit/5f0d8d4bb4ef0f188b03a1231ffa16ed84efd9df) | [TERRITORIAL_LOCALES.md](TERRITORIAL_LOCALES.md) |
+| 10 | [`83d598e`](https://github.com/cbeluzo/cbeluzo.github.io/commit/83d598ef4680eae9d8c72b2b728072b93e33296b) | [TERRITORIAL_COMPARISON.md](TERRITORIAL_COMPARISON.md) |
+| 11 | [`777d561`](https://github.com/cbeluzo/cbeluzo.github.io/commit/777d56138ca7dce605d00aee52ca10b8e1063ea6) | [TERRITORIAL_MAP.md](TERRITORIAL_MAP.md) |
+| 12 | [`d391aea`](https://github.com/cbeluzo/cbeluzo.github.io/commit/d391aeaac7ab5a36106158566a6c32f37e5c0104) | [TERRITORIAL_TRENDS.md](TERRITORIAL_TRENDS.md) |
+| 13 | [`12ca6cf`](https://github.com/cbeluzo/cbeluzo.github.io/commit/12ca6cf88151066b9347195e8ee1df6b77f47614) | [TERRITORIAL_STANDARDIZED.md](TERRITORIAL_STANDARDIZED.md) |
+| 14 | `docs(mortalidade): consolidate methodology and release audit (14/16)` | [Metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), [auditoria](territorial_release_audit.json) |
+
+**Aceite técnico final:** 20 testes unitários Python, auditoria dos 528 agregados, revalidação dos limites Poisson e da população-padrão; regressão nacional, integração HTTP/loader, relatórios, tradução, seleção, comparação, mapa, série, padronização e teste Playwright/Chromium real nos três idiomas. Os PDFs foram renderizados com Poppler disponível para as verificações físicas de paginação: 28 páginas de perfil; relatórios de exemplo sem apêndice com 30 páginas e com apêndice de padronização histórica com 31 páginas. A checagem independente SciPy de 268.752 observações foi aprovada. As evidências correspondem aos dados agregados da versão congelada; a extração integral dos arquivos originais não foi repetida nesta etapa.
+
+**Antes da publicação:**
+
+- [x] Verificar todos os dados agregados e a integridade dos 16 arquivos nacionais.
+- [x] Documentar fontes fixadas, denominadores, estimadores, IC e sensibilidade sem imputação silenciosa.
+- [x] Reexecutar testes de regressão e navegação real nos três idiomas, com PDF físico.
+- [x] Consolidar instruções de reprodução, auditoria e limitações.
+- [ ] Etapa 15 — página Sobre o Observatório e perfil científico, incluindo revisão factual pelo responsável.
+- [ ] Etapa 16 — página Como citar, com normas e metadados bibliográficos verificados.
+- [ ] Revisão científica e editorial humana pelo responsável; em especial nomenclatura CID secundária ES e proveniência dos espelhos PT.
+- [ ] Aprovação expressa para integração em `master`, preservando commits.
+- [ ] Após integração, verificar situação do GitHub Pages, acesso às três versões, seleção de UF, exportações e links de documentação no endereço público.
+
+Não se confunde aceite técnico com aprovação científica, implantação pública ou atribuição de licença. Em caso de revisão, preservar a edição v1 e gerar uma nova edição/versionamento quando houver novos insumos ou alterações de metodologia.

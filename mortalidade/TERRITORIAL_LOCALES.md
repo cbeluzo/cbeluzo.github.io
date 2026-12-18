@@ -1,5 +1,7 @@
 # Etapa 09 — Internacionalização dos relatórios territoriais
 
+> **Atualização da etapa 14:** os bloqueios de navegador descritos neste registro histórico foram superados; o teste real com Chromium e a verificação física de PDF nos três idiomas passaram. Ver [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md) e [DEVELOPMENT.md](DEVELOPMENT.md).
+
 ## Interface, impressão e exportação
 
 Os relatórios territoriais estão disponíveis em português (PT-BR), inglês (EN) e espanhol (ES). Os controles, títulos, grupos etários, descrições de categorias, unidades, avisos, análises, cenários de sensibilidade, metodologia, auditoria, fontes e legendas são localizados. As bandeiras e URLs já implementadas mantêm ano, código de território e identificador de grupo. Nomes próprios das UFs permanecem em português; os nomes das macrorregiões e do Brasil são localizados. Siglas oficiais SIM, SINASC, IBGE, códigos CID/CIE/ICD-10, nomes de campos e de arquivos das fontes são mantidos para rastreabilidade.

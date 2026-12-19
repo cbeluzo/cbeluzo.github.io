@@ -14,3 +14,27 @@
 **Decisão de implementação:** manter o relatório index.html e seus links analíticos intactos; introdução em inicio.html por direção de entrada no endereço de pasta vazio. O parâmetro view=home é aceito apenas como indicação explícita de apresentação com contexto; links históricos com fragmento prevalecem. Assets de relatório são inseridos apenas quando o modo é relatório; a página introdutória possui links estáticos de degradação sem JavaScript. Os identificadores novos ficam neste registro candidato até homologação da integração: não são anunciados como publicados em OM-ET-001 v1.0.
 
 **Separação de commits:** (1) entrada, rotas, conteúdo/localização e testes; (2) navegação contextual e diferenciação por módulos, testes e evidências. Alterações não envolvem dados, ETL, métodos ou inclusão de novos indicadores. A branch candidata partirá do HEAD documental em master, sem integrar o HTML ilustrativo do protótipo. Reversão por commit, com análise de dependência da segunda entrega. 
+
+## Paleta funcional aprovada para avaliação
+
+| Família | Cor de destaque | Fundo suave | Contraste destaque/fundo |
+|---|---|---|---:|
+| Causas e perfis | #08676c (verde-petróleo) | #e7f4f3 | 5,88:1 |
+| Infantil e neonatal | #9b3f65 (magenta) | #f9eaf0 | 5,48:1 |
+| Comparação | #245c9f (azul) | #e9f0fb | 5,90:1 |
+| Mapa | #26704a (verde) | #e8f4eb | 5,31:1 |
+| Séries | #905416 (âmbar) | #fff3df | 5,52:1 |
+| Padronização | #6941a5 (violeta) | #f0ebfa | 6,20:1 |
+| Guia/metodologia | #475569 (cinza-azulado) | #edf1f5 | 6,68:1 |
+
+As cores identificam o destino funcional e não representam risco clínico, magnitude de taxa ou classes estatísticas. O contraste calculado das 7 cores com seus fundos e branco atende 4,5:1 para texto normal; a auditoria integral de acessibilidade é pendente. Rótulos e ícones permanecem presentes. A mudança de cor não altera cores de mapas ou indicadores.
+
+## Evidências de homologação técnica (19/12/2026)
+
+- NOVOS: test_journey_entry.cjs (rotas em três idiomas, hub, links, contexto, carregador sem datasets no modo hub); test_journey_navigation.cjs (sete paletas, contraste, contexto, módulos e rótulos).
+- Passaram: test_baseline.cjs (16 hashes nacionais, 416 perfis, 1.248 combinações localizadas); audit_territorial_release.py --verify (528 shards, 14.784 perfis, 2.688 reconciliações); build_about.py --verify; build_citation.py --verify; build_journey_home.py --verify.
+- Passaram: test_territorial_selection.cjs, test_territorial_loader.cjs, test_territorial_reports.cjs, test_territorial_locales.cjs, test_territorial_comparison.cjs, test_territorial_map.cjs, test_territorial_trends.cjs, test_territorial_standardized.cjs. O teste de seleção verifica a sequência de scripts inserida condicionalmente, em vez de procurar tags src literais, sem reduzir a cobertura da seleção e do ETL.
+- **Pendente:** execução em navegador real de test_journey_browser.cjs (3 idiomas × 3 resoluções, rede, foco/nav e contexto) e suítes físicas de impressão PDF e navegação/exports editoriais. Nesta sessão o executável Chromium/Playwright não estava instalado. Não declarar resultado de teste visual ou de PDF físico novo. As evidências históricas de OM-ET-001 permanecem válidas para aquela linha de base, não substituindo a homologação desta interface.
+- A prévia isolada de homologação conserva os agregados reais. A alteração deliberada da URL inicial é o direcionamento para inicio.html; o relatório index.html permanece a entrada direta de consultas, inclusive URLs antigas e fragmentos. O corte de produção exige revisão humana e aprovação após verificação em navegador real.
+
+A validação documental e de unidades não equivale a aceite do responsável. Os IDs RF-057–059 e RNF-011 permanecem em homologação; atualizar a especificação principal após aceite e integração.

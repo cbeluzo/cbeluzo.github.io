@@ -21,9 +21,10 @@ async function setup(lang,url,config={}){
   const html=await fs.readFile(path.join(__dirname,lang==='pt'?'index.html':lang+'/index.html'),'utf8');
   assert(html.includes('id="geoSelect"'));
   assert(html.includes('id="territorialMain" hidden'));
-  assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_filter.js"'));
-  assert(html.includes('src="'+(lang==='pt'?'':'../')+'territorial_loader.js"'));
-  for(const file of ['territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js','standard_population.js','territorial_standardized.js'])assert(html.includes('src="'+(lang==='pt'?'':'../')+file+'"'));
+  assert(html.includes('id="journeyAfterReport"'));
+  const scripts=[];
+  require('./journey_entry.js').reportScripts('after',{readyState:'loading',documentElement:{lang:lang==='pt'?'pt-BR':lang},write(tag){scripts.push(tag);}},{MortalidadeJourneyHome:false});
+  for(const file of ['territorial_filter.js','territorial_loader.js','territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js','standard_population.js','territorial_standardized.js'])assert(scripts.some(tag=>tag.includes('src="'+(lang==='pt'?'':'../')+file+'"')));
   const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   const nodes=Object.fromEntries(ids.map(x=>[x,Node(x)]));
   const location={href:url};

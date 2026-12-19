@@ -86,7 +86,7 @@ def render(lang):
 </head><body class="editorial citation-page">
 <header class="top"><div class="shell">
 <a class="brand" href="index.html" data-context-href="index.html">cbeluzo.github.io <strong>/ mortalidade</strong></a>
-<nav id="projectNav" aria-label="{t("nav")}">{link("index.html",c["report"],True)}{link(about,c["about"],True)}{link(own,c["cite"],True,current=True)}</nav>
+<nav id="projectNav" aria-label="{t("nav")}">{link("index.html",c["report"],True)}{link(about,c["about"],True)}{link(own,c["cite"],True,current=True)}{link("inicio.html",{"pt":"Início","en":"Home","es":"Inicio"}[lang],True)}</nav>
 <div class="language-selection" role="navigation" aria-label="{t("languages")}">{''.join(nav_flags)}</div>
 </div></header>
 <main><header class="editorial-hero"><div class="shell"><h1>{t("title")}</h1><p>{t("intro")}</p></div></header>

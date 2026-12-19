@@ -22,6 +22,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('href="project.css"','href="../project.css"')
  result=result.replace('href="journey.css"','href="../journey.css"')
  result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
+ result=result.replace('data-context-href="inicio.html">Início</a>', 'data-context-href="inicio.html">'+('Home' if lang=='en' else 'Inicio')+'</a>')
  result=result.replace('>Início do Observatório</a>', '>'+('Observatory home' if lang=='en' else 'Inicio del Observatorio')+'</a>')
  result=result.replace('src="project_navigation.js"','src="../project_navigation.js"')
  page={'en':'about.html','es':'acerca.html'}[lang]

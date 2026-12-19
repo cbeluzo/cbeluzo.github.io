@@ -4,6 +4,8 @@
 
 ## Documentação da versão territorial
 
+- [Candidato de nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): branch de homologação, novos requisitos de navegação e diferenciação visual. A edição de dados territorial-v1 e a produção permanecem inalteradas.
+
 - [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): linha de base 1.0, com 86 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
 - [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega; [diagnóstico da jornada](UX_DIAGNOSTICO.md) e [arquitetura de informação proposta](UX_ARQUITETURA.md).
 

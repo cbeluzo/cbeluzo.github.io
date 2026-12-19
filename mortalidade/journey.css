@@ -59,3 +59,24 @@
 @media(max-width:560px){.om-wrap{padding-left:16px;padding-right:16px}.om-brand{font-size:.97rem;max-width:185px}.om-mark{width:30px;height:30px;flex-basis:30px}.om-languages{gap:2px}.om-languages a{font-size:12px;padding:5px 3px}.om-header-row{gap:5px}.om-hero .om-wrap{padding-top:23px;padding-bottom:23px}.om-hero p{font-size:15px}.om-hero .om-meta{font-size:13px}.om-card-grid{grid-template-columns:1fr;gap:10px}.om-task{padding:14px;min-height:92px;gap:11px}.om-task .om-icon{height:38px;flex-basis:38px;font-size:21px}.om-task strong{font-size:1.02rem}.om-task small{font-size:14px}.om-secondary .om-task{min-height:75px}.om-access .om-btn{width:100%}.om-main{padding-top:21px}.om-home h1{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 @media print{.om-modules,.om-journey-home{display:none!important}}
+/* Report boundary accents: the palette is independent of charts and choropleth legends. */
+.om-modules{display:flex;flex-wrap:wrap;gap:7px;align-items:center;border:1px solid #cedcde;background:#fff;border-radius:12px;padding:12px;margin:12px 0 16px}
+.om-module-label{font-size:14px;font-weight:750;color:#18353f;flex-basis:100%;margin-bottom:2px}
+.om-module-link{display:inline-flex;align-items:center;gap:6px;min-height:39px;padding:7px 10px;border:1px solid var(--om-accent);border-radius:8px;background:var(--om-tint);color:var(--om-accent)!important;text-decoration:none;font-size:13px;font-weight:700;white-space:normal}
+.om-module-link span{font-size:17px;line-height:1}
+.om-module-link:hover,.om-module-link[aria-current=location]{background:var(--om-accent);color:white!important}
+.om-module-section{border-left:4px solid var(--om-accent);padding-left:12px;scroll-margin-top:100px}
+.om-module-section>.section-heading h2{color:var(--om-accent)}
+#territorialProfile,#territorialMethods,#comparisonHost,#mapHost,#trendHost,#stdHost{scroll-margin-top:100px}
+@media(max-width:560px){.om-modules{padding:9px;gap:6px}.om-module-link{flex:1 1 calc(50% - 6px);font-size:13px;min-width:0}.om-module-section{padding-left:8px}}
+@media print{.om-modules{display:none!important}.om-module-section{border:0;padding:0}}
+/* Analytical renderers may reset their host className when data changes. */
+#comparisonHost{--om-accent:#245c9f}#mapHost{--om-accent:#26704a}#trendHost{--om-accent:#905416}#stdHost{--om-accent:#6941a5}
+#comparisonHost:not([hidden]),#mapHost:not([hidden]),#trendHost:not([hidden]),#stdHost:not([hidden]){border-left:4px solid var(--om-accent);padding-left:12px}
+#comparisonHost>.section-heading h2,#mapHost h2,#trendHost>.section-heading h2,#stdHost>.section-heading h2{color:var(--om-accent)}
+@media(max-width:560px){#comparisonHost:not([hidden]),#mapHost:not([hidden]),#trendHost:not([hidden]),#stdHost:not([hidden]){padding-left:8px}}
+@media print{#comparisonHost:not([hidden]),#mapHost:not([hidden]),#trendHost:not([hidden]),#stdHost:not([hidden]){border:0;padding:0}}
+/* National edition keeps its preserved content; the accents identify sections. */
+#nationalMain #visao .section-heading h2,#nationalMain #perfis .section-heading h2{color:#08676c}
+#nationalMain #infantil .section-heading h2{color:#9b3f65}
+#nationalMain #metodo .section-heading h2,#nationalMain #fontes .section-heading h2{color:#475569}

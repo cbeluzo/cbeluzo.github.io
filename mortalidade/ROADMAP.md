@@ -3,11 +3,11 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.7 |
+| Revisão | 0.8 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
-| Referência | [Especificação técnica OM-ET-001, v1.1](ESPECIFICACAO_TECNICA.md) — 90 requisitos (86 originais + 4 da jornada) |
+| Referência | [Especificação técnica OM-ET-001, v1.2](ESPECIFICACAO_TECNICA.md) — 92 requisitos (86 originais + 4 da jornada + 2 do guia) |
 | Linha de base funcional | [4ed6a18](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) |
 | Linha de base documental | [67af6bb](https://github.com/cbeluzo/cbeluzo.github.io/commit/67af6bb1001195e11c41611609ee3961ca8f13ae) |
 
@@ -43,8 +43,8 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 
 | ID | Entrega | Escopo e condição de aceite sugeridos |
 |---|---|---|
-| RD-02.01 | Guia de primeiros passos — **EM HOMOLOGAÇÃO** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
-| RD-02.02 | Exploração guiada | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
+| RD-02.01 | Guia de primeiros passos — **HOMOLOGADA; INTEGRAÇÃO AUTORIZADA** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
+| RD-02.02 | Exploração guiada — **EM PROPOSTA; AGUARDA APROVAÇÃO** | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
 | RD-02.03 | Glossário e ajuda contextual | Definições claras de causa básica, taxa, proporção, exposição, IC, qualidade e padronização. Links à metodologia; não suprimir ressalvas necessárias. |
 | RD-02.04 | Avaliação formativa | Testes de tarefas com usuários mediante protocolo e anuência; iterar sobre resultados observados, e não sobre suposições. |
 
@@ -92,6 +92,8 @@ Nenhum método listado acima integra a linha de base. Cada nova análise terá e
 | RD-06.04 | Consulta científica em linguagem natural | Estabelecer consulta sobre agregados verificáveis, rastreabilidade a filtros e fontes, proteção contra resultados inventados, validação e limites explícitos. |
 
 A ordem das fases 04–06 pode ser revista segundo interesse científico, disponibilidade, evidências de uso e capacidade de desenvolvimento. O roadmap não promete API, IA, municípios ou novos indicadores antes de estudos de viabilidade.
+
+**Proposta para revisão — RD-02.02 (não implementada).** Distinguir o guia educacional de exemplos fixos (RD-02.01) de um percurso opcional que monta uma consulta real. Três passos: (1) selecionar o objetivo de investigação; (2) informar somente os parâmetros pertinentes ao objetivo, respeitando domínios e capacidades existentes (ano, território, grupo/componente, comparador quando aplicável; série no intervalo disponível 2010–2025 e padronização para todas as idades); (3) revisar a seleção efetiva, edição, unidade e preliminaridade antes de abrir o relatório/módulo pela URL canônica. Acionar a partir do guia, sem ampliar o conjunto de opções da página inicial; permitir voltar, cancelar/ignorar e acesso direto. Conservar idioma e contexto, distinguir ausência de informação e zero, não criar novos filtros de CID, estimadores, cálculos paralelos, telemetria ou dados. Aceite: PT/EN/ES, desktop/celular, teclado, parâmetros válidos/inválidos, equivalência entre consulta guiada e direta e regressão integral. Implementar somente após aprovação específica do escopo.
 
 ## 3. Jornada alvo (hipótese a validar na fase 01)
 
@@ -145,3 +147,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.5 | 19/12/2026 | OM-CR-001 homologada após apresentação da prévia; verificação manual em navegador, regressões e autorização de integração. OM-ET-001 v1.1; RD-02.01 retorna à revisão de escopo antes de implementar. |
 | 0.6 | 19/12/2026 | RD-01.04 publicada: revisão [85c7307](https://github.com/cbeluzo/cbeluzo.github.io/commit/85c73078db6611a250b672c7624b4aceec213dd8), [GitHub Pages 50549565620](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549565620) e [Validate Portal 50549566616](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549566616) concluídos com sucesso; página inicial e módulo infantil conferidos no site público. RD-02.01 permanece em proposta. |
 | 0.7 | 19/12/2026 | RD-02.01 autorizada; [OM-CR-002](GUIA_OM_CR_002.md) implementada e verificada em branch de homologação. Aguardar aceite e integração; RD-02.02 não iniciada. |
+| 0.8 | 19/12/2026 | RD-02.01 homologada pelo responsável; integração autorizada; OM-ET-001 v1.2 (92 IDs); [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069); regressões repetidas. RD-02.02 em proposta para revisão, não iniciada. |

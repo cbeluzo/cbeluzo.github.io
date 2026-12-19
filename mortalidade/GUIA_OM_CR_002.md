@@ -1,8 +1,8 @@
 # Solicitação de mudança OM-CR-002 — guia de primeiros passos
 
-**Entrega:** RD-02.01. **Estado:** implementação autorizada pelo responsável em 19/12/2026; candidata em homologação, não integrada à produção. **Referência:** OM-ET-001 v1.1 (90 requisitos), OM-CR-001 e ROADMAP.md. O guia é um recurso de orientação, não uma segunda implementação analítica.
+**Entrega:** RD-02.01. **Estado:** homologada pelo responsável em 19/12/2026; integração autorizada; confirmação de implantação registrada separadamente. **Referência:** OM-ET-001 v1.2 (92 requisitos), OM-CR-001 e ROADMAP.md. O guia é um recurso de orientação, não uma segunda implementação analítica.
 
-## Escopo e requisitos candidatos
+## Escopo e requisitos homologados
 
 | ID | Comportamento | Critério verificável |
 |---|---|---|
@@ -11,7 +11,7 @@
 | OM-RF-005/006/008/050/057/058/059 | Preservação dos caminhos existentes e da consulta. | Atalho adicional no relatório; cartão Guia abre a página dedicada; âncora histórica #guia e detalhes existentes permanecem; Sobre, Como citar, módulos e legado não são removidos. |
 | OM-RNF-002/004/005/006/010/011 | Carregamento leve, localização, responsividade, teclado, contrato estático, reversibilidade e paleta. | Nenhum dataset carregado pelo guia; sem telemetria, armazenamento pessoal ou dependências novas; cores de navegação (não de riscos/valores); foco no título da etapa, rótulos textuais; CSS responsivo; regressão de dados e software. |
 
-Os IDs novos são reservados neste registro candidato; a especificação principal será revisada após homologação e integração. O guia é HTML estático gerado por build_getting_started.py, CSS e JS local. Sem JavaScript todas as etapas são legíveis, os links e exemplos estáticos funcionam, mas não há retomada contextual nem seleção interativa de etapa. Com JS preserva-se a consulta por parâmetros de URL autorizados, não histórico de rolagem da análise. A validade usa o contrato vigente e contextos não reconhecidos são sinalizados. Os links com recorte fixo não fabricam dados. O exemplo SP 2024 neonatal tem taxa 7,524098138194514, arredondada a 7,52 por mil nascidos vivos na edição territorial-v1 (verificado no envelope 2024/35.json).
+Os IDs novos OM-RF-060 e OM-RF-061 foram incorporados à especificação principal OM-ET-001 v1.2 após homologação. O guia é HTML estático gerado por build_getting_started.py, CSS e JS local. Sem JavaScript todas as etapas são legíveis, os links e exemplos estáticos funcionam, mas não há retomada contextual nem seleção interativa de etapa. Com JS preserva-se a consulta por parâmetros de URL autorizados, não histórico de rolagem da análise. A validade usa o contrato vigente e contextos não reconhecidos são sinalizados. Os links com recorte fixo não fabricam dados. O exemplo SP 2024 neonatal tem taxa 7,524098138194514, arredondada a 7,52 por mil nascidos vivos na edição territorial-v1 (verificado no envelope 2024/35.json).
 
 ## Evidências em homologação — 19/12/2026
 
@@ -23,4 +23,4 @@ Os IDs novos são reservados neste registro candidato; a especificação princip
 
 ## Controle de alteração
 
-Branch feature/mortalidade-guia a partir da revisão master fe9e44702a451d68991a5f0d5dc3f55c8ebcaf1a. Um commit funcional com páginas, scripts, geradores, links, testes e este registro. Após revisão do responsável, integração fast-forward sem squash; eventual reversão por git revert do commit, preservando os dados. O site oficial não é alterado antes de aceite. RD-02.02 permanece sem autorização.
+Branch feature/mortalidade-guia a partir da revisão master fe9e44702a451d68991a5f0d5dc3f55c8ebcaf1a. Um commit funcional com páginas, scripts, geradores, links, testes e este registro. Após revisão do responsável, integração fast-forward sem squash; eventual reversão por git revert do commit, preservando os dados. O responsável autorizou a integração após a prévia de homologação. Commit funcional [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069); documentação de homologação separada. Regressões repetidas em 19/12/2026, todas concluídas com sucesso. Para reversão após publicação, tratar commits documentais dependentes em ordem inversa antes do commit funcional. RD-02.02 permanece sem autorização.

@@ -107,3 +107,7 @@ Não se confunde aceite técnico com aprovação científica, implantação púb
 ## Evolução de jornada — RD-01.04 (19/12/2026)
 
 A [OM-CR-001](JORNADA_OM_CR_001.md) foi homologada após apresentação de prévia privada e verificação manual em navegador. Commits: [3c0776a](https://github.com/cbeluzo/cbeluzo.github.io/commit/3c0776a33627e6cb77d5f80e7b1846f94f81868b) (entrada) e [534ae21](https://github.com/cbeluzo/cbeluzo.github.io/commit/534ae2183ee3d513131acc3626e1b4f9253367a6) (navegação/cores). O responsável autorizou a integração preservando ambos. A especificação 1.1 registra 90 IDs; não há mudança de base científica. A suíte automatizada de navegador e PDF físico desta revisão ficou pendente por ausência de Chromium local; não confundir com a verificação manual realizada nem com os testes históricos. Próxima entrega RD-02.01 aguarda revisão de escopo.
+
+## Homologação RD-02.01 — 19/12/2026
+
+OM-CR-002: [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069), branch `feature/mortalidade-guia`, contém a implementação funcional do guia voluntário e contextual. O responsável homologou a prévia e autorizou integração fast-forward; OM-ET-001 v1.2 registra RF-060/061, total 92 IDs. As regressões foram repetidas com sucesso, sem alteração de dados ou metodologia. Evidências e limitação do teste automatizado de navegador em [GUIA_OM_CR_002.md](GUIA_OM_CR_002.md). A confirmação da implantação será registrada separadamente. RD-02.02 permanece em proposta e depende de aprovação de escopo.

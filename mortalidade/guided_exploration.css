@@ -1,0 +1,36 @@
+/* Navigation colors are task identifiers, not analytical scales. */
+.om-explore .om-main{max-width:1010px}
+.om-explore-head{margin-bottom:20px}
+.om-explore-head h1{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:9px}
+.om-explore-head p{max-width:740px}
+.om-explore #omExploreMessage{margin-top:12px;padding:10px 14px;border-left:4px solid #475569;background:#edf1f5;color:#334155}
+.om-explore [hidden]{display:none!important}
+.om-explore-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.om-explore-progress li{display:flex;align-items:center;gap:8px;border:1px solid var(--om-line);border-radius:9px;padding:10px;background:white;color:#475569;font-weight:650;font-size:14px;min-height:54px}
+.om-explore-progress li span{display:grid;place-items:center;flex:0 0 27px;height:27px;background:#edf1f5;color:#475569;border-radius:50%}
+.om-explore-progress [aria-current=step]{border-color:var(--om-accent);background:var(--om-tint);box-shadow:inset 0 -3px var(--om-accent);color:var(--om-accent)}
+.om-explore-progress [aria-current=step] span{background:var(--om-accent);color:white}
+.om-explore-panel{padding:24px;border-top:4px solid var(--om-accent);scroll-margin-top:12px}
+.om-explore-panel h2{margin-bottom:14px;scroll-margin-top:20px}
+.om-explore-choice{cursor:pointer;align-items:center;min-height:96px;padding:15px;position:relative}
+.om-explore-choice input{flex:0 0 18px;width:18px;height:18px;accent-color:var(--om-accent);margin:0}
+.om-explore-choice:has(:checked){background:var(--om-tint);border-color:var(--om-accent);box-shadow:0 0 0 1px var(--om-accent)}
+.om-explore-choice:focus-within{outline:3px solid #173b42;outline-offset:3px}
+.om-explore-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.om-explore-field{min-width:0}
+.om-explore-field label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.om-explore-field select{width:100%;min-height:48px;font:inherit;color:var(--om-ink);padding:10px 30px 10px 11px;border:1px solid #8eabb1;background:#fff;border-radius:8px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#45636e 50%),linear-gradient(135deg,#45636e 50%,transparent 50%);background-position:calc(100% - 16px) 21px,calc(100% - 11px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.om-explore-field p{font-size:14px;margin-top:7px}
+.om-explore-note{margin-top:16px!important;padding:12px 14px;background:var(--om-tint);border-left:4px solid var(--om-accent)}
+.om-explore-summary{border-top:1px solid var(--om-line);margin:16px 0}
+.om-explore-summary>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:15px;padding:12px 3px;border-bottom:1px solid var(--om-line)}
+.om-explore-summary dt{font-weight:700;color:#334155}
+.om-explore-summary dd{margin:0;overflow-wrap:anywhere}
+.om-explore-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--om-line)}
+.om-explore .om-btn{font:inherit;font-weight:680;cursor:pointer}
+.om-explore-app .om-btn:not(.om-btn-alt){background:var(--om-accent);border-color:var(--om-accent)}
+.om-explore .om-btn:disabled{background:#e2e8f0!important;border-color:#b9c4d0!important;color:#526175!important;cursor:not-allowed}
+.om-explore button:focus-visible,.om-explore select:focus-visible{outline:3px solid #173b42;outline-offset:3px}
+.om-explore-cancel{margin:14px 1px;font-size:15px}
+@media(max-width:650px){.om-explore-panel{padding:16px}.om-explore-fields{grid-template-columns:1fr}.om-explore-progress li{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;line-height:1.3;padding:8px}.om-explore-choice{padding:12px;gap:10px;min-height:84px}.om-explore-choice .om-icon{flex-basis:32px;height:32px;font-size:20px}.om-explore-actions .om-btn{flex:1 1 130px}}
+@media(max-width:420px){.om-explore-summary>div{display:block}.om-explore-summary dd{margin-top:5px}.om-explore-progress li span{flex-basis:24px;width:24px;height:24px}}

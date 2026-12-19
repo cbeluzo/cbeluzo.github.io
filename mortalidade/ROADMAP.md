@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.9 |
+| Revisão | 0.10 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -44,7 +44,7 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 | ID | Entrega | Escopo e condição de aceite sugeridos |
 |---|---|---|
 | RD-02.01 | Guia de primeiros passos — **PUBLICADA** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
-| RD-02.02 | Exploração guiada — **EM PROPOSTA; AGUARDA APROVAÇÃO** | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
+| RD-02.02 | Exploração guiada — **EM HOMOLOGAÇÃO** | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
 | RD-02.03 | Glossário e ajuda contextual | Definições claras de causa básica, taxa, proporção, exposição, IC, qualidade e padronização. Links à metodologia; não suprimir ressalvas necessárias. |
 | RD-02.04 | Avaliação formativa | Testes de tarefas com usuários mediante protocolo e anuência; iterar sobre resultados observados, e não sobre suposições. |
 
@@ -93,7 +93,7 @@ Nenhum método listado acima integra a linha de base. Cada nova análise terá e
 
 A ordem das fases 04–06 pode ser revista segundo interesse científico, disponibilidade, evidências de uso e capacidade de desenvolvimento. O roadmap não promete API, IA, municípios ou novos indicadores antes de estudos de viabilidade.
 
-**Proposta para revisão — RD-02.02 (não implementada).** Distinguir o guia educacional de exemplos fixos (RD-02.01) de um percurso opcional que monta uma consulta real. Três passos: (1) selecionar o objetivo de investigação; (2) informar somente os parâmetros pertinentes ao objetivo, respeitando domínios e capacidades existentes (ano, território, grupo/componente, comparador quando aplicável; série no intervalo disponível 2010–2025 e padronização para todas as idades); (3) revisar a seleção efetiva, edição, unidade e preliminaridade antes de abrir o relatório/módulo pela URL canônica. Acionar a partir do guia, sem ampliar o conjunto de opções da página inicial; permitir voltar, cancelar/ignorar e acesso direto. Conservar idioma e contexto, distinguir ausência de informação e zero, não criar novos filtros de CID, estimadores, cálculos paralelos, telemetria ou dados. Aceite: PT/EN/ES, desktop/celular, teclado, parâmetros válidos/inválidos, equivalência entre consulta guiada e direta e regressão integral. Implementar somente após aprovação específica do escopo.
+**Escopo aprovado e implementado em candidato — RD-02.02 ([OM-CR-003](EXPLORACAO_OM_CR_003.md)).** Distinguir o guia educacional de exemplos fixos (RD-02.01) de um percurso opcional que monta uma consulta real. Três passos: (1) selecionar o objetivo de investigação; (2) informar somente os parâmetros pertinentes ao objetivo, respeitando domínios e capacidades existentes (ano, território, grupo/componente, comparador quando aplicável; série no intervalo disponível 2010–2025 e padronização para todas as idades); (3) revisar a seleção efetiva, edição, unidade e preliminaridade antes de abrir o relatório/módulo pela URL canônica. Acionar a partir do guia, sem ampliar o conjunto de opções da página inicial; permitir voltar, cancelar/ignorar e acesso direto. Conservar idioma e contexto, distinguir ausência de informação e zero, não criar novos filtros de CID, estimadores, cálculos paralelos, telemetria ou dados. Aceite: PT/EN/ES, desktop/celular, teclado, parâmetros válidos/inválidos, equivalência entre consulta guiada e direta e regressão integral. Escopo aprovado pelo responsável em 19/12/2026. Implementação isolada na branch feature/mortalidade-exploracao; homologação e integração dependem de aprovação específica. RD-02.03 não iniciada.
 
 ## 3. Jornada alvo (hipótese a validar na fase 01)
 
@@ -149,3 +149,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.7 | 19/12/2026 | RD-02.01 autorizada; [OM-CR-002](GUIA_OM_CR_002.md) implementada e verificada em branch de homologação. Aguardar aceite e integração; RD-02.02 não iniciada. |
 | 0.8 | 19/12/2026 | RD-02.01 homologada pelo responsável; integração autorizada; OM-ET-001 v1.2 (92 IDs); [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069); regressões repetidas. RD-02.02 em proposta para revisão, não iniciada. |
 | 0.9 | 19/12/2026 | RD-02.01 publicada em [906d47a](https://github.com/cbeluzo/cbeluzo.github.io/commit/906d47a2da97fc074eaa9142c99890dbffbaa0d4); [GitHub Pages 50553333209](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553333209) e [Validate Portal 50553334363](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553334363) e [50553330553](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553330553) concluídos com sucesso. Navegador público confirmou guia, exemplo neonatal SP 2024 e retorno contextual. RD-02.02 permanece em proposta, aguardando aprovação. |
+| 0.10 | 19/12/2026 | RD-02.02 autorizada; OM-CR-003 implementada e testada na branch de homologação. Reservados RF-062–064; a especificação 1.2 publicada (92 IDs) permanece inalterada até o aceite. RD-02.03 não iniciada. |

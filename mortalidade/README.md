@@ -4,6 +4,8 @@
 
 ## Documentação da versão territorial
 
+- [Exploração guiada — OM-CR-003](EXPLORACAO_OM_CR_003.md): candidato RD-02.02, três etapas, seis objetivos e contexto preservado. Sem novas opções na página inicial ou alterações de dados; aguarda homologação.
+
 - [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): RD-02.01 publicada, cinco etapas e retomada contextual; edição dos dados preservada.
 
 - [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.

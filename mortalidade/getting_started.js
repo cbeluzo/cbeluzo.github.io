@@ -14,6 +14,7 @@
   if(!J)return;
   const state=links(w.location.search,w.location.hash),message=d.getElementById('omGuideContext');
   for(const a of d.querySelectorAll('[data-guide-home]'))a.href=state.home;
+  for(const a of d.querySelectorAll('[data-guide-explore]'))a.href='explorar.html'+state.suffix;
   for(const a of d.querySelectorAll('[data-guide-done]'))a.href=state.valid?state.resume:state.home;
   for(const a of d.querySelectorAll('[data-guide-resume]')){a.href=state.resume;if(state.valid)a.textContent=a.dataset.resume;}
   if(state.raw){message.hidden=false;message.textContent=state.valid?message.dataset.valid:message.dataset.invalid;}

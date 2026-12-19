@@ -1,0 +1,36 @@
+# Solicitação de mudança OM-CR-003 — exploração guiada
+
+**Entrega:** RD-02.02. **Estado:** implementação autorizada pelo responsável em 19/12/2026; candidata à homologação, sem integração em produção. **Referência:** OM-ET-001 v1.2 (92 IDs permanentes), OM-CR-002 e ROADMAP.md.
+
+## Escopo, requisitos candidatos e critérios de aceite
+
+| ID | Comportamento | Critério verificável |
+|---|---|---|
+| OM-RF-062 (novo) | Assistente facultativo em três etapas (objetivo, filtros e revisão), nos três idiomas. | Link na etapa 2 do guia existente; seis objetivos com identidade cromática, texto e ícone; escolha explícita, voltar, cancelar e acesso direto ao relatório; nenhuma nova opção na página inicial, nenhum passo automático obrigatório. |
+| OM-RF-063 (novo) | Configurar apenas os parâmetros pertinentes, revisar o recorte efetivo e abrir a consulta canônica. | Ano 2010–2025, 33 territórios, grupos existentes; neonatal e infantil restritos aos cinco componentes; causas usa perfis etários; comparação acrescenta um território opcional às referências padrão; mapa usa Brasil como recorte e as 27 UFs; série sempre 2010–2025; padronização sempre todas as idades. Revisão explicita objetivo, ano/período, território, perfil, causa, unidade, edição e preliminaridade; sem denominador, contagem (mapa/série explicitamente count). URL é interpretada pelos módulos já existentes, sem duplicar cálculos. |
+| OM-RF-064 (novo) | Preservar a consulta anterior, o rascunho e o idioma na navegação. | Consulta anterior validada e mantida em query string autorizada; rascunho no fragmento separado, recarga e histórico; trocar idioma preserva etapa, seleção e contexto; cancelar/retomar não aplica rascunho. Invalidez sinalizada, sem gerar consulta divergente silenciosamente; sem JavaScript, links estáticos para guia e relatório. |
+| OM-RF-005/006/008/057–061 | Integrar ao guia sem remover funções, entradas ou ligações existentes. | Relatório, exemplos fixos, navegação, todos os módulos, Sobre, Como citar e legado permanecem. |
+| OM-RNF-002/004/005/006/010/011 | Carregamento leve, tradução, responsividade, teclado, portabilidade, cores e reversibilidade. | Wizard não carrega agregados, não usa armazenamento pessoal ou telemetria; foco de etapa, controles nativos rotulados e CSS responsivo; código isolado, regressão e diff restrito à pasta mortalidade. |
+
+Os três novos IDs são reservados nesta solicitação e só serão incorporados à especificação normatizada após a homologação. A versão 1.2 continua sendo a linha de base publicada. A entrega não altera nenhuma regra científico-metodológica. A sinalização de ausência de denominador deriva dos perfis 90–94, 95–99 e 100+ da edição vigente; a auditoria confirma 1.584 perfis nessas condições. Caso uma futura edição altere cobertura ou contrato de denominadores, revisar a regra de navegação e os testes antes de publicar.
+
+## Contrato de navegação
+
+- Páginas: explorar.html, en/explorar.html, es/explorar.html. Geradas por build_guided_exploration.py com catálogo territorial e rótulos de perfis dos módulos vigentes; não carregam dados analíticos. guided_exploration.js contém apenas seleção/validação e produção de URLs; guided_exploration.css reutiliza journey.css.
+- A query string transporta a consulta anterior pelos mesmos parâmetros autorizados do relatório. O fragmento representa somente o rascunho: etapa, objetivo, ano, UF, grupo e comparador; parâmetros duplicados, valores fora do domínio ou combinações incoerentes são rejeitados. Contexto anterior reconhecido é conservado; inválido não é usado como consulta/destino. As URLs de destino são sempre caminhos locais conhecidos.
+- Seleções iniciais herdam ano/território/grupo compatíveis da consulta anterior; sem contexto, usam 2025, Brasil e todas as idades (infantil no objetivo infantil). O usuário deve escolher explicitamente o objetivo. Objetivos que não usam ano/território/grupo ocultam o filtro irrelevante; a série conserva o ano de referência para abrir o relatório, mas cobre os 16 anos. O mapa fixa o território Brasil; padronização fixa grupo all e abre comparação geográfica.
+- O resumo informa causa total nos módulos, ranking nos perfis, unidade e status. A seleção de causa específica, métricas e variações analíticas continua disponível no módulo original. Comparação usa as referências padrão existentes e um adicional; não substitui Brasil como referência. O wizard não limita a adição posterior de outros territórios. O relatório legado 2.5 permanece acessível; a nova exploração é sempre territorial-v1, com aviso se originada de uma consulta histórica.
+- Exemplo: São Paulo 2024, neonatal → index.html?ano=2024&uf=35&grupo=neonatal#territorialProfile. O valor real de 7,52 por mil NV foi conferido no relatório, não calculado pelo assistente. Comparação com RJ adicional → cmp=1&cmp_uf=33#comparisonHost. Não há inferência causal, estimadores ou novos indicadores.
+- Sem JavaScript, o assistente não funciona; os links estáticos estão disponíveis, mas não conservam os filtros do contexto. Nenhuma informação pessoal, cookies, local/session storage ou telemetria é introduzida.
+
+## Evidências de validação — 19/12/2026
+
+- build_guided_exploration.py --verify e regeneração/verificação do guia e início: passaram. test_guided_exploration.cjs: 59.664 combinações válidas de objetivo/ano/território/perfil; comparadores, validação de fragmento/contexto, equivalência com os parsers dos três módulos, idiomas, fallback e dados reais. Passou.
+- test_getting_started.cjs (incluindo entrada contextual), test_journey_entry.cjs, test_journey_navigation.cjs, test_baseline.cjs, test_territorial_selection.cjs e audit_territorial_release.py --verify: passaram. Os 16 hashes nacionais, 528 envelopes territoriais, 14.784 perfis e 2.688 reconciliações permanecem intactos.
+- Navegador desktop em prévia: início → guia → assistente; seleção voluntária, Enter/foco no título, filtros infantis, resumo SP 2024 neonatal, alternância PT→EN→ES na revisão, abertura do relatório com taxa 7,52 por mil NV, relatório → guia → assistente preservando contexto; comparação com RJ adicional exibiu resultado verificado; voltar do navegador restaurou seleção. Resumo de mapa 95–99 e série 95–99 indicaram contagem sem taxa e parâmetros esperados; série inclui preliminaridade de 2025; padronização forçou todas as idades; cancelamento retornou à consulta anterior. Verificação visual desktop (1363 px) sem estouro horizontal na entrada.
+- Suite test_guided_exploration_browser.cjs preparada para 320/390/1280 px, PT/EN/ES, teclado, contexto, resultado e fallback sem JS, mas execução local bloqueada pela ausência do binário Chromium/Playwright. Não foi feita validação automatizada de todos os dispositivos, auditoria WCAG integral, impressão física adicional ou avaliação formativa com usuários; RD-02.04 permanece futura.
+- Nenhum arquivo de dados, estimador ou método foi modificado. O sistema permanece estático.
+
+## Controle de alteração
+
+Branch feature/mortalidade-exploracao a partir da revisão master 27c64cec67cd4b6f550e41599772914702fd33ce. Um commit funcional isolado reúne código, páginas, geradores, testes e registro candidato. Revisão/homologação explícita do responsável antes de integração fast-forward; reversão por git revert, sem reescrever histórico. RD-02.03 continua não autorizada.

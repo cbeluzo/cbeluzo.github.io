@@ -44,12 +44,12 @@ const terr=data.territory;assert(terr);const p=terr.profiles.find(x=>x.id==='neo
 const panel=Array.from({length:5},(_,i)=>({dataset:{guidePanel:String(i+1)},hidden:false,querySelector(){return{focus(){}}},scrollIntoView(){}}));
 const nav=Array.from({length:5},(_,i)=>({dataset:{guideStep:String(i+1)},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}}));
 const href=()=>({href:'https://cbeluzo.github.io/mortalidade/guia.html',dataset:{resume:'Resume',default:'Full report'}});
-const message={hidden:true,dataset:{valid:'preserved',invalid:'invalid'}},home=[href()],done=[href()],resume=[href()],langs=[href(),href(),href()],method=[href()],cite=[{href:'https://cbeluzo.github.io/mortalidade/citar.html'}];
-const elements={'[data-guide-home]':home,'[data-guide-done]':done,'[data-guide-resume]':resume,'[data-guide-lang]':langs,'[data-guide-method]':method,'[data-guide-cite]':cite,'[data-guide-panel]':panel,'[data-guide-step]':nav};
+const message={hidden:true,dataset:{valid:'preserved',invalid:'invalid'}},home=[href()],done=[href()],resume=[href()],langs=[href(),href(),href()],method=[href()],cite=[{href:'https://cbeluzo.github.io/mortalidade/citar.html'}],explore=[href()];
+const elements={'[data-guide-explore]':explore,'[data-guide-home]':home,'[data-guide-done]':done,'[data-guide-resume]':resume,'[data-guide-lang]':langs,'[data-guide-method]':method,'[data-guide-cite]':cite,'[data-guide-panel]':panel,'[data-guide-step]':nav};
 const events={};const w={location:{search:'?'+query,hash:'#passo-3',href:base+'guia.html?'+query+'#passo-3'},addEventListener(k,fn){events[k]=fn}};
 G.mount(w,{getElementById(){return message},querySelectorAll(q){return elements[q]||[]}});
 assert.deepEqual(panel.map(p=>p.hidden),[true,true,false,true,true]);assert.equal(nav[2]['aria-current'],'step');
-assert.equal(resume[0].href,'index.html?'+query);assert.equal(done[0].href,resume[0].href);
+assert.equal(explore[0].href,'explorar.html?'+query);assert.equal(resume[0].href,'index.html?'+query);assert.equal(done[0].href,resume[0].href);
 assert.equal(new URL(langs[0].href).hash,'#passo-3');assert.equal(message.textContent,'preserved');
 w.location.hash='#passo-5';events.hashchange();assert.equal(panel[4].hidden,false);assert.equal(nav[4]['aria-current'],'step');assert.equal(new URL(langs[0].href).hash,'#passo-5');
 console.log('OK: guide 5 steps × 3 languages; 6 real examples; static fallback, URL state, no data load, context, localized navigation and return.');

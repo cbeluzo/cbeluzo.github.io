@@ -20,6 +20,7 @@ TEXT={
  'source':'O Observatório apresenta óbitos não fetais registrados por causa básica (CID-10), residência, idade e ano de ocorrência. É um recurso científico independente, descritivo e não oficial; não estima causalidade.',
  'source_cards':[('SIM','Sistema de Informações sobre Mortalidade: óbitos e causas básicas.'),('SINASC','Sistema de Informações sobre Nascidos Vivos: denominador das taxas infantis e neonatais.'),('IBGE','Projeções populacionais (revisão 2024): denominadores das taxas gerais e etárias.')],
  'status':'Período 2010–2025; 2025 é preliminar nesta edição. A edição territorial v1 e a nacional histórica 2.5 têm contratos distintos. Confira a edição e as fontes antes de comparar.',
+ 'explore':'Configurar minha própria consulta','explore_note':'Escolha o objetivo e os filtros em um percurso de três etapas, sem alterar a consulta anterior.',
  'goals':'Os links abaixo abrem exemplos reais da edição territorial v1, com recortes explícitos de 2024. São novas consultas: use o botão Voltar do navegador para retornar a este guia sem perder o contexto anterior.',
  'examples':['Brasil · 60–64 anos · causas mais frequentes','São Paulo · neonatal · por mil nascidos vivos','São Paulo em comparação com Brasil · todas as idades','Mapa por UF · todas as idades','São Paulo · série 2010–2025','São Paulo · taxas padronizadas · todas as idades'],
  'map':'Mapa por UF','filters':'No relatório, selecione o ano de análise, o território (Brasil, região ou UF) e o grupo etário ou componente infantil. Os itens de comparação, série e padronização possuem seleções de causa próprias; a padronização é sempre de todas as idades.',
@@ -38,6 +39,7 @@ TEXT={
  'source':'The Observatory describes registered non-fetal deaths by underlying cause (ICD-10), residence, age and year of occurrence. It is an independent, descriptive, unofficial scientific resource; it does not estimate causality.',
  'source_cards':[('SIM','Mortality Information System: deaths and underlying causes.'),('SINASC','Live Birth Information System: denominator for infant and neonatal rates.'),('IBGE','Population projections (2024 revision): denominators for general and age-specific rates.')],
  'status':'Period 2010–2025; 2025 is preliminary in this edition. The territorial v1 and historical national 2.5 editions have distinct contracts. Check the edition and sources before comparing.',
+ 'explore':'Build my own query','explore_note':'Choose a goal and the relevant filters in three steps without changing the previous query.',
  'goals':'The links below open real territorial v1 examples with explicit 2024 selections. They are new queries: use the browser Back button to return to this guide without losing the previous context.',
  'examples':['Brazil · ages 60–64 · leading causes','São Paulo · neonatal · per 1,000 live births','São Paulo compared with Brazil · all ages','Map by state · all ages','São Paulo · 2010–2025 series','São Paulo · standardised rates · all ages'],
  'map':'Map by state','filters':'In the report, select the analysis year, territory (Brazil, region or state) and age group or infant component. Comparison, time series and standardisation have their own cause selections; standardisation always covers all ages.',
@@ -56,6 +58,7 @@ TEXT={
  'source':'El Observatorio describe defunciones no fetales registradas por causa básica (CIE-10), residencia, edad y año de ocurrencia. Es un recurso científico independiente, descriptivo y no oficial; no estima causalidad.',
  'source_cards':[('SIM','Sistema de Información sobre Mortalidad: defunciones y causas básicas.'),('SINASC','Sistema de Información sobre Nacidos Vivos: denominador de las tasas infantil y neonatal.'),('IBGE','Proyecciones de población (revisión 2024): denominadores de tasas generales y por edad.')],
  'status':'Periodo 2010–2025; 2025 es preliminar en esta edición. Las ediciones territorial v1 y nacional histórica 2.5 tienen contratos distintos. Compruebe la edición y fuentes antes de comparar.',
+ 'explore':'Configurar mi propia consulta','explore_note':'Elija el objetivo y los filtros en tres pasos sin cambiar la consulta anterior.',
  'goals':'Los enlaces abren ejemplos reales de la edición territorial v1 con selecciones explícitas de 2024. Son consultas nuevas: use el botón Atrás del navegador para volver a esta guía sin perder el contexto anterior.',
  'examples':['Brasil · 60–64 años · causas principales','São Paulo · neonatal · por mil nacidos vivos','São Paulo en comparación con Brasil · todas las edades','Mapa por UF · todas las edades','São Paulo · serie 2010–2025','São Paulo · tasas estandarizadas · todas las edades'],
  'map':'Mapa por UF','filters':'En el informe, elija año de análisis, territorio (Brasil, región o estado) y grupo de edad o componente infantil. Comparación, series y estandarización tienen selecciones de causa propias; la estandarización siempre abarca todas las edades.',
@@ -83,7 +86,7 @@ def render(lang):
  cite={'pt':'citar.html','en':'cite.html','es':'citar.html'}[lang]
  content=[
   f'<p>{esc("source")}</p><div class="om-guide-sources">{sources}</div><p class="om-guide-note">{esc("status")}</p>',
-  f'<p>{esc("goals")}</p><div class="om-card-grid om-guide-examples">{cards}</div>',
+  f'<div class="om-guide-case om-tone-guide"><p>{esc("explore_note")}</p><a class="om-btn" href="explorar.html" data-guide-explore>{esc("explore")}</a></div><p>{esc("goals")}</p><div class="om-card-grid om-guide-examples">{cards}</div>',
   f'<p>{esc("filters")}</p><div class="om-guide-case om-tone-infant"><h3>{esc("example_title")}</h3><p>{esc("example_text")}</p><a class="om-btn" href="{example(1)}" data-example="case">{esc("example_link")}</a></div><p>{esc("filter_note")}</p>',
   f'<dl class="om-guide-metrics">{metrics}</dl><p class="om-guide-note">{esc("legacy")}</p><p><a href="{method}" data-guide-method>{esc("method")}</a></p>',
   f'<p>{esc("export")}</p><p>{esc("share")}</p><p><a href="{cite}" data-guide-cite>{esc("cite")}</a></p>',

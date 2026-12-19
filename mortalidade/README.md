@@ -4,7 +4,7 @@
 
 ## Documentação da versão territorial
 
-- [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): RD-02.01 homologada, cinco etapas e retomada contextual; integração autorizada, edição dos dados preservada.
+- [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): RD-02.01 publicada, cinco etapas e retomada contextual; edição dos dados preservada.
 
 - [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.
 

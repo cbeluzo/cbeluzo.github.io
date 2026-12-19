@@ -1,6 +1,6 @@
 # Solicitação de mudança OM-CR-002 — guia de primeiros passos
 
-**Entrega:** RD-02.01. **Estado:** homologada pelo responsável em 19/12/2026; integração autorizada; confirmação de implantação registrada separadamente. **Referência:** OM-ET-001 v1.2 (92 requisitos), OM-CR-001 e ROADMAP.md. O guia é um recurso de orientação, não uma segunda implementação analítica.
+**Entrega:** RD-02.01. **Estado:** homologada pelo responsável e publicada em 19/12/2026. **Referência:** OM-ET-001 v1.2 (92 requisitos), OM-CR-001 e ROADMAP.md. O guia é um recurso de orientação, não uma segunda implementação analítica.
 
 ## Escopo e requisitos homologados
 
@@ -24,3 +24,7 @@ Os IDs novos OM-RF-060 e OM-RF-061 foram incorporados à especificação princip
 ## Controle de alteração
 
 Branch feature/mortalidade-guia a partir da revisão master fe9e44702a451d68991a5f0d5dc3f55c8ebcaf1a. Um commit funcional com páginas, scripts, geradores, links, testes e este registro. Após revisão do responsável, integração fast-forward sem squash; eventual reversão por git revert do commit, preservando os dados. O responsável autorizou a integração após a prévia de homologação. Commit funcional [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069); documentação de homologação separada. Regressões repetidas em 19/12/2026, todas concluídas com sucesso. Para reversão após publicação, tratar commits documentais dependentes em ordem inversa antes do commit funcional. RD-02.02 permanece sem autorização.
+
+## Verificação da implantação — 19/12/2026
+
+Integração fast-forward em `master`: [906d47a](https://github.com/cbeluzo/cbeluzo.github.io/commit/906d47a2da97fc074eaa9142c99890dbffbaa0d4). [GitHub Pages 50553333209](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553333209) e [Validate Portal 50553334363](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553334363) e [50553330553](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553330553) concluídos com sucesso. O site público abriu o guia pelo cartão da página inicial, permitiu navegar à etapa 3 e abrir São Paulo 2024 neonatal, exibiu 7,52 por mil nascidos vivos; o link do relatório retornou ao guia com ano, UF e grupo, oferecendo retomada da consulta. Nenhuma alteração de datasets; limites de validação de navegador descritos acima permanecem.

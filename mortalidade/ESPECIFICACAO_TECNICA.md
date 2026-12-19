@@ -15,7 +15,8 @@
 | Revisão funcional RD-01.04 | [3c0776a](https://github.com/cbeluzo/cbeluzo.github.io/commit/3c0776a33627e6cb77d5f80e7b1846f94f81868b) e [534ae21](https://github.com/cbeluzo/cbeluzo.github.io/commit/534ae2183ee3d513131acc3626e1b4f9253367a6) — OM-CR-001 homologada pelo responsável em 19/12/2026 |
 | Implantação RD-01.04 | [85c7307](https://github.com/cbeluzo/cbeluzo.github.io/commit/85c73078db6611a250b672c7624b4aceec213dd8); [GitHub Pages 50549565620](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549565620) e [Validate Portal 50549566616](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549566616) — sucesso. |
 | Revisão funcional RD-02.01 | [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102ddbb34265af68ed8f061b153c455c137069) — OM-CR-002 homologada e integração autorizada em 19/12/2026. |
-| Estado | Linha de base original e RD-01.04 publicadas; RD-02.01 homologada, integração autorizada; confirmação de implantação registrada separadamente. Revisão científica/editorial humana permanece recomendada. |
+| Implantação RD-02.01 | [906d47a](https://github.com/cbeluzo/cbeluzo.github.io/commit/906d47a2da97fc074eaa9142c99890dbffbaa0d4); [GitHub Pages 50553333209](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553333209) e [Validate Portal 50553334363](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553334363) e [50553330553](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553330553) — sucesso; verificação do site público T26. |
+| Estado | Linha de base original, RD-01.04 e RD-02.01 publicadas; revisão científica/editorial humana permanece recomendada. |
 
 ## 1. Finalidade, escopo e convenções
 
@@ -271,6 +272,7 @@ A matriz abaixo indica evidências da linha de base existente. Comandos são exe
 | T23 | [GitHub Pages 50549565620](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549565620) e [Validate Portal 50549566616](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549566616) | Sucesso da publicação; navegador público confirmou introdução, consulta infantil Brasil 2025 (neonatal 8,30 por mil NV), atalhos e retorno. |
 | T24 | `build_getting_started.py --verify`, `build_journey_home.py --verify`, `test_getting_started.cjs` e regressões `test_journey_entry.cjs`, `test_journey_navigation.cjs`, `test_baseline.cjs`, `test_territorial_selection.cjs`, `audit_territorial_release.py --verify` | Todos passaram em 19/12/2026: três idiomas, cinco etapas, seis exemplos, contexto/estado, fallback estático, 16 hashes nacionais, 528 envelopes, 14.784 perfis e 2.688 reconciliações. |
 | T25 | Verificação manual desktop de OM-CR-002 em homologação | Entrada voluntária, teclado/Enter e foco, exemplo neonatal SP 2024 (7,52 por mil NV), retorno e troca PT→EN→ES com etapa/consulta preservadas, conclusão na consulta em espanhol. Teste automatizado de navegador em 320/390/1280 px preparado, não executado por falta do executável Chromium local. Não constitui avaliação formativa nem auditoria integral de acessibilidade; impressão física não reavaliada nesta entrega. |
+| T26 | [GitHub Pages 50553333209](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553333209) e [Validate Portal 50553334363](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553334363) e [50553330553](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50553330553); 19/12/2026 | Implantação e validação concluídas com sucesso. Navegador no site público confirmou acesso voluntário, guia na etapa 3, exemplo SP 2024 neonatal (7,52 por mil NV), retorno ao guia com ano, UF e grupo preservados. |
 
 **Critérios de encerramento de uma alteração:** executar testes vinculados ao ID e respectivos dependentes; para alterações nos dados, executar obrigatoriamente T01 e T06, comparar antes/depois, registrar nova versão e reconciliar numeradores/denominadores. Para alterações de UI, testar PT/EN/ES, URL, responsividade e exportação/impressão quando afetadas; para alterações científicas, revisão explícita do responsável. Homologação em ambiente de desenvolvimento não se confunde com publicação. Registre resultados reais e testes não executados.
 
@@ -346,7 +348,7 @@ A especificação passa a ser a referência de controle das próximas alteraçõ
 |---|---|---|---|
 | 1.0 | 19/12/2026 | Catálogo inicial retrospectivo: 56 requisitos funcionais + 20 regras de negócio + 10 não funcionais = 86 IDs de rastreamento. Matriz de commits, 19 classes de evidência, contratos, limites e governança. Nenhuma mudança de software ou dados. | E00–E16; linha de base funcional `4ed6a18`. Commit documental identificado no histórico Git. |
 | 1.1 | 19/12/2026 | OM-CR-001 homologada: RF-057–059, RNF-011; atualização dos contratos RF-001/002/005 e dependências; 90 IDs. Sem alteração científica ou de dados. | E17–E18; T20–T23. |
-| 1.2 | 19/12/2026 | OM-CR-002 homologada: RF-060–061; documentação de contratos de navegação e contexto; 92 IDs. Sem alteração científica ou de dados. | E19; T24–T25. |
+| 1.2 | 19/12/2026 | OM-CR-002 homologada: RF-060–061; documentação de contratos de navegação e contexto; 92 IDs. Sem alteração científica ou de dados. | E19; T24–T26. |
 
 ### 10.3 Fora do escopo da linha de base — não declarar como implementado
 

@@ -3,11 +3,11 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.4 |
+| Revisão | 0.5 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
-| Referência | [Especificação técnica OM-ET-001, v1.0](ESPECIFICACAO_TECNICA.md) — 86 requisitos existentes |
+| Referência | [Especificação técnica OM-ET-001, v1.1](ESPECIFICACAO_TECNICA.md) — 90 requisitos (86 originais + 4 da jornada) |
 | Linha de base funcional | [4ed6a18](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) |
 | Linha de base documental | [67af6bb](https://github.com/cbeluzo/cbeluzo.github.io/commit/67af6bb1001195e11c41611609ee3961ca8f13ae) |
 
@@ -35,20 +35,22 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 | RD-01.01 | Diagnóstico da jornada vigente — **CONCLUÍDO; AVANÇO AUTORIZADO** | [OM-UX-001](UX_DIAGNOSTICO.md): inspeção de interface e código, cenários de uso, achados priorizados e lacunas de evidência. | Linha de base |
 | RD-01.02 | Arquitetura de informação — **CONCLUÍDA; PROTOTIPAÇÃO AUTORIZADA** | [OM-UX-002](UX_ARQUITETURA.md): mapa de navegação, fluxos, contratos de entrada/retorno, preservação dos 86 requisitos, decisões e critérios de aceite. | Avanço autorizado após RD-01.01 |
 | RD-01.03 | Protótipo navegável — **APROVADO** | [OM-UX-003, commit 447353d](https://github.com/cbeluzo/cbeluzo.github.io/blob/447353de9b132b440b698c29c9f78989b8450c54/mortalidade/prototipo-jornada/README.md): HTML autônomo responsivo, PT/EN/ES, exemplos reais congelados e links para a plataforma vigente, na branch isolada. | Prototipação autorizada após RD-01.02 |
-| RD-01.04 | Integração da nova entrada — **EM HOMOLOGAÇÃO** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; branch candidata, sem integração em produção. | Aceite RD-01.03 |
+| RD-01.04 | Integração da nova entrada — **HOMOLOGADA; INTEGRAÇÃO AUTORIZADA** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; aceite pelo responsável; integração fast-forward, acompanhamento da publicação pública. | Aceite RD-01.03 |
 
-**Portão:** não avançar à próxima etapa sem a revisão da anterior. O padrão atual, nacional 2.5 ao abrir sem parâmetros, não deve ser alterado antes de decidir o novo contrato de entrada. A entrada orientada à edição territorial v1 é uma hipótese de design, não uma alteração efetivada. Oferecer o relatório histórico por acesso explícito, preservando links antigos, inclusive âncoras e consultas sem UF. Documentar alegações e estado em cada versão.
+**Portão:** não avançar à próxima etapa sem a revisão da anterior. O contrato de entrada foi homologado em RD-01.04: pasta vazia abre a apresentação; consultas e index.html explícito preservam o modo relatório. A edição histórica nacional 2.5 permanece acessível. Oferecer o relatório histórico por acesso explícito, preservando links antigos, inclusive âncoras e consultas sem UF. Documentar alegações e estado em cada versão.
 
 ### Fase 02 — Orientação e descoberta (prioridade alta)
 
 | ID | Entrega | Escopo e condição de aceite sugeridos |
 |---|---|---|
-| RD-02.01 | Guia de primeiros passos | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
+| RD-02.01 | Guia de primeiros passos — **EM PROPOSTA; AGUARDA APROVAÇÃO** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
 | RD-02.02 | Exploração guiada | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
 | RD-02.03 | Glossário e ajuda contextual | Definições claras de causa básica, taxa, proporção, exposição, IC, qualidade e padronização. Links à metodologia; não suprimir ressalvas necessárias. |
 | RD-02.04 | Avaliação formativa | Testes de tarefas com usuários mediante protocolo e anuência; iterar sobre resultados observados, e não sobre suposições. |
 
 Dependência: arquitetura e protótipo aprovados; integração progressiva somente mediante autorização.
+
+**Proposta para revisão — RD-02.01 (não implementada).** Oferecer a opção Guia de utilização existente como ajuda voluntária, com percurso curto: (1) finalidade e fontes SIM/SINASC/IBGE; (2) escolha do objetivo mediante exemplos; (3) como definir ano, território e perfil; (4) interpretar contagem, proporção, taxa, unidade, preliminaridade e IC com links à metodologia; (5) exportar, recuperar a consulta e citar. Manter a página inicial sem tutoriais automáticos; o guia será acionado pelo usuário, dispensável, reabrível e preservará o contexto. Usar as cores da família correspondente, os três idiomas e os módulos existentes, sem adicionar cálculos, bibliotecas analíticas, telemetria, armazenamento pessoal ou filtros. O critério de aceite será localizar o primeiro resultado correto seguindo um exemplo e retornar à análise sem perda de parâmetros, com teste em desktop/celular, teclado, PT/EN/ES e regressão; a avaliação com usuários será RD-02.04. Atribuir OM-CR e novos IDs de requisito somente após aprovação do escopo.
 
 ### Fase 03 — Ambiente de exploração e reprodução (prioridade alta)
 
@@ -140,3 +142,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.2 | 19/12/2026 | Responsável autorizou avanço à RD-01.02; [proposta OM-UX-002](UX_ARQUITETURA.md) submetida à revisão. Aguardar aprovação antes de RD-01.03. Nenhuma alteração em código ou dados. |
 | 0.3 | 19/12/2026 | Responsável autorizou RD-01.03. Protótipo OM-UX-003 submetido à revisão na branch feature/mortalidade-jornada-prototipo, sem alteração em produção. Aguardar autorização antes de RD-01.04. |
 | 0.4 | 19/12/2026 | Protótipo aprovado; implementação RD-01.04 autorizada, incluindo diferenciação de cores por funcionalidade. Candidato em feature/mortalidade-jornada; aguardar homologação e autorização de integração. |
+| 0.5 | 19/12/2026 | OM-CR-001 homologada após apresentação da prévia; verificação manual em navegador, regressões e autorização de integração. OM-ET-001 v1.1; RD-02.01 retorna à revisão de escopo antes de implementar. |

@@ -3,7 +3,7 @@
 | Controle documental | Valor |
 |---|---|
 | Identificação | OM-ET-001 |
-| Versão da especificação | 1.0 |
+| Versão da especificação | 1.1 |
 | Data da linha de base | 19/12/2026 |
 | Responsável pelo recurso | Prof. Dr. Carlos Eduardo Beluzo |
 | Produto | Observatório da Mortalidade — Brasil, 2010–2025 |
@@ -12,11 +12,12 @@
 | Referência nacional preservada | [b734c3f1acc38a5261fd01f3947ab73308bd169f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b734c3f1acc38a5261fd01f3947ab73308bd169f) |
 | Ambiente público | [GitHub Pages](https://cbeluzo.github.io/mortalidade/) |
 | Implantação da linha de base | [GitHub Pages — execução 50481323208](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50481323208) e [Validate Portal — execução 50481325478](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50481325478) |
-| Estado | Linha de base funcional publicada; revisão científica/editorial humana permanece recomendada. |
+| Revisão funcional RD-01.04 | [3c0776a](https://github.com/cbeluzo/cbeluzo.github.io/commit/3c0776a33627e6cb77d5f80e7b1846f94f81868b) e [534ae21](https://github.com/cbeluzo/cbeluzo.github.io/commit/534ae2183ee3d513131acc3626e1b4f9253367a6) — OM-CR-001 homologada pelo responsável em 19/12/2026 |
+| Estado | Linha de base original publicada; RD-01.04 autorizada para integração. Verificação do deploy público da revisão 1.1 é registrada separadamente. |
 
 ## 1. Finalidade, escopo e convenções
 
-Este documento constitui o catálogo normativo **de software** da versão publicada em 19/12/2026. Consolida, sem alterar o funcionamento, as funcionalidades já implementadas no relatório nacional e nas 16 etapas de expansão territorial; registra os comportamentos verificáveis, regras de negócio científico-metodológicas, requisitos não funcionais, dependências, artefatos e evidências. Não é proposta de funcionalidades futuras e não substitui a metodologia científica. A revisão 1.0 é uma documentação retrospectiva da linha de base — não uma certificação externa ou nova validação dos microdados.
+Este documento constitui o catálogo normativo **de software** do Observatório. Consolida as funcionalidades já implementadas no relatório nacional, nas 16 etapas originais de expansão territorial e na revisão de jornada; registra os comportamentos verificáveis, regras de negócio científico-metodológicas, requisitos não funcionais, dependências, artefatos e evidências. Não é proposta de funcionalidades futuras e não substitui a metodologia científica. A [revisão 1.0](https://github.com/cbeluzo/cbeluzo.github.io/blob/0b61a0f40901d0fb2a9fb43cbb69ffb73839d678/mortalidade/ESPECIFICACAO_TECNICA.md) é a documentação retrospectiva da linha de base. A revisão 1.1 incorpora OM-CR-001: 59 requisitos funcionais, 20 regras de negócio e 11 não funcionais, totalizando 90 IDs permanentes. Não há alteração de edição dos dados, método ou cálculo, nem certificação externa.
 
 **Documentos complementares:** [metodologia consolidada](TERRITORIAL_METHODOLOGY.md), [guia de reprodução](REPRODUCIBILITY.md), [histórico dos commits](DEVELOPMENT.md) e [auditoria da edição](territorial_release_audit.json). Em caso de divergência histórica sobre comportamento do software, consultar a revisão publicada acima, a especificação e os respectivos testes. Para estimadores, fontes, interpretação e detalhes de ETL, consultar a metodologia e documentos especializados. Corrigir uma divergência por alteração documentada, não por sobrescrita silenciosa do requisito.
 
@@ -27,9 +28,9 @@ Este documento constitui o catálogo normativo **de software** da versão public
 - `OM-RF-NNN`: requisito funcional (inclui funções de processamento, relatório, visualização, documentação e exportação).
 - `OM-RN-NNN`: regra de negócio científico-metodológica (invariante de cálculo, interpretação ou elegibilidade).
 - `OM-RNF-NNN`: requisito não funcional (integridade, desempenho, compatibilidade, acessibilidade, reprodutibilidade e manutenção).
-- `E00`: legado nacional anterior à expansão; `E01` a `E16`: etapas originais, vinculadas aos SHAs na seção 9. `TNN`: evidência de teste/revisão na seção 8, não um novo requisito.
+- `E00`: legado nacional anterior à expansão; `E01` a `E16`: etapas originais; E17–E18: entrada orientada e navegação contextual, vinculadas aos SHAs na seção 9. `TNN`: evidência de teste/revisão na seção 8, não um novo requisito.
 
-Todos os requisitos das seções 3–7 têm, na revisão 1.0, estado **IMPLEMENTADO NA LINHA DE BASE**. O estado indica presença na revisão publicada; não significa que a revisão editorial científica tenha sido aprovada individualmente ou que todos os limites de uso tenham sido superados. Critérios de aceite são observáveis e vinculados às evidências existentes; testes referenciados podem cobrir vários requisitos. A seção 10 rege futuros estados (`PROPOSTO`, `EM IMPLEMENTAÇÃO`, `EM VALIDAÇÃO`, `IMPLEMENTADO`, `DESCONTINUADO`); não reutilizar IDs nem renumerar requisitos.
+Os 86 requisitos originais permanecem implementados; os quatro novos IDs da revisão 1.1 estão **IMPLEMENTADOS E HOMOLOGADOS** em OM-CR-001. O estado distingue implementação de disponibilidade verificada no ambiente público e não significa que a revisão editorial científica tenha sido aprovada individualmente ou que todos os limites de uso tenham sido superados. Critérios de aceite são observáveis e vinculados às evidências existentes; testes referenciados podem cobrir vários requisitos. A seção 10 rege futuros estados (`PROPOSTO`, `EM IMPLEMENTAÇÃO`, `EM VALIDAÇÃO`, `IMPLEMENTADO`, `DESCONTINUADO`); não reutilizar IDs nem renumerar requisitos.
 
 ## 2. Arquitetura e contratos da linha de base
 
@@ -40,6 +41,7 @@ O fluxo é estático e desacoplado: fontes públicas congeladas → ETL Python (
 | Legado nacional 2.5 | [index.html](index.html), [audit_sim.py](audit_sim.py), [neonatal_sinasc.py](neonatal_sinasc.py), [build_data.py](build_data.py), `dados/2010.js` a `dados/2025.js`, [baseline-v2.5.json](baseline-v2.5.json) |
 | Extração/integração | [territorial_sim.py](territorial_sim.py), [territorial_sinasc.py](territorial_sinasc.py), [territorial_ibge.py](territorial_ibge.py), [territorial_indicators.py](territorial_indicators.py), respectivos manifestos de auditoria |
 | Publicação de dados | [build_territorial_store.py](build_territorial_store.py), [manifest.json](dados/territorial/v1/manifest.json), 528 envelopes `dados/territorial/v1/{ano}/{codigo}.json`, [territorial_loader.js](territorial_loader.js) |
+| Entrada e jornada | [inicio.html](inicio.html), [journey_entry.js](journey_entry.js), [journey_home.js](journey_home.js), [journey_navigation.js](journey_navigation.js), [journey.css](journey.css), [build_journey_home.py](build_journey_home.py); equivalentes EN/ES |
 | Relatório/controle/localização | [territorial_filter.js](territorial_filter.js), [territorial_report.js](territorial_report.js), [territorial_texts.js](territorial_texts.js), [territorial_cid_pt.js](territorial_cid_pt.js), [territorial_cid_locales.js](territorial_cid_locales.js), [build_locales.py](build_locales.py), [translations.tsv](translations.tsv), [locale_data.js](locale_data.js), [en/index.html](en/index.html), [es/index.html](es/index.html) |
 | Módulos analíticos | [territorial_comparison.js](territorial_comparison.js), [territorial_map.js](territorial_map.js), [territorial_trends.js](territorial_trends.js), [territorial_standardized.js](territorial_standardized.js), [standard_population.js](standard_population.js), artefatos auxiliares em `dados/territorial/` |
 | Conteúdo/editorial | [build_about.py](build_about.py), [build_citation.py](build_citation.py), [citation.js](citation.js), [citation_metadata.js](citation_metadata.js), [project_navigation.js](project_navigation.js), [project.css](project.css), páginas Sobre e Como citar em PT/EN/ES |
@@ -70,16 +72,17 @@ Esses valores são evidências da edição congelada, não metas fixas para futu
 
 | Parâmetro | Domínio / efeito |
 |---|---|
-| `ano` | 2010 a 2025. Entrada inicial abre 2025. |
-| `uf` | Ausente: legado nacional 2.5; `0`: Brasil territorial; `1` a `5`: Norte, Nordeste, Sudeste, Sul, Centro-Oeste; código IBGE de UF: estado/DF. |
+| `ano` | 2010 a 2025. A entrada de pasta sem parâmetros abre a apresentação; consultas padrão nela usam 2025. |
+| `uf` | Em modo relatório, ausente: legado nacional 2.5; `0`: Brasil territorial; `1` a `5`: Norte, Nordeste, Sudeste, Sul, Centro-Oeste; código IBGE de UF: estado/DF. |
 | `grupo` | `0,5,10,...,95,100` (idade inicial ou 100+); `infantil,neonatal,precoce,tardia,pos`; exclusivamente territorial: `all,90+`. Codificar o sinal + como %2B. |
 | `cmp`, `cmp_uf`, `cmp_cid` | `cmp=1` ativa comparação; lista de códigos separados por vírgula; causa selecionada (total por padrão). |
 | `cmp_map`, `cmp_metric` | `cmp=1&cmp_map=1` ativa mapa; `cmp_metric=count` seleciona contagem (taxa por padrão). |
 | `serie`, `serie_cid`, `serie_ind` | `serie=1` ativa série; causa própria; `serie_ind=count` ou `share` (taxa por padrão). |
 | `pad`, `pad_cid`, `pad_view`, `pad_scope` | `pad=1` ativa padronização; causa própria; `pad_view=series` (geográfica por padrão); `pad_scope=all` amplia a comparação às 27 UFs. |
+| `view=home` | Abre a introdução com contexto quando não há fragmento. Não muda a interpretação de links históricos com âncora. |
 | `cite_scope`, `cite_access` | Exclusivos à página Como citar: edição/recorte (`edition`/`selection`) e data ISO YYYY-MM-DD; propagados entre idiomas da citação, não ao relatório. |
 
-O contrato é preservado nas navegações de contexto; parâmetros de módulos inativos são retirados quando fechados. Exemplo funcional: [São Paulo, 2024, neonatal](https://cbeluzo.github.io/mortalidade/?ano=2024&uf=35&grupo=neonatal). Consulte [REPRODUCIBILITY.md](REPRODUCIBILITY.md) para outros exemplos.
+A URL de pasta vazia (/mortalidade/, /en/, /es/ relativos à pasta do produto) direciona à respectiva página inicio.html. URLs com parâmetros de consulta, hash histórico ou arquivo index.html explícito conservam o modo relatório. A apresentação tem links estáticos mesmo sem JS; usa redirecionamento JS na raiz. O contrato é preservado nas navegações de contexto; parâmetros de módulos inativos são retirados quando fechados. Exemplo funcional: [São Paulo, 2024, neonatal](https://cbeluzo.github.io/mortalidade/?ano=2024&uf=35&grupo=neonatal). Consulte [REPRODUCIBILITY.md](REPRODUCIBILITY.md) para outros exemplos.
 
 ## 3. Requisitos funcionais — consulta, navegação e dados
 
@@ -87,14 +90,14 @@ O contrato é preservado nas navegações de contexto; parâmetros de módulos i
 
 | ID | Comportamento implementado | Critério de aceitação observável | Implementação / rastreabilidade |
 |---|---|---|---|
-| OM-RF-001 | Selecionar qualquer ano de 2010 a 2025 no relatório. A abertura inicial usa 2025. | Seletor com 16 anos; mudança altera os indicadores, fontes, ano e contexto, com status de edição. | E00, E07–E09 · `index.html`, `territorial_filter.js` · T01, T09, T15 |
-| OM-RF-002 | Preservar o relatório nacional 2.5 e permitir abrir Brasil territorial v1. | Sem `uf`, exibir 26 perfis nacionais e não solicitar dados territoriais; `uf=0` abre exclusivamente a nova base. Retorno ao legado remove `uf` e converte all/90+ em 0–4. | E01, E07–E08 · `baseline-v2.5.json`, `territorial_filter.js` · T01, T09, T15 |
+| OM-RF-001 | Selecionar qualquer ano de 2010 a 2025 no relatório. A entrada sem parâmetros apresenta objetivos; consultas padrão usam 2025. | Seletor com 16 anos; mudança altera os indicadores, fontes, ano e contexto, com status de edição. | E00, E07–E09, E17 · `index.html`, `territorial_filter.js` · T01, T09, T15, T20–T22 |
+| OM-RF-002 | Preservar o relatório nacional 2.5 e permitir abrir Brasil territorial v1. | Em modo relatório, sem `uf`, exibir 26 perfis nacionais e não solicitar dados territoriais; `uf=0` abre exclusivamente a nova base. Retorno ao legado remove `uf` e converte all/90+ em 0–4. | E01, E07–E08, E17 · `baseline-v2.5.json`, `territorial_filter.js` · T01, T09, T15, T20–T22 |
 | OM-RF-003 | Selecionar Brasil, cinco Grandes Regiões ou uma das 27 UFs, agrupadas por tipo e nome. | Exatamente 33 códigos válidos; UF 35 resolve São Paulo, 3 resolve Sudeste; código não reconhecido produz seleção inválida, não Brasil como fallback. | E07–E08 · `territorial_filter.js` · T07, T09, T15 |
 | OM-RF-004 | Selecionar perfil etário ou componente infantil, navegar por botões anterior/próximo e controles/gráficos disponíveis. | Territorial possui 28 perfis; legado 26. Seleção válida persiste ao trocar ano/território; perfil inválido normalizado ao 0–4 na interface de relatório. | E00, E07–E09 · `index.html`, `territorial_report.js` · T01, T09, T10, T15 |
-| OM-RF-005 | Reproduzir consulta por URL e recarga; atualizar links de navegação quando o estado mudar. | `ano=2024&uf=35&grupo=neonatal` retorna o mesmo recorte após recarga; módulos ativos conservam seus próprios parâmetros; 90+ tem codificação %2B. | E07–E13, E15–E16 · `territorial_filter.js`, `project_navigation.js` · T09, T15–T17 |
-| OM-RF-006 | Alternar português, inglês e espanhol por bandeiras no topo. | As três páginas abrem a mesma consulta, com números e códigos invariantes, rótulos e formatação localizada; nomes próprios de UFs preservados. | E00, E09, E15–E16 · `build_locales.py`, `translations.tsv`, `territorial_texts.js` · T01, T11, T15–T17 |
+| OM-RF-005 | Reproduzir consulta por URL, recarga e retomada na introdução; atualizar links de navegação quando o estado mudar. | `ano=2024&uf=35&grupo=neonatal` retorna o mesmo recorte após recarga; módulos ativos conservam seus próprios parâmetros; 90+ tem codificação %2B. Acesso por index.html ou link de consulta histórico permanece compatível. | E07–E13, E15–E18 · `territorial_filter.js`, `project_navigation.js` · T09, T15–T17, T20–T22 |
+| OM-RF-006 | Alternar português, inglês e espanhol por bandeiras no topo. | As três páginas abrem a mesma consulta, com números e códigos invariantes, rótulos e formatação localizada; nomes próprios de UFs preservados. | E00, E09, E15–E16 · `build_locales.py`, `translations.tsv`, `territorial_texts.js` · T01, T11, T15–T17; E17–E18 · T20–T22 |
 | OM-RF-007 | Informar carregamento, verificação, incompatibilidade e falha; permitir nova tentativa. | Consulta em andamento limpa indicadores anteriores; resposta obsoleta não substitui a atual; falha exibe indisponibilidade e nova tentativa, sem valor nacional substituto. | E06–E09 · `territorial_loader.js`, `territorial_filter.js` · T07, T09, T15 |
-| OM-RF-008 | Exibir claramente território, edição, ano e preliminaridade; menu Sobre/Como citar disponível em ambas as edições. | A edição 2025 recebe sinalização; relatório territorial não mostra controles e rankings nacionais como se fossem territoriais; links editoriais aparecem e preservam o recorte. | E07–E09, E15–E16 · `index.html`, `territorial_filter.js`, `project_navigation.js` · T09, T15–T17 |
+| OM-RF-008 | Exibir claramente território, edição, ano e preliminaridade; menu Sobre/Como citar disponível em ambas as edições. | A edição 2025 recebe sinalização; relatório territorial não mostra controles e rankings nacionais como se fossem territoriais; links editoriais aparecem e preservam o recorte. | E07–E09, E15–E16 · `index.html`, `territorial_filter.js`, `project_navigation.js` · T09, T15–T17; E17–E18 · T20–T22 |
 
 ### 3.2 Ingestão, integração e armazenamento
 
@@ -171,15 +174,23 @@ O contrato é preservado nas navegações de contexto; parâmetros de módulos i
 
 | ID | Comportamento implementado | Critério de aceitação observável | Implementação / rastreabilidade |
 |---|---|---|---|
-| OM-RF-048 | Página Sobre em português, inglês e espanhol, integrada ao menu e legível sem JavaScript. | Disponíveis `sobre.html`, `en/about.html`, `es/acerca.html`; perfil profissional, formação, objetivos, motivação, princípios e independência institucional. | E15 · `build_about.py`, páginas geradas, `project.css` · T16 |
+| OM-RF-048 | Página Sobre em português, inglês e espanhol, integrada ao menu e legível sem JavaScript. | Disponíveis `sobre.html`, `en/about.html`, `es/acerca.html`; perfil profissional, formação, objetivos, motivação, princípios e independência institucional. | E15 · `build_about.py`, páginas geradas, `project.css` · T16; E17–E18 · T20–T22 |
 | OM-RF-049 | Apresentar trajetória científica, Lattes, ORCID, perfil acadêmico, GitHub e trabalhos selecionados. | Cinco trabalhos (dois artigos, tese, duas contribuições em anais), links públicos e tipos explícitos; textos autorais sujeitos à revisão do responsável. | E15 · `build_about.py`, [documentação Sobre](TERRITORIAL_ABOUT.md) · T16 |
-| OM-RF-050 | Preservar filtros na navegação Relatório↔Sobre↔Como citar e na troca de idioma. | Propagar apenas parâmetros autorizados de relatório, caminhos relativos conhecidos; retomar recorte nacional/territorial e módulos; sem JS, links base continuam navegáveis. | E15–E16 · `project_navigation.js`, `project.css` · T16–T17 |
-| OM-RF-051 | Página Como citar nos três idiomas, para edição ou consulta específica. | `citar.html`, `en/cite.html`, `es/citar.html`; entrada direta sem contexto oferece territorial-v1; legado sem uf distingue 2.5; escopo seleção desativado se consulta inválida/incompleta; data de acesso editável. | E16 · `build_citation.py`, `citation.js` · T17 |
+| OM-RF-050 | Preservar filtros na navegação Relatório↔Sobre↔Como citar e na troca de idioma. | Propagar apenas parâmetros autorizados de relatório, caminhos relativos conhecidos; retomar recorte nacional/territorial e módulos; sem JS, links base continuam navegáveis. | E15–E16 · `project_navigation.js`, `project.css` · T16–T17; E17–E18 · T20–T22 |
+| OM-RF-051 | Página Como citar nos três idiomas, para edição ou consulta específica. | `citar.html`, `en/cite.html`, `es/citar.html`; entrada direta sem contexto oferece territorial-v1; legado sem uf distingue 2.5; escopo seleção desativado se consulta inválida/incompleta; data de acesso editável. | E16 · `build_citation.py`, `citation.js` · T17; E17–E18 · T20–T22 |
 | OM-RF-052 | Gerar referências ABNT NBR 6023:2025, IEEE, APA 7 e Vancouver/NLM, com exemplo de citação no texto. | Quatro referências com autoria, edição, ano bibliográfico 2026 distinto do ano de dados, URL parametrizada e acesso; 2025 preliminar quando aplicável; sem inventar DOI ou endosso. | E16 · `citation.js`, [modelos e fontes](TERRITORIAL_CITATION.md) · T17 |
 | OM-RF-053 | Copiar referência e exportar BibTeX, RIS ou JSON de reprodução. | Botão copia texto e informa sucesso/falha; BibTeX @misc/RIS ELEC incluem campos bibliográficos; JSON preserva parâmetros, data, versão, hashes, manifesto e revisão arquivada; extensão correta. | E16 · `citation.js`, `citation_metadata.js` · T17 |
 | OM-RF-054 | Identificar edição e recorte pelos hashes e links imutáveis de manifesto/dados/metodologia. | SHA-256 de cada um dos 16 arquivos anuais legados e 528 cargas territoriais coincide com manifesto; hashes são metadados congelados, não novo carregamento; data/escopo persistem entre idiomas da citação. | E14, E16 · `build_citation.py`, `citation_metadata.js`, `citation.js` · T06, T17 |
 | OM-RF-055 | Disponibilizar documentação e auditoria técnica reprodutível, incluindo procedimento de verificação sem microdados. | `audit_territorial_release.py --verify` confere integridade, identidades, reconciliações e relatório determinístico; documentação contém fontes, hashes, fórmulas, comandos e limitações. | E14–E16 · [metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), `territorial_release_audit.json` · T06, T16–T17 |
 | OM-RF-056 | Publicar o recurso estático sob /mortalidade/ no GitHub Pages sem alterar as outras áreas do site. | Master incorporou as 16 etapas sem squash/force-push; ação Pages e Validate Portal concluídas para a revisão base; página inicial, recorte SP, três línguas, módulos, Sobre e Como citar conferidos em produção. | E01–E16 · revisão de publicação da seção 9 · T19 |
+
+### 6.1 Entrada orientada e jornada (OM-CR-001)
+ 
+| ID | Comportamento implementado | Critério de aceitação observável | Implementação / rastreabilidade |
+|---|---|---|---|
+| OM-RF-057 | Apresentar objetivos de consulta na entrada, acesso ao relatório completo, legado e ajuda nos três idiomas. | Entrada de pasta vazia abre inicio.html sem carregar agregados; os links conduzem aos módulos e relatório real. Não há tutorial obrigatório. | E17 · `build_journey_home.py`, `journey_entry.js`, `inicio.html` · T20, T22 |
+| OM-RF-058 | Retornar ao início e retomar consulta pelo contexto de URL. | Parâmetros autorizados, edição, ano, UF, perfil, módulos e idioma; nova consulta explícita; contexto inválido não é rotulado como consulta válida. | E17–E18 · `journey_home.js`, `project_navigation.js` · T20–T22 |
+| OM-RF-059 | Acessar módulos da edição territorial por atalhos contextuais, rolagem e foco. | Causas, infantil, comparação, mapa, série, padronização e metodologia; mapa ativa a comparação; padronização continua todas as idades; histórico preserva âncoras. | E18 · `journey_navigation.js` · T21–T22 |
 
 ## 7. Regras científico-metodológicas e requisitos não funcionais
 
@@ -213,15 +224,16 @@ O contrato é preservado nas navegações de contexto; parâmetros de módulos i
 | ID | Requisito | Critério verificável e limitação | Evidência |
 |---|---|---|---|
 | OM-RNF-001 | Integridade de dados e compatibilidade retroativa. | Preservar SHA-256 dos 16 arquivos nacionais da linha de base; validar SHA-256 bruto, versão, ano/código, esquema e fontes dos 528 envelopes; falhar explicitamente em divergência. Mudança científica intencional exige nova edição. | E01, E06, E14 · T01, T06–T07 |
-| OM-RNF-002 | Desempenho por particionamento e carregamento sob demanda. | Primeira consulta territorial carrega manifesto e shard solicitado; legado sem fetch territorial; módulos não baixam recortes adicionais até abertura; gzip+base64 sem perda, LRU/caches e controle de concorrência. Não há SLA de tempo em rede móvel ou CDN. | E06–E13 · T07, T09, T12–T15, T18 |
+| OM-RNF-002 | Desempenho por particionamento e carregamento sob demanda. | Hub não carrega agregados; primeira consulta territorial carrega manifesto e shard solicitado; legado sem fetch territorial; módulos não baixam recortes adicionais até abertura; gzip+base64 sem perda, LRU/caches e controle de concorrência. Não há SLA de tempo em rede móvel ou CDN. | E06–E13 · T07, T09, T12–T15, T18; E17 · T20 |
 | OM-RNF-003 | Resiliência e consistência de seleção. | Cancelamento e contador de geração impedem dados obsoletos; falha parcial mantém linhas/anos válidos; recuperação por retry sem imputação de zeros nem fallback geográfico. | E06–E13 · T07, T09, T12–T15, T18 |
-| OM-RNF-004 | Internacionalização e equivalência numérica. | PT-BR/EN/ES; códigos, números, unidades, hashes, identificadores e cabeçalhos de campos técnicos invariantes; tradução de textos/formatos; 44.352 perfis localizados validados. | E09, E15–E16 · T01, T11, T15–T17 |
-| OM-RNF-005 | Usabilidade, layout responsivo e navegação acessível. | Seletor, botões, bandeiras e tabelas em desktop e celular; mapa/curvas têm alternativas textuais e navegação por teclado conforme o módulo. Testes em 390 e 1280 px (editoriais também 320 px); PDFs conferidos. Não equivale a auditoria WCAG integral. | E07–E13, E15–E16 · T13–T17 |
-| OM-RNF-006 | Portabilidade e compatibilidade estática. | GitHub Pages HTTPS e servidor local HTTP localhost; navegador moderno com Fetch, gzip DecompressionStream e WebCrypto; incompatibilidade sinalizada. HTML editorial sem JS permite navegação base; gerador de citação e relatório interativos exigem JS. | E06, E15–E16 · T07, T15–T17 |
+| OM-RNF-004 | Internacionalização e equivalência numérica. | PT-BR/EN/ES; códigos, números, unidades, hashes, identificadores e cabeçalhos de campos técnicos invariantes; tradução de textos/formatos; 44.352 perfis localizados validados. | E09, E15–E16 · T01, T11, T15–T17; E17–E18 · T20–T22 |
+| OM-RNF-005 | Usabilidade, layout responsivo e navegação acessível. | Seletor, botões, bandeiras e tabelas em desktop e celular; mapa/curvas têm alternativas textuais e navegação por teclado conforme o módulo. Testes em 390 e 1280 px (editoriais também 320 px); PDFs conferidos. Não equivale a auditoria WCAG integral. | E07–E13, E15–E16 · T13–T17; E17–E18 · T20–T22 |
+| OM-RNF-006 | Portabilidade e compatibilidade estática. | GitHub Pages HTTPS e servidor local HTTP localhost; navegador moderno com Fetch, gzip DecompressionStream e WebCrypto; incompatibilidade sinalizada. HTML editorial sem JS permite navegação base; gerador de citação e relatório interativos exigem JS. | E06, E15–E16 · T07, T15–T17; E17–E18 · T20–T22 |
 | OM-RNF-007 | Proteção de dados e limites do produto. | Publicar somente agregados/metadados, não microdados ou credenciais; não vincular indivíduos; parâmetros de contexto com allowlist e destinos relativos conhecidos; a política atual sinaliza baixas contagens, sem garantia formal de anonimização ou supressão. | E02–E06, E14–E16 · T06–T07, T16–T17 |
 | OM-RNF-008 | Interoperabilidade e precisão de exportações. | CSV territorial UTF-8 BOM, delimitador ;, casas não arredondadas para análise, vazio para ausente; esquemas por módulo em documentos; formatos bibliográficos e JSON válidos. Em legado, manter contrato histórico; gerenciadores externos não foram validados. | E08–E13, E16 · T01, T10–T12, T14–T15, T17–T18 |
 | OM-RNF-009 | Reprodutibilidade e auditabilidade. | ETL e geradores versionados; fontes fixadas por hashes, parâmetros/versão conservados, verificação determinística sem sobrescrever arquivos; preservar edição. A auditoria agregada não reexecuta a extração integral nem prova validade externa. | E01–E06, E14–E16 · T01–T08, T16–T18 |
-| OM-RNF-010 | Manutenibilidade e reversibilidade. | Código separado por módulo/editorial, documentação de dependências e um commit por funcionalidade; 16 commits preservados na publicação; regressão e diff de produção delimitado à pasta mortalidade. Sem force-push/squash para integração original. | E01–E16 · T01, T19 e [DEVELOPMENT.md](DEVELOPMENT.md) |
+| OM-RNF-010 | Manutenibilidade e reversibilidade. | Código separado por módulo/editorial, documentação de dependências e um commit por funcionalidade; 16 commits preservados na publicação; regressão e diff de produção delimitado à pasta mortalidade. Sem force-push/squash para integração original. | E01–E16 · T01, T19 e [DEVELOPMENT.md](DEVELOPMENT.md); E17–E18 · T20–T22 |
+| OM-RNF-011 | Diferenciar famílias de funcionalidades por cor, rótulo e ícone. | Sete paletas de navegação com contraste calculado >= 4,5:1 entre destaque e fundo suave/branco; significado não depende exclusivamente de cor; escalas e indicadores científicos inalterados. Não constitui auditoria integral WCAG. | E18 · `journey.css`, `journey_navigation.js` · T21–T22 |
 
 ## 8. Catálogo de evidências e verificação
 
@@ -248,12 +260,15 @@ A matriz abaixo indica evidências da linha de base existente. Comandos são exe
 | T17 | `python build_citation.py --verify`; [test_citation.cjs](test_citation.cjs) | 1.584 referências territoriais (528 × 3), 416 nacionais, hashes, quatro estilos, três exportações, cópia, datas/consultas inválidas, alternância e contexto. |
 | T18 | [test_territorial_standardized.cjs](test_territorial_standardized.cjs), [test_standardized_reference.py](test_standardized_reference.py) | 268.752 combinações território-ano-causa (509 por arquivo) contra referência SciPy; diferença relativa máxima 5,33 × 10⁻¹²; falhas, pesos, interfaces e CSV. |
 | T19 | [Validação Portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50481325478), [GitHub Pages](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50481323208), [revisão publicada](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) | Integração fast-forward de 16 commits e sucesso dos workflows. Verificação em produção: início 2025; SP 2024 neonatal 7,52 por mil NV em PT/EN/ES; comparação, mapa, série (16 linhas), padronização, Sobre e Como citar; controles de exportação/PDF presentes. Download/PDF físico testados localmente na T15/T17. |
+| T20 | `node test_journey_entry.cjs`; `python build_journey_home.py --verify` | Rotas e idioma, ausência de carga de datasets no hub (teste de contrato), compatibilidade, contexto, links. Passaram. |
+| T21 | `node test_journey_navigation.cjs`; regressões territoriais; `python audit_territorial_release.py --verify` | Sete contrastes, navegação contextual, 528 envelopes, 14.784 perfis e 2.688 reconciliações; 16 hashes nacionais e 1.248 combinações localizadas. Passaram. |
+| T22 | Verificação manual em navegador da prévia real; `test_journey_browser.cjs` (suíte preparada) | Desktop: hub, paleta, PT/EN/ES, taxas SP 2024 (neonatal 7,52 por mil NV), série, padronização, mapa, retomada do contexto, Sobre, Como citar e legado. Suíte automática 3 larguras, downloads e PDF físico novos não executados por falta do Chromium local; sem alegação de validação integral. Aceite de homologação pelo responsável. |
 
 **Critérios de encerramento de uma alteração:** executar testes vinculados ao ID e respectivos dependentes; para alterações nos dados, executar obrigatoriamente T01 e T06, comparar antes/depois, registrar nova versão e reconciliar numeradores/denominadores. Para alterações de UI, testar PT/EN/ES, URL, responsividade e exportação/impressão quando afetadas; para alterações científicas, revisão explícita do responsável. Homologação em ambiente de desenvolvimento não se confunde com publicação. Registre resultados reais e testes não executados.
 
 ## 9. Matriz de rastreabilidade aos commits de implementação
 
-O SHA individual é a referência histórica de introdução de uma etapa; requisitos aperfeiçoados em múltiplas etapas apontam a todas as etapas pertinentes nas tabelas. A linha de base funcional é E16. E00 identifica o produto nacional anterior (inclusive funcionalidades não introduzidas na expansão).
+O SHA individual é a referência histórica de introdução de uma etapa; requisitos aperfeiçoados em múltiplas etapas apontam a todas as etapas pertinentes nas tabelas. A linha de base funcional original é E16; E17–E18 compõem a revisão de jornada. E00 identifica o produto nacional anterior (inclusive funcionalidades não introduzidas na expansão).
 
 | Etapa | SHA / funcionalidade | Evidência e dependências |
 |---|---|---|
@@ -274,6 +289,8 @@ O SHA individual é a referência histórica de introdução de uma etapa; requi
 | E14 | [9f005fa](https://github.com/cbeluzo/cbeluzo.github.io/commit/9f005fae4d9325389a1f39eaa1a60cf81a66f18a) — auditoria e metodologia | [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md); E01–E13 |
 | E15 | [6cd77c2](https://github.com/cbeluzo/cbeluzo.github.io/commit/6cd77c2f470df03ef62a370a5c285294d7deed33) — Sobre | [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md); E07–E09, E14 |
 | E16 | [4ed6a18](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) — Como citar | [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md); E06, E07–E09, E14–E15 |
+| E17 | [3c0776a](https://github.com/cbeluzo/cbeluzo.github.io/commit/3c0776a33627e6cb77d5f80e7b1846f94f81868b) — entrada orientada e rotas | [OM-CR-001](JORNADA_OM_CR_001.md); E00, E07–E09, E15–E16 |
+| E18 | [534ae21](https://github.com/cbeluzo/cbeluzo.github.io/commit/534ae2183ee3d513131acc3626e1b4f9253367a6) — navegação contextual e identidade cromática | OM-CR-001; E17, E08–E16 |
 
 ### 9.1 Dependências de regressão entre subsistemas
 
@@ -281,7 +298,7 @@ O SHA individual é a referência histórica de introdução de uma etapa; requi
 |---|---|
 | ETL SIM/SINASC/IBGE ou dados | RF-009–RF-018, RF-019–RF-030, RF-031–RF-047, RF-052–RF-055; RN-001–RN-020; RNF-001, RNF-007–RNF-009 |
 | Indicador, denominador, faixa ou regra de qualidade | RF-011, RF-014–RF-015, RF-020–RF-028, RF-032–RF-047, RF-054–RF-055; RN-004–RN-019 |
-| Contrato de URL, filtros ou idioma | RF-001–RF-008, RF-031, RF-035, RF-037, RF-039–RF-045, RF-050–RF-054; RNF-003–RNF-006 |
+| Contrato de URL, filtros ou idioma | RF-001–RF-008, RF-031, RF-035, RF-037, RF-039–RF-045, RF-050–RF-054, RF-057–RF-059; RNF-003–RNF-006, RNF-011 |
 | Exportação/print | RF-028–RF-030, RF-034, RF-038, RF-042, RF-046, RF-053; RNF-005, RNF-008–RNF-009 |
 | Dicionário CID-10 | RF-021, RF-024–RF-025, RF-032, RF-035, RF-039, RF-043, RF-052; RN-008, RN-020 |
 | Manifestos, revisão ou citação | RF-016–RF-018, RF-027, RF-051–RF-055; RN-019–RN-020; RNF-001, RNF-009 |
@@ -319,6 +336,7 @@ A especificação passa a ser a referência de controle das próximas alteraçõ
 | Versão | Data | Alteração | Referência |
 |---|---|---|---|
 | 1.0 | 19/12/2026 | Catálogo inicial retrospectivo: 56 requisitos funcionais + 20 regras de negócio + 10 não funcionais = 86 IDs de rastreamento. Matriz de commits, 19 classes de evidência, contratos, limites e governança. Nenhuma mudança de software ou dados. | E00–E16; linha de base funcional `4ed6a18`. Commit documental identificado no histórico Git. |
+| 1.1 | 19/12/2026 | OM-CR-001 homologada: RF-057–059, RNF-011; atualização dos contratos RF-001/002/005 e dependências; 90 IDs. Sem alteração científica ou de dados. | E17–E18; T20–T22. |
 
 ### 10.3 Fora do escopo da linha de base — não declarar como implementado
 

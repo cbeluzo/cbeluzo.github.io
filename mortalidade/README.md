@@ -4,9 +4,9 @@
 
 ## Documentação da versão territorial
 
-- [Candidato de nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): branch de homologação, novos requisitos de navegação e diferenciação visual. A edição de dados territorial-v1 e a produção permanecem inalteradas.
+- [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.
 
-- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): linha de base 1.0, com 86 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
+- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.1, com 90 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
 - [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega; [diagnóstico da jornada](UX_DIAGNOSTICO.md) e [arquitetura de informação proposta](UX_ARQUITETURA.md).
 
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
@@ -16,7 +16,7 @@
 - [Como citar o Observatório](TERRITORIAL_CITATION.md): ABNT, IEEE, APA 7, Vancouver, BibTeX, RIS e registro de reprodução contextual.
 - [Plano e controle de commits](DEVELOPMENT.md): 16 etapas implementadas em commits isolados na branch de desenvolvimento; integradas em `master` após aprovação, com histórico preservado.
 
-Selecione ano e território. Exemplo: `?ano=2025&uf=35&grupo=neonatal` (São Paulo). `uf=0` abre o Brasil territorial; sem `uf`, a versão nacional 2.5 continua preservada. Os perfis territorial-v1 incluem rankings, taxas apropriadas, IC95% condicionais, qualidade e sensibilidade; comparação geográfica, mapa, série e padronização por idade são módulos complementares. As taxas infantil/neonatal usam nascidos vivos; as taxas gerais e por faixa etária usam habitantes. A diferença de denominador de 0–4 em relação ao legado está documentada. Nenhum microdado é publicado.
+Na página inicial, escolha o objetivo ou o acesso direto ao relatório completo. Selecione ano e território no relatório. Exemplo: `?ano=2025&uf=35&grupo=neonatal` (São Paulo). `uf=0` abre o Brasil territorial; em modo relatório, sem `uf`, a versão nacional 2.5 continua preservada. O endereço de pasta sem parâmetros abre `inicio.html`; `index.html` explícito e links de consulta antigos mantêm o comportamento. Os perfis territorial-v1 incluem rankings, taxas apropriadas, IC95% condicionais, qualidade e sensibilidade; comparação geográfica, mapa, série e padronização por idade são módulos complementares. As taxas infantil/neonatal usam nascidos vivos; as taxas gerais e por faixa etária usam habitantes. A diferença de denominador de 0–4 em relação ao legado está documentada. Nenhum microdado é publicado.
 
 Verifique os agregados sem baixar fontes ou alterar arquivos (raiz do repositório):
 

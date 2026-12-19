@@ -132,13 +132,13 @@ Sirva por HTTP local (origem confiável localhost) a partir da **raiz** do repos
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra `http://127.0.0.1:8000/mortalidade/?ano=2025&uf=35&grupo=infantil`. Em produção, HTTPS: `https://cbeluzo.github.io/mortalidade/`. Navegador moderno com Fetch, DecompressionStream (gzip) e WebCrypto SHA-256; não há back-end nem download de microdados pelo cliente. Um carregamento falho não se converte em zero nem em valor de outra geografia.
+Abra `http://127.0.0.1:8000/mortalidade/?ano=2025&uf=35&grupo=infantil`. Em produção, HTTPS: `https://cbeluzo.github.io/mortalidade/`. Desde OM-CR-001 a raiz sem parâmetros abre a introdução; para reprodução use parâmetros de consulta ou index.html explícito. Navegador moderno com Fetch, DecompressionStream (gzip) e WebCrypto SHA-256; não há back-end nem download de microdados pelo cliente. Um carregamento falho não se converte em zero nem em valor de outra geografia.
 
 Parâmetros reproduzem a seleção:
 
 | Consulta | Parâmetros além de ano, uf e grupo |
 |---|---|
-| Brasil territorial | `uf=0`; sem uf = legado nacional 2.5 |
+| Brasil territorial | `uf=0`; em modo relatório, sem uf = legado nacional 2.5 |
 | Comparação com UFs adicionais, causa I21 | `cmp=1&cmp_uf=33,12&cmp_cid=I21` |
 | Mapa com a comparação | `cmp=1&cmp_map=1`; `cmp_metric=count` para contagem |
 | Série histórica de causa I21 | `serie=1&serie_cid=I21`; `serie_ind=count` ou `share`, taxa padrão |

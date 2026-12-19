@@ -17,8 +17,10 @@ const server=http.createServer(async(req,res)=>{try{let p=new URL(req.url,'http:
    assert.equal(new URL(p.url()).searchParams.get('grupo'),'infantil');assert.equal(new URL(p.url()).searchParams.get('uf'),'0');
    await p.locator('#yearSelect').selectOption('2024');await p.locator('#geoSelect').selectOption('35');
    await p.waitForFunction(()=>document.querySelector('#territorialTitle')?.textContent.includes('2024')&&document.querySelector('#territorialTitle')?.textContent.includes('São Paulo'));
-   await p.locator('#territorialProfileSelect').selectOption('neonatal');
+   // Wait for the new shard's data, not only the title, before modifying the profile.
    await p.waitForFunction(()=>/7[,.]52/.test(document.querySelector('#territorialNeo').textContent));
+   await p.locator('#territorialProfileSelect').selectOption('neonatal');
+   await p.waitForFunction(()=>new URL(location.href).searchParams.get('grupo')==='neonatal');
    await p.locator('#omModuleNav [data-module="series"]').click();assert.equal(new URL(p.url()).searchParams.get('serie'),'1');
    await p.locator('#omModuleNav [data-module="standard"]').click();assert.equal(new URL(p.url()).searchParams.get('pad'),'1');
    await p.locator('.om-journey-home').click();await p.locator('#omResume').waitFor();const resume=new URL(await p.locator('#omResumeLink').getAttribute('href'),p.url());assert.equal(resume.searchParams.get('ano'),'2024');assert.equal(resume.searchParams.get('uf'),'35');assert.equal(resume.searchParams.get('grupo'),'neonatal');assert.equal(resume.searchParams.get('serie'),'1');

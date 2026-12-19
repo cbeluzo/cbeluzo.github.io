@@ -133,9 +133,7 @@ A interface e PDF são PT, EN e ES; os códigos e as contagens são invariantes.
 
 ### Citação e uso responsável
 
-Sugestão de referência, sem atribuir publicação oficial ou DOI inexistente:
-
-> BELUZO, Carlos. Observatório da Mortalidade: Brasil, Grandes Regiões e Unidades da Federação, 2010–2025. Edição territorial-v1. Recurso interativo, elaborado com assistência de inteligência artificial. Fontes: SIM/SINASC — Ministério da Saúde; IBGE — Projeções da População, revisão 2024. Disponível em: https://cbeluzo.github.io/mortalidade/. Informar data de acesso, ano/território/perfil consultado, versão dos dados e SHA do commit publicado.
+A página [Como citar](citar.html) oferece modelos ABNT NBR 6023:2025, IEEE, APA 7 e Vancouver para a edição ou para a consulta específica. Disponibiliza cópia de texto, exportações BibTeX/RIS e registro JSON de reprodução. Referências identificam a versão e ano editorial (2026), separados do ano dos dados; preservam o endereço parametrizado e a data de acesso. Consulte [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md) para as fontes normativas e ressalvas. Nenhum DOI foi atribuído. As fontes primárias SIM, SINASC e IBGE devem ser referenciadas separadamente quando aplicáveis.
 
 A indicação de autoria, texto de citação e eventual licença para código e dados ficam sujeitas à aprovação do responsável; não se atribui uma nova licença nesta entrega. Para artigos, preservar o CSV da consulta, filtros, hashes, unidade, edição, critério de padronização e data de acesso. A validação computacional não substitui avaliação científica independente nem peer review.
 

@@ -77,10 +77,14 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 | 12 | [`d391aea`](https://github.com/cbeluzo/cbeluzo.github.io/commit/d391aeaac7ab5a36106158566a6c32f37e5c0104) | [TERRITORIAL_TRENDS.md](TERRITORIAL_TRENDS.md) |
 | 13 | [`12ca6cf`](https://github.com/cbeluzo/cbeluzo.github.io/commit/12ca6cf88151066b9347195e8ee1df6b77f47614) | [TERRITORIAL_STANDARDIZED.md](TERRITORIAL_STANDARDIZED.md) |
 | 14 | [`9f005fa`](https://github.com/cbeluzo/cbeluzo.github.io/commit/9f005fae4d9325389a1f39eaa1a60cf81a66f18a) | [Metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), [auditoria](territorial_release_audit.json) |
+| 15 | [`6cd77c2`](https://github.com/cbeluzo/cbeluzo.github.io/commit/6cd77c2f470df03ef62a370a5c285294d7deed33) | [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md) |
+| 16 | `feat(mortalidade): add localized citation generator and exports (16/16)` | [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md) |
 
 **Aceite técnico da etapa 14:** 20 testes unitários Python, auditoria dos 528 agregados, revalidação dos limites Poisson e da população-padrão; regressão nacional, integração HTTP/loader, relatórios, tradução, seleção, comparação, mapa, série, padronização e teste Playwright/Chromium real nos três idiomas. Os PDFs foram renderizados com Poppler disponível para as verificações físicas de paginação: 28 páginas de perfil; relatórios de exemplo sem apêndice com 30 páginas e com apêndice de padronização histórica com 31 páginas. A checagem independente SciPy de 268.752 observações foi aprovada. As evidências correspondem aos dados agregados da versão congelada; a extração integral dos arquivos originais não foi repetida nesta etapa.
 
 **Etapa 15 (19/12/2026):** página Sobre e perfil científico, em PT/EN/ES; fontes acadêmicas, gerador determinístico e navegação contextual. Evidência: [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md). O commit é identificável por `git log --oneline --grep="add localized about"`. O texto de motivação em primeira pessoa permanece sujeito a aceite editorial. Nenhum dado ou indicador foi alterado.
+
+**Etapa 16 (19/12/2026):** página Como citar nos três idiomas, quatro modelos bibliográficos, edição e recorte parametrizado, data de acesso, BibTeX/RIS e registro JSON de reprodução. Evidência: [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md). O commit é identificável por `git log --oneline --grep="add localized citation"`. A revisão autoral e bibliográfica, aprovação de integração e deploy continuam pendentes.
 
 **Antes da publicação:**
 
@@ -90,7 +94,8 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 - [x] Consolidar instruções de reprodução, auditoria e limitações.
 - [x] Etapa 15 — implementação e teste da página Sobre o Observatório e perfil científico.
 - [ ] Revisão factual e editorial da etapa 15 pelo responsável (especialmente biografia e motivação em primeira pessoa).
-- [ ] Etapa 16 — página Como citar, com normas e metadados bibliográficos verificados.
+- [x] Etapa 16 — implementação e teste da página Como citar, com modelos fundamentados e metadados verificáveis.
+- [ ] Revisão bibliográfica dos modelos pelo responsável e adaptação às normas específicas de publicação.
 - [ ] Revisão científica e editorial humana pelo responsável; em especial nomenclatura CID secundária ES e proveniência dos espelhos PT.
 - [ ] Aprovação expressa para integração em `master`, preservando commits.
 - [ ] Após integração, verificar situação do GitHub Pages, acesso às três versões, seleção de UF, exportações e links de documentação no endereço público.

@@ -23,6 +23,8 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('src="project_navigation.js"','src="../project_navigation.js"')
  page={'en':'about.html','es':'acerca.html'}[lang]
  result=result.replace('href="sobre.html" data-context-href="sobre.html"',f'href="{page}" data-context-href="{page}"')
+ cite_page={'en':'cite.html','es':'citar.html'}[lang]
+ result=result.replace('href="citar.html" data-context-href="citar.html"',f'href="{cite_page}" data-context-href="{cite_page}"')
  for file in ('territorial_loader.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','standard_population.js','territorial_standardized.js','territorial_filter.js'):
   result=result.replace(f'src="{file}"',f'src="../{file}"')
  for file in ('audit_sim.py','neonatal_sinasc.py','build_data.py'):

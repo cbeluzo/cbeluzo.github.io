@@ -93,3 +93,26 @@
 @media print{.editorial .top,.editorial .actions,.editorial .footer{display:none}.editorial,.editorial .editorial-hero{background:white;color:var(--ink)}.editorial .editorial-hero h1,.editorial .editorial-hero p{color:var(--ink)}.editorial .panel{box-shadow:none}.editorial .shell{width:100%}}
 .editorial{--ink:#173142;--text:#344a56;--muted:#667d88;--teal:#126b75;--teal2:#0e5660;--pale:#e8f3f2;--line:#d8e4e7}
 @media(max-width:850px){html:not(:has(body.editorial)){scroll-padding-top:136px}}
+
+/* Citation controls and bibliographic reference cards. */
+.editorial .citation-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.editorial .citation-controls label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--ink);min-width:0}
+.editorial .citation-controls input,.editorial .citation-controls select{max-width:100%;min-width:0;width:100%;font:inherit;color:var(--ink);border:1px solid #a8bac0;border-radius:8px;padding:10px 12px;background:white;min-height:46px}
+.editorial .citation-controls :focus-visible{outline:3px solid #42aeb5;outline-offset:2px}
+.editorial .citation-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 18px;margin:20px 0;align-items:start}
+.editorial .citation-info dt{font-weight:700;color:var(--ink)}
+.editorial .citation-info dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.editorial .citation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:14px}
+.editorial .citation-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:15px}
+.editorial .citation-card-header h3{margin:8px 0 0}
+.editorial .citation-card .reference{overflow-wrap:anywhere;margin:0 0 16px}
+.editorial .citation-intext{margin:0}
+.editorial button.btn{cursor:pointer;font-family:inherit}
+.editorial .citation-provenance{margin-top:20px}
+.editorial .citation-sources{padding-left:22px;overflow-wrap:anywhere}
+.editorial .citation-sources li{margin:7px 0}
+.editorial #citeFeedback:empty{display:none}
+.editorial .citation-page [hidden],.editorial.citation-page [hidden]{display:none!important}
+.editorial .citation-page .actions+.muted,.editorial.citation-page .actions+.muted{margin:14px 0 0}
+@media(max-width:850px){.editorial .citation-grid,.editorial .citation-controls,.editorial .citation-info{grid-template-columns:minmax(0,1fr)}.editorial .citation-info{gap:4px}.editorial .citation-info dd{margin-bottom:10px}}
+@media print{.citation-page button,.citation-page .citation-controls,.citation-page #citeFeedback{display:none!important}.citation-page .citation-grid{grid-template-columns:1fr}.citation-page .citation-card{break-inside:avoid}}

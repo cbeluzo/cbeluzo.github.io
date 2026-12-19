@@ -161,6 +161,8 @@ def paragraphs(items):
 def render(lang):
     c=CONTENT[lang]; prefix="" if lang=="pt" else "../"
     own=Path(PATHS[lang]).name
+    cite_page="cite.html" if lang=="en" else "citar.html"
+    cite_label={"pt":"Como citar","en":"How to cite","es":"Cómo citar"}[lang]
     flags=dict(re.findall(r'id="lang(Pt|En|Es)"[^>]*>(<svg[^>]*>.*?</svg>)', (ROOT / "index.html").read_text(), re.S))
     assert len(flags)==3
     nav_flags=[]
@@ -184,7 +186,7 @@ def render(lang):
 </head><body class="editorial">
 <header class="top"><div class="shell">
 <a class="brand" href="index.html" data-context-href="index.html">cbeluzo.github.io <strong>/ mortalidade</strong></a>
-<nav id="projectNav" aria-label="{escape(c["nav"])}">{link("index.html",c["report"],True)}{link(own,c["about"],True,current=True)}</nav>
+<nav id="projectNav" aria-label="{escape(c["nav"])}">{link("index.html",c["report"],True)}{link(own,c["about"],True,current=True)}{link(cite_page,cite_label,True)}</nav>
 <div class="language-selection" role="navigation" aria-label="{escape(c["languages"])}">{''.join(nav_flags)}</div>
 </div></header>
 <main>

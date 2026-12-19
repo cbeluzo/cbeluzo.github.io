@@ -10,6 +10,8 @@
 <link rel="alternate" hreflang="es" href="https://cbeluzo.github.io/mortalidade/es/">
 <link rel="alternate" hreflang="x-default" href="https://cbeluzo.github.io/mortalidade/">
 <link rel="stylesheet" href="project.css">
+<script src="journey_entry.js"></script>
+<link rel="stylesheet" href="journey.css">
 <script id="geoUrlGuard">(()=>{const u=new URLSearchParams(location.search).get("uf");if(u!==null)document.documentElement.classList.add("territory-pending");})();</script>
 <style>
 :root{--ink:#173142;--text:#344a56;--muted:#667d88;--teal:#126b75;--teal2:#0e5660;--pale:#e8f3f2;--paper:#f4f7f8;--white:#fff;--line:#d8e4e7;--navy:#123348;--gold:#a6612b;--shadow:0 8px 25px rgba(26,53,67,.06);--radius:15px}
@@ -155,26 +157,11 @@
 </section>
 </main>
 <footer class="footer" id="nationalFooter"><div class="shell"><div id="footerYear">Relatório técnico-científico · Mortalidade no Brasil<br>SIM, SINASC, IBGE e CID-10. Elaboração própria.</div><a class="back" href="../">Voltar ao site</a></div></footer>
-<noscript><div class="shell note warning">Ative o JavaScript para visualizar os rankings e perfis interativos. A metodologia e as referências continuam disponíveis.</div></noscript>
-<script src="dados/2010.js"></script>
-<script src="dados/2011.js"></script>
-<script src="dados/2012.js"></script>
-<script src="dados/2013.js"></script>
-<script src="dados/2014.js"></script>
-<script src="dados/2015.js"></script>
-<script src="dados/2016.js"></script>
-<script src="dados/2017.js"></script>
-<script src="dados/2018.js"></script>
-<script src="dados/2019.js"></script>
-<script src="dados/2020.js"></script>
-<script src="dados/2021.js"></script>
-<script src="dados/2022.js"></script>
-<script src="dados/2023.js"></script>
-<script src="dados/2024.js"></script>
-<script src="dados/2025.js"></script>
-<script src="project_navigation.js"></script>
+<noscript><div class="shell note"><a href="inicio.html">Início do Observatório</a></div><div class="shell note warning">Ative o JavaScript para visualizar os rankings e perfis interativos. A metodologia e as referências continuam disponíveis.</div></noscript>
+<script id="journeyBeforeReport">window.MortalidadeJourney.reportScripts("before");</script>
 <script>
 (()=>{'use strict';
+if(window.MortalidadeJourneyHome)return;
 const datasets=window.MORTALIDADE_DATA||{};let data,pById,age,child;
 const el=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('pt-BR'), df=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -261,15 +248,5 @@ else{el('heroSummary').textContent='Não foi possível carregar os dados anuais.
 window.MortalidadeNational={refresh:()=>renderYear(el('yearSelect').value,false),profile:()=>active,selectProfile:id=>setProfile(id)};
 })();
 </script>
-<script src="territorial_loader.js"></script>
-<script src="territorial_cid_pt.js"></script>
-<script src="territorial_cid_locales.js"></script>
-<script src="territorial_texts.js"></script>
-<script src="territorial_report.js"></script>
-<script src="territorial_map.js"></script>
-<script src="territorial_comparison.js"></script>
-<script src="territorial_trends.js"></script>
-<script src="standard_population.js"></script>
-<script src="territorial_standardized.js"></script>
-<script src="territorial_filter.js"></script>
+<script id="journeyAfterReport">window.MortalidadeJourney.reportScripts("after");</script>
 </body></html>

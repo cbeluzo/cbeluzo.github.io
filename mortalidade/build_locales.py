@@ -20,6 +20,9 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace("Intl.NumberFormat('pt-BR')", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}')").replace("Intl.NumberFormat('pt-BR',", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}',")
  result=result.replace('src="dados/','src="../dados/')
  result=result.replace('href="project.css"','href="../project.css"')
+ result=result.replace('href="journey.css"','href="../journey.css"')
+ result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
+ result=result.replace('>Início do Observatório</a>', '>'+('Observatory home' if lang=='en' else 'Inicio del Observatorio')+'</a>')
  result=result.replace('src="project_navigation.js"','src="../project_navigation.js"')
  page={'en':'about.html','es':'acerca.html'}[lang]
  result=result.replace('href="sobre.html" data-context-href="sobre.html"',f'href="{page}" data-context-href="{page}"')
@@ -29,7 +32,6 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
   result=result.replace(f'src="{file}"',f'src="../{file}"')
  for file in ('audit_sim.py','neonatal_sinasc.py','build_data.py'):
   result=result.replace(f'href="{file}"',f'href="../{file}"')
- result=result.replace('<script>\n(()=>', '<script src="../locale_data.js"></script>\n<script>\n(()=>')
  result=result.replace('const datasets=window.MORTALIDADE_DATA||{};',f"const datasets=window.localizeMortalityData(window.MORTALIDADE_DATA||{{}},'{lang}');")
  note={'en':'Category descriptions, analytical text and reference titles are translations of the Portuguese report; source documents remain in their original language. ICD-10 codes and all numerical results are unchanged.','es':'Las descripciones de categorías, los textos analíticos y los títulos de referencias son traducciones del informe en portugués; los documentos fuente conservan su idioma original. Los códigos CIE-10 y todos los resultados numéricos no cambian.'}[lang]
  result=result.replace('<article class="panel refs"><ol>',f'<article class="panel refs"><p class="muted">{note}</p><ol>')

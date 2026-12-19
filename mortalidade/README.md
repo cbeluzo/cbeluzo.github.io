@@ -4,7 +4,7 @@
 
 ## Documentação da versão territorial
 
-- [Exploração guiada — OM-CR-003](EXPLORACAO_OM_CR_003.md): RD-02.02 homologada, três etapas, seis objetivos e contexto preservado. Integração autorizada; sem novas opções na entrada ou alterações de dados.
+- [Exploração guiada — OM-CR-003](EXPLORACAO_OM_CR_003.md): RD-02.02 publicada, três etapas, seis objetivos e contexto preservado. Sem novas opções na entrada ou alterações de dados.
 
 - [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): RD-02.01 publicada, cinco etapas e retomada contextual; edição dos dados preservada.
 

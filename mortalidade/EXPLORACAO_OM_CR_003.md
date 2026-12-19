@@ -1,6 +1,6 @@
 # Solicitação de mudança OM-CR-003 — exploração guiada
 
-**Entrega:** RD-02.02. **Estado:** homologada pelo responsável em 19/12/2026; integração autorizada; confirmação de implantação registrada separadamente. **Referência:** OM-ET-001 v1.3 (95 IDs permanentes), OM-CR-002 e ROADMAP.md.
+**Entrega:** RD-02.02. **Estado:** homologada pelo responsável e publicada em 19/12/2026. **Referência:** OM-ET-001 v1.3 (95 IDs permanentes), OM-CR-002 e ROADMAP.md.
 
 ## Escopo, requisitos homologados e critérios de aceite
 
@@ -34,3 +34,7 @@ Os três novos IDs OM-RF-062–064 foram incorporados à especificação normati
 ## Controle de alteração
 
 Branch feature/mortalidade-exploracao a partir da revisão master 27c64cec67cd4b6f550e41599772914702fd33ce. Um commit funcional isolado reúne código, páginas, geradores, testes e registro candidato. O responsável homologou a prévia e autorizou integração fast-forward em 19/12/2026. Commit funcional [4890d62](https://github.com/cbeluzo/cbeluzo.github.io/commit/4890d6257fb56bd8f743cd18c23b97a58fdd5f37); documentação de homologação separada. Regressões repetidas com sucesso. Reversão por git revert, tratando commits documentais dependentes na ordem inversa, sem reescrever histórico. RD-02.03 continua não autorizada.
+
+## Verificação da implantação — 19/12/2026
+
+Integração fast-forward em master: [55d6856](https://github.com/cbeluzo/cbeluzo.github.io/commit/55d6856d3698274831623eacd78ad3f3017ea7bc). [GitHub Pages 50555591076](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50555591076) e [Validate Portal 50555592452](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50555592452) e [50555589214](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50555589214) concluídos com sucesso. No site público, o guia abriu a exploração, o usuário selecionou o objetivo infantil, ano 2024, UF SP e neonatal, revisou parâmetros e abriu o relatório real (7,52 por mil nascidos vivos). Retornou ao guia/assistente com a consulta anterior preservada. Nenhuma alteração de datasets; os limites de validação automatizada de navegador descritos acima permanecem.

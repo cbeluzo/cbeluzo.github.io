@@ -24,7 +24,7 @@
     for(const a of doc.querySelectorAll('[data-context-href]')){
       const target=a.getAttribute('data-context-href');
       // Paths are authored, not taken from the query. No fragments, external URLs or redirects.
-      if(!/^(?:\.\.\/)?(?:(?:en|es)\/)?(?:index|inicio|sobre|about|acerca|citar|cite)\.html$/.test(target))continue;
+      if(!/^(?:\.\.\/)?(?:(?:en|es)\/)?(?:index|inicio|sobre|about|acerca|citar|cite|guia)\.html$/.test(target))continue;
       a.setAttribute('href',target+(query?'?'+query:''));
     }
   }

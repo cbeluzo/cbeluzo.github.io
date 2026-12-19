@@ -1,0 +1,30 @@
+/* OM-CR-002: independent guide; inherit the journey palette. */
+.om-getting-started .om-main{max-width:1010px}
+.om-guide-head{margin-bottom:20px}
+.om-guide-head h1{font-size:clamp(1.85rem,4vw,2.8rem);margin-bottom:10px}
+.om-guide-context{margin-top:12px;padding:10px 12px;border-left:4px solid #475569;background:#edf1f5;color:#334155!important}
+.om-guide-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0;padding:0}
+.om-guide-steps a{display:flex;align-items:center;gap:7px;min-height:56px;border:1px solid var(--om-line);border-radius:9px;text-decoration:none;padding:9px;background:#fff;font-size:14px;font-weight:700;color:#475569}
+.om-guide-steps span{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#edf1f5;color:#475569}
+.om-guide-steps a[aria-current=step]{border-color:#475569;background:#edf1f5;box-shadow:inset 0 -3px #475569}
+.om-guide-steps a[aria-current=step] span{background:#475569;color:white}
+.om-guide-step{padding:24px;scroll-margin-top:16px}
+.om-guide-step[hidden],.om-guide-context[hidden]{display:none!important}
+.om-guide-step h2{margin-bottom:14px}
+.om-guide-step p+p,.om-guide-step .om-guide-note{margin-top:13px}
+.om-guide-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.om-guide-sources>div{border:1px solid var(--om-line);border-radius:9px;padding:14px}
+.om-guide-sources h3{margin-bottom:6px}
+.om-guide-note{padding:12px 16px;border-left:4px solid #475569;background:#edf1f5}
+.om-guide-examples{margin-top:16px}
+.om-guide-examples .om-task{min-height:94px;padding:14px}
+.om-guide-case{border:1px solid #d8dce2;border-left:5px solid var(--om-accent);background:var(--om-tint);border-radius:10px;padding:17px;margin:17px 0}
+.om-guide-case h3{color:var(--om-accent);margin-bottom:7px}
+.om-guide-case .om-btn{background:var(--om-accent);border-color:var(--om-accent);margin-top:13px}
+.om-guide-metrics{display:grid;grid-template-columns:minmax(120px,0.8fr) minmax(0,2fr);margin:0;gap:0}
+.om-guide-metrics dt,.om-guide-metrics dd{padding:12px 8px;border-bottom:1px solid var(--om-line);margin:0}
+.om-guide-metrics dt{font-weight:750;color:#334155}
+.om-guide-metrics dd{color:var(--om-muted)}
+.om-guide-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--om-line)}
+@media(max-width:720px){.om-guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.om-guide-sources{grid-template-columns:1fr}.om-guide-step{padding:16px}}
+@media(max-width:420px){.om-guide-steps a{font-size:13px;align-items:flex-start;min-height:48px;padding:8px;gap:5px}.om-guide-steps span{flex-basis:23px;height:23px}.om-guide-metrics{display:block}.om-guide-metrics dt{border:0;padding-bottom:2px}.om-guide-metrics dd{padding-top:3px}.om-guide-controls .om-btn{flex:1 1 135px}}

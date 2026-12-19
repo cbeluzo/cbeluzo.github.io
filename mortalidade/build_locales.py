@@ -24,6 +24,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
  result=result.replace('data-context-href="inicio.html">Início</a>', 'data-context-href="inicio.html">'+('Home' if lang=='en' else 'Inicio')+'</a>')
  result=result.replace('>Início do Observatório</a>', '>'+('Observatory home' if lang=='en' else 'Inicio del Observatorio')+'</a>')
+ result=result.replace('>Guia de primeiros passos</a>', '>'+('Getting started' if lang=='en' else 'Guía de primeros pasos')+'</a>')
  result=result.replace('src="project_navigation.js"','src="../project_navigation.js"')
  page={'en':'about.html','es':'acerca.html'}[lang]
  result=result.replace('href="sobre.html" data-context-href="sobre.html"',f'href="{page}" data-context-href="{page}"')

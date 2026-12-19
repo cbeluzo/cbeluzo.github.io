@@ -4,6 +4,8 @@
 
 ## Documentação da versão territorial
 
+- [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): candidato RD-02.01, cinco etapas e retomada contextual; edição dos dados e produção preservadas.
+
 - [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.
 
 - [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.1, com 90 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.

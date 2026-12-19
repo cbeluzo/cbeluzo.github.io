@@ -24,8 +24,8 @@ def render(lang):
   return 'index.html?'+escape(urlencode(q))+('#'+a if a else '')
  def card(i):
   key=tasks[i]
-  href='#guia' if key=='guide' else dest(key)
-  attr='' if key=='guide' else f' data-task="{key}"'
+  href='guia.html' if key=='guide' else dest(key)
+  attr=' data-editorial data-guide-link' if key=='guide' else f' data-task="{key}"'
   return f'<a class="om-task om-tone-{key}" href="{href}"{attr}><span class="om-icon" aria-hidden="true">{icons[i]}</span><span class="om-copy"><strong>{escape(t["titles"][i])}</strong><small>{escape(t["desc"][i])}</small></span><span class="om-chevron" aria-hidden="true">›</span></a>'
  languages=''
  for l,n,flag in [('pt','Português','🇧🇷 PT'),('en','English','🇬🇧 EN'),('es','Español','🇪🇸 ES')]:

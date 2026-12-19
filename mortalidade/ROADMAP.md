@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.6 |
+| Revisão | 0.7 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -43,14 +43,14 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 
 | ID | Entrega | Escopo e condição de aceite sugeridos |
 |---|---|---|
-| RD-02.01 | Guia de primeiros passos — **EM PROPOSTA; AGUARDA APROVAÇÃO** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
+| RD-02.01 | Guia de primeiros passos — **EM HOMOLOGAÇÃO** | Explicação breve e dispensável da plataforma, das fontes e dos objetivos; orientações reapresentáveis voluntariamente. |
 | RD-02.02 | Exploração guiada | Percursos exemplificados: causas de morte, infantil/neonatal, comparação territorial, série histórica, padronização. Escolhas explícitas e link final ao relatório exato, sem cálculos paralelos. |
 | RD-02.03 | Glossário e ajuda contextual | Definições claras de causa básica, taxa, proporção, exposição, IC, qualidade e padronização. Links à metodologia; não suprimir ressalvas necessárias. |
 | RD-02.04 | Avaliação formativa | Testes de tarefas com usuários mediante protocolo e anuência; iterar sobre resultados observados, e não sobre suposições. |
 
 Dependência: arquitetura e protótipo aprovados; integração progressiva somente mediante autorização.
 
-**Proposta para revisão — RD-02.01 (não implementada).** Oferecer a opção Guia de utilização existente como ajuda voluntária, com percurso curto: (1) finalidade e fontes SIM/SINASC/IBGE; (2) escolha do objetivo mediante exemplos; (3) como definir ano, território e perfil; (4) interpretar contagem, proporção, taxa, unidade, preliminaridade e IC com links à metodologia; (5) exportar, recuperar a consulta e citar. Manter a página inicial sem tutoriais automáticos; o guia será acionado pelo usuário, dispensável, reabrível e preservará o contexto. Usar as cores da família correspondente, os três idiomas e os módulos existentes, sem adicionar cálculos, bibliotecas analíticas, telemetria, armazenamento pessoal ou filtros. O critério de aceite será localizar o primeiro resultado correto seguindo um exemplo e retornar à análise sem perda de parâmetros, com teste em desktop/celular, teclado, PT/EN/ES e regressão; a avaliação com usuários será RD-02.04. Atribuir OM-CR e novos IDs de requisito somente após aprovação do escopo.
+**Escopo aprovado e implementado em candidato — RD-02.01 ([OM-CR-002](GUIA_OM_CR_002.md)).** Oferecer a opção Guia de utilização existente como ajuda voluntária, com percurso curto: (1) finalidade e fontes SIM/SINASC/IBGE; (2) escolha do objetivo mediante exemplos; (3) como definir ano, território e perfil; (4) interpretar contagem, proporção, taxa, unidade, preliminaridade e IC com links à metodologia; (5) exportar, recuperar a consulta e citar. Manter a página inicial sem tutoriais automáticos; o guia será acionado pelo usuário, dispensável, reabrível e preservará o contexto. Usar as cores da família correspondente, os três idiomas e os módulos existentes, sem adicionar cálculos, bibliotecas analíticas, telemetria, armazenamento pessoal ou filtros. O critério de aceite será localizar o primeiro resultado correto seguindo um exemplo e retornar à análise sem perda de parâmetros, com teste em desktop/celular, teclado, PT/EN/ES e regressão; a avaliação com usuários será RD-02.04. Atribuir OM-CR e novos IDs de requisito somente após aprovação do escopo.
 
 ### Fase 03 — Ambiente de exploração e reprodução (prioridade alta)
 
@@ -144,3 +144,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.4 | 19/12/2026 | Protótipo aprovado; implementação RD-01.04 autorizada, incluindo diferenciação de cores por funcionalidade. Candidato em feature/mortalidade-jornada; aguardar homologação e autorização de integração. |
 | 0.5 | 19/12/2026 | OM-CR-001 homologada após apresentação da prévia; verificação manual em navegador, regressões e autorização de integração. OM-ET-001 v1.1; RD-02.01 retorna à revisão de escopo antes de implementar. |
 | 0.6 | 19/12/2026 | RD-01.04 publicada: revisão [85c7307](https://github.com/cbeluzo/cbeluzo.github.io/commit/85c73078db6611a250b672c7624b4aceec213dd8), [GitHub Pages 50549565620](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549565620) e [Validate Portal 50549566616](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549566616) concluídos com sucesso; página inicial e módulo infantil conferidos no site público. RD-02.01 permanece em proposta. |
+| 0.7 | 19/12/2026 | RD-02.01 autorizada; [OM-CR-002](GUIA_OM_CR_002.md) implementada e verificada em branch de homologação. Aguardar aceite e integração; RD-02.02 não iniciada. |

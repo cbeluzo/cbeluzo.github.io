@@ -1,8 +1,8 @@
 # Solicitação de mudança OM-CR-003 — exploração guiada
 
-**Entrega:** RD-02.02. **Estado:** implementação autorizada pelo responsável em 19/12/2026; candidata à homologação, sem integração em produção. **Referência:** OM-ET-001 v1.2 (92 IDs permanentes), OM-CR-002 e ROADMAP.md.
+**Entrega:** RD-02.02. **Estado:** homologada pelo responsável em 19/12/2026; integração autorizada; confirmação de implantação registrada separadamente. **Referência:** OM-ET-001 v1.3 (95 IDs permanentes), OM-CR-002 e ROADMAP.md.
 
-## Escopo, requisitos candidatos e critérios de aceite
+## Escopo, requisitos homologados e critérios de aceite
 
 | ID | Comportamento | Critério verificável |
 |---|---|---|
@@ -12,7 +12,7 @@
 | OM-RF-005/006/008/057–061 | Integrar ao guia sem remover funções, entradas ou ligações existentes. | Relatório, exemplos fixos, navegação, todos os módulos, Sobre, Como citar e legado permanecem. |
 | OM-RNF-002/004/005/006/010/011 | Carregamento leve, tradução, responsividade, teclado, portabilidade, cores e reversibilidade. | Wizard não carrega agregados, não usa armazenamento pessoal ou telemetria; foco de etapa, controles nativos rotulados e CSS responsivo; código isolado, regressão e diff restrito à pasta mortalidade. |
 
-Os três novos IDs são reservados nesta solicitação e só serão incorporados à especificação normatizada após a homologação. A versão 1.2 continua sendo a linha de base publicada. A entrega não altera nenhuma regra científico-metodológica. A sinalização de ausência de denominador deriva dos perfis 90–94, 95–99 e 100+ da edição vigente; a auditoria confirma 1.584 perfis nessas condições. Caso uma futura edição altere cobertura ou contrato de denominadores, revisar a regra de navegação e os testes antes de publicar.
+Os três novos IDs OM-RF-062–064 foram incorporados à especificação normatizada OM-ET-001 v1.3 após homologação. A entrega não altera nenhuma regra científico-metodológica. A sinalização de ausência de denominador deriva dos perfis 90–94, 95–99 e 100+ da edição vigente; a auditoria confirma 1.584 perfis nessas condições. Caso uma futura edição altere cobertura ou contrato de denominadores, revisar a regra de navegação e os testes antes de publicar.
 
 ## Contrato de navegação
 
@@ -33,4 +33,4 @@ Os três novos IDs são reservados nesta solicitação e só serão incorporados
 
 ## Controle de alteração
 
-Branch feature/mortalidade-exploracao a partir da revisão master 27c64cec67cd4b6f550e41599772914702fd33ce. Um commit funcional isolado reúne código, páginas, geradores, testes e registro candidato. Revisão/homologação explícita do responsável antes de integração fast-forward; reversão por git revert, sem reescrever histórico. RD-02.03 continua não autorizada.
+Branch feature/mortalidade-exploracao a partir da revisão master 27c64cec67cd4b6f550e41599772914702fd33ce. Um commit funcional isolado reúne código, páginas, geradores, testes e registro candidato. O responsável homologou a prévia e autorizou integração fast-forward em 19/12/2026. Commit funcional [4890d62](https://github.com/cbeluzo/cbeluzo.github.io/commit/4890d6257fb56bd8f743cd18c23b97a58fdd5f37); documentação de homologação separada. Regressões repetidas com sucesso. Reversão por git revert, tratando commits documentais dependentes na ordem inversa, sem reescrever histórico. RD-02.03 continua não autorizada.

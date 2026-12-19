@@ -117,3 +117,7 @@ OM-CR-002: [c0102dd](https://github.com/cbeluzo/cbeluzo.github.io/commit/c0102dd
 ## Candidata RD-02.02 — 19/12/2026
 
 OM-CR-003: branch `feature/mortalidade-exploracao`, a partir de `27c64cec67cd4b6f550e41599772914702fd33ce`. Assistente voluntário, sem motor analítico próprio; critérios, IDs reservados OM-RF-062–064 e evidências em [EXPLORACAO_OM_CR_003.md](EXPLORACAO_OM_CR_003.md). Teste contratado: `python build_guided_exploration.py --verify` e `node test_guided_exploration.cjs`, além das regressões da jornada, base nacional, território e auditoria. Suite browser preparada, executável ausente; verificação manual desktop realizada. Homologação e integração ainda pendentes; sem modificação da linha de base, de métodos ou dados. RD-02.03 não autorizada.
+
+## Homologação RD-02.02 — 19/12/2026
+
+OM-CR-003: [4890d62](https://github.com/cbeluzo/cbeluzo.github.io/commit/4890d6257fb56bd8f743cd18c23b97a58fdd5f37). O responsável homologou a prévia e autorizou integração fast-forward. OM-ET-001 v1.3 incorpora OM-RF-062–064, totalizando 95 IDs. Regressões repetidas com sucesso: 59.664 combinações e auditoria da base intacta; testes automatizados de resolução de navegador pendentes conforme CR. O registro de implantação será completado após confirmação. RD-02.03 em proposta, sem autorização de implementação.

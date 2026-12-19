@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.5 |
+| Revisão | 0.6 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -35,7 +35,7 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 | RD-01.01 | Diagnóstico da jornada vigente — **CONCLUÍDO; AVANÇO AUTORIZADO** | [OM-UX-001](UX_DIAGNOSTICO.md): inspeção de interface e código, cenários de uso, achados priorizados e lacunas de evidência. | Linha de base |
 | RD-01.02 | Arquitetura de informação — **CONCLUÍDA; PROTOTIPAÇÃO AUTORIZADA** | [OM-UX-002](UX_ARQUITETURA.md): mapa de navegação, fluxos, contratos de entrada/retorno, preservação dos 86 requisitos, decisões e critérios de aceite. | Avanço autorizado após RD-01.01 |
 | RD-01.03 | Protótipo navegável — **APROVADO** | [OM-UX-003, commit 447353d](https://github.com/cbeluzo/cbeluzo.github.io/blob/447353de9b132b440b698c29c9f78989b8450c54/mortalidade/prototipo-jornada/README.md): HTML autônomo responsivo, PT/EN/ES, exemplos reais congelados e links para a plataforma vigente, na branch isolada. | Prototipação autorizada após RD-01.02 |
-| RD-01.04 | Integração da nova entrada — **HOMOLOGADA; INTEGRAÇÃO AUTORIZADA** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; aceite pelo responsável; integração fast-forward, acompanhamento da publicação pública. | Aceite RD-01.03 |
+| RD-01.04 | Integração da nova entrada — **PUBLICADA** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; aceite pelo responsável; integração fast-forward e publicação pública confirmada. | Aceite RD-01.03 |
 
 **Portão:** não avançar à próxima etapa sem a revisão da anterior. O contrato de entrada foi homologado em RD-01.04: pasta vazia abre a apresentação; consultas e index.html explícito preservam o modo relatório. A edição histórica nacional 2.5 permanece acessível. Oferecer o relatório histórico por acesso explícito, preservando links antigos, inclusive âncoras e consultas sem UF. Documentar alegações e estado em cada versão.
 
@@ -143,3 +143,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.3 | 19/12/2026 | Responsável autorizou RD-01.03. Protótipo OM-UX-003 submetido à revisão na branch feature/mortalidade-jornada-prototipo, sem alteração em produção. Aguardar autorização antes de RD-01.04. |
 | 0.4 | 19/12/2026 | Protótipo aprovado; implementação RD-01.04 autorizada, incluindo diferenciação de cores por funcionalidade. Candidato em feature/mortalidade-jornada; aguardar homologação e autorização de integração. |
 | 0.5 | 19/12/2026 | OM-CR-001 homologada após apresentação da prévia; verificação manual em navegador, regressões e autorização de integração. OM-ET-001 v1.1; RD-02.01 retorna à revisão de escopo antes de implementar. |
+| 0.6 | 19/12/2026 | RD-01.04 publicada: revisão [85c7307](https://github.com/cbeluzo/cbeluzo.github.io/commit/85c73078db6611a250b672c7624b4aceec213dd8), [GitHub Pages 50549565620](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549565620) e [Validate Portal 50549566616](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50549566616) concluídos com sucesso; página inicial e módulo infantil conferidos no site público. RD-02.01 permanece em proposta. |

@@ -1,0 +1,112 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const http=require('node:http');
+const {spawnSync}=require('node:child_process');
+const {chromium}=require('playwright');
+const {context,refresh}=require('./project_navigation.js');
+
+assert.equal(context('?ano=2025&uf=35&grupo=90%2B&cmp_uf=12%2C33&redirect=https%3A%2F%2Fevil.test&ano=2010').toString(),'ano=2025&uf=35&grupo=90%2B&cmp_uf=12%2C33');
+const nodes=['sobre.html','../en/about.html','https://example.invalid','javascript:alert(1)'].map(h=>({href:h,getAttribute(){return h},setAttribute(k,v){this[k]=v}}));
+refresh('?ano=2019&grupo=neonatal',{querySelectorAll(){return nodes}});
+assert.deepEqual(nodes.map(a=>a.href),['sobre.html?ano=2019&grupo=neonatal','../en/about.html?ano=2019&grupo=neonatal','https://example.invalid','javascript:alert(1)']);
+
+const gen=spawnSync(process.env.SCIPY_PYTHON||'python',[path.join(__dirname,'build_about.py'),'--verify'],{encoding:'utf8'});
+assert.equal(gen.status,0,gen.stderr);
+const root=path.resolve(__dirname,'..'),requests=[];
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json'};
+const server=http.createServer(async(req,res)=>{
+  try{
+    let p=new URL(req.url,'http://localhost').pathname;if(p.endsWith('/'))p+='index.html';
+    const file=path.resolve(root,'.'+p);if(!file.startsWith(root+path.sep))throw Error();
+    const body=await fs.readFile(file);requests.push(p);
+    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);
+  }catch{res.writeHead(404);res.end();}
+});
+const wait=async(p,id,s)=>p.waitForFunction(({id,s})=>document.querySelector(id)?.textContent.includes(s),{id,s});
+const noOverflow=async(p)=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'unexpected horizontal page overflow');
+const assertContext=(url,expected)=>{
+  const u=new URL(url);
+  for(const [k,v] of Object.entries(expected))assert.equal(u.searchParams.get(k),String(v),k);
+  assert.equal(u.searchParams.has('unrelated'),false);
+};
+const href=async(p,sel)=>new URL(await p.locator(sel).getAttribute('href'),p.url()).href;
+async function run(){
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port+'/mortalidade/';
+ const options={headless:true,args:['--no-sandbox']};
+ if(process.env.CHROMIUM_PATH)options.executablePath=process.env.CHROMIUM_PATH;
+ const browser=await chromium.launch(options);
+ const p=await browser.newPage({viewport:{width:390,height:844}});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const langs=[['pt','pt-BR','sobre.html','Sobre o Observatório da Mortalidade','index.html'],['en','en','en/about.html','About the Mortality Observatory','en/index.html'],['es','es','es/acerca.html','Acerca del Observatorio de la Mortalidad','es/index.html']];
+ try{
+   // Standalone pages are entirely editorial; they do not load any mortality payloads.
+   for(const [lang,htmlLang,about,title,report] of langs){
+     const at=requests.length;
+     await p.goto(base+about+'?ano=2024&uf=35&grupo=90%2B&unrelated=x');
+     assert.equal(await p.locator('html').getAttribute('lang'),htmlLang);
+     assert.equal(await p.locator('h1').textContent(),title);
+     assert.equal(await p.locator('.research-list li').count(),5);
+     assert.equal(await p.locator('.qualifications div').count(),3);
+     assert.equal(await p.locator('.profile-links a').count(),5);
+     assert(await p.locator('a[href="https://orcid.org/0000-0003-1760-5121"]').isVisible());
+     assert(await p.locator('a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
+     assert.equal(await p.locator('.language-selection a[aria-current="page"]').count(),1);
+     for(const l of langs)assertContext(await href(p,'.language-selection a[hreflang="'+l[1]+'"]'),{ano:'2024',uf:'35',grupo:'90+'});
+     const target=await href(p,'#projectNav a:first-child');
+     assert.equal(new URL(target).pathname,'/mortalidade/'+report);
+     assertContext(target,{ano:'2024',uf:'35',grupo:'90+'});
+     assert(!requests.slice(at).some(x=>x.includes('/dados/')),'editorial page fetched data');
+     await noOverflow(p);
+     await p.setViewportSize({width:320,height:780});await noOverflow(p);
+     await p.setViewportSize({width:1280,height:900});await noOverflow(p);
+     if(process.env.ABOUT_SCREENSHOT_DIR)await p.screenshot({path:path.join(process.env.ABOUT_SCREENSHOT_DIR,'about-'+lang+'-desktop.png'),fullPage:true});
+     await p.setViewportSize({width:390,height:844});
+     if(process.env.ABOUT_SCREENSHOT_DIR)await p.screenshot({path:path.join(process.env.ABOUT_SCREENSHOT_DIR,'about-'+lang+'-mobile.png'),fullPage:true});
+   }
+   // National selection (including a group change, whose URL may not be rewritten).
+   await p.goto(base+'?ano=2017&grupo=0');
+   await p.selectOption('#profileSelect','neonatal');
+   assert(await p.locator('#aboutLink').isVisible());
+   assertContext(await href(p,'#aboutLink'),{ano:'2017',grupo:'neonatal'});
+   await p.locator('#aboutLink').click();assert.equal(new URL(p.url()).pathname,'/mortalidade/sobre.html');
+   await p.locator('.language-selection a[hreflang="en"]').click();
+   await p.locator('#projectNav a:first-child').click();
+   assert.equal(new URL(p.url()).pathname,'/mortalidade/en/index.html');
+   assert.equal(await p.locator('#profileSelect').inputValue(),'neonatal');
+   assert.equal(await p.locator('#yearSelect').inputValue(),'2017');
+   await noOverflow(p);
+   // Both territorial and national modes keep editorial navigation visible.
+   await p.goto(base+'es/index.html?ano=2024&uf=35&grupo=90%2B&cmp=1&cmp_cid=I21&serie=1&serie_ind=count&pad=1&pad_cid=I21');
+   await wait(p,'#territorialStatus','verificados');
+   await wait(p,'#territorialReport','90');
+   const selected={ano:'2024',uf:'35',grupo:'90+',cmp:'1',cmp_cid:'I21',serie:'1',serie_ind:'count',pad:'1',pad_cid:'I21'};
+   assert(await p.locator('#aboutLink').isVisible());
+   assert(!(await p.locator('#nationalNav').isVisible()));
+   assertContext(await href(p,'#aboutLink'),selected);
+   await noOverflow(p);
+   await p.locator('#aboutLink').click();assert.equal(new URL(p.url()).pathname,'/mortalidade/es/acerca.html');
+   await p.locator('.language-selection a[hreflang="pt-BR"]').click();
+   assert.equal(new URL(p.url()).pathname,'/mortalidade/sobre.html');
+   assertContext(await href(p,'#projectNav a:first-child'),selected);
+   await p.locator('#projectNav a:first-child').click();
+   await wait(p,'#territorialStatus','verificados');
+   assertContext(p.url(),selected);
+   assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'90+');
+   assert.equal(await p.locator('#geoSelect').inputValue(),'35');
+   assert.equal(await p.locator('#yearSelect').inputValue(),'2024');
+   // Static content and links remain available without JS.
+   const staticCtx=await browser.newContext({javaScriptEnabled:false});
+   const staticPage=await staticCtx.newPage();
+   await staticPage.goto(base+'sobre.html');
+   assert(await staticPage.locator('h1').isVisible());
+   assert(await staticPage.locator('.research-list li').count()===5);
+   assert.equal(await staticPage.locator('#projectNav a:first-child').getAttribute('href'),'index.html');
+   await staticCtx.close();
+   assert.deepEqual(errors,[]);
+   console.log('About: 3 localized static pages, 5 public research links, qualifications, mobile/desktop, no data loading, language round trip, national and territorial context, and no-JS navigation verified.');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+}
+run().catch(e=>{console.error(e);server.close();process.exitCode=1});

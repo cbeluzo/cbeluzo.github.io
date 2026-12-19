@@ -86,6 +86,7 @@
       if(group)u.searchParams.set('grupo',group);
       comparison?.appendParams(u.searchParams,code!==null);trend?.appendParams(u.searchParams,code!==null);standard?.appendParams(u.searchParams,code!==null);
       w.history.replaceState(null,'',u.pathname+u.search+u.hash);
+      w.MortalidadeProjectNav?.refresh(u.searchParams);
       for(const id of ['langPt','langEn','langEs']){
         const a=el(id),target=new URL(a.href,w.location.href);
         target.searchParams.set('ano',String(year));if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);

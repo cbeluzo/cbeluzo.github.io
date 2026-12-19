@@ -59,7 +59,7 @@ Utilizar residência, e não ocorrência, para os numeradores e a residência ma
 
 ## Registro de entrega e aceite (17/12/2026)
 
-Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qual com um único predecessor. O commit 14 consolida os documentos, adiciona a auditoria determinística e links à metodologia no relatório territorial. Não muda os indicadores, a base congelada nem os arquivos nacionais. O SHA do próprio commit 14 é identificável por `git log -1`, sem autorreferência impossível no conteúdo do commit.
+Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qual com um único predecessor. O commit 14 consolida os documentos, adiciona a auditoria determinística e links à metodologia no relatório territorial. Não muda os indicadores, a base congelada nem os arquivos nacionais. O SHA do commit 14 está registrado na tabela.
 
 | Etapa | Commit efetivo | Evidência |
 | --- | --- | --- |
@@ -76,9 +76,11 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 | 11 | [`777d561`](https://github.com/cbeluzo/cbeluzo.github.io/commit/777d56138ca7dce605d00aee52ca10b8e1063ea6) | [TERRITORIAL_MAP.md](TERRITORIAL_MAP.md) |
 | 12 | [`d391aea`](https://github.com/cbeluzo/cbeluzo.github.io/commit/d391aeaac7ab5a36106158566a6c32f37e5c0104) | [TERRITORIAL_TRENDS.md](TERRITORIAL_TRENDS.md) |
 | 13 | [`12ca6cf`](https://github.com/cbeluzo/cbeluzo.github.io/commit/12ca6cf88151066b9347195e8ee1df6b77f47614) | [TERRITORIAL_STANDARDIZED.md](TERRITORIAL_STANDARDIZED.md) |
-| 14 | `docs(mortalidade): consolidate methodology and release audit (14/16)` | [Metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), [auditoria](territorial_release_audit.json) |
+| 14 | [`9f005fa`](https://github.com/cbeluzo/cbeluzo.github.io/commit/9f005fae4d9325389a1f39eaa1a60cf81a66f18a) | [Metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), [auditoria](territorial_release_audit.json) |
 
-**Aceite técnico final:** 20 testes unitários Python, auditoria dos 528 agregados, revalidação dos limites Poisson e da população-padrão; regressão nacional, integração HTTP/loader, relatórios, tradução, seleção, comparação, mapa, série, padronização e teste Playwright/Chromium real nos três idiomas. Os PDFs foram renderizados com Poppler disponível para as verificações físicas de paginação: 28 páginas de perfil; relatórios de exemplo sem apêndice com 30 páginas e com apêndice de padronização histórica com 31 páginas. A checagem independente SciPy de 268.752 observações foi aprovada. As evidências correspondem aos dados agregados da versão congelada; a extração integral dos arquivos originais não foi repetida nesta etapa.
+**Aceite técnico da etapa 14:** 20 testes unitários Python, auditoria dos 528 agregados, revalidação dos limites Poisson e da população-padrão; regressão nacional, integração HTTP/loader, relatórios, tradução, seleção, comparação, mapa, série, padronização e teste Playwright/Chromium real nos três idiomas. Os PDFs foram renderizados com Poppler disponível para as verificações físicas de paginação: 28 páginas de perfil; relatórios de exemplo sem apêndice com 30 páginas e com apêndice de padronização histórica com 31 páginas. A checagem independente SciPy de 268.752 observações foi aprovada. As evidências correspondem aos dados agregados da versão congelada; a extração integral dos arquivos originais não foi repetida nesta etapa.
+
+**Etapa 15 (19/12/2026):** página Sobre e perfil científico, em PT/EN/ES; fontes acadêmicas, gerador determinístico e navegação contextual. Evidência: [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md). O commit é identificável por `git log --oneline --grep="add localized about"`. O texto de motivação em primeira pessoa permanece sujeito a aceite editorial. Nenhum dado ou indicador foi alterado.
 
 **Antes da publicação:**
 
@@ -86,7 +88,8 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 - [x] Documentar fontes fixadas, denominadores, estimadores, IC e sensibilidade sem imputação silenciosa.
 - [x] Reexecutar testes de regressão e navegação real nos três idiomas, com PDF físico.
 - [x] Consolidar instruções de reprodução, auditoria e limitações.
-- [ ] Etapa 15 — página Sobre o Observatório e perfil científico, incluindo revisão factual pelo responsável.
+- [x] Etapa 15 — implementação e teste da página Sobre o Observatório e perfil científico.
+- [ ] Revisão factual e editorial da etapa 15 pelo responsável (especialmente biografia e motivação em primeira pessoa).
 - [ ] Etapa 16 — página Como citar, com normas e metadados bibliográficos verificados.
 - [ ] Revisão científica e editorial humana pelo responsável; em especial nomenclatura CID secundária ES e proveniência dos espelhos PT.
 - [ ] Aprovação expressa para integração em `master`, preservando commits.

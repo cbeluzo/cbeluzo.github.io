@@ -7,7 +7,8 @@
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
 - [Reprodução da base, extração independente, testes e operação](REPRODUCIBILITY.md).
 - [Auditoria verificável da edição (JSON)](territorial_release_audit.json): 33 insumos identificados por SHA-256, dados nacionais anuais, 528 arquivos e 14.784 perfis.
-- [Plano e controle de commits](DEVELOPMENT.md): 14 etapas técnicas e 2 etapas editoriais adicionais planejadas, em commits isolados na branch de desenvolvimento; integração posterior à aprovação.
+- [Sobre o Observatório e perfil científico](TERRITORIAL_ABOUT.md): página editorial em português, inglês e espanhol, com fontes acadêmicas e navegação contextual.
+- [Plano e controle de commits](DEVELOPMENT.md): 14 etapas técnicas e a página Sobre implementadas; a página Como citar permanece planejada, em commits isolados na branch de desenvolvimento; integração posterior à aprovação.
 
 Selecione ano e território. Exemplo: `?ano=2025&uf=35&grupo=neonatal` (São Paulo). `uf=0` abre o Brasil territorial; sem `uf`, a versão nacional 2.5 continua preservada. Os perfis territorial-v1 incluem rankings, taxas apropriadas, IC95% condicionais, qualidade e sensibilidade; comparação geográfica, mapa, série e padronização por idade são módulos complementares. As taxas infantil/neonatal usam nascidos vivos; as taxas gerais e por faixa etária usam habitantes. A diferença de denominador de 0–4 em relação ao legado está documentada. Nenhum microdado é publicado.
 

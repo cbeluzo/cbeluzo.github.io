@@ -1,6 +1,6 @@
 # Reprodução, testes e operação — territorial-v1 (2010–2025)
 
-Este guia é a sequência consolidada das etapas técnicas 01–14 do plano. As duas etapas editoriais adicionais (15–16: Sobre e Como citar) ainda antecedem a publicação. A metodologia, as ressalvas e a citação sugerida estão em [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md). Para identificar precisamente uma consulta científica, registre o SHA do código, o SHA-256 do payload, as fontes, `ano`, `uf`, `grupo` e parâmetros adicionais, a unidade, o padrão etário quando aplicável e a data de acesso.
+Este guia é a sequência consolidada das etapas técnicas 01–14 do plano. A etapa editorial 15 (Sobre) foi implementada e ainda requer revisão autoral; a etapa 16 (Como citar) antecede a publicação. A metodologia, as ressalvas e a citação sugerida estão em [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md). Para identificar precisamente uma consulta científica, registre o SHA do código, o SHA-256 do payload, as fontes, `ano`, `uf`, `grupo` e parâmetros adicionais, a unidade, o padrão etário quando aplicável e a data de acesso.
 
 ## 1. Validação sem microdados (recomendada para revisão da entrega)
 
@@ -170,6 +170,7 @@ python -m unittest discover -s . -p 'test_territorial_*.py' -v
 python audit_territorial_release.py --verify
 python build_comparison_limits.py --verify
 python build_standard_population.py --verify
+python build_about.py --verify
 for test in test_baseline.cjs test_territorial_loader.cjs \
   test_territorial_reports.cjs test_territorial_locales.cjs \
   test_territorial_selection.cjs test_territorial_comparison.cjs \
@@ -179,6 +180,7 @@ for test in test_baseline.cjs test_territorial_loader.cjs \
 done
 # Requer Chromium do Playwright ou um override CHROMIUM_PATH válido:
 node test_territorial_filter.cjs
+node test_about.cjs
 ```
 
 Sem `pdftotext`, o teste do navegador gera PDF mas omite a verificação física de texto/páginas; isso não satisfaz a aceitação completa. Sem Chromium, o teste não comprova layout. Para conservar PDFs gerados pelo teste, aponte `DEBUG_PDF_DIR` para um diretório externo existente. Para rodar a referência independente SciPy com outro executável Python, defina `SCIPY_PYTHON`. Não habilitar `ALLOW_PARTIAL=1` para a aceitação final.
@@ -193,12 +195,13 @@ Sem `pdftotext`, o teste do navegador gera PDF mas omite a verificação física
 | Comparação e mapa | 4.717 numeradores distintos verificados, 432 UFs-ano, 12.096 perfis de mapa, recortes, legenda, falhas e unidade |
 | Série temporal | 16 anos, 1.848 séries, 5.544 recortes de métricas, lacunas, edição preliminar, integração |
 | Padronização | 268.752 combinações de território-ano-causa (509 por arquivo); diferença relativa máxima JavaScript vs SciPy de 5,33 × 10⁻¹² |
+| Página Sobre | 3 páginas estáticas; fontes acadêmicas; navegação com ou sem JavaScript; preservação de filtros e idioma; desktop e móvel |
 | Navegador real | 33 territórios, três idiomas, desktop/móvel, URL/reload, CSV, PDF físico de 28 perfis, mapa, série, padronização, falhas e regressão nacional |
 
 O controle cobre os arquivos congelados, não uma garantia de correção de todas as entradas futuras. A revisão editorial/científica humana, validação externa contra outras estatísticas oficiais, cobertura/sub-registro e licenças específicas continuam sendo critérios distintos de publicação.
 
 ## 6. Integração e manutenção
 
-Branch de trabalho `feature/mortalidade-territorial`; produção `master` preservada. A integração deve ocorrer somente após aprovação expressa do responsável e preservando os 16 commits planejados (merge/fast-forward sem squash; não force-push). O commit 14 encerra o escopo técnico original; as etapas 15–16 acrescentam as páginas Sobre e Como citar; integração e verificação da página publicada são atos posteriores.
+Branch de trabalho `feature/mortalidade-territorial`; produção `master` preservada. A integração deve ocorrer somente após aprovação expressa do responsável e preservando os 16 commits planejados (merge/fast-forward sem squash; não force-push). O commit 14 encerra o escopo técnico original; o commit 15 acrescenta a página Sobre; a etapa 16 acrescentará a página Como citar; integração e verificação da página publicada são atos posteriores.
 
 Antes de atualizar anos/revisões, obter os arquivos novos, preservar a edição anterior, documentar status e hashes, comparar totais e diferenças por UF/causa/idade, recalcular e revisar os indicadores e artefatos dependentes, executar as suítes de regressão e abrir revisão de nova versão. Divergências esperadas por revisão não justificam sobrescrever hashes sem trilha de alteração. Atualizar referências, mensagens, regras de atualização, `audit_territorial_release.py` e a edição do manifesto de forma explícita. Não usar o relatório como substituto de avaliação oficial de cobertura. Se uma funcionalidade for rejeitada, revertê-la por commit e, se houver dependências, reavaliar os posteriores em ordem inversa, conforme [DEVELOPMENT.md](DEVELOPMENT.md).

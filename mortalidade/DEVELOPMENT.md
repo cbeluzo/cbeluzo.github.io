@@ -2,15 +2,17 @@
 
 ## Referência e fluxo de trabalho
 
+A linha de base funcional foi publicada em 19/12/2026 no commit [4ed6a18](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4). A [Especificação técnica OM-ET-001](ESPECIFICACAO_TECNICA.md) estabelece os identificadores permanentes e a matriz de rastreabilidade. Toda alteração futura deverá indicar os IDs afetados, registrar critérios de aceite e evidências, atualizar a especificação e manter o commit de cada funcionalidade isolado. Alterações documentais não constituem uma nova etapa funcional. Novas funcionalidades devem ser homologadas antes da integração em produção.
+
 - Versão nacional de referência: 2.5 (2010–2025).
 - Commit de restauração: [b734c3f1acc38a5261fd01f3947ab73308bd169f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b734c3f1acc38a5261fd01f3947ab73308bd169f).
 - Branch de desenvolvimento: `feature/mortalidade-territorial`.
-- Branch de produção: `master`, preservada até a aprovação da integração.
+- Branch de produção: `master`, integração original aprovada em 19/12/2026, preservando os commits.
 - Cada funcionalidade deve constituir um commit individual e passar pelos testes pertinentes. Dependências entre funcionalidades devem ser explicitadas.
 - Após cada entrega, apresentar o SHA, arquivos alterados, evidências dos testes, resultados metodológicos ou limitações e solicitação de aprovação.
 - Em caso de rejeição, reverter o commit com `git revert <sha>`. Se houver commits dependentes, reavaliar ou reverter também esses commits na ordem inversa, sem reescrever o histórico.
 
-O plano original de 14 etapas foi ampliado em 18/12/2026, a pedido do responsável, com duas funcionalidades editoriais antes da integração. A aprovação das etapas 15–16 e revisão dos textos de autoria/citação precedem o deploy.
+O plano original de 14 etapas foi ampliado em 18/12/2026, a pedido do responsável, com duas funcionalidades editoriais antes da integração. As etapas 15–16 foram integradas após aprovação; a revisão científica e editorial humana permanece recomendada.
 
 A integração deve preservar os commits por funcionalidade; evitar squash ou force-push. Não publicar microdados, chaves ou arquivos intermediários contendo registros individuais.
 
@@ -78,15 +80,15 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 | 13 | [`12ca6cf`](https://github.com/cbeluzo/cbeluzo.github.io/commit/12ca6cf88151066b9347195e8ee1df6b77f47614) | [TERRITORIAL_STANDARDIZED.md](TERRITORIAL_STANDARDIZED.md) |
 | 14 | [`9f005fa`](https://github.com/cbeluzo/cbeluzo.github.io/commit/9f005fae4d9325389a1f39eaa1a60cf81a66f18a) | [Metodologia](TERRITORIAL_METHODOLOGY.md), [reprodução](REPRODUCIBILITY.md), [auditoria](territorial_release_audit.json) |
 | 15 | [`6cd77c2`](https://github.com/cbeluzo/cbeluzo.github.io/commit/6cd77c2f470df03ef62a370a5c285294d7deed33) | [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md) |
-| 16 | `feat(mortalidade): add localized citation generator and exports (16/16)` | [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md) |
+| 16 | [`4ed6a18`](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) | [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md) |
 
 **Aceite técnico da etapa 14:** 20 testes unitários Python, auditoria dos 528 agregados, revalidação dos limites Poisson e da população-padrão; regressão nacional, integração HTTP/loader, relatórios, tradução, seleção, comparação, mapa, série, padronização e teste Playwright/Chromium real nos três idiomas. Os PDFs foram renderizados com Poppler disponível para as verificações físicas de paginação: 28 páginas de perfil; relatórios de exemplo sem apêndice com 30 páginas e com apêndice de padronização histórica com 31 páginas. A checagem independente SciPy de 268.752 observações foi aprovada. As evidências correspondem aos dados agregados da versão congelada; a extração integral dos arquivos originais não foi repetida nesta etapa.
 
 **Etapa 15 (19/12/2026):** página Sobre e perfil científico, em PT/EN/ES; fontes acadêmicas, gerador determinístico e navegação contextual. Evidência: [TERRITORIAL_ABOUT.md](TERRITORIAL_ABOUT.md). O commit é identificável por `git log --oneline --grep="add localized about"`. O texto de motivação em primeira pessoa permanece sujeito a aceite editorial. Nenhum dado ou indicador foi alterado.
 
-**Etapa 16 (19/12/2026):** página Como citar nos três idiomas, quatro modelos bibliográficos, edição e recorte parametrizado, data de acesso, BibTeX/RIS e registro JSON de reprodução. Evidência: [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md). O commit é identificável por `git log --oneline --grep="add localized citation"`. A revisão autoral e bibliográfica, aprovação de integração e deploy continuam pendentes.
+**Etapa 16 (19/12/2026):** página Como citar nos três idiomas, quatro modelos bibliográficos, edição e recorte parametrizado, data de acesso, BibTeX/RIS e registro JSON de reprodução. Evidência: [TERRITORIAL_CITATION.md](TERRITORIAL_CITATION.md). O commit é identificável por `git log --oneline --grep="add localized citation"`. A revisão autoral e bibliográfica permanece recomendada; a integração e o deploy originais foram concluídos em 19/12/2026.
 
-**Antes da publicação:**
+**Checklist da linha de base publicada (19/12/2026):**
 
 - [x] Verificar todos os dados agregados e a integridade dos 16 arquivos nacionais.
 - [x] Documentar fontes fixadas, denominadores, estimadores, IC e sensibilidade sem imputação silenciosa.
@@ -97,7 +99,7 @@ Os treze commits funcionais precedentes foram verificados na cadeia Git, cada qu
 - [x] Etapa 16 — implementação e teste da página Como citar, com modelos fundamentados e metadados verificáveis.
 - [ ] Revisão bibliográfica dos modelos pelo responsável e adaptação às normas específicas de publicação.
 - [ ] Revisão científica e editorial humana pelo responsável; em especial nomenclatura CID secundária ES e proveniência dos espelhos PT.
-- [ ] Aprovação expressa para integração em `master`, preservando commits.
-- [ ] Após integração, verificar situação do GitHub Pages, acesso às três versões, seleção de UF, exportações e links de documentação no endereço público.
+- [x] Aprovação expressa para integração em `master`, preservando commits.
+- [x] Após integração, GitHub Pages e Validate Portal concluídos com sucesso; verificados no endereço público os três idiomas, seleção de UF, módulos e navegação editorial. Controles de exportação/PDF presentes; downloads e PDF físico testados localmente. Evidências: seção 8 (T19) da especificação.
 
 Não se confunde aceite técnico com aprovação científica, implantação pública ou atribuição de licença. Em caso de revisão, preservar a edição v1 e gerar uma nova edição/versionamento quando houver novos insumos ou alterações de metodologia.

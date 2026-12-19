@@ -1,15 +1,17 @@
 # Observatório da Mortalidade — Brasil, 2010 a 2025
 
-**Edição territorial-v1 — candidata à publicação.** Relatório técnico-científico interativo de mortalidade por causas básicas CID-10, com dados agregados do SIM, SINASC e IBGE para Brasil, cinco Grandes Regiões e 27 UFs, 2010–2025, em português, inglês e espanhol. A edição 2025 é preliminar. Não é publicação oficial do Ministério da Saúde ou IBGE.
+**Edição territorial-v1 — publicada em 19/12/2026.** Relatório técnico-científico interativo de mortalidade por causas básicas CID-10, com dados agregados do SIM, SINASC e IBGE para Brasil, cinco Grandes Regiões e 27 UFs, 2010–2025, em português, inglês e espanhol. A edição 2025 é preliminar. Não é publicação oficial do Ministério da Saúde ou IBGE.
 
 ## Documentação da versão territorial
+
+- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): linha de base 1.0, com 86 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
 
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
 - [Reprodução da base, extração independente, testes e operação](REPRODUCIBILITY.md).
 - [Auditoria verificável da edição (JSON)](territorial_release_audit.json): 33 insumos identificados por SHA-256, dados nacionais anuais, 528 arquivos e 14.784 perfis.
 - [Sobre o Observatório e perfil científico](TERRITORIAL_ABOUT.md): página editorial em português, inglês e espanhol, com fontes acadêmicas e navegação contextual.
 - [Como citar o Observatório](TERRITORIAL_CITATION.md): ABNT, IEEE, APA 7, Vancouver, BibTeX, RIS e registro de reprodução contextual.
-- [Plano e controle de commits](DEVELOPMENT.md): 16 etapas implementadas em commits isolados na branch de desenvolvimento; integração posterior à aprovação.
+- [Plano e controle de commits](DEVELOPMENT.md): 16 etapas implementadas em commits isolados na branch de desenvolvimento; integradas em `master` após aprovação, com histórico preservado.
 
 Selecione ano e território. Exemplo: `?ano=2025&uf=35&grupo=neonatal` (São Paulo). `uf=0` abre o Brasil territorial; sem `uf`, a versão nacional 2.5 continua preservada. Os perfis territorial-v1 incluem rankings, taxas apropriadas, IC95% condicionais, qualidade e sensibilidade; comparação geográfica, mapa, série e padronização por idade são módulos complementares. As taxas infantil/neonatal usam nascidos vivos; as taxas gerais e por faixa etária usam habitantes. A diferença de denominador de 0–4 em relação ao legado está documentada. Nenhum microdado é publicado.
 
@@ -19,7 +21,7 @@ Verifique os agregados sem baixar fontes ou alterar arquivos (raiz do repositór
 python mortalidade/audit_territorial_release.py --verify
 ```
 
-Os documentos específicos de cada etapa preservam decisões e evidências históricas; em caso de divergência sobre a versão candidata, consultar a consolidação. A validação técnica está sujeita a revisão científica humana.
+Os documentos específicos de cada etapa preservam decisões e evidências históricas; em caso de divergência sobre a versão publicada, consultar a consolidação e a especificação técnica. A validação técnica está sujeita a revisão científica humana.
 
 ## Documentação histórica — versão nacional 2.5 e fontes anuais
 

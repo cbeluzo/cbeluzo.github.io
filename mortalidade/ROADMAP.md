@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.1 |
+| Revisão | 0.2 |
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -32,8 +32,8 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 
 | ID | Entrega | Resultado esperado para revisão | Dependência |
 |---|---|---|---|
-| RD-01.01 | Diagnóstico da jornada vigente — **EM REVISÃO** | [OM-UX-001](UX_DIAGNOSTICO.md): inspeção de interface e código, cenários de uso, achados priorizados e lacunas de evidência. | Linha de base |
-| RD-01.02 | Arquitetura de informação | Mapa de navegação, taxonomia de objetivos, fluxos iniciante/experiente, regras de entrada e de retorno, preservação da edição legado e rotas existentes. | Aceite RD-01.01 |
+| RD-01.01 | Diagnóstico da jornada vigente — **CONCLUÍDO; AVANÇO AUTORIZADO** | [OM-UX-001](UX_DIAGNOSTICO.md): inspeção de interface e código, cenários de uso, achados priorizados e lacunas de evidência. | Linha de base |
+| RD-01.02 | Arquitetura de informação — **EM REVISÃO** | [OM-UX-002](UX_ARQUITETURA.md): mapa de navegação, fluxos, contratos de entrada/retorno, preservação dos 86 requisitos, decisões e critérios de aceite. | Avanço autorizado após RD-01.01 |
 | RD-01.03 | Protótipo navegável | Interface de baixa complexidade, responsiva, sem alterar a produção; navegação representativa e exemplos de contexto. Revisão visual, conteúdo e acessibilidade. | Aceite RD-01.02 |
 | RD-01.04 | Integração da nova entrada | Implementação dos requisitos aprovados, teste de navegação, compatibilidade, traduções, relatórios, URL, estados e regressão; homologação pré-deploy. | Aceite RD-01.03 |
 
@@ -137,3 +137,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | Revisão | Data | Registro |
 |---|---|---|
 | 0.1 | 19/12/2026 | Registro do roadmap geral discutido com o responsável. RD-01.01 iniciado; diagnóstico submetido à revisão em [OM-UX-001](UX_DIAGNOSTICO.md). Aguardar aprovação antes de RD-01.02; nenhuma mudança na aplicação. |
+| 0.2 | 19/12/2026 | Responsável autorizou avanço à RD-01.02; [proposta OM-UX-002](UX_ARQUITETURA.md) submetida à revisão. Aguardar aprovação antes de RD-01.03. Nenhuma alteração em código ou dados. |

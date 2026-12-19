@@ -5,7 +5,7 @@
 ## Documentação da versão territorial
 
 - [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): linha de base 1.0, com 86 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
-- [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega.
+- [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega; [diagnóstico da jornada](UX_DIAGNOSTICO.md) e [arquitetura de informação proposta](UX_ARQUITETURA.md).
 
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
 - [Reprodução da base, extração independente, testes e operação](REPRODUCIBILITY.md).

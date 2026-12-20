@@ -4,7 +4,7 @@
 
 ## Escopo
 
-Disponibilizar a ação Compartilhar consulta no relatório territorial e histórico, na comparação, mapa, série e padronização. Exibir em diálogo a seleção efetiva, link completo copiável, edição, SHA-256 do manifesto e do recorte de referência, mais hashes da base quando houver suplemento 60+. Links para Como citar e para dados/documentação arquivados reutilizam as referências do catálogo existente. Três idiomas; interface responsiva, fechamento pelo teclado e retorno de foco, fallback de seleção manual quando o navegador recusa a área de transferência. Sem compartilhamento automático a terceiros, conta, telemetria, serviço de encurtamento ou persistência local.
+Disponibilizar a ação Compartilhar consulta no relatório territorial e histórico, na comparação, mapa, série e padronização. Exibir em diálogo a seleção efetiva, link completo copiável, edição e seção recolhível de proveniência técnica: SHA-256 do manifesto e do recorte de referência, mais hashes da base quando houver suplemento 60+. Links para Como citar e para dados/documentação arquivados reutilizam as referências do catálogo existente. Três idiomas; interface responsiva, fechamento pelo teclado e retorno de foco, fallback de seleção manual quando o navegador recusa a área de transferência. Sem compartilhamento automático a terceiros, conta, telemetria, serviço de encurtamento ou persistência local.
 
 ## Contrato de reprodução
 
@@ -25,3 +25,7 @@ RF-074 reservado (não normativo) até homologação. Requisitos existentes rela
 ## Primeira validação local
 
 7.584 links (3 idiomas × 528 território-ano × 4 perfis, mais 3 × 416 seleções nacionais), parâmetros e hashes, recortes inválidos, estado efetivo, cópia e fallback unitários aprovados. Regressões de navegação, contexto, guia, glossário, exploração (61.776 combinações), CID (3.102 verificações), geradores estáticos selecionados e sintaxe aprovados. Chromium local não disponível: o wrapper existe, porém o executável não está instalado. Auditoria integral e Chromium na CI pendentes. Nenhuma alteração da master ou dos arquivos de dados.
+
+## Primeira rodada CI — 20/12/2026
+
+[Commit 53df496](https://github.com/cbeluzo/cbeluzo.github.io/commit/53df4961d4a99bbe705de7b2e78d11cce92fdb93): [Validate Portal 50670560724](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50670560724) aprovado. [Validate Mortality share candidate 50670560818](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50670560818): auditoria, testes e navegador integralmente aprovados, inclusive a nova suíte; etapa final de comparação Git falhou por checkout superficial sem o objeto do commit-base (não por mudança nos dados). A comparação de commits pela API confirma ausência de alterações nos arquivos de dados. Inspeção das capturas PT/EN/ES motivou recolher os hashes em seção de proveniência e iniciar foco em Copiar link, reduzindo altura no celular. Correção da etapa Git e melhoria visual em nova rodada.

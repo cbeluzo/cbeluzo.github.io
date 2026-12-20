@@ -74,4 +74,5 @@ jobs:
       - name: Confirm committed data unchanged
         run: |
           git diff --exit-code -- dados
-          git diff --exit-code c2374f8478b21258a4117bd6148c4c9bbcc24421 HEAD -- dados
+          git fetch --no-tags --depth=1 origin c2374f8478b21258a4117bd6148c4c9bbcc24421
+          git -C .. diff --exit-code c2374f8478b21258a4117bd6148c4c9bbcc24421 HEAD -- mortalidade/dados

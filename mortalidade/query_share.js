@@ -11,9 +11,9 @@
  const anchors={national:['visao','infantil','perfis','metodo','discussao','fontes'],territorial:['territorialMain','territorialOverview','territorialProfile','territorialMethods','comparisonHost','mapHost','trendHost','stdHost']};
  const requires={comparisonHost:'cmp',mapHost:'cmp_map',trendHost:'serie',stdHost:'pad'};
  const L={
-  pt:{share:'Compartilhar consulta',title:'Compartilhar consulta',link:'Link da consulta',copy:'Copiar link',close:'Fechar',copied:'Link copiado.',manual:'Selecione e copie o link manualmente.',unavailable:'A consulta ainda não está disponível para compartilhamento.',edition:'Edição dos dados',manifest:'SHA-256 do manifesto',payload:'SHA-256 do recorte de referência',baseManifest:'SHA-256 do manifesto base',basePayload:'SHA-256 do recorte base',archive:'Dados e documentação arquivados',citation:'Como citar esta consulta',note:'O link reproduz os filtros e os módulos, não uma captura dos resultados. A edição e os hashes de referência são conferidos ao abrir o link; o relatório verifica os dados conforme seu método. Para preservar os resultados de uma edição, guarde também a citação e os arquivos arquivados.',matched:'Os metadados de edição e hashes informados pelo link correspondem ao catálogo publicado. Consulte o estado de verificação dos dados no relatório.',mismatch:'A edição, os hashes ou o recorte informados pelo link não correspondem ao catálogo publicado. A consulta pode abrir com dados ou filtros diferentes; não trate os resultados como uma reprodução da edição original.'},
-  en:{share:'Share query',title:'Share query',link:'Query link',copy:'Copy link',close:'Close',copied:'Link copied.',manual:'Select and copy the link manually.',unavailable:'This query is not ready to share.',edition:'Data edition',manifest:'Manifest SHA-256',payload:'Reference selection SHA-256',baseManifest:'Base manifest SHA-256',basePayload:'Base selection SHA-256',archive:'Archived data and documentation',citation:'How to cite this query',note:'The link reproduces filters and modules, not a snapshot of results. Edition and reference hashes are checked when opening the link; the report verifies data according to its method. To preserve an edition’s results, also keep the citation and archived files.',matched:'The edition and hashes in the link match the published catalogue. See the data verification status in the report.',mismatch:'The edition, hashes or selection in the link do not match the published catalogue. The query may open with different data or filters; do not treat the results as a reproduction of the original edition.'},
-  es:{share:'Compartir consulta',title:'Compartir consulta',link:'Enlace de la consulta',copy:'Copiar enlace',close:'Cerrar',copied:'Enlace copiado.',manual:'Seleccione y copie el enlace manualmente.',unavailable:'La consulta aún no está disponible para compartir.',edition:'Edición de los datos',manifest:'SHA-256 del manifiesto',payload:'SHA-256 del recorte de referencia',baseManifest:'SHA-256 del manifiesto base',basePayload:'SHA-256 del recorte base',archive:'Datos y documentación archivados',citation:'Cómo citar esta consulta',note:'El enlace reproduce filtros y módulos, no una captura de los resultados. La edición y los hashes de referencia se comprueban al abrir el enlace; el informe verifica los datos según su método. Para conservar los resultados de una edición, guarde también la cita y los archivos archivados.',matched:'La edición y los hashes del enlace coinciden con el catálogo publicado. Consulte el estado de verificación de los datos en el informe.',mismatch:'La edición, los hashes o el recorte del enlace no coinciden con el catálogo publicado. La consulta puede abrir con datos o filtros distintos; no trate los resultados como una reproducción de la edición original.'}
+  pt:{share:'Compartilhar consulta',title:'Compartilhar consulta',link:'Link da consulta',copy:'Copiar link',close:'Fechar',copied:'Link copiado.',manual:'Selecione e copie o link manualmente.',unavailable:'A consulta ainda não está disponível para compartilhamento.',edition:'Edição dos dados',provenance:'Proveniência técnica (SHA-256)',manifest:'SHA-256 do manifesto',payload:'SHA-256 do recorte de referência',baseManifest:'SHA-256 do manifesto base',basePayload:'SHA-256 do recorte base',archive:'Dados e documentação arquivados',citation:'Como citar esta consulta',note:'O link reproduz os filtros e os módulos, não uma captura dos resultados. A edição e os hashes de referência são conferidos ao abrir o link; o relatório verifica os dados conforme seu método. Para preservar os resultados de uma edição, guarde também a citação e os arquivos arquivados.',matched:'Os metadados de edição e hashes informados pelo link correspondem ao catálogo publicado. Consulte o estado de verificação dos dados no relatório.',mismatch:'A edição, os hashes ou o recorte informados pelo link não correspondem ao catálogo publicado. A consulta pode abrir com dados ou filtros diferentes; não trate os resultados como uma reprodução da edição original.'},
+  en:{share:'Share query',title:'Share query',link:'Query link',copy:'Copy link',close:'Close',copied:'Link copied.',manual:'Select and copy the link manually.',unavailable:'This query is not ready to share.',edition:'Data edition',provenance:'Technical provenance (SHA-256)',manifest:'Manifest SHA-256',payload:'Reference selection SHA-256',baseManifest:'Base manifest SHA-256',basePayload:'Base selection SHA-256',archive:'Archived data and documentation',citation:'How to cite this query',note:'The link reproduces filters and modules, not a snapshot of results. Edition and reference hashes are checked when opening the link; the report verifies data according to its method. To preserve an edition’s results, also keep the citation and archived files.',matched:'The edition and hashes in the link match the published catalogue. See the data verification status in the report.',mismatch:'The edition, hashes or selection in the link do not match the published catalogue. The query may open with different data or filters; do not treat the results as a reproduction of the original edition.'},
+  es:{share:'Compartir consulta',title:'Compartir consulta',link:'Enlace de la consulta',copy:'Copiar enlace',close:'Cerrar',copied:'Enlace copiado.',manual:'Seleccione y copie el enlace manualmente.',unavailable:'La consulta aún no está disponible para compartir.',edition:'Edición de los datos',provenance:'Procedencia técnica (SHA-256)',manifest:'SHA-256 del manifiesto',payload:'SHA-256 del recorte de referencia',baseManifest:'SHA-256 del manifiesto base',basePayload:'SHA-256 del recorte base',archive:'Datos y documentación archivados',citation:'Cómo citar esta consulta',note:'El enlace reproduce filtros y módulos, no una captura de los resultados. La edición y los hashes de referencia se comprueban al abrir el enlace; el informe verifica los datos según su método. Para conservar los resultados de una edición, guarde también la cita y los archivos archivados.',matched:'La edición y los hashes del enlace coinciden con el catálogo publicado. Consulte el estado de verificación de los datos en el informe.',mismatch:'La edición, los hashes o el recorte del enlace no coinciden con el catálogo publicado. La consulta puede abrir con datos o filtros distintos; no trate los resultados como una reproducción de la edición original.'}
  };
  function anchorFor(hash,s){
   const key=String(hash||'').replace(/^#/,'');
@@ -88,14 +88,16 @@
   const input=node('input');input.type='url';input.readOnly=true;input.id='omShareURL';input.setAttribute('autocomplete','off');
   const copyButton=node('button',t.copy,'btn primary');copyButton.id='omShareCopy';copyButton.type='button';
   const feedback=node('p',null,'om-share-feedback');feedback.id='omShareFeedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
-  const metadata=node('dl',null,'om-share-metadata');metadata.id='omShareMetadata';
+  const provenance=node('details',null,'om-share-provenance');provenance.id='omShareProvenance';
+  const provenanceLabel=node('summary',t.provenance);
+  const metadata=node('dl',null,'om-share-metadata');metadata.id='omShareMetadata';provenance.append(provenanceLabel,metadata);
   const note=node('p',t.note,'muted');
   const cite=node('a',t.citation);cite.id='omShareCitation';
   const archive=node('a',t.archive);archive.id='omShareArchive';
   const links=node('div',null,'om-share-links');links.append(cite,archive);
   const close=node('button',t.close,'btn');close.type='button';close.id='omShareClose';
   const actions=node('div',null,'om-share-actions');actions.append(copyButton,close);
-  dialog.append(heading,summary,label,input,actions,feedback,metadata,note,links);d.body.append(dialog);
+  dialog.append(heading,summary,label,input,actions,feedback,provenance,note,links);d.body.append(dialog);
   let trigger=null;
   function hide(){if(typeof dialog.close==='function'&&dialog.open)dialog.close();else{dialog.removeAttribute('open');trigger?.focus();}}
   close.addEventListener('click',hide);
@@ -105,19 +107,19 @@
   function open(button,anchor){
    trigger=button;
    const p=effective(w,d),result=p&&makeLink({href:w.location.href,params:p,lang,anchor});
-   feedback.textContent='';metadata.replaceChildren();
+   feedback.textContent='';metadata.replaceChildren();provenance.open=false;
    if(!result){
-    summary.textContent=t.unavailable;input.value='';label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=true;
+    summary.textContent=t.unavailable;input.value='';label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=true;
    }else{
-    label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=false;
+    label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=false;
     const {record:r,selection:s}=result;
-    summary.textContent=C.describe(s,lang);input.value=result.url;cite.href=result.citation;archive.href=r.archivedDataURL;
+    summary.textContent=C.describe(s,lang);provenanceLabel.textContent=t.edition+': '+r.version+' · '+t.provenance;input.value=result.url;cite.href=result.citation;archive.href=r.archivedDataURL;
     for(const [key,value] of [['edition',r.version],['manifest',r.dataManifestSHA256],['payload',r.selectedDataSHA256],['baseManifest',r.baseDataManifestSHA256],['basePayload',r.baseSelectedDataSHA256]]){
      if(value){const dt=node('dt',t[key]),dd=node('dd',value);metadata.append(dt,dd);}
     }
    }
    if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
-   if(result)input.focus();else close.focus();
+   if(result)copyButton.focus();else close.focus();
   }
   const targets=[
    [el('nationalActions'),'legacy'],[d.querySelector('.tr-actions'),'report'],

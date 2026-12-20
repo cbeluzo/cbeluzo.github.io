@@ -9,8 +9,11 @@
 .om-share-actions,.om-share-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .om-share-actions .btn{background:#fff;color:var(--teal,#126b75);border:1px solid var(--teal,#126b75)}
 .om-share-actions .primary{background:var(--teal,#126b75);color:#fff}
+.om-share-feedback:empty{display:none}
 .om-share-feedback{min-height:1.3em;color:var(--teal,#126b75)}
-.om-share-metadata{background:#f4f7f8;border-radius:8px;padding:10px 12px;font-size:.83rem}
+.om-share-provenance{margin:12px 0;background:#f4f7f8;border-radius:8px;padding:10px 12px}
+.om-share-provenance summary{cursor:pointer;font-size:.85rem;font-weight:650;color:var(--ink,#173142);overflow-wrap:anywhere}
+.om-share-metadata{background:#f4f7f8;border-radius:8px;padding:0;font-size:.83rem}
 .om-share-metadata:empty{display:none}
 .om-share-metadata dt{font-weight:650;margin-top:6px}
 .om-share-metadata dd{margin:0;overflow-wrap:anywhere;font-family:ui-monospace,monospace}

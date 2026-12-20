@@ -30,8 +30,14 @@ async function report(p){return p.locator('#territorialProfile').innerText();}
    assert.equal(new URL(link).hash,'#territorialProfile');assert.equal(new URL(link).searchParams.get('grupo'),'60+');assert(!new URL(link).searchParams.has('v'));
    assert.equal(await p.locator('#omShareSummary').innerText(),C.describe(C.normalizeSelection(new URL(link).search),lang));
    assert(await dialog(p).evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().width<=innerWidth));
+   assert.equal(await p.locator('#omShareProvenance').evaluate(e=>e.open),false);
+   assert.equal(await p.locator('#omShareCopy').evaluate(e=>e===document.activeElement),true);
    assert.equal(await p.locator('#omShareArchive').getAttribute('href'),S.makeLink({href:link,params:new URL(link).search,lang}).record.archivedDataURL);
    if(process.env.SHARE_SCREENSHOTS)await p.screenshot({path:process.env.SHARE_SCREENSHOTS+'/share-'+lang+'-'+width+'.png'});
+   await p.locator('#omShareProvenance summary').click();assert(await p.locator('#omShareMetadata').isVisible());
+   assert(await dialog(p).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   if(process.env.SHARE_SCREENSHOTS&&lang==='pt')await p.screenshot({path:process.env.SHARE_SCREENSHOTS+'/share-pt-provenance.png'});
+   await p.locator('#omShareProvenance summary').click();
    if(lang==='pt'){
     await p.locator('#omShareCopy').click();
     await p.waitForFunction(t=>document.querySelector('#omShareFeedback').textContent===t,S.L.pt.copied);

@@ -62,7 +62,7 @@ async function preview(p){await p.locator('#omCustomPreview').click();await p.lo
   assert(await p.locator(output+' #custom-map-mapUnavailable').count());
   assert.equal(await p.locator(output+' .std-table td.om-custom-den').count(),16);
   assert.match(await p.locator(output+' .std-table td.om-custom-den').first().innerText(),/\d/);
-  assert.equal(await p.locator(output+' .std-table th.om-custom-den').innerText(),C.L.pt.den);
+  assert.equal(await p.locator(output+' .std-table th.om-custom-den').textContent(),C.L.pt.den);
   assert.equal(await p.locator(output+' .trend-chart').count(),2);
   if(process.env.CUSTOM_SCREENSHOTS){await p.screenshot({path:process.env.CUSTOM_SCREENSHOTS+'/modules.png'});await p.emulateMedia({media:'print'});assert(await p.locator('#omCustomPrint').isHidden());assert(await p.locator('#territorialMain').isHidden());await p.pdf({path:process.env.CUSTOM_SCREENSHOTS+'/modules.pdf',printBackground:true,preferCSSPageSize:true});await p.emulateMedia({media:'screen'});}
   await p.locator('#omCustomBack').click();await open(p);

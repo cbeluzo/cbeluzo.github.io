@@ -55,9 +55,17 @@ jobs:
           node test_cid_search_browser.cjs
       - name: Verify existing public navigation and citation
         run: |
-          SIDEBAR_FULL=1 node test_global_navigation_browser.cjs
+          mkdir -p /tmp/sidebar-previews
+          SIDEBAR_FULL=1 SIDEBAR_SCREENSHOTS=/tmp/sidebar-previews node test_global_navigation_browser.cjs
           node test_citation.cjs
           node test_about.cjs
+      - name: Save interface previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mortality-sidebar-previews
+          path: /tmp/sidebar-previews/*.png
+          if-no-files-found: ignore
       - name: Confirm committed data unchanged
         run: git diff --exit-code -- dados
           git diff --exit-code 82d8e996b3cc6e392c55b449204cfe63eebd74a6 HEAD -- dados

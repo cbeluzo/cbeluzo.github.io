@@ -67,7 +67,11 @@ for(const l of ['','en/','es/']){
  assert(html.includes('id="omExploreApp" class="om-explore-app om-tone-guide" hidden'));
  assert(html.includes('id="omExploreFallback"'));
  assert(!html.includes('dados/')&&!html.includes('territorial_loader.js'));
- assert.equal((guide.match(/data-guide-explore/g)||[]).length,1);assert(!home.includes('explorar.html'));
+ assert.equal((guide.match(/data-guide-explore/g)||[]).length,1);
+ // RD-01.07 deliberately adds two navigation links, not a new home-page task.
+ const header=home.match(/<!-- om-global-nav:start -->[\s\S]*?<!-- om-global-nav:end -->/)[0];
+ assert.equal((header.match(/data-om-nav="explore"/g)||[]).length,2);
+ assert(!home.replace(header,'').includes('explorar.html'));
  assert(html.includes('data-explore-lang')&&html.includes('data-explore-guide'));
 }
 console.log(combinations+' valid objective/year/territory/profile combinations; comparison extras, existing module parsers, invalid URL, contexts, languages, fallback and real neonatal result passed.');

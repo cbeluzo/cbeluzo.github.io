@@ -35,6 +35,13 @@ async function layout(p,width,name){
   }
  }
  await ctx.close();const js=await browser.newContext({viewport:{width:1280,height:900}}),p=await js.newPage();
+ if(process.env.SIDEBAR_SCREENSHOTS){
+  await p.goto(base+'inicio.html');await p.screenshot({path:process.env.SIDEBAR_SCREENSHOTS+'/home-desktop.png'});
+  await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>!document.querySelector('#omNavDisclosure').open);
+  await p.screenshot({path:process.env.SIDEBAR_SCREENSHOTS+'/home-mobile.png'});
+  await toggle(p).click();await p.screenshot({path:process.env.SIDEBAR_SCREENSHOTS+'/home-mobile-menu.png'});
+  await p.setViewportSize({width:1280,height:900});
+ }
  const q='ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_cid=I21&serie=1&serie_cid=C18&pad=1&pad_cid=J18';
  for(const [prefix,about,cite] of locales){
   await p.goto(base+prefix+about+'?'+q);
@@ -78,6 +85,10 @@ async function layout(p,width,name){
    assert.equal(new URL(p.url()).hash,'#mapHost');assert.equal(await p.locator('#cmpCause').inputValue(),'I21');
    assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'60+');
    assert.equal(await p.locator('#mapResult path[data-map-uf]').count(),27);
+   if(process.env.SIDEBAR_SCREENSHOTS&&!prefix){
+    await p.locator('#omGlobalHeader').scrollIntoViewIfNeeded();
+    await p.screenshot({path:process.env.SIDEBAR_SCREENSHOTS+'/report-desktop.png'});
+   }
    await p.locator('#projectNav [data-om-nav="series"]').click();
    await p.locator('#trendResult table').waitFor();assert.equal(await p.locator('#trendCause').inputValue(),'C18');
    await p.locator('#projectNav [data-om-nav="standard"]').click();

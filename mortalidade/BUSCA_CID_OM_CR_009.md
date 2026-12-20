@@ -1,6 +1,6 @@
 # OM-CR-009 — Busca CID-10 nos módulos analíticos (RD-03.02)
 
-**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral aprovada; em homologação. Não publicada. OM-ET-001 v1.7 e seus 102 IDs permanecem vigentes até a homologação. Reserva proposta RF-072.
+**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral aprovada; homologada pelo responsável em 20/12/2026, com integração/publicação autorizadas. Implantação a confirmar. OM-ET-001 v1.8 incorpora RF-072 (103 IDs permanentes).
 
 ## Requisitos e limites
 
@@ -10,7 +10,7 @@ O filtro por capítulo usa intervalos da CID-10 (OMS 2019). Somente 17 capítulo
 
 Fontes para os intervalos: [OMS, CID-10, versão 2019](https://icd.who.int/browse10/2019/en); [capítulo II C00–D48](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=C06), [III D50–D89](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=D50), [IV E00–E90](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=E10), [XX V01–Y98](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=Y48); [Ministério da Saúde, manual de codificação da causa básica, 2024, Quadro 1](https://bvsms.saude.gov.br/bvs/publicacoes/curso_codificacao_obito_cid10_livro_texto_1ed.pdf#page=31). O capítulo IV segue o intervalo da OMS (E00–E90). Catálogos de categoria e traduções existentes não são alterados.
 
-## Contrato de interação e aceite (RF-072 proposto)
+## Contrato de interação e aceite (RF-072 homologado)
 
 1. Cada módulo possui busca recolhível e voluntária, rótulos e controles nativos, filtro de capítulo, contagem/status de resultados e botão de limpar. Texto aceita código completo ou parcial e descrições localizadas, sem distinguir maiúsculas/minúsculas ou acentos; palavras combinam-se por interseção. Navegação por teclado, largura de 320/390/1280 px, ocultação na impressão.
 2. A lista conserva agrupamentos de categorias principais e demais categorias do seletor original; SEM/INV aparecem em grupo separado. O código efetivamente selecionado fica preservado e visível, mesmo fora do filtro; a busca não escolhe automaticamente outra causa. Sem correspondências, informar explicitamente e manter seleção e resultados. Total continua acessível e não conta como correspondência.
@@ -33,4 +33,8 @@ Testes locais: 3.102 verificações de código, descrição e capítulo sobre o 
 
 Os resultados automatizados sustentam a submissão à homologação, não a certificação formal de acessibilidade, estudo com participantes ou auditoria independente dos microdados.
 
-Fora do escopo: RD-03.05 (Dados/notebooks) e RD-06.05 (Flask V3) seguem no backlog. RD-04.02 (agregação por causa) permanece independente. Publicação depende de homologação expressa.
+Fora do escopo: RD-03.05 (Dados/notebooks) e RD-06.05 (Flask V3) seguem no backlog. RD-04.02 (agregação por causa) permanece independente. Homologação expressa concedida em 20/12/2026. Próxima entrega em proposta: RD-03.03.
+
+## Homologação — 20/12/2026
+
+[candidato 18b6f7d](https://github.com/cbeluzo/cbeluzo.github.io/commit/18b6f7df4905c0a13e2cd0e8339c576b6a38cbc8), [Validate Mortality CID search candidate 50654812193](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812193) e [Validate Portal 50654812236](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812236), ambos os workflows concluídos com sucesso. O responsável aprovou a integração e publicação. Registros de implantação e verificação pública serão acrescentados após confirmação.

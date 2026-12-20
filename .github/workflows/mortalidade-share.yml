@@ -50,6 +50,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify local CID catalogue contract
         run: node test_cid_search.cjs
+      - name: Verify share URLs and restored reports in Chromium
+        run: |
+          mkdir -p /tmp/share-previews
+          SHARE_SCREENSHOTS=/tmp/share-previews node test_query_share_browser.cjs
       - name: Verify 60+ and CID search in actual browser
         run: |
           node test_60plus_browser.cjs
@@ -60,10 +64,6 @@ jobs:
           SIDEBAR_FULL=1 SIDEBAR_SCREENSHOTS=/tmp/sidebar-previews node test_global_navigation_browser.cjs
           node test_citation.cjs
           node test_about.cjs
-      - name: Verify share URLs and restored reports in Chromium
-        run: |
-          mkdir -p /tmp/share-previews
-          SHARE_SCREENSHOTS=/tmp/share-previews node test_query_share_browser.cjs
       - name: Save interface previews
         if: always()
         uses: actions/upload-artifact@v4

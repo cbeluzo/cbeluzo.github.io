@@ -113,6 +113,8 @@ async function run(){
    await p.locator('.language-selection a[hreflang="en"]').click();
    await p.locator('#projectNav [data-om-nav="report"]').click();
    assert.equal(new URL(p.url()).pathname,'/mortalidade/en/index.html');
+   // The report's parser-inserted scripts must finish restoring the legacy profile.
+   await p.waitForFunction(()=>document.querySelector('#profileSelect')?.value==='neonatal'&&document.querySelector('#yearSelect')?.value==='2017');
    assert.equal(await p.locator('#profileSelect').inputValue(),'neonatal');
    assert.equal(await p.locator('#yearSelect').inputValue(),'2017');
    await noOverflow(p);

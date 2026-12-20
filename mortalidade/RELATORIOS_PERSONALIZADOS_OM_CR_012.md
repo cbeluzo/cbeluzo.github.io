@@ -1,6 +1,6 @@
 # OM-CR-012 — Relatórios personalizados (RD-03.04)
 
-Data: 20/12/2026. Estado: homologada; integração e publicação autorizadas, implantação a confirmar. Linha de base: `720b4798e0ac8f22c808e02ae4febc2bd18d2728`; OM-ET-001 v1.10 (105 IDs vigentes). OM-RF-075 incorporado na revisão OM-ET-001 v1.11 (106 IDs).
+Data: 20/12/2026. Estado: homologada, publicada e verificada. Linha de base: `720b4798e0ac8f22c808e02ae4febc2bd18d2728`; OM-ET-001 v1.10 (105 IDs vigentes). OM-RF-075 incorporado na revisão OM-ET-001 v1.11 (106 IDs).
 
 ## Escopo e critérios de aceitação
 
@@ -14,7 +14,7 @@ A prévia independente preserva o recorte, data de composição, título, unidad
 - T52: Chromium desktop/móvel PT/EN/ES; seleção de perfis, prévia, impressão A4/PDF, cancelamento, foco, inclusão/omissão seletiva, resultado idêntico ao original, módulos e estado de verificação, legado e exportações completas.
 - T53: regressão científica integral, navegação, CID, compartilhamento, citação, Sobre e comparação dos dados versionados com a linha de base.
 
-Homologação e autorização de integração/publicação registradas em T54; implantação a confirmar em T55.
+Homologação e autorização de integração/publicação registradas em T54; implantação pública registrada em T55.
 
 ## Evidências de validação — 20/12/2026
 
@@ -25,3 +25,11 @@ Nas rodadas intermediárias, foram corrigidas a diferença editorial de nome do 
 ## Homologação — 20/12/2026
 
 OM-CR-012 homologada pelo responsável em 20/12/2026; integração e publicação expressamente autorizadas. [candidato 44e1dbf](https://github.com/cbeluzo/cbeluzo.github.io/commit/44e1dbf9e2e3c418cee23cde34566171c9da4b23); [Validate Mortality custom report candidate 50677838597](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50677838597) e [Validate Portal 50677838483](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50677838483), concluídos com sucesso. OM-ET-001 v1.11 incorpora RF-075 (106 IDs); revisão do roadmap 0.46. Sem alteração de dados ou estimadores.
+
+## Publicação e verificação pública — 20/12/2026
+
+[integração 675f2ec](https://github.com/cbeluzo/cbeluzo.github.io/commit/675f2ec6aed995a26a897e5b650259c95ca3e3df); [GitHub Pages 50678606909](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50678606909); [Validate Mortality custom report candidate 50678605133](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50678605133) e [Validate Portal 50678608393](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50678608393), concluídos com sucesso.
+
+Na [consulta pública SP, 2024, 60+, I21, comparação e mapa](https://cbeluzo.github.io/mortalidade/index.html?ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_cid=I21&cmp_map=1&cmp_metric=count), com scripts custom-report-r1, a configuração permitiu selecionar os perfis neonatal e 60+, tabelas de causas, comparação e mapa. A prévia exibiu 3.543 óbitos neonatais, 261.810 óbitos de 60+, denominador de 7.919.357 habitantes de 60+, 19.225 óbitos por I21 no recorte, 27 formas de UF, 29 linhas comparativas, metodologia, fontes e SHA-256. Retorno restaurou a consulta original, sem alterar URL ou resultados. Série e padronização não estavam carregadas e foram corretamente desabilitadas nessa consulta; demais idiomas, larguras, módulos e geração de PDFs A4 em Chromium foram verificados na CI, não repetidos exaustivamente em produção. A impressão utiliza o navegador e a paginação pode variar.
+
+RD-03.05/Dados e RD-06.05/Flask V3 mantidas no backlog. Próxima proposta: RD-04.01, estudo de viabilidade de estratificação por sexo, sujeito à aprovação de escopo antes de implementar.

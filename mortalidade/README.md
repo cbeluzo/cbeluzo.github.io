@@ -4,7 +4,7 @@
 
 ## Documentação da versão territorial
 
-- [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 homologada em 20/12/2026; recorte editável no relatório territorial, sem novos controles na entrada; implantação a confirmar.
+- [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 homologada e publicada em 20/12/2026; recorte editável no relatório territorial, sem novos controles na entrada; [59e3557](https://github.com/cbeluzo/cbeluzo.github.io/commit/59e355717beaa9a4bb8bd70202557488015c863a).
 
 - [Glossário e ajuda contextual — OM-CR-004](GLOSSARIO_OM_CR_004.md): RD-02.03 publicada; 23 termos, três idiomas, busca local e retorno contextual.
 

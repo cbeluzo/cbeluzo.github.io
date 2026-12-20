@@ -4,11 +4,11 @@
 |---|---|
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Homologada pelo responsável em 20/12/2026; integração autorizada; implantação a confirmar |
+| Estado | Homologada e publicada em 20/12/2026; verificação de produção aprovada |
 | Branch | `feature/mortalidade-filtros-integrados` |
 | Base | `83216690e83f81ac103e60828f2500753611be26` |
 | Especificação | OM-ET-001 v1.5, 101 IDs vigentes |
-| Roadmap | OM-RD-001 r0.18 |
+| Roadmap | OM-RD-001 r0.19 |
 
 ## 1. Objetivo e limites
 
@@ -51,4 +51,8 @@ Um commit funcional isolado, incluindo sua CR, testes e ajustes no roadmap/docum
 
 ## 6. Homologação — 20/12/2026
 
-Commit funcional [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f509eb065082fea1050bc267d824d49d84c2), aprovado pelo responsável para integração fast-forward. Geradores e testes automatizados de componente, jornada, glossário, guia, exploração, nacional, territorial e auditoria repetidos com sucesso. A tentativa de execução do roteiro Playwright não avançou: executável /usr/lib/chromium/chromium não encontrado. A validação visual móvel e impressão segue pendente, como informado antes da autorização. RD-02.04 adiada; RD-03.02 em proposta, sem implementação. A confirmar publicação.
+Commit funcional [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f509eb065082fea1050bc267d824d49d84c2), aprovado pelo responsável para integração fast-forward. Geradores e testes automatizados de componente, jornada, glossário, guia, exploração, nacional, territorial e auditoria repetidos com sucesso. A tentativa de execução do roteiro Playwright não avançou: executável /usr/lib/chromium/chromium não encontrado. A validação visual móvel e impressão segue pendente, como informado antes da autorização. RD-02.04 adiada; RD-03.02 em proposta, sem implementação. Publicação confirmada em 20/12/2026.
+
+## 7. Publicação
+
+[59e3557](https://github.com/cbeluzo/cbeluzo.github.io/commit/59e355717beaa9a4bb8bd70202557488015c863a); [GitHub Pages 50602920725](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602920725) e [Validate Portal 50602921883](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602921883) e [50602918813](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602918813), concluídos com sucesso em 20/12/2026. Navegador público confirmou SP 2024 neonatal (7,52 por mil nascidos vivos, dados verificados), abertura pelo teclado, seleção de 2023, atualização de URL e troca PT→EN→ES preservando recorte. Sem ajustes nos dados ou metodologia; limitações de testes móveis e impressão permanecem registradas.

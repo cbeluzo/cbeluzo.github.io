@@ -5,10 +5,11 @@
 | Roadmap | OM-RD-001 / RD-02.03 |
 | Data de autorização | 19/12/2026 |
 | Responsável pelo aceite | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Implementada e homologada em 19/12/2026; integração autorizada, implantação a confirmar separadamente |
+| Estado | Implementada, homologada e publicada em 19/12/2026 |
 | Branch | `feature/mortalidade-glossario` |
 | Base | `83fb2436f61be92136bf14466c6bb0f258b25e61` |
 | Commit funcional | [8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0) |
+| Implantação funcional | [5931acf](https://github.com/cbeluzo/cbeluzo.github.io/commit/5931acf24ff4899247ada8544113e539563d8867); [GitHub Pages 50563198161](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563198161) e [Validate Portal 50563199409](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563199409) e [50563197787](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563197787), sucesso |
 | Especificação vigente | OM-ET-001 v1.4, 98 IDs; OM-RF-065–067 homologados |
 
 ## Mudança e rastreabilidade
@@ -39,7 +40,11 @@ O relatório usa `project_navigation.js` para atualizar URLs de ajuda junto ao m
 
 ## Integração, aceite e reversão
 
-Um commit funcional isolado na branch de homologação ([8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0)). Em 19/12/2026 o responsável aprovou expressamente a prévia e autorizou a integração. Regressões enumeradas abaixo, exceto a suite Playwright, repetidas e aprovadas; a especificação incorpora os três IDs. Integração fast-forward condicionada à comparação da base e à diferença exata dos arquivos, com registro da implantação em separado. Para reversão após integração, usar revert do commit funcional, com atualização correlata dos documentos de rastreamento. Não usar reset destrutivo ou force push.
+Um commit funcional isolado na branch de homologação ([8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0)). Em 19/12/2026 o responsável aprovou expressamente a prévia e autorizou a integração. Regressões enumeradas abaixo, exceto a suite Playwright, repetidas e aprovadas; a especificação incorpora os três IDs. Integração fast-forward realizada após comparação da base e comprovação de diff limitado à pasta mortalidade, sem alterações de dados. Implantação confirmada. Para reversão após integração, usar revert do commit funcional, com atualização correlata dos documentos de rastreamento. Não usar reset destrutivo ou force push.
+
+## Verificação de publicação — 19/12/2026
+
+[GitHub Pages 50563198161](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563198161) e [Validate Portal 50563199409](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563199409) e [50563197787](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50563197787): conclusão com sucesso. A navegação no endereço público confirmou a busca sem acento (10 de 23 termos), troca PT→EN→ES mantendo recorte e âncora, retorno ao relatório neonatal de SP 2024 (7,52 por mil NV) e reabertura de definição de taxa por link contextual, com retorno ao mesmo perfil. A pendência da suite de viewport móvel não foi removida.
 
 ## Procedimentos de reprodução
 

@@ -1,6 +1,6 @@
 # OM-CR-010 — Navegação lateral e destaques (RD-01.07)
 
-**Data:** 20/12/2026. **Estado:** proposta autorizada pelo responsável; implementação candidata validada; em homologação, não publicada. Base publicada: commit 82d8e996b3cc6e392c55b449204cfe63eebd74a6, OM-ET-001 v1.8 (103 IDs).
+**Data:** 20/12/2026. **Estado:** proposta autorizada pelo responsável; implementação validada, homologada pelo responsável em 20/12/2026, integração/publicação autorizadas; implantação a confirmar. Base publicada: commit 82d8e996b3cc6e392c55b449204cfe63eebd74a6, OM-ET-001 v1.8 (103 IDs).
 
 ## Escopo e decisão de arquitetura
 
@@ -18,14 +18,18 @@ O menu lateral reúne 12 destinos: Início; Relatório; Comparação geográfica
 
 ## Requisitos e rastreabilidade
 
-RF-071 será revisado para refletir a arquitetura do cabeçalho único e os destinos. RF-073 reservado para o controle de recolher e os atalhos analíticos/destaques, sem incorporação à especificação até homologação. Requisitos relacionados: RF-008, RF-031–047, RF-048–051, RF-057–061, RF-065–072; RNF-004/005/010/011. Nenhum novo requisito científico.
+RF-071 foi revisado para refletir a arquitetura do cabeçalho único e os destinos. RF-073 incorporado à OM-ET-001 v1.9 (104 IDs) para o controle de recolher e os atalhos analíticos/destaques. Requisitos relacionados: RF-008, RF-031–047, RF-048–051, RF-057–061, RF-065–072; RNF-004/005/010/011. Nenhum novo requisito científico.
 
 Artefatos: `global_navigation.py/css`, `project_navigation.js`, geradores HTML e 21 páginas, `journey_entry.js` (revisão de cache exclusiva da navegação), testes de contrato e Chromium. Dados, cálculos, CID e exportações não são modificados.
 
-Testes locais estáticos e de contrato aprovados; navegador local não iniciou porque o executável Chromium não está presente no destino do wrapper. Regressão integral e inspeção em Chromium via CI aprovadas. A homologação do responsável antecede a publicação. RD-03.03 fica na próxima posição, e RD-03.05/Dados e RD-06.05/Flask V3 seguem no backlog.
+Testes locais estáticos e de contrato aprovados; navegador local não iniciou porque o executável Chromium não está presente no destino do wrapper. Regressão integral e inspeção em Chromium via CI aprovadas. Homologação expressa concedida em 20/12/2026. RD-03.03 fica na próxima posição, e RD-03.05/Dados e RD-06.05/Flask V3 seguem no backlog.
 
 ## Validação integral — 20/12/2026
 
 [candidato b52281f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b52281f45bb9fd1614db3e57f2b82db459b14f70), [Validate Mortality sidebar candidate 50668732048](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048) e [Validate Portal 50668731987](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668731987), ambos os workflows concluídos com sucesso. Auditoria integral de 528 recortes, 96 reconciliações, 308.302 estimativas Garwood, 3.102 verificações de catálogo CID-10, 61.776 combinações da exploração guiada e regressores de 60+, impressão, CSV, contexto, citação e Sobre aprovados. Chromium validou 21 páginas, 12 destinos, três destaques, PT/EN/ES, 320/390/1280 px, controle nativo sem JS, painel lateral fixo/recuperação da largura, sobreposição móvel, teclado e foco, links contextuais e navegação efetiva nos módulos mapa/série/padronização. Capturas de tela inspecionadas (Início desktop/mobile, Sobre PT/EN/ES, Relatório desktop e menu mobile aberto); [artefato de prévias](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048#artifacts).
 
-A primeira rodada identificou uma asserção antiga que proibia link de exploração no início; foi ajustada ao novo contrato (dois links exclusivamente no cabeçalho, nenhuma tarefa nova). A segunda encontrou seletor ambíguo em teste Lattes preexistente (dois links válidos), corrigido por escopo; altura do painel móvel aumentada após inspeção. A rodada final foi integralmente aprovada. Não foram alterados dados científicos ou informações curriculares. Nenhuma alegação de certificação de acessibilidade ou validação externa. Publicação depende de homologação expressa.
+A primeira rodada identificou uma asserção antiga que proibia link de exploração no início; foi ajustada ao novo contrato (dois links exclusivamente no cabeçalho, nenhuma tarefa nova). A segunda encontrou seletor ambíguo em teste Lattes preexistente (dois links válidos), corrigido por escopo; altura do painel móvel aumentada após inspeção. A rodada final foi integralmente aprovada. Não foram alterados dados científicos ou informações curriculares. Nenhuma alegação de certificação de acessibilidade ou validação externa. Homologação expressa concedida; implantação a confirmar.
+
+## Homologação — 20/12/2026
+
+[candidato b52281f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b52281f45bb9fd1614db3e57f2b82db459b14f70), [Validate Mortality sidebar candidate 50668732048](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048) e [Validate Portal 50668731987](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668731987), ambos os workflows concluídos com sucesso. Responsável aprovou a integração e publicação da nova navegação. OM-ET-001 v1.9 vigente após integração; implantação e conferência pública serão registradas separadamente.

@@ -1,0 +1,643 @@
+{
+  "study": "RD-04.01",
+  "v1_manifest_sha256": "d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28",
+  "plus_manifest_sha256": "828819a4cf6894032c9645cd56644c7d9bc92cbbe60493ba12dca98235119213",
+  "base_sample_shards": 48,
+  "base_profiles_checked": 1344,
+  "plus_shards_checked": 528,
+  "sample_plus_profiles_checked_against_base": 48,
+  "base_sample_geographic_sex_checks_2024": 522,
+  "plus_geographic_sex_checks": 288,
+  "national_all_2010_2025": {
+    "male": 12233851,
+    "female": 9697283,
+    "unknown": 9428,
+    "total": 21940562,
+    "unknown_percent": 0.04297064040565597
+  },
+  "national_60plus_2010_2025": {
+    "female": 7304198,
+    "male": 7466600,
+    "unknown": 1214,
+    "total": 14772012,
+    "unknown_percent": 0.008218244068580502
+  },
+  "national_annual": {
+    "2010": {
+      "all": {
+        "total": 1136947,
+        "female": 487137,
+        "male": 649378,
+        "unknown": 432,
+        "unknown_percent": 0.03799649411977867
+      },
+      "infantil": {
+        "total": 39874,
+        "female": 17511,
+        "male": 22167,
+        "unknown": 196,
+        "unknown_percent": 0.49154837738877466
+      },
+      "neonatal": {
+        "total": 27691,
+        "female": 11956,
+        "male": 15551,
+        "unknown": 184,
+        "unknown_percent": 0.6644758224693944
+      },
+      "60+": {
+        "total": 703590,
+        "female": 345630,
+        "male": 357932,
+        "unknown": 28,
+        "unknown_percent": 0.003979590386446652
+      }
+    },
+    "2011": {
+      "all": {
+        "total": 1170498,
+        "female": 504415,
+        "male": 665551,
+        "unknown": 532,
+        "unknown_percent": 0.04545073977059337
+      },
+      "infantil": {
+        "total": 39716,
+        "female": 17494,
+        "male": 22022,
+        "unknown": 200,
+        "unknown_percent": 0.5035753852351698
+      },
+      "neonatal": {
+        "total": 27534,
+        "female": 11896,
+        "male": 15451,
+        "unknown": 187,
+        "unknown_percent": 0.6791603108883563
+      },
+      "60+": {
+        "total": 732240,
+        "female": 360759,
+        "male": 371437,
+        "unknown": 44,
+        "unknown_percent": 0.006008958811318694
+      }
+    },
+    "2012": {
+      "all": {
+        "total": 1181166,
+        "female": 509885,
+        "male": 670743,
+        "unknown": 538,
+        "unknown_percent": 0.045548212528975604
+      },
+      "infantil": {
+        "total": 39123,
+        "female": 17400,
+        "male": 21528,
+        "unknown": 195,
+        "unknown_percent": 0.4984280346599187
+      },
+      "neonatal": {
+        "total": 27113,
+        "female": 11874,
+        "male": 15049,
+        "unknown": 190,
+        "unknown_percent": 0.700770847932726
+      },
+      "60+": {
+        "total": 741004,
+        "female": 366481,
+        "male": 374466,
+        "unknown": 57,
+        "unknown_percent": 0.0076922661686036784
+      }
+    },
+    "2013": {
+      "all": {
+        "total": 1210474,
+        "female": 523195,
+        "male": 686668,
+        "unknown": 611,
+        "unknown_percent": 0.05047609448860529
+      },
+      "infantil": {
+        "total": 38966,
+        "female": 17242,
+        "male": 21500,
+        "unknown": 224,
+        "unknown_percent": 0.57486013447621
+      },
+      "neonatal": {
+        "total": 26730,
+        "female": 11640,
+        "male": 14881,
+        "unknown": 209,
+        "unknown_percent": 0.7818930041152263
+      },
+      "60+": {
+        "total": 768415,
+        "female": 379092,
+        "male": 389246,
+        "unknown": 77,
+        "unknown_percent": 0.010020626874800726
+      }
+    },
+    "2014": {
+      "all": {
+        "total": 1227039,
+        "female": 532362,
+        "male": 693922,
+        "unknown": 755,
+        "unknown_percent": 0.06153023661024629
+      },
+      "infantil": {
+        "total": 38432,
+        "female": 16873,
+        "male": 21366,
+        "unknown": 193,
+        "unknown_percent": 0.5021856786011657
+      },
+      "neonatal": {
+        "total": 26746,
+        "female": 11614,
+        "male": 14944,
+        "unknown": 188,
+        "unknown_percent": 0.7029088461826067
+      },
+      "60+": {
+        "total": 786182,
+        "female": 389949,
+        "male": 396035,
+        "unknown": 198,
+        "unknown_percent": 0.025185008051570756
+      }
+    },
+    "2015": {
+      "all": {
+        "total": 1264175,
+        "female": 554383,
+        "male": 709117,
+        "unknown": 675,
+        "unknown_percent": 0.05339450629857417
+      },
+      "infantil": {
+        "total": 37501,
+        "female": 16630,
+        "male": 20683,
+        "unknown": 188,
+        "unknown_percent": 0.5013199648009387
+      },
+      "neonatal": {
+        "total": 26500,
+        "female": 11626,
+        "male": 14693,
+        "unknown": 181,
+        "unknown_percent": 0.6830188679245283
+      },
+      "60+": {
+        "total": 826434,
+        "female": 411073,
+        "male": 415228,
+        "unknown": 133,
+        "unknown_percent": 0.016093239145533702
+      }
+    },
+    "2016": {
+      "all": {
+        "total": 1309774,
+        "female": 572359,
+        "male": 736842,
+        "unknown": 573,
+        "unknown_percent": 0.043748005381081013
+      },
+      "infantil": {
+        "total": 36350,
+        "female": 15969,
+        "male": 20191,
+        "unknown": 190,
+        "unknown_percent": 0.5226960110041265
+      },
+      "neonatal": {
+        "total": 25130,
+        "female": 10891,
+        "male": 14054,
+        "unknown": 185,
+        "unknown_percent": 0.7361719060883406
+      },
+      "60+": {
+        "total": 863117,
+        "female": 425851,
+        "male": 437181,
+        "unknown": 85,
+        "unknown_percent": 0.009848027555939692
+      }
+    },
+    "2017": {
+      "all": {
+        "total": 1312663,
+        "female": 577573,
+        "male": 734469,
+        "unknown": 621,
+        "unknown_percent": 0.04730841046026284
+      },
+      "infantil": {
+        "total": 36223,
+        "female": 16161,
+        "male": 19846,
+        "unknown": 216,
+        "unknown_percent": 0.5963062142837424
+      },
+      "neonatal": {
+        "total": 25608,
+        "female": 11310,
+        "male": 14089,
+        "unknown": 209,
+        "unknown_percent": 0.8161512027491409
+      },
+      "60+": {
+        "total": 876178,
+        "female": 435119,
+        "male": 441003,
+        "unknown": 56,
+        "unknown_percent": 0.006391395355738218
+      }
+    },
+    "2018": {
+      "all": {
+        "total": 1316719,
+        "female": 582457,
+        "male": 733616,
+        "unknown": 646,
+        "unknown_percent": 0.04906134110618894
+      },
+      "infantil": {
+        "total": 35864,
+        "female": 16014,
+        "male": 19629,
+        "unknown": 221,
+        "unknown_percent": 0.6162168190943564
+      },
+      "neonatal": {
+        "total": 25140,
+        "female": 11049,
+        "male": 13876,
+        "unknown": 215,
+        "unknown_percent": 0.8552108194112967
+      },
+      "60+": {
+        "total": 889346,
+        "female": 440777,
+        "male": 448494,
+        "unknown": 75,
+        "unknown_percent": 0.008433163245800847
+      }
+    },
+    "2019": {
+      "all": {
+        "total": 1349801,
+        "female": 603725,
+        "male": 745519,
+        "unknown": 557,
+        "unknown_percent": 0.04126534207635051
+      },
+      "infantil": {
+        "total": 35293,
+        "female": 15658,
+        "male": 19437,
+        "unknown": 198,
+        "unknown_percent": 0.5610177655625761
+      },
+      "neonatal": {
+        "total": 24504,
+        "female": 10689,
+        "male": 13619,
+        "unknown": 196,
+        "unknown_percent": 0.7998694090760692
+      },
+      "60+": {
+        "total": 929000,
+        "female": 461400,
+        "male": 467554,
+        "unknown": 46,
+        "unknown_percent": 0.0049515608180839615
+      }
+    },
+    "2020": {
+      "all": {
+        "total": 1556824,
+        "female": 682027,
+        "male": 874167,
+        "unknown": 630,
+        "unknown_percent": 0.040467002050328105
+      },
+      "infantil": {
+        "total": 31439,
+        "female": 13953,
+        "male": 17288,
+        "unknown": 198,
+        "unknown_percent": 0.6297910238875283
+      },
+      "neonatal": {
+        "total": 22577,
+        "female": 9888,
+        "male": 12498,
+        "unknown": 191,
+        "unknown_percent": 0.8459937104132524
+      },
+      "60+": {
+        "total": 1083601,
+        "female": 522822,
+        "male": 560712,
+        "unknown": 67,
+        "unknown_percent": 0.00618308768633473
+      }
+    },
+    "2021": {
+      "all": {
+        "total": 1832649,
+        "female": 816616,
+        "male": 1015350,
+        "unknown": 683,
+        "unknown_percent": 0.03726845675303891
+      },
+      "infantil": {
+        "total": 31856,
+        "female": 14043,
+        "male": 17622,
+        "unknown": 191,
+        "unknown_percent": 0.5995730788548468
+      },
+      "neonatal": {
+        "total": 22455,
+        "female": 9715,
+        "male": 12554,
+        "unknown": 186,
+        "unknown_percent": 0.8283233132932531
+      },
+      "60+": {
+        "total": 1244543,
+        "female": 608398,
+        "male": 636047,
+        "unknown": 98,
+        "unknown_percent": 0.007874376377513674
+      }
+    },
+    "2022": {
+      "all": {
+        "total": 1544266,
+        "female": 698720,
+        "male": 844920,
+        "unknown": 626,
+        "unknown_percent": 0.0405370577348721
+      },
+      "infantil": {
+        "total": 32257,
+        "female": 14356,
+        "male": 17732,
+        "unknown": 169,
+        "unknown_percent": 0.5239172892705459
+      },
+      "neonatal": {
+        "total": 21712,
+        "female": 9587,
+        "male": 11963,
+        "unknown": 162,
+        "unknown_percent": 0.7461311717022845
+      },
+      "60+": {
+        "total": 1097648,
+        "female": 547075,
+        "male": 550487,
+        "unknown": 86,
+        "unknown_percent": 0.00783493433231783
+      }
+    },
+    "2023": {
+      "all": {
+        "total": 1465610,
+        "female": 661884,
+        "male": 803200,
+        "unknown": 526,
+        "unknown_percent": 0.035889493112083025
+      },
+      "infantil": {
+        "total": 32017,
+        "female": 14198,
+        "male": 17632,
+        "unknown": 187,
+        "unknown_percent": 0.584064715619827
+      },
+      "neonatal": {
+        "total": 21582,
+        "female": 9405,
+        "male": 11996,
+        "unknown": 181,
+        "unknown_percent": 0.8386618478361597
+      },
+      "60+": {
+        "total": 1034124,
+        "female": 515438,
+        "male": 518649,
+        "unknown": 37,
+        "unknown_percent": 0.0035779074849824587
+      }
+    },
+    "2024": {
+      "all": {
+        "total": 1527369,
+        "female": 692840,
+        "male": 834007,
+        "unknown": 522,
+        "unknown_percent": 0.0341764170937082
+      },
+      "infantil": {
+        "total": 29843,
+        "female": 13231,
+        "male": 16458,
+        "unknown": 154,
+        "unknown_percent": 0.5160339107998526
+      },
+      "neonatal": {
+        "total": 19953,
+        "female": 8833,
+        "male": 10972,
+        "unknown": 148,
+        "unknown_percent": 0.7417430962762492
+      },
+      "60+": {
+        "total": 1088869,
+        "female": 543019,
+        "male": 545786,
+        "unknown": 64,
+        "unknown_percent": 0.005877658377637714
+      }
+    },
+    "2025": {
+      "all": {
+        "total": 1534588,
+        "female": 697705,
+        "male": 836382,
+        "unknown": 501,
+        "unknown_percent": 0.032647199117939146
+      },
+      "infantil": {
+        "total": 29904,
+        "female": 13356,
+        "male": 16395,
+        "unknown": 153,
+        "unknown_percent": 0.5116372391653291
+      },
+      "neonatal": {
+        "total": 20381,
+        "female": 8989,
+        "male": 11244,
+        "unknown": 148,
+        "unknown_percent": 0.7261665276482999
+      },
+      "60+": {
+        "total": 1107721,
+        "female": 551315,
+        "male": 556343,
+        "unknown": 63,
+        "unknown_percent": 0.00568735268176734
+      }
+    }
+  },
+  "sp2024": {
+    "all": {
+      "total": 350962,
+      "female": 164958,
+      "male": 185929,
+      "unknown": 75,
+      "unknown_percent": 0.021369834910902035
+    },
+    "infantil": {
+      "total": 5284,
+      "female": 2285,
+      "male": 2980,
+      "unknown": 19,
+      "unknown_percent": 0.35957607872823616
+    },
+    "neonatal": {
+      "total": 3543,
+      "female": 1545,
+      "male": 1980,
+      "unknown": 18,
+      "unknown_percent": 0.5080440304826418
+    },
+    "60+": {
+      "total": 261810,
+      "female": 133163,
+      "male": 128633,
+      "unknown": 14,
+      "unknown_percent": 0.005347389328138726
+    }
+  },
+  "uf2024_extremes": {
+    "all": {
+      "max_unknown": {
+        "geo": "12",
+        "total": 4259,
+        "female": 1731,
+        "male": 2521,
+        "unknown": 7,
+        "unknown_percent": 0.1643578304766377
+      },
+      "min_unknown": {
+        "geo": "53",
+        "total": 15795,
+        "female": 7334,
+        "male": 8460,
+        "unknown": 1,
+        "unknown_percent": 0.006331117442228553
+      }
+    },
+    "infantil": {
+      "max_unknown": {
+        "geo": "24",
+        "total": 463,
+        "female": 215,
+        "male": 240,
+        "unknown": 8,
+        "unknown_percent": 1.7278617710583153
+      },
+      "min_unknown": {
+        "geo": "11",
+        "total": 295,
+        "female": 135,
+        "male": 160,
+        "unknown": 0,
+        "unknown_percent": 0.0
+      }
+    },
+    "neonatal": {
+      "max_unknown": {
+        "geo": "22",
+        "total": 350,
+        "female": 166,
+        "male": 176,
+        "unknown": 8,
+        "unknown_percent": 2.2857142857142856
+      },
+      "min_unknown": {
+        "geo": "11",
+        "total": 193,
+        "female": 87,
+        "male": 106,
+        "unknown": 0,
+        "unknown_percent": 0.0
+      }
+    },
+    "60+": {
+      "max_unknown": {
+        "geo": "32",
+        "total": 19583,
+        "female": 9482,
+        "male": 10095,
+        "unknown": 6,
+        "unknown_percent": 0.03063881938415973
+      },
+      "min_unknown": {
+        "geo": "11",
+        "total": 6357,
+        "female": 2752,
+        "male": 3605,
+        "unknown": 0,
+        "unknown_percent": 0.0
+      }
+    }
+  },
+  "base_shard_bytes": {
+    "min": 30321,
+    "median": 69971.0,
+    "max": 138401,
+    "sum": 37719848
+  },
+  "base_plus_stored_bytes": 40733552,
+  "synthetic_experiment": {
+    "seed": 4012026,
+    "numpy_version": "2.3.5",
+    "scope": "only sparse cause counts, no denominators, estimates, quality/scenarios, manifest or lookup; independent overlapping profiles, not real intersections",
+    "sample_48_bytes": {
+      "min": 8925,
+      "median": 46599.0,
+      "max": 124493,
+      "sum": 3016072
+    },
+    "national_16_bytes": {
+      "min": 114053,
+      "median": 117773.0,
+      "max": 124493,
+      "sum": 1896900
+    },
+    "all_33_2024_bytes": {
+      "min": 8925,
+      "median": 33285,
+      "max": 124493,
+      "sum": 1243665
+    },
+    "extrapolated_16_years_from_2024_bytes": 19898640,
+    "sp2024_bytes": 70961
+  }
+}

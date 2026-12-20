@@ -146,7 +146,7 @@
       const {payload,group}=context,p=profile(payload,group),top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top);
       const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('trendCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(dict).filter(k=>!topSet.has(k)).sort().map(opt).join('')+'</optgroup>';
-      el('trendCause').value=state.cause;el('trendMetric').value=state.metric;
+      el('trendCause').value=state.cause;w.MortalidadeCauseSearch?.attach(w,d,'trendCause');el('trendMetric').value=state.metric;
       el('trendYear').innerHTML='<option value="">'+esc(m.chooseYear)+'</option>'+YEARS.map(y=>'<option value="'+y+'">'+y+(y===2025?' — '+esc(m.preliminary):'')+'</option>').join('');
       el('trendYear').value=String(payload.year);
     }

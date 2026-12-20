@@ -4,6 +4,8 @@
 
 ## Documentação da versão territorial
 
+- [Busca CID-10 e capítulos — OM-CR-006](BUSCA_CID_OM_CR_006.md): RD-03.02 candidata à homologação nesta branch, sem alteração dos dados, indicadores ou página inicial.
+
 - [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 homologada e publicada em 20/12/2026; recorte editável no relatório territorial, sem novos controles na entrada; [59e3557](https://github.com/cbeluzo/cbeluzo.github.io/commit/59e355717beaa9a4bb8bd70202557488015c863a).
 
 - [Glossário e ajuda contextual — OM-CR-004](GLOSSARIO_OM_CR_004.md): RD-02.03 publicada; 23 termos, três idiomas, busca local e retorno contextual.

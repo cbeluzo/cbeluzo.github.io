@@ -173,7 +173,7 @@
       if(!state.active)return;
       const p=context.payload.territory.overall,top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),set=new Set(top),opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('stdCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(dict).filter(k=>!set.has(k)).sort().map(opt).join('')+'</optgroup>';
-      el('stdCause').value=state.cause;el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
+      el('stdCause').value=state.cause;w.MortalidadeCauseSearch?.attach(w,d,'stdCause');el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
     }
     function refresh(){
       cancel();clearResult();controls();if(!context||!state.active){pending=Promise.resolve([]);return pending;}

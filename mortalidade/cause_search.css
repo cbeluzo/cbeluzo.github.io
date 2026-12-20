@@ -1,0 +1,20 @@
+/* Optional search, located within each module's existing cause control. */
+.om-cid-search{margin:7px 0 0;border:1px solid var(--om-accent,#245c9f);border-radius:8px;min-width:0;color:var(--om-ink,#18353f);background:#fff}
+.om-cid-summary{cursor:pointer;padding:9px 11px;color:var(--om-accent,#245c9f);font-weight:700;font-size:14px;background:var(--om-tint,#e9f0fb);border-radius:7px;overflow-wrap:anywhere}
+.om-cid-search[open] .om-cid-summary{border-radius:7px 7px 0 0}
+.om-cid-body{padding:11px;min-width:0}
+.om-cid-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.om-cid-field{min-width:0}
+.om-cid-search .om-cid-field label{margin:0 0 4px;font-size:14px;font-weight:650;color:#45636e}
+.om-cid-search .om-cid-field input,.om-cid-search .om-cid-field select{font:inherit;font-size:14px;width:100%;max-width:100%;min-width:0;color:#18353f;border:1px solid #b8cfd1;border-radius:6px;background:white;padding:9px;min-height:44px;box-sizing:border-box}
+.om-cid-help{font-size:12px;line-height:1.45;color:#45636e;margin:9px 0}
+.om-cid-status{font-size:13px;font-weight:650;margin:9px 0}
+.om-cid-results{max-height:235px;overflow-y:auto;display:grid;gap:5px}
+.om-cid-search .om-cid-result{box-sizing:border-box;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px;width:100%;background:#fff;color:#18353f;border:1px solid #cbdadd;border-radius:6px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.om-cid-search .om-cid-result:hover,.om-cid-search .om-cid-result[aria-current=true]{border-color:var(--om-accent);background:var(--om-tint)}
+.om-cid-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.om-cid-search .om-cid-nav button{background:#fff;border:1px solid #b8cfd1;border-radius:6px;min-height:38px;padding:6px 10px;color:var(--om-accent);font:inherit;font-size:13px;cursor:pointer}
+.om-cid-search .om-cid-nav button:disabled{opacity:.5;cursor:default}
+.om-cid-search .om-cid-clear{margin-right:auto}
+.om-cid-search :is(summary,input,select,button):focus-visible{outline:3px solid var(--om-accent);outline-offset:2px}
+@media print{.om-cid-search{display:none!important}}

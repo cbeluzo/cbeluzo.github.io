@@ -166,7 +166,7 @@
       const top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top),other=Object.keys(dict).filter(k=>!topSet.has(k)).sort();
       const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('cmpCause').innerHTML='<option value="total">'+esc(m('total'))+'</option>'+ (top.length?'<optgroup label="'+esc(m('top'))+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m('other'))+'">'+other.map(opt).join('')+'</optgroup>';
-      el('cmpCause').value=state.cause;
+      el('cmpCause').value=state.cause;w.MortalidadeCauseSearch?.attach(w,d,'cmpCause');
       el('cmpAdd').innerHTML='<option value="">'+esc(m('choose'))+'</option>'+items.filter(x=>!used.has(x.code)).map(x=>'<option value="'+x.code+'">'+esc(x.name+(x.abbr?' ('+x.abbr+')':''))+'</option>').join('');
       el('cmpAdd').value='';el('cmpAdd').disabled=used.size===items.length;
       el('cmpAll').disabled=items.filter(x=>x.kind==='uf').every(x=>used.has(x.code));

@@ -27,7 +27,7 @@ for(const l of ['','en/','es/']){
  assert.equal(current.length,23);assert.equal(new Set(current).size,23);assert.equal(cats.length,5);
  if(ids.length){assert.deepEqual(current,ids);assert.deepEqual(cats,categories);}else{ids=current;categories=cats;}
  assert.equal((html.match(/data-glossary-lang/g)||[]).length,3);assert(html.includes('role="status" aria-live="polite"'));assert(!html.includes('dados/'));assert(!html.includes('territorial_loader.js'));
- assert(!home.includes('glossario.html'));assert(guide.includes('href="glossario.html?retorno=guia" data-guide-glossary'));
+ assert(home.includes('data-om-nav="glossary"'));assert(guide.includes('href="glossario.html?retorno=guia" data-guide-glossary'));
  for(const match of report.matchAll(/data-glossary-term="([^"]+)" data-glossary-return="([^"]+)"/g)){assert(match[1]==='todos'||ids.includes(match[1]),match[1]);assert(report.includes('id="'+match[2]+'"'));}
  assert.equal((report.match(/<!-- om-help:/g)||[]).length,10);assert.equal((report.match(/<!-- \/om-help -->/g)||[]).length,10);
  assert.equal((report.match(/class="om-glossary-help screen-only"/g)||[]).length,10);
@@ -36,4 +36,4 @@ for(const l of ['','en/','es/']){
 const a={dataset:{glossaryTerm:'taxa',glossaryReturn:'territorialProfile'},setAttribute(k,v){this[k]=v}};
 P.refresh(base,{querySelectorAll(q){return q==='[data-glossary-term]'?[a]:[]}});assert.equal(a.href,'glossario.html?'+base+'&retorno=territorialProfile#termo-taxa');
 P.refresh('ano=2022&uf=33&grupo=60',{querySelectorAll(q){return q==='[data-glossary-term]'?[a]:[]}});assert.equal(a.href,'glossario.html?ano=2022&uf=33&grupo=60&retorno=territorialProfile#termo-taxa');
-console.log('OK: 23 stable terms × 3 locales, 5 categories, 10 contextual strips, source links, accent/synonym search, safe return paths, preserved modules and untouched home.');
+console.log('OK: 23 stable terms × 3 locales, 5 categories, 10 contextual strips, source links, accent/synonym search, safe return paths, preserved modules and global home menu.');

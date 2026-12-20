@@ -60,7 +60,7 @@ async function run(){
    for(const key of Object.keys(refs))assert.equal(await p.locator('#ref-'+key).textContent(),API.plain(refs[key]));
    assert.equal(await p.locator('#citeHash').textContent(),rec.selectedDataSHA256);
    assert.equal(await p.locator('#citeUrl').getAttribute('href'),rec.url);
-   for(const [selector,target] of [['#projectNav a:nth-child(1)',report],['#projectNav a:nth-child(2)',about]]){
+   for(const [selector,target] of [['#projectNav [data-om-nav="report"]',report],['#projectNav [data-om-nav="about"]',about]]){
      const url=new URL(await p.locator(selector).getAttribute('href'),p.url());assert.equal(url.pathname,'/mortalidade/'+target);assert.equal(url.searchParams.toString(),params);
    }
    for(const width of [1280,390,320]){
@@ -83,12 +83,12 @@ async function run(){
   // Real report -> cite -> report in legacy and territorial modes.
   await p.setViewportSize({width:1280,height:900});
   await p.goto(base+'index.html?ano=2024&grupo=neonatal');await p.locator('#citeLink').click();assert.equal(await p.locator('#citeEdition').textContent(),'2.5 · 2026');assert.equal(await p.locator('#citeHash').textContent(),baseline.annual_files['dados/2024.js']);
-  await p.locator('#projectNav a:first-child').click();assert.equal(new URL(p.url()).searchParams.get('grupo'),'neonatal');
+  await p.locator('#projectNav [data-om-nav="report"]').click();assert.equal(new URL(p.url()).searchParams.get('grupo'),'neonatal');
   await p.goto(base+'es/index.html?ano=2024&uf=35&grupo=90%2B');await p.waitForFunction(()=>document.querySelector('#territorialStatus')?.textContent.includes('verificados'),{},{timeout:30000});
   assert(await p.locator('#citeLink').isVisible());await p.locator('#citeLink').click();assert.equal(await p.locator('#citeHash').textContent(),manifest.years['2024'].files['35'].raw_sha256);
-  await p.locator('#projectNav a:nth-child(2)').click();assert.equal(new URL(p.url()).searchParams.get('grupo'),'90+');await p.locator('#projectNav a:nth-child(3)').click();assert.equal(await p.locator('#citeScope').inputValue(),'selection');
+  await p.locator('#projectNav [data-om-nav="about"]').click();assert.equal(new URL(p.url()).searchParams.get('grupo'),'90+');await p.locator('#projectNav [data-om-nav="cite"]').click();assert.equal(await p.locator('#citeScope').inputValue(),'selection');
   assert.deepEqual(errors,[]);
-  const nojs=await browser.newContext({javaScriptEnabled:false});const offline=await nojs.newPage();await offline.goto(base+'en/cite.html');assert(await offline.locator('noscript').isVisible());assert(await offline.locator('#projectNav a:first-child').isVisible());await nojs.close();
+  const nojs=await browser.newContext({javaScriptEnabled:false});const offline=await nojs.newPage();await offline.goto(base+'en/cite.html');assert(await offline.locator('noscript').isVisible());assert(await offline.locator('#projectNav [data-om-nav="report"]').isVisible());await nojs.close();
   console.log('Citation: 1584 territorial references, 416 national selections, 4 styles, 3 exports, 3 languages, clipboard, mobile/desktop, context, invalid dates and queries, frozen hashes, zero data requests and no-JS navigation verified.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 }

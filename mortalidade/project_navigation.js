@@ -18,6 +18,19 @@
     }
     return out;
   }
+  // Only authored, same-folder paths can be global menu destinations. The
+  // report default is explicitly territorial; an existing legacy query stays legacy.
+  const globalPaths={home:['inicio.html'],report:['index.html'],method:['index.html'],guide:['guia.html'],glossary:['glossario.html'],about:['sobre.html','about.html','acerca.html'],cite:['citar.html','cite.html']};
+  function globalHref(kind,target,input=''){
+    if(!Object.hasOwn(globalPaths,kind)||!globalPaths[kind].includes(target))return null;
+    const q=context(input),defaultQuery='ano=2025&uf=0&grupo=all';
+    if(kind==='report'||kind==='method'){
+      const suffix=q.size?q.toString():defaultQuery;
+      const anchor=kind==='method'?(q.size&&!q.has('uf')?'#metodo':'#territorialMethods'):'';
+      return target+'?'+suffix+anchor;
+    }
+    return target+(q.size?'?'+q.toString():'');
+  }
   function refresh(input,doc=typeof document==='undefined'?null:document){
     if(!doc)return;
     const query=context(input??window.location.search).toString();
@@ -27,6 +40,10 @@
       if(!/^(?:\.\.\/)?(?:(?:en|es)\/)?(?:index|inicio|sobre|about|acerca|citar|cite|guia)\.html$/.test(target))continue;
       a.setAttribute('href',target+(query?'?'+query:''));
     }
+    for(const a of doc.querySelectorAll('[data-om-nav][data-om-target]')){
+      const target=globalHref(a.getAttribute('data-om-nav'),a.getAttribute('data-om-target'),query);
+      if(target!==null)a.setAttribute('href',target);
+    }
     for(const a of doc.querySelectorAll('[data-glossary-term]')){
       const term=a.dataset?.glossaryTerm,anchor=a.dataset?.glossaryReturn;
       if(!term||!/^(?:todos|[a-z][a-z0-9-]*)$/.test(term)||!['visao','infantil','perfis','metodo','territorialProfile','territorialMethods','comparisonHost','mapHost','trendHost','stdHost'].includes(anchor))continue;
@@ -34,5 +51,5 @@
       a.setAttribute('href','glossario.html?'+params.toString()+(term==='todos'?'':'#termo-'+term));
     }
   }
-  return {context,refresh};
+  return {context,globalHref,refresh};
 });

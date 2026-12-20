@@ -3,6 +3,7 @@ The language-specific displays share the original annual JS data."""
 from pathlib import Path
 import re
 from build_glossary import render_help_markers
+from global_navigation import install_report_header
 ROOT=Path(__file__).resolve().parent
 template=(ROOT/'index.html').read_text()
 entries=[line.split('\t') for line in (ROOT/'translations.tsv').read_text().splitlines() if line]
@@ -21,6 +22,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace("Intl.NumberFormat('pt-BR')", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}')").replace("Intl.NumberFormat('pt-BR',", f"Intl.NumberFormat('{ 'en-US' if lang=='en' else 'es-ES'}',")
  result=result.replace('src="dados/','src="../dados/')
  result=result.replace('href="project.css"','href="../project.css"')
+ result=result.replace('href="global_navigation.css"','href="../global_navigation.css"')
  result=result.replace('href="journey.css"','href="../journey.css"')
  result=result.replace('href="glossary.css"','href="../glossary.css"')
  result=result.replace('href="integrated_context.css"','href="../integrated_context.css"')
@@ -41,5 +43,6 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('const datasets=window.MORTALIDADE_DATA||{};',f"const datasets=window.localizeMortalityData(window.MORTALIDADE_DATA||{{}},'{lang}');")
  note={'en':'Category descriptions, analytical text and reference titles are translations of the Portuguese report; source documents remain in their original language. ICD-10 codes and all numerical results are unchanged.','es':'Las descripciones de categorías, los textos analíticos y los títulos de referencias son traducciones del informe en portugués; los documentos fuente conservan su idioma original. Los códigos CIE-10 y todos los resultados numéricos no cambian.'}[lang]
  result=result.replace('<article class="panel refs"><ol>',f'<article class="panel refs"><p class="muted">{note}</p><ol>')
+ result=install_report_header(result,lang)
  folder=ROOT/lang;folder.mkdir(exist_ok=True);(folder/'index.html').write_text(result)
  print(lang,len(result.encode()))

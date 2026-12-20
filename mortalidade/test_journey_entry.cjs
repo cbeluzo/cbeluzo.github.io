@@ -7,7 +7,8 @@ for(const l of ['','en/','es/']){
  for(const p of ['index.html','?ano=2024','?ano=2024&grupo=neonatal','?ano=2024&uf=0&grupo=all','?ano=2024&uf=35&grupo=neonatal','#infantil','#metodo','#fontes','#discussao','?uf=99','?utm_source=x','?view=home#perfis'])assert.equal(J.entry(u+p).home,false,p);
  assert.equal(J.entry(u+'?view=home&ano=2024&uf=35&grupo=neonatal').destination,u+'inicio.html?ano=2024&uf=35&grupo=neonatal');
  const html=fs.readFileSync(path.join(root,l,'inicio.html'),'utf8');
- for(const k of ['causes','infant','comparison','series','standard','report','legacy','method'])assert(html.includes('data-task="'+k+'"'));
+ for(const k of ['causes','infant','comparison','series','standard','report','legacy'])assert(html.includes('data-task="'+k+'"'));
+ assert(html.includes('data-om-nav="method"'));
  assert.equal((html.match(/data-language=/g)||[]).length,3);
  assert(!html.includes('dados/2010.js'));
  let scripts=[];

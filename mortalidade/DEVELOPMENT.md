@@ -152,3 +152,7 @@ OM-CR-005: [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f50
 ## Homologação e publicação RD-01.06 — 20/12/2026
 
 [OM-CR-006](SOBRE_OM_CR_006.md): [35df11a](https://github.com/cbeluzo/cbeluzo.github.io/commit/35df11a18cfdd5e2141bb23bbbdd7f19f6f407e0), integração fast-forward autorizada pelo responsável. Validate Portal 50617909207 e 50618093123 aprovados. Inspeção pública confirmou 11 produções e troca PT/EN/ES. Roadmap 0.22; OM-ET-001 v1.5, 101 IDs inalterados. RD-01.05 autorizada para implementação isolada; RD-04.05 e RD-03.02 não iniciadas, V3 apenas registrada.
+
+## Candidata RD-01.05 — 20/12/2026
+
+[OM-CR-007](MENU_OM_CR_007.md), branch `feature/mortalidade-menu-global`, base `5e9fc51fcf2c76b81c89563c4ae83d24becae6a0`. Cabeçalho único gerado por `global_navigation.py` e `global_navigation.css`, destinos e idiomas homogêneos em 21 páginas, navegação contextual mantida. `project_navigation.js` transporta os parâmetros permitidos e distingue âncoras metodológicas histórica/territorial. Testes estáticos, contrato de contexto e regressões selecionadas aprovados; roteiro Playwright não executável no ambiente (Chromium ausente). Nenhuma alteração analítica ou de dados; RF-071 reservado sem incorporá-lo à especificação v1.5. Não integrar sem homologação. RD-04.05 continua em proposta.

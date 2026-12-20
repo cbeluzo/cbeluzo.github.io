@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.22 |
+| Revisão | 0.23 |
 | Data | 20/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -36,7 +36,7 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 | RD-01.02 | Arquitetura de informação — **CONCLUÍDA; PROTOTIPAÇÃO AUTORIZADA** | [OM-UX-002](UX_ARQUITETURA.md): mapa de navegação, fluxos, contratos de entrada/retorno, preservação dos 86 requisitos, decisões e critérios de aceite. | Avanço autorizado após RD-01.01 |
 | RD-01.03 | Protótipo navegável — **APROVADO** | [OM-UX-003, commit 447353d](https://github.com/cbeluzo/cbeluzo.github.io/blob/447353de9b132b440b698c29c9f78989b8450c54/mortalidade/prototipo-jornada/README.md): HTML autônomo responsivo, PT/EN/ES, exemplos reais congelados e links para a plataforma vigente, na branch isolada. | Prototipação autorizada após RD-01.02 |
 | RD-01.04 | Integração da nova entrada — **PUBLICADA** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; aceite pelo responsável; integração fast-forward e publicação pública confirmada. | Aceite RD-01.03 |
-| RD-01.05 | Padronização do menu global — **ESCOPO AUTORIZADO; EM IMPLEMENTAÇÃO** | Mesmo cabeçalho e destinos nos três idiomas, com navegação contextual secundária preservada; manter parâmetros e rotas existentes. | Revisão do responsável |
+| RD-01.05 | Padronização do menu global — **CANDIDATA; AGUARDA HOMOLOGAÇÃO** | Mesmo cabeçalho e destinos nos três idiomas, com navegação contextual secundária preservada; manter parâmetros e rotas existentes. | Revisão do responsável |
 | RD-01.06 | Atualização da página Sobre — **PUBLICADA** | Complementar a produção ABEP/ALAP/PAA 2022–2025, separar anais, apresentações e minicursos, confirmar fontes e localizar textos. | Revisão documental |
 
 **Portão:** não avançar à próxima etapa sem a revisão da anterior. O contrato de entrada foi homologado em RD-01.04: pasta vazia abre a apresentação; consultas e index.html explícito preservam o modo relatório. A edição histórica nacional 2.5 permanece acessível. Oferecer o relatório histórico por acesso explícito, preservando links antigos, inclusive âncoras e consultas sem UF. Documentar alegações e estado em cada versão.
@@ -109,7 +109,7 @@ A ordem das fases 04–06 pode ser revista segundo interesse científico, dispon
 
 ### Repriorização solicitada em 20/12/2026 — antes de RD-03.02
 
-O responsável solicitou três correções na edição atual e o registro de uma evolução V3. As correções têm precedência sobre a implementação da busca CID-10 (RD-03.02), que continua em proposta. A RD-01.06 foi autorizada pelo responsável em 20/12/2026, que confirmou a lista bibliográfica; a [OM-CR-006](SOBRE_OM_CR_006.md) foi homologada, integrada e publicada; conferência pública PT/EN/ES concluída. O responsável autorizou a implementação isolada da RD-01.05; RD-04.05 permanece proposta e a V3 apenas registrada. Nenhum novo ID normativo foi atribuído.
+O responsável solicitou três correções na edição atual e o registro de uma evolução V3. As correções têm precedência sobre a implementação da busca CID-10 (RD-03.02), que continua em proposta. A RD-01.06 foi autorizada pelo responsável em 20/12/2026, que confirmou a lista bibliográfica; a [OM-CR-006](SOBRE_OM_CR_006.md) foi homologada, integrada e publicada; conferência pública PT/EN/ES concluída. O responsável autorizou a implementação isolada da RD-01.05; a candidata [OM-CR-007](MENU_OM_CR_007.md) aguarda homologação; RD-04.05 permanece proposta e a V3 apenas registrada. Nenhum novo ID normativo foi atribuído.
 
 **RD-01.06 — Sobre (OM-RF-048, 049, 050).** Candidatos identificados pelo currículo Lattes fornecido pelo responsável (XML de 14/12/2026) e/ou fontes públicas dos eventos, consultadas em 20/12/2026:
 
@@ -197,5 +197,5 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.19 | 20/12/2026 | RD-03.01 publicada e verificada: [59e3557](https://github.com/cbeluzo/cbeluzo.github.io/commit/59e355717beaa9a4bb8bd70202557488015c863a); [GitHub Pages 50602920725](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602920725) e [Validate Portal 50602921883](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602921883) e [50602918813](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602918813), concluídos com sucesso em 20/12/2026. OM-ET-001 v1.5, 101 IDs. RD-03.02 em proposta, revisão pendente. |
 | 0.20 | 20/12/2026 | Solicitações de correção e repriorização registradas: RD-01.05/06 (menu e Sobre), RD-04.05 (perfil 60+) e evolução V3 em RD-06.05 (instalação local Flask). Evidências bibliográficas e propostas de aceite registradas. RD-03.02 permanece não iniciada; nenhuma mudança funcional ou de dados, nem alteração dos 101 IDs homologados. |
 | 0.21 | 20/12/2026 | Lista bibliográfica aprovada pelo responsável; RD-01.06 candidata em branch isolada, OM-CR-006. Testes estáticos e contrato de contexto aprovados; teste em navegador bloqueado pela ausência do executável Chromium. Aguardando homologação e autorização de integração. Os 101 IDs e dados homologados permanecem inalterados. |
-
 | 0.22 | 20/12/2026 | RD-01.06 homologada e publicada nos três idiomas; RD-01.05 autorizada para implementação isolada. OM-ET-001 v1.5, 101 IDs inalterados. |
+| 0.23 | 20/12/2026 | RD-01.05 implementada em branch isolada, OM-CR-007. Geradores e testes de contrato/regressão selecionados aprovados; inspeção visual em navegador bloqueada localmente. Aguardar homologação; RF-071 reservado, 101 IDs vigentes. |

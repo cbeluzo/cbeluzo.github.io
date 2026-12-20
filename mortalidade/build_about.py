@@ -1,4 +1,5 @@
 """Generate the three static, localized About pages. No data files are read."""
+from global_navigation import render_header, LOCAL_LABEL
 from pathlib import Path
 from html import escape
 import argparse
@@ -186,12 +187,6 @@ def render(lang):
     own=Path(PATHS[lang]).name
     cite_page="cite.html" if lang=="en" else "citar.html"
     cite_label={"pt":"Como citar","en":"How to cite","es":"Cómo citar"}[lang]
-    flags=dict(re.findall(r'id="lang(Pt|En|Es)"[^>]*>(<svg[^>]*>.*?</svg>)', (ROOT / "index.html").read_text(), re.S))
-    assert len(flags)==3
-    nav_flags=[]
-    for l in PATHS:
-        target=prefix+PATHS[l] if l!=lang else own
-        nav_flags.append(f'<a href="{target}" data-context-href="{target}" hreflang="{LANG[l]}" lang="{LANG[l]}" title="{LANG_LABEL[l]}" aria-label="{LANG_LABEL[l]}"'+(' aria-current="page"' if l==lang else '')+f'>{flags[l.title()]}<span>{l.upper()}</span></a>')
     alternates="\n".join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{BASE}{PATHS[l]}">' for l in PATHS)
     degrees="".join(f'<div><dt>{escape(n)}</dt><dd>{escape(d)}</dd></div>' for n,d in c["degrees"])
     work="".join(f'<li><div class="publication-info">{escape(meta)}</div><h3>{link(SOURCES[key], title)}</h3><p>{escape(desc)}</p></li>\n' for key,meta,title,desc in c["works"])
@@ -206,12 +201,8 @@ def render(lang):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{BASE}{PATHS["pt"]}">
 <link rel="stylesheet" href="{prefix}project.css">
-</head><body class="editorial">
-<header class="top"><div class="shell">
-<a class="brand" href="index.html" data-context-href="index.html">cbeluzo.github.io <strong>/ mortalidade</strong></a>
-<nav id="projectNav" aria-label="{escape(c["nav"])}">{link("index.html",c["report"],True)}{link(own,c["about"],True,current=True)}{link(cite_page,cite_label,True)}{link("inicio.html",{"pt":"Início","en":"Home","es":"Inicio"}[lang],True)}</nav>
-<div class="language-selection" role="navigation" aria-label="{escape(c["languages"])}">{''.join(nav_flags)}</div>
-</div></header>
+<link rel="stylesheet" href="{prefix}global_navigation.css"></head><body class="editorial">
+{render_header(lang, "about")}
 <main>
 <header class="editorial-hero"><div class="shell">
 <h1>{escape(c["title"])}</h1><p>{escape(c["hero"])}</p>

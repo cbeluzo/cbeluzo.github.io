@@ -1,4 +1,5 @@
 """Generate localized citation pages and a compact catalogue of frozen data identifiers."""
+from global_navigation import render_header, LOCAL_LABEL
 import argparse
 import json
 import re
@@ -66,11 +67,6 @@ def metadata():
 def render(lang):
     c=COPY[lang];prefix="" if lang=="pt" else "../"
     own=Path(PATHS[lang]).name; about=Path(ABOUT[lang]).name
-    flags=dict(re.findall(r'id="lang(Pt|En|Es)"[^>]*>(<svg[^>]*>.*?</svg>)',(ROOT/"index.html").read_text(),re.S))
-    nav_flags=[]
-    for l in PATHS:
-        target=prefix+PATHS[l] if l!=lang else own
-        nav_flags.append(f'<a href="{target}" data-context-href="{target}" data-cite-lang="{l}" hreflang="{LANG[l]}" lang="{LANG[l]}" title="{LANG_LABEL[l]}" aria-label="{LANG_LABEL[l]}"'+(' aria-current="page"' if l==lang else '')+f'>{flags[l.title()]}<span>{l.upper()}</span></a>')
     alternates="\n".join(f'<link rel="alternate" hreflang="{LANG[l]}" href="{BASE}{PATHS[l]}">' for l in PATHS)
     t=lambda key:escape(c[key])
     cards="".join(f'<article class="panel citation-card"><div class="citation-card-header"><h3>{style}</h3><button type="button" class="btn" data-copy="{key}">{t("copy")}</button></div><p class="reference" id="ref-{key}"></p><p class="muted citation-intext">{t("intext")}: <span id="intext-{key}"></span></p></article>' for key,style in [("abnt","ABNT · NBR 6023:2025"),("ieee","IEEE"),("apa","APA · 7"),("vancouver","Vancouver · NLM")])
@@ -83,12 +79,8 @@ def render(lang):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{BASE}{PATHS["pt"]}">
 <link rel="stylesheet" href="{prefix}project.css">
-</head><body class="editorial citation-page">
-<header class="top"><div class="shell">
-<a class="brand" href="index.html" data-context-href="index.html">cbeluzo.github.io <strong>/ mortalidade</strong></a>
-<nav id="projectNav" aria-label="{t("nav")}">{link("index.html",c["report"],True)}{link(about,c["about"],True)}{link(own,c["cite"],True,current=True)}{link("inicio.html",{"pt":"Início","en":"Home","es":"Inicio"}[lang],True)}</nav>
-<div class="language-selection" role="navigation" aria-label="{t("languages")}">{''.join(nav_flags)}</div>
-</div></header>
+<link rel="stylesheet" href="{prefix}global_navigation.css"></head><body class="editorial citation-page">
+{render_header(lang, "cite")}
 <main><header class="editorial-hero"><div class="shell"><h1>{t("title")}</h1><p>{t("intro")}</p></div></header>
 <div class="shell editorial-content">
 <noscript><p class="note">{t("noscript")}</p></noscript>

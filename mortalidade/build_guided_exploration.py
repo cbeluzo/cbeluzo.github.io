@@ -1,4 +1,5 @@
 """OM-CR-003: static trilingual wizard, using the existing territorial catalogue and labels."""
+from global_navigation import render_header, LOCAL_LABEL
 from pathlib import Path
 from html import escape as e
 import subprocess
@@ -82,16 +83,16 @@ def render(lang,meta):
     groups=''.join(opt(id,label) for id,label in meta['groups'])
     years=''.join(opt(y,y) for y in range(2025,2009,-1))
     radios=''.join(f'<label class="om-task om-explore-choice om-tone-{key}"><input type="radio" name="om-objective" value="{key}"><span class="om-icon" aria-hidden="true">{icon}</span><span class="om-copy"><strong data-objective-label="{key}">{e(t["objectives"][i])}</strong><small>{e(t["descriptions"][i])}</small></span></label>' for i,(key,icon) in enumerate(GOALS))
-    flags=''.join(f'<a href="{prefix+("" if l=="pt" else l+"/")}explorar.html" data-explore-lang lang="{l}" aria-label="{name}"'+(' aria-current="page"' if l==lang else '')+f'>{flag}</a>' for l,name,flag in [('pt','Português','🇧🇷 PT'),('en','English','🇬🇧 EN'),('es','Español','🇪🇸 ES')])
     progress=''.join(f'<li data-explore-progress="{i}"><span aria-hidden="true">{i}</span> {e(title)}</li>' for i,title in enumerate(t['steps'],1))
     texts=''.join(f'<span data-explore-text="{k}">{x(k)}</span>' for k in ['resume','invalidDraft','invalidContext','context','legacy','referenceYear','mapTerritories','count','births','population','preliminary','seriesPreliminary','published','ranking','totalCauses'])
     def field(id,label,opts,help=''):
         return f'<div id="{id}Field" class="om-explore-field"><label for="{id}">{x(label)}</label><select id="{id}"'+(f' aria-describedby="{id}Help"' if help else '')+f'>{opts}</select>'+ (f'<p id="{id}Help">{x(help)}</p>' if help else '')+'</div>'
     rows=''.join(f'<div'+(' id="omExploreSummaryComparisonRow" hidden' if key=='Comparison' else '')+f'><dt>{x(label)}</dt><dd id="omExploreSummary{key}"></dd></div>' for key,label in [('Goal','objective'),('Year','year'),('Geo','geo'),('Group','group'),('Cause','cause'),('Comparison','included'),('Unit','unit'),('Edition','edition')])
     fallback='index.html?ano=2025&amp;uf=0&amp;grupo=all'
+    secondary=f'''<nav class="om-global-context-links" aria-label="{LOCAL_LABEL[lang]}"><a href="guia.html#passo-2" data-explore-guide>{x('guide')}</a><a href="{fallback}" data-explore-direct>{x('direct')}</a></nav>'''
     return f'''<!doctype html>
-<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{x('title')} · {e(h['name'])}</title><meta name="description" content="{x('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}guided_exploration.css"></head>
-<body class="om-home om-explore"><a class="om-skip" href="#conteudo">{x('skip')}</a><header class="om-header"><div class="om-wrap om-header-row"><a class="om-brand" data-explore-home href="inicio.html"><span class="om-mark" aria-hidden="true">▥</span>{e(h['name'])}</a><nav class="om-menu" aria-label="{e(h['name'])}"><a href="guia.html#passo-2" data-explore-guide>{x('guide')}</a><a href="{fallback}" data-explore-direct>{x('direct')}</a></nav><div class="om-languages" aria-label="Idioma / Language">{flags}</div></div></header>
+<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{x('title')} · {e(h['name'])}</title><meta name="description" content="{x('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}guided_exploration.css"><link rel="stylesheet" href="{prefix}global_navigation.css"></head>
+<body class="om-home om-explore"><a class="om-skip" href="#conteudo">{x('skip')}</a>{render_header(lang, "explore", secondary)}
 <main class="om-wrap om-main" id="conteudo" tabindex="-1"><div class="om-explore-head"><h1>{x('title')}</h1><p>{x('lead')}</p><p id="omExploreMessage" role="status" hidden></p></div>
 <div id="omExploreFallback" class="om-panel"><p>{x('fallback')}</p><div class="om-explore-actions"><a class="om-btn om-btn-alt" href="guia.html#passo-2" data-explore-guide>{x('guide')}</a><a class="om-btn" href="{fallback}" data-explore-direct>{x('direct')}</a></div></div>
 <div id="omExploreApp" class="om-explore-app om-tone-guide" hidden>
@@ -103,7 +104,7 @@ def render(lang,meta):
 <div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="1">{x('back')}</button><button type="button" class="om-btn" data-explore-go="3">{x('next')}</button></div></section>
 <section class="om-panel om-explore-panel" data-explore-panel="3" aria-labelledby="omExploreHeading3" hidden><h2 id="omExploreHeading3" tabindex="-1">{x('review')}</h2><p>{x('reviewLead')}</p><dl class="om-explore-summary">{rows}</dl><p>{x('source')}</p><div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="2">{x('back')}</button><a class="om-btn" id="omExploreOpen">{x('open')}</a></div></section>
 <div class="om-explore-cancel" id="omExploreCancel" hidden><a data-explore-guide href="guia.html#passo-2">{x('cancel')}</a></div></div>
-<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js"></script><script src="{prefix}guided_exploration.js"></script></body></html>'''
+<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js"></script><script src="{prefix}guided_exploration.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 
 if __name__=='__main__':
     meta=metadata()

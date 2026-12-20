@@ -72,7 +72,7 @@ async function run(){
      assert(await p.locator('.profile-links a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
      assert.equal(await p.locator('.language-selection a[aria-current="page"]').count(),1);
      for(const l of langs)assertContext(await href(p,'.language-selection a[hreflang="'+l[1]+'"]'),{ano:'2024',uf:'35',grupo:'90+'});
-     const target=await href(p,'#projectNav a:first-child');
+     const target=await href(p,'#projectNav [data-om-nav="report"]');
      assert.equal(new URL(target).pathname,'/mortalidade/'+report);
      assertContext(target,{ano:'2024',uf:'35',grupo:'90+'});
      assert(!requests.slice(at).some(x=>x.includes('/dados/')),'editorial page fetched data');
@@ -91,7 +91,7 @@ async function run(){
      assert.equal(await staticPage.locator('html').getAttribute('lang'),htmlLang);
      assert(await staticPage.locator('h1').isVisible());
      assert.deepEqual(await staticPage.locator('.research-list h3 a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedResearchLinks);
-     assert.equal(await staticPage.locator('#projectNav a:first-child').getAttribute('href'),'index.html');
+     assert.equal(await staticPage.locator('#projectNav [data-om-nav="report"]').getAttribute('href'),'index.html?ano=2025&uf=0&grupo=all');
    }
    await staticCtx.close();
    if(process.env.ABOUT_EDITORIAL_ONLY==='1'){
@@ -106,7 +106,7 @@ async function run(){
    assertContext(await href(p,'#aboutLink'),{ano:'2017',grupo:'neonatal'});
    await p.locator('#aboutLink').click();assert.equal(new URL(p.url()).pathname,'/mortalidade/sobre.html');
    await p.locator('.language-selection a[hreflang="en"]').click();
-   await p.locator('#projectNav a:first-child').click();
+   await p.locator('#projectNav [data-om-nav="report"]').click();
    assert.equal(new URL(p.url()).pathname,'/mortalidade/en/index.html');
    assert.equal(await p.locator('#profileSelect').inputValue(),'neonatal');
    assert.equal(await p.locator('#yearSelect').inputValue(),'2017');
@@ -123,8 +123,8 @@ async function run(){
    await p.locator('#aboutLink').click();assert.equal(new URL(p.url()).pathname,'/mortalidade/es/acerca.html');
    await p.locator('.language-selection a[hreflang="pt-BR"]').click();
    assert.equal(new URL(p.url()).pathname,'/mortalidade/sobre.html');
-   assertContext(await href(p,'#projectNav a:first-child'),selected);
-   await p.locator('#projectNav a:first-child').click();
+   assertContext(await href(p,'#projectNav [data-om-nav="report"]'),selected);
+   await p.locator('#projectNav [data-om-nav="report"]').click();
    await wait(p,'#territorialStatus','verificados');
    assertContext(p.url(),selected);
    assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'90+');

@@ -1,4 +1,5 @@
 """Generate the three static, light discovery pages. No analytical data or third-party assets."""
+from global_navigation import render_header, LOCAL_LABEL
 from pathlib import Path
 from html import escape
 from urllib.parse import urlencode
@@ -34,11 +35,9 @@ def render(lang):
  el=lambda x:escape(t[x])
  label='pt-BR' if lang=='pt' else lang
  return f'''<!doctype html>
-<html lang="{label}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{el('intro')}"><title>{el('name')}</title><link rel="stylesheet" href="{prefix}journey.css"></head>
+<html lang="{label}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{el('intro')}"><title>{el('name')}</title><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}global_navigation.css"></head>
 <body class="om-home"><a class="om-skip" href="#conteudo">{el('skip')}</a>
-<header class="om-header"><div class="om-wrap om-header-row"><a class="om-brand" href="inicio.html"><span class="om-mark" aria-hidden="true">▥</span>{el('name')}</a>
-<nav class="om-menu" aria-label="{el('name')}"><a href="inicio.html" aria-current="page">{escape(t['menu'][0])}</a><a href="{dest('report')}" data-task="report">{escape(t['menu'][1])}</a><a href="{dest('method')}" data-task="method">{escape(t['menu'][2])}</a><a href="{about}" data-editorial>{escape(t['menu'][3])}</a><a href="{cite}" data-editorial>{escape(t['menu'][4])}</a></nav>
-<div class="om-languages" aria-label="Idioma / Language">{languages}</div></div></header>
+{render_header(lang, "home")}
 <section class="om-hero"><div class="om-wrap"><h1>{el('hero')}</h1><p>{el('intro')}</p><p class="om-meta">SIM · SINASC · IBGE &nbsp; | &nbsp; 2010–2025 &nbsp; | &nbsp; {el('prelim')}</p></div></section>
 <main class="om-wrap om-main" id="conteudo">
 <section id="omResume" class="om-panel om-access om-resume" hidden><div><h3>{el('resume')}</h3><p id="omResumeContext" data-invalid="{el('invalid')}"></p></div><div><a id="omResumeLink" class="om-btn" href="index.html">{el('resume')}</a> <a href="inicio.html" class="om-btn om-btn-alt">{el('new')}</a></div></section>
@@ -48,7 +47,7 @@ def render(lang):
 <section class="om-panel om-access"><div><h3>{el('historic')}</h3><p>{el('histdesc')}</p></div><a class="om-btn om-btn-alt" href="{dest('legacy')}" data-task="legacy">{el('historic')}</a></section>
 <details id="guia" class="om-panel om-guide om-tone-guide"><summary>{el('guide')}</summary><ul>{''.join('<li>'+escape(v)+'</li>' for v in t['guideitems'])}</ul></details>
 </main><footer class="om-footer"><div class="om-wrap"><span>{el('independent')}</span><a href="{prefix}../">{el('personal')}</a></div></footer>
-<script src="{prefix}journey_entry.js"></script><script src="{prefix}journey_home.js"></script></body></html>'''
+<script src="{prefix}journey_entry.js"></script><script src="{prefix}journey_home.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in T:

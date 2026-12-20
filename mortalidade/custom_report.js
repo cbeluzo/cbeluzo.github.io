@@ -97,7 +97,7 @@
   function showError(msg){feedback.textContent=msg;feedback.hidden=false;}
   function selected(parent){return inputs(parent).filter(x=>x.checked&&!x.disabled).map(x=>x.value);}
   function addStatus(section,key){
-   const status=el(specs[key][3]);if(status?.textContent)section.append(node('p',t.status+': '+status.textContent,'tr-small'));
+   const status=el(specs[key][3]);if(status?.textContent){const n=node('p',t.status+': '+status.textContent,'tr-small om-custom-status');const heading=section.querySelector('h3');if(heading)heading.after(n);else section.prepend(n);}
   }
   function appendModule(root,key,sel){
    const [id]=specs[key],section=node('section',null,'om-custom-section');section.dataset.customModule=key;
@@ -106,10 +106,11 @@
    // The standardized table reports population-based rates; preserve each
    // observed population denominator in the printable table without recalculation.
    if(key==='standard'){
-    const rows=standard?.rows()||[];
-    Array.from(clone.querySelectorAll('tbody tr')).forEach((tr,j)=>{
-     const r=rows[j];if(r?.status==='verified')tr.cells[0].append(node('small',t.den+': '+i.fmt(r.denominator),'om-custom-den'));
-    });
+    const rows=standard?.rows()||[],table=clone.querySelector('table'),series=new URL(opened.url).searchParams.get('pad_view')==='series';
+    const index=series?2:1,head=table?.tHead?.rows[0];
+    if(head){const th=node('th',t.den,'num om-custom-den');head.insertBefore(th,head.cells[index]);
+     Array.from(table.tBodies[0].rows).forEach((tr,j)=>{const r=rows[j],td=node('td',i.fmt(r?.status==='verified'?r.denominator:null),'num om-custom-den');tr.insertBefore(td,tr.cells[index]);});
+    }
    }
    section.append(clone);addStatus(section,key);root.append(section);
   }

@@ -27,7 +27,8 @@ html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
 .om-custom-section{margin:22px 0}
 .om-custom-section h3{margin-top:0}
 .om-custom-section .table-wrap{overflow:auto}
-.om-custom-den{display:block;color:var(--muted);font-size:.83em}
+.om-custom-document .std-table .om-custom-den{min-width:90px;white-space:nowrap}
+.om-custom-status{margin:1mm 0 2mm}
 .om-custom-provenance{overflow-wrap:anywhere}
 .om-custom-provenance p{font-size:.86rem;line-height:1.45}
 @media(max-width:500px){.om-custom-output{padding:7px}.om-custom-document{padding:12px}.om-custom-toolbar{padding:8px}.om-custom-age-grid{max-height:175px}}
@@ -45,6 +46,10 @@ html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
  .om-custom-section table{min-width:0;table-layout:auto;width:100%}
  .om-custom-section td,.om-custom-section th{white-space:normal;overflow-wrap:anywhere}
  .om-custom-section tr{break-inside:avoid}
+ .om-custom-section .cmp-table td,.om-custom-section .cmp-table th{padding:.85mm 1mm}
+ .om-custom-document .std-table .om-custom-den{min-width:15mm;white-space:normal}
+ .om-custom-document .std-table td.om-custom-den{white-space:nowrap;font-variant-numeric:tabular-nums}
+ .om-custom-section .om-custom-status{font-size:8pt}
  .om-custom-section thead{display:table-header-group}
  .om-custom-section h3,.om-custom-section h4{break-after:avoid}
  .om-custom-section .uf-map-print,.om-custom-section .trend-print,.om-custom-section .std-print{break-inside:auto;break-after:auto;page-break-after:auto}

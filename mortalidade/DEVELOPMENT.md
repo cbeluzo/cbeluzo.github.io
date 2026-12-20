@@ -152,3 +152,5 @@ OM-CR-005: [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f50
 ## Homologação e publicação RD-01.06 — 20/12/2026
 
 [OM-CR-006](SOBRE_OM_CR_006.md): [35df11a](https://github.com/cbeluzo/cbeluzo.github.io/commit/35df11a18cfdd5e2141bb23bbbdd7f19f6f407e0), integração fast-forward autorizada pelo responsável. Validate Portal 50617909207 e 50618093123 aprovados. Inspeção pública confirmou 11 produções e troca PT/EN/ES. Roadmap 0.22; OM-ET-001 v1.5, 101 IDs inalterados. RD-01.05 autorizada para implementação isolada; RD-04.05 e RD-03.02 não iniciadas, V3 apenas registrada.
+
+**Correção editorial pós-publicação — 20/12/2026:** retirada da entrada PAA 2023 por solicitação do responsável, preservado o trabalho correspondente ALAP 2022 e demais produções (10 entradas em cada idioma). Corrigida a referência ALAP 2022 para o programa oficial, página 38 do PDF, com link separado para o texto completo em anais. O portal externo pode exigir verificação de segurança; o programa foi aberto e o trabalho confirmado. Gerador, três páginas e testes editoriais atualizados; sem alteração de dados, estimadores ou requisitos.

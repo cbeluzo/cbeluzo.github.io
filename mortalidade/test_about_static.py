@@ -12,8 +12,7 @@ EXPECTED = (
     ('2020', 'https://doi.org/10.1016/j.imu.2020.100398'),
     ('2022', 'https://www.encontro2022.abep.org.br/conteudo/view?ID_CONTEUDO=1998'),
     ('2022', 'https://proceedings.science/proceedings/alap-2022/paper/153890?lang=es'),
-    ('2022', 'https://proceedings.science/alap-2022/trabalhos/maternal-and-assistance-profile-associated-with-neonatal-mortality-preventable-u?lang=es'),
-    ('2023', 'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/b4300158-63a2-4507-94be-1bfed95d94b7/UploadedImages/PAA_2023/PAA2023Program_Final.pdf#page=98'),
+    ('2022', 'https://chuva-inc.github.io/galoa-static-files/realm/alap/PROGRAMACION_ALAP%202022.pdf#page=38'),
     ('2024', 'https://www.nepo.unicamp.br/ano/2024/'),
     ('2025', 'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/3e04a602-09fe-49d8-93e4-1dd0069a7f14/UploadedFiles/5OPsevlrTli2bk84jFBs_PAA2025ProgramBook_Final.pdf#page=102'),
     ('2025', 'https://lattes.cnpq.br/0351306309236913'),
@@ -21,9 +20,9 @@ EXPECTED = (
     ('2026', 'https://proceedings.science/proceedings/abep-2026/paper/227550'),
 )
 TYPES = {
-    'pt': ('Artigo de dados','Artigo','Minicurso','Trabalho em anais','Trabalho em anais','Apresentação em congresso','Tese de doutorado','Resumo expandido / apresentação','Seminário','Trabalho em anais','Trabalho em anais'),
-    'en': ('Data article','Journal article','Short course','Conference proceedings','Conference proceedings','Conference presentation','Doctoral dissertation','Extended abstract / presentation','Seminar','Conference proceedings','Conference proceedings'),
-    'es': ('Artículo de datos','Artículo','Minicurso','Trabajo en actas','Trabajo en actas','Presentación en congreso','Tesis doctoral','Resumen ampliado / presentación','Seminario','Trabajo en actas','Trabajo en actas'),
+    'pt': ('Artigo de dados','Artigo','Minicurso','Trabalho em anais','Trabalho em anais','Tese de doutorado','Resumo expandido / apresentação','Seminário','Trabalho em anais','Trabalho em anais'),
+    'en': ('Data article','Journal article','Short course','Conference proceedings','Conference proceedings','Doctoral dissertation','Extended abstract / presentation','Seminar','Conference proceedings','Conference proceedings'),
+    'es': ('Artículo de datos','Artículo','Minicurso','Trabajo en actas','Trabajo en actas','Tesis doctoral','Resumen ampliado / presentación','Seminario','Trabajo en actas','Trabajo en actas'),
 }
 
 class EditorialParser(HTMLParser):
@@ -44,13 +43,16 @@ class EditorialParser(HTMLParser):
             self.in_research = True
         if self.in_research:
             if tag == 'li':
-                self.entries.append({'meta':'','title':'','href':None})
+                self.entries.append({'meta':'','title':'','href':None,'extra':[]})
             if tag == 'div' and a.get('class') == 'publication-info':
                 self.in_meta = True
             if tag == 'h3':
                 self.in_title = True
             if tag == 'a':
-                self.entries[-1]['href'] = a['href']
+                if self.in_title:
+                    self.entries[-1]['href'] = a['href']
+                else:
+                    self.entries[-1]['extra'].append(a['href'])
         if tag in ('a', 'script', 'link'):
             url = a.get('href') or a.get('src') or ''
             if url and not urlsplit(url).scheme and not url.startswith('#'):
@@ -82,7 +84,9 @@ class AboutEditorial(unittest.TestCase):
                 self.assertEqual(parser.lang, about.LANG[lang])
                 self.assertEqual(tuple((item['meta'][:4],item['href']) for item in parser.entries), EXPECTED)
                 self.assertEqual(tuple(item['meta'].rsplit(' · ',1)[1] for item in parser.entries),TYPES[lang])
-                self.assertEqual(parser.entries[4]['title'], parser.entries[5]['title'])
+                self.assertEqual(parser.entries[4]['extra'], ['https://proceedings.science/proceedings/100294/_papers/153783/download/fulltext_file1/galoa-proceedings-alap-2022-maternal-and-assistance-profile-associated-with-neonatal-mortali.pdf#page=1'])
+                self.assertTrue(all(not item['extra'] for i,item in enumerate(parser.entries) if i!=4))
+                self.assertNotIn('PAA2023Program_Final', html)
                 self.assertTrue(all(item['title'].strip() for item in parser.entries))
                 for link in parser.internal:
                     self.assertTrue((path.parent / urlsplit(link).path).is_file(), (lang, link))

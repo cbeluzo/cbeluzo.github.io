@@ -4,25 +4,25 @@
 |---|---|
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Escopo autorizado; implementação candidata à homologação; produção inalterada |
+| Estado | Homologada pelo responsável em 20/12/2026; integração autorizada; implantação a confirmar |
 | Branch | `feature/mortalidade-filtros-integrados` |
 | Base | `83216690e83f81ac103e60828f2500753611be26` |
-| Especificação | OM-ET-001 v1.4, 98 IDs vigentes |
-| Roadmap | OM-RD-001 r0.17 |
+| Especificação | OM-ET-001 v1.5, 101 IDs vigentes |
+| Roadmap | OM-RD-001 r0.18 |
 
 ## 1. Objetivo e limites
 
 Reduzir a descontinuidade da jornada entre perfis, comparação geográfica, mapa, série histórica e padronização mediante um único controle de recorte acessível dentro do relatório territorial. Preservar a entrada orientada, o guia, a exploração guiada, o glossário, as cores por família, os idiomas e o comportamento da versão nacional legada. Não introduzir novas variáveis, pesquisa de causas, cálculo, fonte, base, coleta, recurso de exportação ou controle de histórico de navegação.
 
-## 2. Requisitos reservados (a consolidar após aceite)
+## 2. Requisitos homologados (consolidados em OM-ET-001 v1.5)
 
-| ID | Requisito candidato | Critério de aceite | Evidência |
+| ID | Requisito homologado | Critério de aceite | Evidência |
 |---|---|---|---|
 | OM-RF-068 | Consolidar seletores de ano, território (Brasil/regiões/UFs) e perfil etário/componente infantil no relatório territorial. | Uma instância de cada seletor, com rótulos e listeners originais; recuperar as posições anteriores ao sair da edição territorial; entrada sem alteração. | `integrated_context.js`, testes de identidade/ordem e prévia desktop. |
 | OM-RF-069 | Apresentar recorte identificado e editável durante a análise por meio de barra recolhível, responsiva, operável por teclado e em PT/EN/ES. | Resumo fechado inicialmente; edição voluntária; estado carregando/indisponível sem exibir perfil obsoleto como verificado; preservar área de conteúdo e ocultar controles na impressão. | CSS, testes de estado/idiomas; prévia desktop/teclado; homologação móvel pendente. |
 | OM-RF-070 | Manter recorte reproduzível na URL e preservar parâmetros próprios dos módulos conforme o contrato vigente. | Alternar ano, território, perfil e módulo; idiomas mantêm parâmetros suportados; série consulta 2010–2025 e padronização todas as idades; não aplicar causa de um módulo a outro. | Testes de regressão territorial e de navegação; prévia com consulta neonatal/infantil e causa P36 independente. |
 
-Os requisitos existentes de seleção, URL, localização, exportação, falhas, acessibilidade, módulos e dados continuam em vigor sem substituição. O registro definitivo dos IDs ocorrerá apenas depois do aceite (101 IDs previstos). RD-02.04 foi adiada, não concluída; RD-03.02 não iniciada.
+Os requisitos existentes de seleção, URL, localização, exportação, falhas, acessibilidade, módulos e dados continuam em vigor sem substituição. O registro definitivo dos IDs ocorreu após o aceite, elevando o total para 101 IDs. RD-02.04 foi adiada, não concluída; RD-03.02 não iniciada.
 
 ## 3. Projeto técnico
 
@@ -47,5 +47,8 @@ Observação: verificações automatizadas e inspeção da prévia não substitu
 
 ## 5. Controle de mudanças
 
-Um commit funcional isolado, incluindo sua CR, testes e ajustes no roadmap/documentação; não integrar em master até a revisão do responsável. A especificação publicada continua 1.4. Caso aprovado, incorporar RF-068–070 e evidências na próxima revisão, repetir os testes pertinentes e registrar o deploy. Caso rejeitado, descartar a branch ou aplicar git revert ao commit se já integrado; não reescrever histórico. Nenhum dado/calculador alterado.
+Um commit funcional isolado, incluindo sua CR, testes e ajustes no roadmap/documentação; integração em master autorizada pelo responsável em 20/12/2026. A especificação 1.5 incorpora RF-068–070. Registrar a confirmação do deploy separadamente. Caso rejeitado, descartar a branch ou aplicar git revert ao commit se já integrado; não reescrever histórico. Nenhum dado/calculador alterado.
 
+## 6. Homologação — 20/12/2026
+
+Commit funcional [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f509eb065082fea1050bc267d824d49d84c2), aprovado pelo responsável para integração fast-forward. Geradores e testes automatizados de componente, jornada, glossário, guia, exploração, nacional, territorial e auditoria repetidos com sucesso. A tentativa de execução do roteiro Playwright não avançou: executável /usr/lib/chromium/chromium não encontrado. A validação visual móvel e impressão segue pendente, como informado antes da autorização. RD-02.04 adiada; RD-03.02 em proposta, sem implementação. A confirmar publicação.

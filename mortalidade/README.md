@@ -4,7 +4,7 @@
 
 ## Documentação da versão territorial
 
-- [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 candidata à homologação nesta branch; recorte editável no relatório territorial, sem novos controles na entrada. Produção inalterada.
+- [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 homologada em 20/12/2026; recorte editável no relatório territorial, sem novos controles na entrada; implantação a confirmar.
 
 - [Glossário e ajuda contextual — OM-CR-004](GLOSSARIO_OM_CR_004.md): RD-02.03 publicada; 23 termos, três idiomas, busca local e retorno contextual.
 
@@ -14,7 +14,7 @@
 
 - [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.
 
-- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.4, com 98 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
+- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.5, com 101 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
 - [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega; [diagnóstico da jornada](UX_DIAGNOSTICO.md) e [arquitetura de informação proposta](UX_ARQUITETURA.md).
 
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).
@@ -122,4 +122,3 @@ O teste verifica os dezesseis anos e os 26 perfis de cada idioma, a equivalênci
 ### Glossário e ajuda contextual — RD-02.03
 
 [OM-CR-004](GLOSSARIO_OM_CR_004.md): 23 conceitos em PT/EN/ES, com fontes e âncoras, busca local por termos e sinônimos, cinco categorias, links contextuais em dez seções e no guia. Nenhum novo cartão na entrada, cálculo, dado, telemetria ou biblioteca. Retorno preserva os parâmetros suportados da consulta e a seção quando válida. Sem JavaScript: leitura e navegação estáticas; busca e conservação dinâmica de contexto requerem JS. Homologada e publicada em 19/12/2026; especificação OM-ET-001 v1.4, RF-065–067. [Glossário PT](glossario.html), [EN](en/glossario.html), [ES](es/glossario.html). Publicação funcional: [5931acf](https://github.com/cbeluzo/cbeluzo.github.io/commit/5931acf24ff4899247ada8544113e539563d8867).
-

@@ -21,4 +21,4 @@ jobs:
         run: python -m unittest -v test_territorial_60plus
       - name: Verify all 528 immutable v1 shards and 96 geographic sums
         working-directory: mortalidade
-        run: python territorial_60plus.py
+        run: python territorial_60plus.py --measure-extension

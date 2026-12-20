@@ -4,7 +4,7 @@ from collections import Counter
 import unittest
 
 from scipy.stats import gamma
-from territorial_60plus import HERE, load_manifest, read_territory, derive
+from territorial_60plus import HERE, load_manifest, read_territory, derive, measure_extension
 
 
 class Age60PlusTests(unittest.TestCase):
@@ -49,6 +49,15 @@ class Age60PlusTests(unittest.TestCase):
         for r in p["top"]:
             self.assertAlmostEqual(r["share_percent"], 100*r["count"]/p["total"])
             self.assertAlmostEqual(r["rate"], 1000*r["count"]/p["denominator"])
+
+    def test_trial_extension_does_not_change_profile(self):
+        p = derive(self.source)
+        before = copy.deepcopy(p)
+        lookup = set(p["counts"].values()) - {3919}
+        size, missing = measure_extension(p, 2024, "35", "a"*64, lookup)
+        self.assertEqual(missing, {3919})
+        self.assertGreater(size, 0)
+        self.assertEqual(p, before)
 
     def test_invalid_source_denominator_rejected(self):
         territory = copy.deepcopy(self.source)

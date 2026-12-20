@@ -19,6 +19,15 @@ jobs:
       - name: Verify reference and edge cases
         working-directory: mortalidade
         run: python -m unittest -v test_territorial_60plus
-      - name: Verify all 528 immutable v1 shards and 96 geographic sums
+      - name: Build immutable supplement and complementary Garwood lookup
         working-directory: mortalidade
-        run: python territorial_60plus.py --measure-extension
+        run: python build_60plus_store.py
+      - name: Verify reproducibility
+        working-directory: mortalidade
+        run: python build_60plus_store.py --verify
+      - name: Upload audited supplement
+        uses: actions/upload-artifact@v4
+        with:
+          name: territorial-60plus-r1
+          path: mortalidade/dados/territorial/60plus_r1/
+          retention-days: 7

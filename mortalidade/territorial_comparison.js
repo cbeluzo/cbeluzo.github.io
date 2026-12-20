@@ -173,6 +173,7 @@
     const el=id=>d.getElementById(id),lang=reportAPI.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=(k,v)=>message(lang,k,v);
     const items=catalogue(lang),byCode=Object.fromEntries(items.map(x=>[x.code,x]));
     const dict=reportAPI.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('cmpCause'),dict,lang});
     let state=readParams(new URL(w.location.href).searchParams,items,dict),context=null,rows=[],sequence=0,controller=null,cacheYear=null,cache=new Map(),pending=Promise.resolve([]);
     const map=mapAPI?.mount({window:w,document:d,catalogue,loadGeometry,onSelect:onSelectTerritory,
       onToggle:()=>{state.map=!state.map;if(state.map)state.active=true;return changed();},
@@ -193,7 +194,7 @@
       const top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top),other=Object.keys(dict).filter(k=>!topSet.has(k)).sort();
       const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('cmpCause').innerHTML='<option value="total">'+esc(m('total'))+'</option>'+ (top.length?'<optgroup label="'+esc(m('top'))+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m('other'))+'">'+other.map(opt).join('')+'</optgroup>';
-      el('cmpCause').value=state.cause;
+      el('cmpCause').value=state.cause;cidSearch?.sync();
       el('cmpAdd').innerHTML='<option value="">'+esc(m('choose'))+'</option>'+items.filter(x=>!used.has(x.code)).map(x=>'<option value="'+x.code+'">'+esc(x.name+(x.abbr?' ('+x.abbr+')':''))+'</option>').join('');
       el('cmpAdd').value='';el('cmpAdd').disabled=used.size===items.length;
       el('cmpAll').disabled=items.filter(x=>x.kind==='uf').every(x=>used.has(x.code));
@@ -250,7 +251,7 @@
       el('comparisonHost').hidden=false;return refresh();
     }
     function clear(){cancel();map?.configure(false,state.metric,null);clearResult();context=null;el('comparisonHost').hidden=true;}
-    function reset(){clear();state={active:false,extras:[],cause:'total',map:false,metric:'rate'};cache.clear();cacheYear=null;}
+    function reset(){clear();cidSearch?.reset(true);state={active:false,extras:[],cause:'total',map:false,metric:'rate'};cache.clear();cacheYear=null;}
     function restore(url){state=readParams(url.searchParams,items,dict);}
     function updateGroup(group){if(context){context={...context,group};return refresh();}}
     function download(){

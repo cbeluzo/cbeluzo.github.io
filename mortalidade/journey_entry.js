@@ -24,7 +24,7 @@
   if(!empty&&!explicit)return {home:false};
   const out=new URL('inicio.html',u);out.search=context(u.search).toString();return {home:true,destination:out.href};
  }
- const files=Object.freeze({before:[...Array.from({length:16},(_,i)=>'dados/'+(2010+i)+'.js'),'project_navigation.js'],after:['territorial_loader.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','standard_population.js','territorial_standardized.js','integrated_context.js','territorial_filter.js','journey_navigation.js']});
+ const files=Object.freeze({before:[...Array.from({length:16},(_,i)=>'dados/'+(2010+i)+'.js'),'project_navigation.js'],after:['territorial_loader.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','cid_search.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','standard_population.js','territorial_standardized.js','integrated_context.js','territorial_filter.js','journey_navigation.js']});
  /* Synchronous parser-inserted fixed, same-origin scripts preserve the existing
     load order and VM/browser test semantics. Never interpolate query values. */
  function reportScripts(phase,doc=typeof document!=='undefined'?document:null,win=typeof window!=='undefined'?window:null){
@@ -32,7 +32,7 @@
   const translated=['en','es'].includes(doc.documentElement.lang);
   const list=files[phase];if(!list||doc.readyState!=='loading')return;
   const names=phase==='before'&&translated?[...list,'locale_data.js']:list;
-  for(const name of names)doc.write('<'+'script src="'+(translated?'../':'')+name+(phase==='after'? '?v=20261220-60plus-r1':'')+'"><'+'/script>');
+  for(const name of names)doc.write('<'+'script src="'+(translated?'../':'')+name+(phase==='after'? '?v=20261220-cid-search-r1':'')+'"><'+'/script>');
  }
  function validContext(params){
   const q=context(params);const y=q.get('ano'),uf=q.get('uf'),g=q.get('grupo');

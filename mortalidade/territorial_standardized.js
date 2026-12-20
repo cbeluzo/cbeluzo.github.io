@@ -162,6 +162,7 @@
   function mount({window:w,document:d,getLoader,catalogue,onChange,onSelectTerritory,onSelectYear}){
     const el=id=>d.getElementById(id),lang=R.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=msg(lang),items=catalogue(lang),byCode=Object.fromEntries(items.map(t=>[t.code,t]));
     const dict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('stdCause'),dict,lang});
     let state=readParams(new URL(w.location.href).searchParams,dict),context=null,rows=[],sequence=0,abort=null,cache=new Map(),cacheKey=null,pending=Promise.resolve([]);
     el('stdWeights').innerHTML=weightsHTML(lang);
     function status(text,error=false){el('stdStatus').textContent=text;el('stdStatus').setAttribute('role',error?'alert':'status');}
@@ -173,7 +174,7 @@
       if(!state.active)return;
       const p=context.payload.territory.overall,top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),set=new Set(top),opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('stdCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(dict).filter(k=>!set.has(k)).sort().map(opt).join('')+'</optgroup>';
-      el('stdCause').value=state.cause;el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
+      el('stdCause').value=state.cause;cidSearch?.sync();el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
     }
     function refresh(){
       cancel();clearResult();controls();if(!context||!state.active){pending=Promise.resolve([]);return pending;}
@@ -205,7 +206,7 @@
     function changed(){onChange?.();return refresh();}
     function show(payload,geo){context={payload,geo};el('stdHost').hidden=false;return refresh();}
     function clear(){cancel();clearResult();context=null;el('stdHost').hidden=true;}
-    function reset(){clear();cache.clear();cacheKey=null;state={active:false,cause:'total',view:'geo',scope:'default'};}
+    function reset(){clear();cidSearch?.reset(true);cache.clear();cacheKey=null;state={active:false,cause:'total',view:'geo',scope:'default'};}
     function download(content,name){const url=w.URL.createObjectURL(new w.Blob([content],{type:'text/csv;charset=utf-8'})),a=d.createElement('a');a.href=url;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);}
     function go(t){
       const code=t?.dataset.stdCode,year=t?.dataset.trendYear;

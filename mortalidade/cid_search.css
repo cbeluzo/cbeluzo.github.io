@@ -1,0 +1,13 @@
+/* Optional local CID filter. Reuses report colours and native controls. */
+.cid-search{border:1px solid #b8d1d3;border-radius:8px;background:#f6fafb;margin:0 0 10px;min-width:0}
+.cid-search summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:700;color:var(--teal2);overflow-wrap:anywhere}
+.cid-search summary:focus-visible,.cid-search input:focus-visible,.cid-search select:focus-visible,.cid-search button:focus-visible{outline:3px solid #42aeb5;outline-offset:2px}
+.cid-search-body{padding:0 12px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.cid-search-body label{margin:0!important}
+.cid-search-body input{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #b8d1d3;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}
+.cid-search-body select{min-width:0}
+.cid-search-clear{justify-self:start;white-space:normal}
+.cid-search-status,.cid-search-help{font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.cid-search-status{font-weight:700;color:var(--ink)}
+.cid-search-help{color:var(--muted)}
+@media print{.cid-search{display:none!important}}

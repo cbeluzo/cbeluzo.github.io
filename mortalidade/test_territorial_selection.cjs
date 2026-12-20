@@ -24,7 +24,7 @@ async function setup(lang,url,config={}){
   assert(html.includes('id="journeyAfterReport"'));
   const scripts=[];
   require('./journey_entry.js').reportScripts('after',{readyState:'loading',documentElement:{lang:lang==='pt'?'pt-BR':lang},write(tag){scripts.push(tag);}},{MortalidadeJourneyHome:false});
-  for(const file of ['territorial_filter.js','territorial_loader.js','territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js','standard_population.js','territorial_standardized.js'])assert(scripts.some(tag=>tag.includes('src="'+(lang==='pt'?'':'../')+file+'?v=20261220-60plus-r1"')));
+  for(const file of ['territorial_filter.js','territorial_loader.js','territorial_texts.js','territorial_cid_locales.js','territorial_report.js','territorial_map.js','territorial_trends.js','standard_population.js','territorial_standardized.js'])assert(scripts.some(tag=>tag.includes('src="'+(lang==='pt'?'':'../')+file+'?v=20261220-cid-search-r1"')));
   const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   const nodes=Object.fromEntries(ids.map(x=>[x,Node(x)]));
   const location={href:url};

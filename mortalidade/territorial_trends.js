@@ -136,6 +136,7 @@
   function mount({window:w,document:d,getLoader,onChange,onSelectYear,loadLimits=C.createLimitsLoader()}){
     const el=id=>d.getElementById(id),lang=R.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=locale(lang);
     const dict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('trendCause'),dict,lang});
     let state=readParams(new URL(w.location.href).searchParams,dict),context=null,rows=[],sequence=0,controller=null,cacheCode=null,cache=new Map(),pending=Promise.resolve([]);
     function status(text,error=false){el('trendStatus').textContent=text;el('trendStatus').setAttribute('role',error?'alert':'status');}
     function clearResult(){rows=[];el('trendResult').innerHTML='';el('trendResult').hidden=true;el('trendRetry').hidden=true;el('trendExport').disabled=true;el('trendHost').className='section trend-section';}
@@ -147,7 +148,7 @@
       const {payload,group}=context,p=profile(payload,group),top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top);
       const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
       el('trendCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(dict).filter(k=>!topSet.has(k)).sort().map(opt).join('')+'</optgroup>';
-      el('trendCause').value=state.cause;el('trendMetric').value=state.metric;
+      el('trendCause').value=state.cause;cidSearch?.sync();el('trendMetric').value=state.metric;
       el('trendYear').innerHTML='<option value="">'+esc(m.chooseYear)+'</option>'+YEARS.map(y=>'<option value="'+y+'">'+y+(y===2025?' — '+esc(m.preliminary):'')+'</option>').join('');
       el('trendYear').value=String(payload.year);
     }
@@ -188,7 +189,7 @@
       context={payload,group,geo};cache.set(Number(payload.year),payload);el('trendHost').hidden=false;return refresh();
     }
     function clear(){cancel();clearResult();context=null;el('trendHost').hidden=true;}
-    function reset(){clear();state={active:false,cause:'total',metric:'rate'};cache.clear();cacheCode=null;}
+    function reset(){clear();cidSearch?.reset(true);state={active:false,cause:'total',metric:'rate'};cache.clear();cacheCode=null;}
     function updateGroup(group){if(context){context={...context,group};return refresh();}}
     function select(year){if(YEARS.includes(Number(year))&&context&&Number(context.payload.year)!==Number(year))return onSelectYear?.(String(year));}
     function download(){

@@ -104,7 +104,7 @@ def render(lang,meta):
 <div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="1">{x('back')}</button><button type="button" class="om-btn" data-explore-go="3">{x('next')}</button></div></section>
 <section class="om-panel om-explore-panel" data-explore-panel="3" aria-labelledby="omExploreHeading3" hidden><h2 id="omExploreHeading3" tabindex="-1">{x('review')}</h2><p>{x('reviewLead')}</p><dl class="om-explore-summary">{rows}</dl><p>{x('source')}</p><div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="2">{x('back')}</button><a class="om-btn" id="omExploreOpen">{x('open')}</a></div></section>
 <div class="om-explore-cancel" id="omExploreCancel" hidden><a data-explore-guide href="guia.html#passo-2">{x('cancel')}</a></div></div>
-<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js"></script><script src="{prefix}guided_exploration.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
+<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}guided_exploration.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 
 if __name__=='__main__':
     meta=metadata()

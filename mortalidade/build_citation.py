@@ -119,8 +119,8 @@ def render(lang):
 <footer class="footer"><div class="shell"><span>{t("foot")}</span>{link("index.html",c["back"],True)}</div></footer>
 <script type="application/json" id="citationMessages">{json.dumps(c,ensure_ascii=False)}</script>
 <script src="{prefix}project_navigation.js"></script>
-<script src="{prefix}citation_metadata.js"></script>
-<script src="{prefix}citation.js"></script>
+<script src="{prefix}citation_metadata.js?v=20261220-60plus-r1"></script>
+<script src="{prefix}citation.js?v=20261220-60plus-r1"></script>
 </body></html>
 '''
 

@@ -17,6 +17,10 @@ for(const l of ['','en/','es/']){
  J.reportScripts('before',{readyState:'loading',documentElement:{lang:l?l.slice(0,-1):'pt-BR'},write(x){scripts.push(x)}},{MortalidadeJourneyHome:false});
  assert.equal(scripts.length,l?18:17);assert(scripts[0].includes((l?'../':'')+'dados/2010.js'));
  assert.equal(scripts.filter(s=>s.includes('locale_data.js')).length,l?1:0);
+ assert(scripts.filter(s=>s.includes('dados/')).every(s=>!s.includes('?v=')));
+ scripts=[];J.reportScripts('after',{readyState:'loading',documentElement:{lang:l?l.slice(0,-1):'pt-BR'},write(x){scripts.push(x)}},{MortalidadeJourneyHome:false});
+ assert.equal(scripts.length,J.files.after.length);assert(scripts.every(s=>s.includes('?v=20261220-60plus-r1')));
+ const report=fs.readFileSync(path.join(root,l,'index.html'),'utf8');assert(report.includes('journey_entry.js?v=20261220-60plus-r1'));
 }
 for(const k of ['causes','infant','comparison','map','series','standard','report','method']){
  const r=J.analysis(k),q=new URLSearchParams(r.query);

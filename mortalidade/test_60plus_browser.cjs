@@ -20,6 +20,8 @@ const server=http.createServer(async(req,res)=>{try{
    const q='ano=2024&uf=35&grupo=60%2B';
    await p.goto(base+prefix+'index.html?'+q);
    await p.locator('#territorialProfile article').waitFor();
+   assert(await p.locator('script[src*="journey_entry.js?v=20261220-60plus-r1"]').count()===1);
+   assert(await p.locator('script[src*="territorial_filter.js?v=20261220-60plus-r1"]').count()===1);
    assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'60+');
    assert.equal(await p.locator('#territorialProfileSelect option').count(),29);
    assert.equal(await p.locator('#territorialProfile h3').textContent(),R.title('60+',lang));

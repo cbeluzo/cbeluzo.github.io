@@ -105,7 +105,7 @@ def render(lang):
 <main class="om-wrap om-main" id="conteudo"><div class="om-guide-head"><h1>{esc('title')}</h1><p>{esc('lead')}</p><p class="om-guide-context" id="omGuideContext" data-valid="{esc('context')}" data-invalid="{esc('invalid')}" hidden></p></div>
 <nav aria-label="{esc('guide_nav')}"><ol class="om-guide-steps">{tabs}</ol></nav>
 {sections}
-</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js"></script><script src="{prefix}getting_started.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
+</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}getting_started.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in TEXT:

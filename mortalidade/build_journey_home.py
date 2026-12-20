@@ -47,7 +47,7 @@ def render(lang):
 <section class="om-panel om-access"><div><h3>{el('historic')}</h3><p>{el('histdesc')}</p></div><a class="om-btn om-btn-alt" href="{dest('legacy')}" data-task="legacy">{el('historic')}</a></section>
 <details id="guia" class="om-panel om-guide om-tone-guide"><summary>{el('guide')}</summary><ul>{''.join('<li>'+escape(v)+'</li>' for v in t['guideitems'])}</ul></details>
 </main><footer class="om-footer"><div class="om-wrap"><span>{el('independent')}</span><a href="{prefix}../">{el('personal')}</a></div></footer>
-<script src="{prefix}journey_entry.js"></script><script src="{prefix}journey_home.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
+<script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}journey_home.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in T:

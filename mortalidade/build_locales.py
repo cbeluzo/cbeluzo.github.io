@@ -27,7 +27,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('href="glossary.css"','href="../glossary.css"')
  result=result.replace('href="integrated_context.css"','href="../integrated_context.css"')
  result=render_help_markers(result,lang)
- result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
+ result=result.replace('src="journey_entry.js?v=20261220-60plus-r1"','src="../journey_entry.js?v=20261220-60plus-r1"')
  result=result.replace('data-context-href="inicio.html">Início</a>', 'data-context-href="inicio.html">'+('Home' if lang=='en' else 'Inicio')+'</a>')
  result=result.replace('>Início do Observatório</a>', '>'+('Observatory home' if lang=='en' else 'Inicio del Observatorio')+'</a>')
  result=result.replace('>Guia de primeiros passos</a>', '>'+('Getting started' if lang=='en' else 'Guía de primeros pasos')+'</a>')

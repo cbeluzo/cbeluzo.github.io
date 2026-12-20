@@ -58,7 +58,7 @@ def render(lang):
 <div id="omGlossaryFilters" class="om-panel om-glossary-filters" hidden><div><label for="omGlossarySearch">{tr('search')}</label><input id="omGlossarySearch" type="search" placeholder="{tr('placeholder')}" autocomplete="off"></div><div><label for="omGlossaryCategory">{tr('filter')}</label><select id="omGlossaryCategory"><option value="">{tr('all')}</option>{options}</select></div><button id="omGlossaryClear" type="button">{tr('clear')}</button><p id="omGlossaryCount" role="status" aria-live="polite" data-template="{tr('count')}" data-empty="{tr('empty')}"></p></div>
 <nav class="om-glossary-nav" aria-label="{tr('nav')}">{nav}</nav>
 {sections}
-</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js"></script><script src="{prefix}glossary.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
+</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}glossary.js"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in LANGS:

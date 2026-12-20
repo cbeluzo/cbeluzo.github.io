@@ -4,11 +4,11 @@
 |---|---|
 | Data | 20/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Candidata; aguarda homologação e autorização de integração |
+| Estado | Homologada, integrada e publicada |
 | Branch | `feature/mortalidade-sobre-publicacoes` |
 | Base | `2b649c5236ec010368a5429a3c25f92fa26282f8` |
 | Especificação | OM-ET-001 v1.5, 101 IDs vigentes, inalterados |
-| Roadmap | OM-RD-001 r0.21 |
+| Roadmap | OM-RD-001 r0.22 |
 
 ## 1. Solicitação e aceite de escopo
 
@@ -45,8 +45,12 @@ Fontes oficiais e registro curricular estão discriminados em [ROADMAP.md](ROADM
 | Asserções de `context` e `refresh` existentes em `test_about.cjs` | Aprovadas em Node, isoladamente. Parâmetros válidos propagados; destinos externos/inválidos não reescritos. |
 | `CHROMIUM_PATH=/usr/bin/chromium ABOUT_EDITORIAL_ONLY=1 node test_about.cjs` | Bloqueado no lançamento do navegador: /usr/lib/chromium/chromium não encontrado. Inspeção responsiva e navegação por navegador não concluídas. |
 
-Sem alteração nos módulos analíticos, estimadores, arquivos de dados, identidade da edição, numeradores, denominadores, rankings, IC ou exportações. Não se repetiu auditoria integral da base nesta entrega exclusivamente editorial. A homologação visual e a publicação ainda não foram realizadas.
+Sem alteração nos módulos analíticos, estimadores, arquivos de dados, identidade da edição, numeradores, denominadores, rankings, IC ou exportações. Não se repetiu auditoria integral da base nesta entrega exclusivamente editorial. A validação automática em Chromium permaneceu bloqueada; a publicação e a inspeção pública nos três idiomas foram confirmadas posteriormente.
 
 ## 5. Controle de mudanças
 
 Commit lógico isolado na branch candidata. Integrar a master somente após aceite expresso do responsável; reverter o commit se necessário. Após publicação, confirmar os três idiomas no site público e registrar estado. RD-01.05 (menu) e RD-04.05 (60+) permanecem em escopo de revisão e precedem RD-03.02. A V3 permanece registrada, não iniciada.
+
+## 6. Homologação e publicação — 20/12/2026
+
+Responsável autorizou a integração fast-forward de [35df11a](https://github.com/cbeluzo/cbeluzo.github.io/commit/35df11a18cfdd5e2141bb23bbbdd7f19f6f407e0). Validate Portal: [candidata 50617909207](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50617909207) e [master 50618093123](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50618093123), ambos aprovados. Inspeção pública confirmou 11 produções acadêmicas e a troca de idiomas PT/EN/ES em 20/12/2026. RD-01.05 autorizada para candidata isolada.

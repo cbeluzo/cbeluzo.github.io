@@ -148,3 +148,7 @@ OM-CR-005: [7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f50
 ## Candidata RD-01.06 — 20/12/2026
 
 [OM-CR-006](SOBRE_OM_CR_006.md), branch `feature/mortalidade-sobre-publicacoes`, base `2b649c5236ec010368a5429a3c25f92fa26282f8`. Responsável confirmou a lista de publicações e autorizou a implementação. `build_about.py` atualizado; gerar e verificar com `python mortalidade/build_about.py` e `python mortalidade/build_about.py --verify`. Testes: `cd mortalidade && python -m unittest -v test_about_static`, `node --check test_about.cjs` e asserções do contrato de navegação em Node aprovados. Playwright bloqueado pela ausência do binário Chromium; inspeção visual e retorno completo de relatórios não executados nesta candidata. Sem impacto científico, no código analítico, nos dados ou nos 101 IDs normativos. Aguardar homologação/integração; RD-01.05 e RD-04.05 continuam propostas, RD-03.02 não iniciada e V3 registrada.
+
+## Homologação e publicação RD-01.06 — 20/12/2026
+
+[OM-CR-006](SOBRE_OM_CR_006.md): [35df11a](https://github.com/cbeluzo/cbeluzo.github.io/commit/35df11a18cfdd5e2141bb23bbbdd7f19f6f407e0), integração fast-forward autorizada pelo responsável. Validate Portal 50617909207 e 50618093123 aprovados. Inspeção pública confirmou 11 produções e troca PT/EN/ES. Roadmap 0.22; OM-ET-001 v1.5, 101 IDs inalterados. RD-01.05 autorizada para implementação isolada; RD-04.05 e RD-03.02 não iniciadas, V3 apenas registrada.

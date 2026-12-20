@@ -44,3 +44,7 @@ A próxima etapa acrescenta Como citar. Nenhuma publicação nem merge é realiz
 Ver [OM-CR-006](SOBRE_OM_CR_006.md). Foram preservadas as cinco referências anteriores e acrescentadas seis atividades/produções confirmadas pelo responsável, com títulos originais dos trabalhos em inglês, tipos distintos e fontes. O título do seminário ALAP 2025 recebeu ajuste de redação, explicitado na página, e usa o Currículo Lattes público como fonte curricular. Não se acrescentou trabalho não confirmado de 2024; a tese de 2024 foi preservada. A lista passa a 11 entradas em ordem cronológica, sem representar toda a produção do autor.
 
 Verificação adicional: `python -m unittest -v test_about_static` (três idiomas, geração, tipos, cronologia, URLs, destinos internos e ausência de dependência de dados); `python build_about.py --verify`; `node --check test_about.cjs`. O roteiro original `test_about.cjs` foi atualizado para 11 entradas; `ABOUT_EDITORIAL_ONLY=1` permite executar somente o contexto editorial em navegador. A execução Playwright foi tentada, mas o Chromium não iniciou por falta do binário. A validação visual/integração em navegador ainda está pendente. O teste do contrato de propagação de parâmetros em Node foi aprovado isoladamente. Sem alteração de dados, metodologia ou requisitos.
+
+## Atualização editorial — 20/12/2026
+
+[OM-CR-006](SOBRE_OM_CR_006.md) homologada, integrada e publicada: 11 produções acadêmicas verificadas nos três idiomas.

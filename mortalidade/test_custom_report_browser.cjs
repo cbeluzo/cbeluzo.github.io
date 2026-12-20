@@ -18,6 +18,8 @@ async function preview(p){await p.locator('#omCustomPreview').click();await p.lo
    await open(p);assert.equal(await p.locator('#omCustomTitle').innerText(),C.L[lang].title);
    assert(await p.locator(pcheck('60+')).isChecked());assert(await p.locator(mcheck('map')).isDisabled());
    assert(await p.locator('#omCustomDialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().width<=innerWidth));
+   assert.equal(await p.locator('#omCustomDialog').evaluate(e=>e.scrollTop),0);
+   assert(await p.locator(pcheck('60+')).evaluate(e=>{const a=e.getBoundingClientRect(),b=document.querySelector('#omCustomDialog').getBoundingClientRect();return a.top>=b.top&&a.bottom<=b.bottom;}));
    if(process.env.CUSTOM_SCREENSHOTS)await p.screenshot({path:process.env.CUSTOM_SCREENSHOTS+'/dialog-'+lang+'.png'});
    await p.locator('#omCustomNone').click();assert(await p.locator('#omCustomPreview').isDisabled());
    await p.locator(pcheck('60+')).check();await p.locator(pcheck('neonatal')).check();
@@ -26,6 +28,7 @@ async function preview(p){await p.locator('#omCustomPreview').click();await p.lo
    assert.equal(await p.locator(output+' [data-custom-module="methods"]').count(),1);
    assert((await p.locator(output+' .om-custom-provenance').innerText()).includes('territorial-v1+60plus-r1'));
    assert.equal(await p.locator('#territorialMain').isVisible(),false);assert.equal(p.url(),before);
+   assert.equal(await p.evaluate(()=>scrollY),0);
    if(process.env.CUSTOM_SCREENSHOTS)await p.screenshot({path:process.env.CUSTOM_SCREENSHOTS+'/preview-'+lang+'.png'});
    if(lang==='pt'){
     await p.emulateMedia({media:'print'});assert(await p.locator(output).isVisible());assert(await p.locator('#omCustomPrint').isHidden());assert(await p.locator('#territorialPrint').isHidden());
@@ -59,7 +62,7 @@ async function preview(p){await p.locator('#omCustomPreview').click();await p.lo
   assert(await p.locator(output+' #custom-map-mapUnavailable').count());
   assert.equal(await p.locator(output+' .std-table .om-custom-den').count(),16);
   assert.equal(await p.locator(output+' .trend-chart').count(),2);
-  if(process.env.CUSTOM_SCREENSHOTS){await p.screenshot({path:process.env.CUSTOM_SCREENSHOTS+'/modules.png'});await p.pdf({path:process.env.CUSTOM_SCREENSHOTS+'/modules.pdf',printBackground:true,preferCSSPageSize:true});}
+  if(process.env.CUSTOM_SCREENSHOTS){await p.screenshot({path:process.env.CUSTOM_SCREENSHOTS+'/modules.png'});await p.emulateMedia({media:'print'});assert(await p.locator('#omCustomPrint').isHidden());assert(await p.locator('#territorialMain').isHidden());await p.pdf({path:process.env.CUSTOM_SCREENSHOTS+'/modules.pdf',printBackground:true,preferCSSPageSize:true});await p.emulateMedia({media:'screen'});}
   await p.locator('#omCustomBack').click();await open(p);
   await p.locator('#omCustomNone').click();await p.locator(mcheck('trend')).check();await preview(p);
   assert.equal(await p.locator(output+' .trend-chart').count(),0);assert.equal(await p.locator(output+' .trend-table tbody tr').count(),16);

@@ -51,7 +51,7 @@
   // territorial-Brazil action supplies the supported national scope.
   el('territorialBrazil')?.setAttribute('title',t.legacy);
   const dialog=node('dialog',null,'om-custom-dialog screen-only');dialog.id='omCustomDialog';dialog.setAttribute('aria-labelledby','omCustomTitle');
-  const title=node('h2',t.title);title.id='omCustomTitle';
+  const title=node('h2',t.title);title.id='omCustomTitle';title.tabIndex=-1;
   const context=node('p',null,'om-custom-context');context.id='omCustomContext';
   const warning=node('p',null,'tr-warning');warning.hidden=true;
   const field=(label,id)=>{const f=node('fieldset');f.id=id;f.append(node('legend',label));return f;};
@@ -88,9 +88,11 @@
    context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.supplement?.version||t.base);
    warning.hidden=!payload.supplementUnavailable;warning.textContent=t.missing60;
    ageGrid.replaceChildren();modGrid.replaceChildren();feedback.hidden=true;rank.input.checked=true;
-   for(const p of R.profiles(payload))ageGrid.append(check('profile',p.id,i.title(p.id),p.id===opened.group).row);
+   const ordered=R.profiles(payload),priority=[opened.group,'all','60+','90+','infantil','neonatal','precoce','tardia','pos'];
+   const displayOrder=[...new Set([...priority,...ordered.map(x=>x.id)])].filter(id=>ordered.some(x=>x.id===id));
+   for(const id of displayOrder)ageGrid.append(check('profile',id,i.title(id),id===opened.group).row);
    for(const k of modules)modGrid.append(check('module',k,t[k],false,!opened.enabled.includes(k)).row);
-   update();dialog.showModal();preview.focus();
+   update();dialog.showModal();title.focus({preventScroll:true});dialog.scrollTop=0;ageGrid.scrollTop=0;
   }
   function showError(msg){feedback.textContent=msg;feedback.hidden=false;}
   function selected(parent){return inputs(parent).filter(x=>x.checked&&!x.disabled).map(x=>x.value);}
@@ -161,12 +163,12 @@
    const methods=node('section',null,'om-custom-section');methods.dataset.customModule='methods';methods.innerHTML=R.methodsHTML(p,lang);body.append(methods);
    provenance(body,sel);
    const bar=node('div',null,'om-custom-toolbar screen-only'),back=button(t.back,'omCustomBack'),print=button(t.print,'omCustomPrint','btn primary');bar.append(back,print);
-   output.replaceChildren(bar,body);dialog.close();priorTitle=d.title;priorFocus=trigger;scroll=w.scrollY;output.hidden=false;d.documentElement.classList.add('om-custom-preview');d.title=t.title+' — '+opened.geo+' — '+p.year;w.scrollTo(0,0);back.focus();
+   output.replaceChildren(bar,body);dialog.close();priorTitle=d.title;priorFocus=trigger;scroll=w.scrollY;output.hidden=false;d.documentElement.classList.add('om-custom-preview');d.title=t.title+' — '+opened.geo+' — '+p.year;w.scrollTo({top:0,left:0,behavior:'instant'});back.focus({preventScroll:true});
    back.addEventListener('click',leave);print.addEventListener('click',()=>w.print());
   }
   function leave(){
    if(output.hidden)return;
-   d.documentElement.classList.remove('om-custom-preview');output.hidden=true;output.replaceChildren();d.title=priorTitle;w.scrollTo(0,scroll);priorFocus?.focus({preventScroll:true});
+   d.documentElement.classList.remove('om-custom-preview');output.hidden=true;output.replaceChildren();d.title=priorTitle;w.scrollTo({top:scroll,left:0,behavior:'instant'});priorFocus?.focus({preventScroll:true});
   }
   trigger.addEventListener('click',open);cancel.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{if(output.hidden)trigger.focus();});

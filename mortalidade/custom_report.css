@@ -16,6 +16,7 @@
 .om-custom-dialog :focus-visible,.om-custom-toolbar :focus-visible{outline:2px solid #126b75;outline-offset:3px}
 .om-custom-context{font-weight:650;color:var(--ink)}
 #omCustomOutput[hidden]{display:none!important}
+html.om-custom-preview{scroll-behavior:auto!important;scroll-padding-top:0!important}
 html.om-custom-preview body{margin:0!important;padding:0!important;background:#f1f5f6}
 html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
 .om-custom-output{width:min(1060px,100%);margin:auto;padding:18px}
@@ -48,6 +49,9 @@ html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
  .om-custom-section h3,.om-custom-section h4{break-after:avoid}
  .om-custom-section .uf-map-print,.om-custom-section .trend-print,.om-custom-section .std-print{break-inside:auto;break-after:auto;page-break-after:auto}
  .om-custom-section .trend-chart-wrap,.om-custom-section .uf-map-layout{break-inside:avoid}
- .om-custom-section .tr-methods{box-shadow:none;border:0;padding:0}
+ .om-custom-section .tr-methods{box-shadow:none;border:0;padding:0;margin:0;font-size:8.5pt;line-height:1.25}
+ .om-custom-section .tr-methods p,.om-custom-section .tr-methods li{margin:1.5mm 0}
+ .om-custom-section .tr-methods h3,.om-custom-section .tr-methods h4{margin:2mm 0}
+ .om-custom-provenance{break-before:auto;page-break-before:auto;margin-top:6mm}
  .om-custom-provenance p{font-size:8pt}
 }

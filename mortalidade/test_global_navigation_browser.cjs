@@ -25,9 +25,10 @@ const server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'htt
  for(const [prefix,about,cite] of locales){
   await p.goto(base+prefix+about+'?'+q);
   for(const k of order){const href=await p.locator('#projectNav [data-om-nav="'+k+'"]').getAttribute('href');assert.equal(new URL(href,p.url()).searchParams.toString(),q);}
-  await p.locator('#projectNav [data-om-nav="cite"]').click();
+  await Promise.all([p.waitForURL(u=>u.pathname==='/'+prefix+cite),p.locator('#projectNav [data-om-nav="cite"]').click()]);
   assert.equal(new URL(p.url()).searchParams.toString(),q);
-  await p.locator('#projectNav [data-om-nav="about"]').focus();await p.keyboard.press('Enter');
+  await p.locator('#projectNav [data-om-nav="about"]').focus();
+  await Promise.all([p.waitForURL(u=>u.pathname==='/'+prefix+about),p.keyboard.press('Enter')]);
   assert.equal(new URL(p.url()).searchParams.toString(),q);
  }
  console.log('OK: desktop/mobile headers, no-JS destinations, keyboard and contextual cross-page navigation.');

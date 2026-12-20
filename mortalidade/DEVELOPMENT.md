@@ -128,3 +128,6 @@ OM-CR-003: [4890d62](https://github.com/cbeluzo/cbeluzo.github.io/commit/4890d62
 
 OM-CR-004, branch `feature/mortalidade-glossario`, a partir de `83fb2436f61be92136bf14466c6bb0f258b25e61`. Ver [GLOSSARIO_OM_CR_004.md](GLOSSARIO_OM_CR_004.md). Gerar `python mortalidade/build_glossary.py`, `python mortalidade/build_getting_started.py` e `python mortalidade/build_locales.py`. Verificar `python mortalidade/build_glossary.py --verify` e `node mortalidade/test_glossary.cjs`. A especificação publicada permanece OM-ET-001 v1.3; RF-065–067 reservados. Aguardando homologação. RD-02.04 não iniciada.
 
+## Homologação RD-02.03 — 19/12/2026
+
+OM-CR-004: [8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0). O responsável homologou a prévia e autorizou integração fast-forward. OM-ET-001 v1.4 incorpora OM-RF-065–067, totalizando 98 IDs (67 RF, 20 RN, 11 RNF). Regressões de glossário, guia, exploração, jornada, nacional e territorial e auditoria repetidas com sucesso, sem ajuste de dados ou metodologia. Teste Playwright de desktop/celular permanece pendente por falta do executável Chromium local, conforme CR; verificação desktop manual já realizada na prévia. A confirmação de implantação será registrada separadamente. RD-02.04 em proposta, sem autorização de implementação.

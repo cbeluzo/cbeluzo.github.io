@@ -115,7 +115,6 @@ node mortalidade/test_locales.cjs
 
 O teste verifica os dezesseis anos e os 26 perfis de cada idioma, a equivalência dos campos numéricos, a navegação entre idiomas, a exportação CSV e a geração do conteúdo de impressão.
 
-### Glossário e ajuda contextual — candidata RD-02.03
+### Glossário e ajuda contextual — RD-02.03
 
-[OM-CR-004](GLOSSARIO_OM_CR_004.md): 23 conceitos em PT/EN/ES, com fontes e anchors, busca local por termos e sinônimos, cinco categorias, links contextuais em dez seções e no guia. Nenhum novo cartão na entrada, cálculo, dado, telemetria ou biblioteca. Retorno preserva os parâmetros suportados da consulta e a seção quando válida. Sem JavaScript: leitura e navegação estáticas; busca e conservação dinâmica de contexto requerem JS. Aguardando homologação, sem integração a master.
-
+[OM-CR-004](GLOSSARIO_OM_CR_004.md): 23 conceitos em PT/EN/ES, com fontes e âncoras, busca local por termos e sinônimos, cinco categorias, links contextuais em dez seções e no guia. Nenhum novo cartão na entrada, cálculo, dado, telemetria ou biblioteca. Retorno preserva os parâmetros suportados da consulta e a seção quando válida. Sem JavaScript: leitura e navegação estáticas; busca e conservação dinâmica de contexto requerem JS. Homologada em 19/12/2026, com integração autorizada; especificação OM-ET-001 v1.4, RF-065–067. [Glossário PT](glossario.html), [EN](en/glossario.html), [ES](es/glossario.html). Confirmação de publicação registrada separadamente.

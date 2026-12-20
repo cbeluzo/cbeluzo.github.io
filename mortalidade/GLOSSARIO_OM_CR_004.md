@@ -5,14 +5,15 @@
 | Roadmap | OM-RD-001 / RD-02.03 |
 | Data de autorização | 19/12/2026 |
 | Responsável pelo aceite | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Candidata em homologação; integração não autorizada |
+| Estado | Implementada e homologada em 19/12/2026; integração autorizada, implantação a confirmar separadamente |
 | Branch | `feature/mortalidade-glossario` |
 | Base | `83fb2436f61be92136bf14466c6bb0f258b25e61` |
-| Especificação vigente | OM-ET-001 v1.3, 95 IDs; IDs abaixo reservados, não homologados |
+| Commit funcional | [8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0) |
+| Especificação vigente | OM-ET-001 v1.4, 98 IDs; OM-RF-065–067 homologados |
 
 ## Mudança e rastreabilidade
 
-| ID reservado | Requisito candidato | Critério |
+| ID homologado | Requisito | Critério |
 |---|---|---|
 | OM-RF-065 | Glossário científico trilingue, estático e referenciado | 23 termos, cinco categorias, 69 definições localizadas, mesma identidade estável de cada termo e fontes vinculadas; leitura sem JavaScript |
 | OM-RF-066 | Pesquisa local e navegação acessível | Pesquisa sem diferenciação de maiúsculas ou diacríticos, aliases e texto; filtro por categoria, contagem, estado vazio, limpeza, links de âncora, elementos nativos e estado aria-live; sem acesso a dados ou telemetria |
@@ -38,7 +39,7 @@ O relatório usa `project_navigation.js` para atualizar URLs de ajuda junto ao m
 
 ## Integração, aceite e reversão
 
-Um commit funcional isolado na branch de homologação. Não alterar `master` até aceite expresso. Caso aprovada, atualizar OM-ET-001 para incorporar os três IDs, repetir os testes e integrar fast-forward após conferir a base e a diferença de arquivos; registrar a implantação separadamente. Caso rejeitada, manter a produção no commit base, ou corrigir o candidato; após eventual integração, a reversão do commit funcional preserva a versão anterior do guia e relatórios (com ajuste correlato da documentação de rastreamento). Não usar reset destrutivo ou force push.
+Um commit funcional isolado na branch de homologação ([8e0d965](https://github.com/cbeluzo/cbeluzo.github.io/commit/8e0d965ec9d99bf2a77340a8a98d51e3dbf73fd0)). Em 19/12/2026 o responsável aprovou expressamente a prévia e autorizou a integração. Regressões enumeradas abaixo, exceto a suite Playwright, repetidas e aprovadas; a especificação incorpora os três IDs. Integração fast-forward condicionada à comparação da base e à diferença exata dos arquivos, com registro da implantação em separado. Para reversão após integração, usar revert do commit funcional, com atualização correlata dos documentos de rastreamento. Não usar reset destrutivo ou force push.
 
 ## Procedimentos de reprodução
 

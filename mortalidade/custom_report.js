@@ -77,12 +77,14 @@
   function update(){
    const map=modGrid.querySelector('[value=map]'),cmp=modGrid.querySelector('[value=comparison]'),chart=modGrid.querySelector('[value=chart]'),trend=modGrid.querySelector('[value=trend]');
    if(map?.checked)cmp.checked=true;if(chart?.checked)trend.checked=true;
+   if(cmp)cmp.disabled=!!map?.checked||!opened?.enabled.includes('comparison');
+   if(trend)trend.disabled=!!chart?.checked||!opened?.enabled.includes('trend');
    preview.disabled=!inputs(ageGrid).some(x=>x.checked)&&!inputs(modGrid).some(x=>x.checked&&!x.disabled);
    rank.input.disabled=!inputs(ageGrid).some(x=>x.checked);
   }
   function open(){
    const payload=report.payload();if(!payload)return;
-   opened={payload,group:report.group(),url:w.location.href,geo:el('geoSelect').selectedOptions[0].textContent,enabled:modules.filter(moduleReady)};
+   opened={payload,group:report.group(),url:w.location.href,geo:w.MortalidadeGeography.catalogue(lang).find(x=>x.code===payload.code)?.name||el('geoSelect').selectedOptions[0].textContent,enabled:modules.filter(moduleReady)};
    context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.supplement?.version||t.base);
    warning.hidden=!payload.supplementUnavailable;warning.textContent=t.missing60;
    ageGrid.replaceChildren();modGrid.replaceChildren();feedback.hidden=true;rank.input.checked=true;

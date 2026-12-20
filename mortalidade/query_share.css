@@ -1,0 +1,20 @@
+/* Share dialog isolated from the report's analytical layout. */
+.om-share-dialog{width:min(620px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:1px solid var(--line,#d8e4e7);border-radius:14px;padding:clamp(16px,4vw,26px);background:var(--white,#fff);color:var(--text,#344a56);box-shadow:0 14px 50px #17314244}
+.om-share-dialog::backdrop{background:#102d3d80}
+.om-share-dialog h2{margin:0 0 8px;color:var(--ink,#173142);font-size:1.35rem}
+.om-share-dialog p{margin:8px 0}
+.om-share-dialog label{display:block;font-weight:650;margin:14px 0 4px}
+.om-share-dialog input{width:100%;min-width:0;font:inherit;padding:10px;border:1px solid var(--line,#d8e4e7);border-radius:8px;background:#f4f7f8;color:var(--ink,#173142)}
+.om-share-dialog :focus-visible,.om-share-trigger:focus-visible{outline:2px solid #126b75;outline-offset:3px}
+.om-share-actions,.om-share-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.om-share-actions .btn{background:#fff;color:var(--teal,#126b75);border:1px solid var(--teal,#126b75)}
+.om-share-actions .primary{background:var(--teal,#126b75);color:#fff}
+.om-share-feedback{min-height:1.3em;color:var(--teal,#126b75)}
+.om-share-metadata{background:#f4f7f8;border-radius:8px;padding:10px 12px;font-size:.83rem}
+.om-share-metadata:empty{display:none}
+.om-share-metadata dt{font-weight:650;margin-top:6px}
+.om-share-metadata dd{margin:0;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+.om-share-dialog [hidden]{display:none!important}
+.om-share-notice{background:#e8f3f2;color:#173142;padding:9px 12px;border-radius:8px;border-left:4px solid #126b75;font-size:.9rem}
+.om-share-warning{background:#fff1db;border-color:#a6612b;color:#573917}
+@media print{.om-share-dialog,.om-share-trigger,.om-share-notice{display:none!important}}

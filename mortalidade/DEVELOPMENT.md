@@ -230,3 +230,7 @@ O responsável homologou OM-CR-010 e autorizou a integração e publicação. [c
 Em navegador público desktop (1363 px), a página Início apresentou a revisão de CSS `20261220-sidebar-r1`, os 12 destinos e os três destaques. Painel inicialmente aberto com reserva de 248 px; recolhimento recuperou toda a largura, sem ocultar os destaques; reabertura e clique no atalho Mapa por UF reproduziram [São Paulo, 2024, grupo 60+](https://cbeluzo.github.io/mortalidade/index.html?ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_map=1#mapHost), com 27 UFs renderizadas e edição territorial-v1+60plus-r1. Demais idiomas, larguras e cenários cobertos pela CI; inspeção pública manual não exaustiva. Nenhuma mudança de dados ou estimadores.
 
 OM-ET-001 v1.9 e roadmap 0.39; RD-03.03 próxima proposta, sem implantação; RD-03.05/Dados e RD-06.05/Flask V3 em backlog.
+
+## RD-03.03 — compartilhamento de consultas (candidata)
+
+Autorizada pelo responsável em 20/12/2026. [OM-CR-011](COMPARTILHAMENTO_OM_CR_011.md): ação nos seis pontos de consulta, link canônico com edição e hashes, alerta de incompatibilidade, preservação de parâmetros e âncoras, seleção histórica efetiva, copiar/fallback e citação. 7.584 verificações de compartilhamento e regressões locais aprovadas; auditoria integral e Chromium na CI pendentes. RF-074 reservado, OM-ET-001 v1.9 (104 IDs) vigente, sem publicação. Dados e estimadores intactos.

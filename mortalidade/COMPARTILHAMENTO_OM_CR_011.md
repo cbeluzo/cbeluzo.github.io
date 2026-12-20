@@ -1,0 +1,27 @@
+# OM-CR-011 — Compartilhamento e conservação da consulta (RD-03.03)
+
+**Data:** 20/12/2026. **Estado:** implementação autorizada pelo responsável; candidata em validação, sem homologação ou publicação. Base: master c2374f8478b21258a4117bd6148c4c9bbcc24421, OM-ET-001 v1.9 (104 IDs).
+
+## Escopo
+
+Disponibilizar a ação Compartilhar consulta no relatório territorial e histórico, na comparação, mapa, série e padronização. Exibir em diálogo a seleção efetiva, link completo copiável, edição, SHA-256 do manifesto e do recorte de referência, mais hashes da base quando houver suplemento 60+. Links para Como citar e para dados/documentação arquivados reutilizam as referências do catálogo existente. Três idiomas; interface responsiva, fechamento pelo teclado e retorno de foco, fallback de seleção manual quando o navegador recusa a área de transferência. Sem compartilhamento automático a terceiros, conta, telemetria, serviço de encurtamento ou persistência local.
+
+## Contrato de reprodução
+
+- Reutilizar a seleção efetiva dos controles e a URL já normalizada pelo controlador geográfico. Para o relatório nacional 2.5, ler ano e perfil efetivos mesmo após mudanças que ainda não estejam na URL.
+- Conservar o idioma no caminho, os 15 parâmetros canônicos (ano, uf, grupo e parâmetros dos módulos), a distinção legado/territorial, 60+, comparadores, causas distintas e indicadores, visualização e escopo. Não incorporar rastreamento, parâmetros arbitrários ou referências externas.
+- Preservar fragmentos de seções reconhecidas e compatíveis com os módulos ativos; a ação de cada módulo aponta para a própria seção. Não ativar módulos implícitos ou alterar filtros para compartilhar.
+- Acrescentar ao URL três metadados explícitos: `share_edition`, `share_manifest` e `share_payload`. O último corresponde ao recorte de referência, não a cada resultado de uma série/mapa/comparação. No perfil suplementar 60+, o manifesto suplementar referencia o manifesto base; o diálogo também mostra manifesto e recorte base.
+- Na abertura de um link compartilhado, comparar os três valores, sua unicidade e a validade da seleção com o catálogo publicado da edição. Incompatibilidade é informada como alerta; não selecionar silenciosamente edição arquivada nem afirmar reprodução de resultados antigos. A verificação independente dos dados pelo carregador existente continua. Os metadados de link não são assinatura digital nem garantia de imutabilidade futura da aplicação.
+- Consumir apenas os três metadados de compartilhamento na abertura, preservando parâmetros analíticos e fragmento; manter aviso da conferência no relatório, evitando que uma mudança de filtros deixe uma identificação de dados anterior na barra de endereço. Gerar novamente o link completo pela ação Compartilhar. Links antigos sem esses metadados continuam funcionando.
+- Não criar novos estimadores, unidades, fontes, arquivos de dados, formatos CSV/PDF ou mudanças na edição congelada. O compartilhamento representa a consulta, não o estado transitório de carregamento ou uma imagem do resultado; a aplicação pode indicar dados indisponíveis/parciais. O botão não transmite dados sem ação do usuário.
+
+## Aceite
+
+Validar parâmetros/edição/hash com o catálogo original para 33 territórios, 16 anos, perfis representativos e legado; PT/EN/ES, seleção alterada, URLs incompletas/manipuladas, âncoras autorizadas, exclusão de parâmetros arbitrários. Em Chromium, conferir copy/paste efetivo, seleção manual após falha de clipboard, diálogo em 320/390/1280 px, teclado, impressão, comparação/mapa/série/padronização antes/depois da reabertura e advertência de divergência. Repetir toda a auditoria científica, exportações e navegação.
+
+RF-074 reservado (não normativo) até homologação. Requisitos existentes relacionados: RF-008, RF-031–047, RF-048–054, RF-057–058, RF-065–073; RNF-004/005/010/011. Artefatos: `query_share.js/css`, `journey_entry.js`, `build_locales.py`, três relatórios gerados, testes de contrato e navegador. A dependência da metadata de citação é carregada somente no relatório, não nas páginas de entrada.
+
+## Primeira validação local
+
+7.584 links (3 idiomas × 528 território-ano × 4 perfis, mais 3 × 416 seleções nacionais), parâmetros e hashes, recortes inválidos, estado efetivo, cópia e fallback unitários aprovados. Regressões de navegação, contexto, guia, glossário, exploração (61.776 combinações), CID (3.102 verificações), geradores estáticos selecionados e sintaxe aprovados. Chromium local não disponível: o wrapper existe, porém o executável não está instalado. Auditoria integral e Chromium na CI pendentes. Nenhuma alteração da master ou dos arquivos de dados.

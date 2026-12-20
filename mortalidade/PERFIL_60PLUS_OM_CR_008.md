@@ -1,6 +1,6 @@
 # OM-CR-008 — Perfil agregado 60+ (RD-04.05)
  
-**Data:** 20/12/2026 · **Estado:** suplemento analítico auditado e integrado aos módulos em branch candidata; validação científica, funcional e regressões aprovadas; aguarda homologação do responsável; não publicado. Esta proposta não modifica os 102 requisitos normativos (OM-ET-001 v1.6). A implantação do menu RD-01.05 foi concluída antes desta etapa.
+**Data:** 20/12/2026 · **Estado:** suplemento analítico auditado e integrado aos módulos em branch candidata; validação científica, funcional e regressões aprovadas; homologado pelo responsável; integração e publicação autorizadas; implantação a confirmar. OM-ET-001 v1.7 atualiza os contratos existentes, preservando os 102 IDs. A implantação do menu RD-01.05 foi concluída antes desta etapa.
 
 ## Diagnóstico de viabilidade
 
@@ -44,4 +44,8 @@ Testes locais: seis testes Python e testes de referência da integração aprova
 
 [Audit Mortality 60+ candidate 50646255842](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50646255842) e [Validate Portal 50646255846](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50646255846), concluídos com sucesso no commit [0f09d06](https://github.com/cbeluzo/cbeluzo.github.io/commit/0f09d069c698014949d371c715dc9d4c07925b40). Reproduzidos byte a byte 528 envelopes e 924 limites complementares, 96 reconciliações geográficas, 308.302 estimativas Garwood de causa/zero, testes de integridade e indisponibilidade, regressão dos 28 perfis anteriores e invariância da padronização. Chromium confirmou PT/EN/ES e larguras 320/390/1280, CSV, 29 perfis na impressão e geração efetiva de PDF A4 em português, citação e exploração, comparação por C18, mapa de 27 UFs, série de 16 anos, retorno ao legado e falha explícita sem substituição. A regressão anterior confirmou cabeçalhos em sete páginas e três idiomas, navegação sem JavaScript, teclado e contexto; 1.584 referências territoriais, 416 seleções nacionais, quatro estilos de referência, três formatos de exportação e ausência de requisições dos dados analíticos na página de citação. Os arquivos de dados não foram modificados durante a execução. Testes automatizados em navegador não substituem avaliação humana de usabilidade/acessibilidade nem auditoria autônoma do SIM bruto.
 
-**Portão de decisão:** solicitar homologação e autorização explícita de publicação. Não publicar automaticamente; preservar a base territorial v1 e a nacional 2.5, 102 IDs normativos e as prioridades registradas. A próxima funcionalidade após fechamento da RD-04.05 é RD-03.02 (busca CID-10), sujeita à revisão do escopo. RD-03.05 e RD-06.05 continuam em backlog.
+**Portão de decisão (concluído):** homologação e autorização explícita obtidas; preservar a base territorial v1 e a nacional 2.5, 102 IDs normativos e as prioridades registradas. A próxima funcionalidade após fechamento da RD-04.05 é RD-03.02 (busca CID-10), sujeita à revisão do escopo. RD-03.05 e RD-06.05 continuam em backlog.
+
+## Homologação — 20/12/2026
+
+Em 20/12/2026, o responsável homologou OM-CR-008 e autorizou expressamente a integração à master e publicação. Candidato [7b25e18](https://github.com/cbeluzo/cbeluzo.github.io/commit/7b25e180369dc940bdebea3a2421d0fbb8887bae); [Audit Mortality 60+ candidate 50646555958](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50646555958) e [Validate Portal 50646555975](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50646555975) concluídos com sucesso. A implantação e a conferência no endereço público serão registradas separadamente.

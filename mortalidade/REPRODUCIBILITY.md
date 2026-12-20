@@ -209,7 +209,7 @@ Branch de trabalho `feature/mortalidade-territorial`; produção `master` preser
 
 Antes de atualizar anos/revisões, obter os arquivos novos, preservar a edição anterior, documentar status e hashes, comparar totais e diferenças por UF/causa/idade, recalcular e revisar os indicadores e artefatos dependentes, executar as suítes de regressão e abrir revisão de nova versão. Divergências esperadas por revisão não justificam sobrescrever hashes sem trilha de alteração. Atualizar referências, mensagens, regras de atualização, `audit_territorial_release.py` e a edição do manifesto de forma explícita. Não usar o relatório como substituto de avaliação oficial de cobertura. Se uma funcionalidade for rejeitada, revertê-la por commit e, se houver dependências, reavaliar os posteriores em ordem inversa, conforme [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## Suplemento 60+ (OM-CR-008; candidato)
+## Suplemento 60+ (OM-CR-008; homologado)
 
 A base v1 congelada e a edição nacional 2.5 permanecem intactas. O suplemento e o lookup adicional estão no commit `a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c`. Para verificar a derivação sobre o checkout integral:
 

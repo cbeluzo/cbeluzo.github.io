@@ -146,7 +146,7 @@ A indicação de autoria, texto de citação e eventual licença para código e 
 - França E et al. Causas mal definidas de óbito no Brasil. *Rev Saúde Pública*. 2014;48:671–681. [DOI: 10.1590/S0034-8910.2014048005146](https://doi.org/10.1590/S0034-8910.2014048005146). Contexto para o problema de redistribuição; o cenário mecânico deste observatório não reproduz investigação de óbitos.
 - NCHS. [Implementation of New Data Presentation Standards for Rates and Counts for Mortality](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/mortality/presentation-standards-mortality-2024.pdf). 2024. Referência técnica para incerteza de taxas, não adoção automática de critérios de divulgação dos EUA.
 
-## Suplemento agregado 60+ r1 (OM-CR-008 — candidato)
+## Suplemento agregado 60+ r1 (OM-CR-008 — homologado)
 
 O perfil `60+` utiliza a mesma edição territorial v1 e os mesmos critérios de residência, idade declarada, causa básica, qualidade e status dos registros. A agregação é suplementar e sobreposta: não se soma às 21 faixas quinquenais/abertas, ao total ou ao agregado 90+. Não constitui uma taxa padronizada nem probabilidade individual de morrer.
 
@@ -157,4 +157,4 @@ O perfil `60+` utiliza a mesma edição territorial v1 e os mesmos critérios de
 - Proveniência: versão `territorial-v1+60plus-r1`, manifesto [suplementar](https://github.com/cbeluzo/cbeluzo.github.io/blob/a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c/mortalidade/dados/territorial/60plus_r1/manifest.json), SHA-256 `828819a4cf6894032c9645cd56644c7d9bc92cbbe60493ba12dca98235119213`. Cada envelope identifica o hash do payload territorial v1; limites Garwood adicionais (924) não substituem os 4.717 limites originais.
 - Consulta territorial `?ano=2024&uf=35&grupo=60%2B`; não se aplica à edição nacional histórica 2.5. Exportação 60+ inclui versão e hashes do suplemento e da base. A comparação e série registram o hash da tabela efetivamente usada para contagem fora do ranking; a citação detalhada identifica explicitamente o recorte, a edição, o manifesto original e o suplementar. O PDF identifica o 60+ e sua condição de sobreposição.
 
-A auditoria de derivação de agregados cobre 528 recortes e 96 reconciliações geográficas; não é nova validação independente dos microdados originais. Esta seção descreve a candidata, cuja integração funcional e publicação dependem de homologação.
+A auditoria de derivação de agregados cobre 528 recortes e 96 reconciliações geográficas; não é nova validação independente dos microdados originais. O responsável homologou a extensão e autorizou sua publicação em 20/12/2026.

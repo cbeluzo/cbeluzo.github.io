@@ -1,6 +1,6 @@
 # OM-CR-009 — Busca CID-10 nos módulos analíticos (RD-03.02)
 
-**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral em andamento. Não publicada. OM-ET-001 v1.7 e seus 102 IDs permanecem vigentes até a homologação. Reserva proposta RF-072.
+**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral aprovada; em homologação. Não publicada. OM-ET-001 v1.7 e seus 102 IDs permanecem vigentes até a homologação. Reserva proposta RF-072.
 
 ## Requisitos e limites
 
@@ -22,6 +22,15 @@ Fontes para os intervalos: [OMS, CID-10, versão 2019](https://icd.who.int/brows
 
 `cid_search.js/css`, integração mínima no ciclo de atualização dos três seletores, `index.html` e traduções geradas, `journey_entry.js`, `test_cid_search.cjs` e `test_cid_search_browser.cjs`. O novo módulo trabalha somente sobre o dicionário e as opções nativas já disponíveis; os estimadores e exportadores são reutilizados sem alteração.
 
-Testes locais: 3.102 verificações de código, descrição e capítulo sobre o catálogo nos três idiomas, limites de capítulos, residuais, consultas vazias e inexistentes, acentos, ausência de novas categorias. Regressores de 60+ em amostra SP/2024, exploração guiada (61.776 combinações), jornada e navegação estática aprovados. A auditoria integral e o Chromium serão registrados após CI. Não declarar conformidade integral de acessibilidade nem validação independente dos microdados.
+Testes locais: 3.102 verificações de código, descrição e capítulo sobre o catálogo nos três idiomas, limites de capítulos, residuais, consultas vazias e inexistentes, acentos, ausência de novas categorias. Regressores de 60+ em amostra SP/2024, exploração guiada (61.776 combinações), jornada e navegação estática aprovados. A auditoria integral e os testes em Chromium foram aprovados no commit funcional [1b6ffe2](https://github.com/cbeluzo/cbeluzo.github.io/commit/1b6ffe2c5ffe07fe8640506ef2dc35901c888183), conforme [Validate Mortality CID search candidate 50654452451](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654452451) e [Validate Portal 50654452436](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654452436). Não declarar conformidade integral de acessibilidade nem validação independente dos microdados.
+
+### Evidências de aceite automatizado — 20/12/2026
+
+- Reprodução exata do suplemento 60+, 528 envelopes integrados, 96 reconciliações geográficas, 924 limites Garwood complementares e 308.302 estimativas de causa/zero; regressão dos 28 perfis originais.
+- Teste em Chromium (Playwright), PT/EN/ES e larguras de 320/390/1280 px: código e descrição, acentos, capítulo, residuais, consulta inexistente, limpeza por teclado, preservação de seleção e ausência de novas solicitações de dados ao filtrar.
+- Mapa de 27 UFs, série de 16 anos, causas independentes e igualdade do resultado e CSV na recarga da URL canônica para a mesma causa; idiomas, impressão, legado, citação, navegação e regressões anteriores aprovados.
+- Diff funcional de 19 arquivos, nenhum arquivo de dados modificado. Commit base `2987a10dcce26cfa20ae32c2a2ceee957dc3596c`; validação exclusivamente em branch, não em produção.
+
+Os resultados automatizados sustentam a submissão à homologação, não a certificação formal de acessibilidade, estudo com participantes ou auditoria independente dos microdados.
 
 Fora do escopo: RD-03.05 (Dados/notebooks) e RD-06.05 (Flask V3) seguem no backlog. RD-04.02 (agregação por causa) permanece independente. Publicação depende de homologação expressa.

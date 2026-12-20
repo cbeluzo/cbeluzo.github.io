@@ -198,3 +198,7 @@ Publicação inicial [GitHub Pages 50646981666](https://github.com/cbeluzo/cbelu
 ## RD-03.02 — busca CID-10 (candidata)
 
 Implementação autorizada em 20/12/2026, [OM-CR-009](BUSCA_CID_OM_CR_009.md). Novo filtro local dos seletores de comparação/mapa, série e padronização. Reserva RF-072, sem mudança da linha de base OM-ET-001 v1.7. Teste local 3.102 verificações e regressões em amostra aprovados; CI integral e homologação pendentes.
+
+## Validação integral RD-03.02 — 20/12/2026
+
+[Validate Mortality CID search candidate 50654452451](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654452451) e [Validate Portal 50654452436](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654452436), concluídos com sucesso no commit funcional [1b6ffe2](https://github.com/cbeluzo/cbeluzo.github.io/commit/1b6ffe2c5ffe07fe8640506ef2dc35901c888183). 3.102 verificações de catálogo/código/descrição/capítulo; auditoria de 528 recortes e 308.302 estimativas Garwood; testes em Chromium (PT/EN/ES; 320/390/1280 px), filtros sem solicitação de dados, seleção preservada, CSV e resultados iguais na recarga canônica, mapa, série, padronização, impressão e legado. Regressores de navegação, citação, exportações e 60+ aprovados; diff sem mudanças em dados. [OM-CR-009](BUSCA_CID_OM_CR_009.md) em homologação; nenhuma publicação ou mudança da linha de base v1.7 de 102 IDs; RF-072 reservado. Aguardar autorização explícita. RD-03.05/Dados e RD-06.05/Flask V3 seguem no backlog.

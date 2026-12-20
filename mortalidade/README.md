@@ -4,13 +4,15 @@
 
 ## Documentação da versão territorial
 
+- [Glossário e ajuda contextual — OM-CR-004](GLOSSARIO_OM_CR_004.md): RD-02.03 publicada; 23 termos, três idiomas, busca local e retorno contextual.
+
 - [Exploração guiada — OM-CR-003](EXPLORACAO_OM_CR_003.md): RD-02.02 publicada, três etapas, seis objetivos e contexto preservado. Sem novas opções na entrada ou alterações de dados.
 
 - [Guia de primeiros passos — OM-CR-002](GUIA_OM_CR_002.md): RD-02.01 publicada, cinco etapas e retomada contextual; edição dos dados preservada.
 
 - [Nova jornada (OM-CR-001)](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e diferenciação visual homologadas. A edição de dados territorial-v1 permanece inalterada.
 
-- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.3, com 95 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
+- [Especificação técnica e rastreabilidade de requisitos](ESPECIFICACAO_TECNICA.md): revisão 1.4, com 98 identificadores permanentes, critérios de aceite, implementação, evidências e controle de mudanças.
 - [Roadmap de evolução e usabilidade](ROADMAP.md): planejamento incremental, preservação das capacidades existentes, revisão e homologação por entrega; [diagnóstico da jornada](UX_DIAGNOSTICO.md) e [arquitetura de informação proposta](UX_ARQUITETURA.md).
 
 - [Metodologia consolidada, indicadores, incerteza, auditoria e limites de interpretação](TERRITORIAL_METHODOLOGY.md).

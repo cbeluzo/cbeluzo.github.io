@@ -7,7 +7,7 @@
 | Data | 19/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
-| Referência | [Especificação técnica OM-ET-001, v1.3](ESPECIFICACAO_TECNICA.md) — 95 requisitos (86 originais + 4 da jornada + 2 do guia + 3 da exploração) |
+| Referência | [Especificação técnica OM-ET-001, v1.4](ESPECIFICACAO_TECNICA.md) — 98 IDs (86 originais + 4 da jornada + 2 do guia + 3 da exploração + 3 do glossário) |
 | Linha de base funcional | [4ed6a18](https://github.com/cbeluzo/cbeluzo.github.io/commit/4ed6a18653f834eb53609b5e273a8965c79f71a4) |
 | Linha de base documental | [67af6bb](https://github.com/cbeluzo/cbeluzo.github.io/commit/67af6bb1001195e11c41611609ee3961ca8f13ae) |
 

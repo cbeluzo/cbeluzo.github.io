@@ -1,6 +1,6 @@
 # OM-CR-009 — Busca CID-10 nos módulos analíticos (RD-03.02)
 
-**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral aprovada; homologada pelo responsável em 20/12/2026, com integração/publicação autorizadas. Implantação a confirmar. OM-ET-001 v1.8 incorpora RF-072 (103 IDs permanentes).
+**Data:** 20/12/2026 · **Estado:** autorizada pelo responsável; implementada em branch candidata; validação integral aprovada; homologada pelo responsável em 20/12/2026, com integração/publicação autorizadas. Publicada e verificada. OM-ET-001 v1.8 incorpora RF-072 (103 IDs permanentes).
 
 ## Requisitos e limites
 
@@ -37,4 +37,8 @@ Fora do escopo: RD-03.05 (Dados/notebooks) e RD-06.05 (Flask V3) seguem no backl
 
 ## Homologação — 20/12/2026
 
-[candidato 18b6f7d](https://github.com/cbeluzo/cbeluzo.github.io/commit/18b6f7df4905c0a13e2cd0e8339c576b6a38cbc8), [Validate Mortality CID search candidate 50654812193](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812193) e [Validate Portal 50654812236](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812236), ambos os workflows concluídos com sucesso. O responsável aprovou a integração e publicação. Registros de implantação e verificação pública serão acrescentados após confirmação.
+[candidato 18b6f7d](https://github.com/cbeluzo/cbeluzo.github.io/commit/18b6f7df4905c0a13e2cd0e8339c576b6a38cbc8), [Validate Mortality CID search candidate 50654812193](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812193) e [Validate Portal 50654812236](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50654812236), ambos os workflows concluídos com sucesso. O responsável aprovou a integração e publicação. Implantação e verificação pública registradas abaixo.
+
+## Publicação — 20/12/2026
+
+[integração 7910598](https://github.com/cbeluzo/cbeluzo.github.io/commit/7910598cb8913076c704a48f8a47ed49a51e4f8e), [GitHub Pages 50655208401](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50655208401), [Validate Mortality CID search candidate 50655194336](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50655194336) e [Validate Portal 50655209530](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50655209530) e [50655194375](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50655194375), concluídos com sucesso. Na inspeção em navegador desktop, a primeira consulta ainda trouxe scripts com revisão 60plus-r1 (possível cache ou propagação da implantação). Nova consulta confirmou `20261220-cid-search-r1`, três controles de busca, digitação sem acento `miocardio` com apenas I21 e Total no seletor, causa inicialmente preservada, seleção I21 e manutenção do recorte SP 2024 60+. [URL canônica sem revisão de cache](https://cbeluzo.github.io/mortalidade/index.html?ano=2024&grupo=60%2B&uf=35&cmp=1&cmp_cid=I21) reproduziu o resultado da comparação: 19.225 óbitos, 7.919.357 habitantes, 7,3431% dos óbitos e taxa 2,4276 por mil habitantes, suplemento territorial-v1+60plus-r1. Os demais recortes, idiomas e tamanhos de tela foram cobertos pela suíte automatizada; não se afirma inspeção pública manual exaustiva.

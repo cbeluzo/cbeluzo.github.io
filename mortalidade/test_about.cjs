@@ -40,6 +40,20 @@ async function run(){
  const browser=await chromium.launch(options);
  const p=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const expectedResearchYears=['2020','2020','2022','2022','2022','2023','2024','2025','2025','2026','2026'];
+ const expectedResearchLinks=[
+  'https://doi.org/10.1016/j.dib.2020.106093',
+  'https://doi.org/10.1016/j.imu.2020.100398',
+  'https://www.encontro2022.abep.org.br/conteudo/view?ID_CONTEUDO=1998',
+  'https://proceedings.science/proceedings/alap-2022/paper/153890?lang=es',
+  'https://proceedings.science/alap-2022/trabalhos/maternal-and-assistance-profile-associated-with-neonatal-mortality-preventable-u?lang=es',
+  'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/b4300158-63a2-4507-94be-1bfed95d94b7/UploadedImages/PAA_2023/PAA2023Program_Final.pdf#page=98',
+  'https://www.nepo.unicamp.br/ano/2024/',
+  'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/3e04a602-09fe-49d8-93e4-1dd0069a7f14/UploadedFiles/5OPsevlrTli2bk84jFBs_PAA2025ProgramBook_Final.pdf#page=102',
+  'https://lattes.cnpq.br/0351306309236913',
+  'https://proceedings.science/proceedings/alap-2026/paper/226626',
+  'https://proceedings.science/proceedings/abep-2026/paper/227550'
+ ];
  const langs=[['pt','pt-BR','sobre.html','Sobre o Observatório da Mortalidade','index.html'],['en','en','en/about.html','About the Mortality Observatory','en/index.html'],['es','es','es/acerca.html','Acerca del Observatorio de la Mortalidad','es/index.html']];
  try{
    // Standalone pages are entirely editorial; they do not load any mortality payloads.
@@ -48,11 +62,14 @@ async function run(){
      await p.goto(base+about+'?ano=2024&uf=35&grupo=90%2B&unrelated=x');
      assert.equal(await p.locator('html').getAttribute('lang'),htmlLang);
      assert.equal(await p.locator('h1').textContent(),title);
-     assert.equal(await p.locator('.research-list li').count(),5);
+     assert.equal(await p.locator('.research-list li').count(),expectedResearchLinks.length);
+     assert.deepEqual(await p.locator('.research-list h3 a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedResearchLinks);
+     assert.deepEqual((await p.locator('.research-list .publication-info').allTextContents()).map(meta=>meta.slice(0,4)),expectedResearchYears);
+     assert.equal(await p.locator('.research-list h3 a').nth(4).textContent(),await p.locator('.research-list h3 a').nth(5).textContent(),'ALAP 2022 / PAA 2023 contribution title');
      assert.equal(await p.locator('.qualifications div').count(),3);
      assert.equal(await p.locator('.profile-links a').count(),5);
      assert(await p.locator('a[href="https://orcid.org/0000-0003-1760-5121"]').isVisible());
-     assert(await p.locator('a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
+     assert(await p.locator('.profile-links a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
      assert.equal(await p.locator('.language-selection a[aria-current="page"]').count(),1);
      for(const l of langs)assertContext(await href(p,'.language-selection a[hreflang="'+l[1]+'"]'),{ano:'2024',uf:'35',grupo:'90+'});
      const target=await href(p,'#projectNav a:first-child');
@@ -65,6 +82,22 @@ async function run(){
      if(process.env.ABOUT_SCREENSHOT_DIR)await p.screenshot({path:path.join(process.env.ABOUT_SCREENSHOT_DIR,'about-'+lang+'-desktop.png'),fullPage:true});
      await p.setViewportSize({width:390,height:844});
      if(process.env.ABOUT_SCREENSHOT_DIR)await p.screenshot({path:path.join(process.env.ABOUT_SCREENSHOT_DIR,'about-'+lang+'-mobile.png'),fullPage:true});
+   }
+   // Static content and links remain available without JS.
+   const staticCtx=await browser.newContext({javaScriptEnabled:false});
+   const staticPage=await staticCtx.newPage();
+   for(const [lang,htmlLang,about] of langs){
+     await staticPage.goto(base+about);
+     assert.equal(await staticPage.locator('html').getAttribute('lang'),htmlLang);
+     assert(await staticPage.locator('h1').isVisible());
+     assert.deepEqual(await staticPage.locator('.research-list h3 a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedResearchLinks);
+     assert.equal(await staticPage.locator('#projectNav a:first-child').getAttribute('href'),'index.html');
+   }
+   await staticCtx.close();
+   if(process.env.ABOUT_EDITORIAL_ONLY==='1'){
+     assert.deepEqual(errors,[]);
+     console.log('About editorial: 3 locales, 11 works each, precise sources and chronology, 320/390/1280px, no data requests, query propagation and no-JS verified.');
+     return;
    }
    // National selection (including a group change, whose URL may not be rewritten).
    await p.goto(base+'?ano=2017&grupo=0');
@@ -97,16 +130,8 @@ async function run(){
    assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'90+');
    assert.equal(await p.locator('#geoSelect').inputValue(),'35');
    assert.equal(await p.locator('#yearSelect').inputValue(),'2024');
-   // Static content and links remain available without JS.
-   const staticCtx=await browser.newContext({javaScriptEnabled:false});
-   const staticPage=await staticCtx.newPage();
-   await staticPage.goto(base+'sobre.html');
-   assert(await staticPage.locator('h1').isVisible());
-   assert(await staticPage.locator('.research-list li').count()===5);
-   assert.equal(await staticPage.locator('#projectNav a:first-child').getAttribute('href'),'index.html');
-   await staticCtx.close();
    assert.deepEqual(errors,[]);
-   console.log('About: 3 localized static pages, 5 public research links, qualifications, mobile/desktop, no data loading, language round trip, national and territorial context, and no-JS navigation verified.');
+   console.log('About: 3 localized static pages, 11 linked research and teaching contributions, qualifications, mobile/desktop, no data loading, language round trip, national and territorial context, and no-JS navigation verified.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 }
 run().catch(e=>{console.error(e);server.close();process.exitCode=1});

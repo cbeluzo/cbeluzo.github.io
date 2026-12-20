@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.20 |
+| Revisão | 0.21 |
 | Data | 20/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -37,7 +37,7 @@ Os IDs de entregas **RD-XX.YY** abaixo identificam planejamento e não são novo
 | RD-01.03 | Protótipo navegável — **APROVADO** | [OM-UX-003, commit 447353d](https://github.com/cbeluzo/cbeluzo.github.io/blob/447353de9b132b440b698c29c9f78989b8450c54/mortalidade/prototipo-jornada/README.md): HTML autônomo responsivo, PT/EN/ES, exemplos reais congelados e links para a plataforma vigente, na branch isolada. | Prototipação autorizada após RD-01.02 |
 | RD-01.04 | Integração da nova entrada — **PUBLICADA** | [OM-CR-001](JORNADA_OM_CR_001.md): entrada orientada, navegação contextual e cores por funcionalidade; aceite pelo responsável; integração fast-forward e publicação pública confirmada. | Aceite RD-01.03 |
 | RD-01.05 | Padronização do menu global — **SOLICITADA; EM REVISÃO DE ESCOPO** | Mesmo cabeçalho e destinos nos três idiomas, com navegação contextual secundária preservada; manter parâmetros e rotas existentes. | Revisão do responsável |
-| RD-01.06 | Atualização da página Sobre — **SOLICITADA; EM REVISÃO DE ESCOPO** | Complementar a produção ABEP/ALAP/PAA 2022–2025, separar anais, apresentações e minicursos, confirmar fontes e localizar textos. | Revisão documental |
+| RD-01.06 | Atualização da página Sobre — **CANDIDATA; AGUARDA HOMOLOGAÇÃO** | Complementar a produção ABEP/ALAP/PAA 2022–2025, separar anais, apresentações e minicursos, confirmar fontes e localizar textos. | Revisão documental |
 
 **Portão:** não avançar à próxima etapa sem a revisão da anterior. O contrato de entrada foi homologado em RD-01.04: pasta vazia abre a apresentação; consultas e index.html explícito preservam o modo relatório. A edição histórica nacional 2.5 permanece acessível. Oferecer o relatório histórico por acesso explícito, preservando links antigos, inclusive âncoras e consultas sem UF. Documentar alegações e estado em cada versão.
 
@@ -109,7 +109,7 @@ A ordem das fases 04–06 pode ser revista segundo interesse científico, dispon
 
 ### Repriorização solicitada em 20/12/2026 — antes de RD-03.02
 
-O responsável solicitou três correções na edição atual e o registro de uma evolução V3. As correções têm precedência sobre a implementação da busca CID-10 (RD-03.02), que continua em proposta. As decisões de escopo abaixo são propostas para revisão, sem implementação, homologação, alteração de dados, publicação funcional ou atribuição de novos IDs normativos nesta revisão.
+O responsável solicitou três correções na edição atual e o registro de uma evolução V3. As correções têm precedência sobre a implementação da busca CID-10 (RD-03.02), que continua em proposta. A RD-01.06 foi autorizada pelo responsável em 20/12/2026, que confirmou a lista bibliográfica; a candidata [OM-CR-006](SOBRE_OM_CR_006.md) aguarda homologação. As demais decisões de escopo abaixo permanecem propostas, sem implementação, homologação, alteração de dados, publicação funcional ou atribuição de novos IDs normativos.
 
 **RD-01.06 — Sobre (OM-RF-048, 049, 050).** Candidatos identificados pelo currículo Lattes fornecido pelo responsável (XML de 14/12/2026) e/ou fontes públicas dos eventos, consultadas em 20/12/2026:
 
@@ -121,7 +121,7 @@ O responsável solicitou três correções na edição atual e o registro de uma
 | 2023 · PAA, New Orleans | Maternal and Assistance Profile Associated With Neonatal Mortality Preventable Underlying Causes of Death Using Machine Learning and Administrative Health Data | [Programa oficial, sessão P07](https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/b4300158-63a2-4507-94be-1bfed95d94b7/UploadedImages/PAA_2023/PAA2023Program_Final.pdf#page=98); apresentação em congresso, com registro de trabalho completo no Lattes. Mesmo título da ALAP 2022: diferenciar contribuições/eventos, não afirmar publicação independente sem evidência. |
 | 2024 | Tese de doutorado | Já consta da página Sobre. Busca não confirmou trabalho adicional de ABEP/ALAP/PAA em 2024; não inferir título, participação ou ausência definitiva. Conferir documentação suplementar se localizada. |
 | 2025 · PAA, Washington, DC | Using Machine Learning to Evaluate Neonatal Mortality Socioeconomic Factors | [Programa oficial, sessão P06](https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/3e04a602-09fe-49d8-93e4-1dd0069a7f14/UploadedFiles/5OPsevlrTli2bk84jFBs_PAA2025ProgramBook_Final.pdf#page=102) e [Anuário de Pesquisa Unicamp](https://pesquisa.dados.unicamp.br/lattes/unidades/producoes/IFCH/PRODU%C3%87%C3%95ES); resumo expandido no Lattes. |
-| 2025 · Rede de Saúde e Mortalidade da ALAP | Aplicação de machine learning no análises de mortalidade neonatal (título conforme Lattes) | II Seminário Virtual Regional de Pesquisa; registro curricular como seminário, não trabalho em anais. Localizar fonte primária pública e confirmar a redação do título antes da inclusão. |
+| 2025 · Rede de Saúde e Mortalidade da ALAP | Aplicação de machine learning no análises de mortalidade neonatal (título conforme Lattes) | II Seminário Virtual Regional de Pesquisa; registro curricular como seminário, não trabalho em anais. Responsável confirmou a atividade; link ao Lattes público, com indicação de registro curricular e título de redação ajustada. Fonte primária específica do evento ainda não localizada. |
 
 Critério de aceite: atualizar o gerador `build_about.py` e os três produtos HTML, ajustar a introdução da lista para explicitar os tipos de produção, preservar itens já publicados, usar rótulos de tipo/ano/evento e links verificáveis, não divulgar o XML privado; verificar geração determinística, links, navegabilidade e equivalência PT/EN/ES. Não alterar dados ou estimadores.
 
@@ -196,3 +196,4 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 | 0.18 | 20/12/2026 | RD-03.01 homologada e integração autorizada ([7cb9f50](https://github.com/cbeluzo/cbeluzo.github.io/commit/7cb9f509eb065082fea1050bc267d824d49d84c2)); OM-ET-001 v1.5, 101 IDs permanentes; regressões e auditoria aprovadas, teste visual móvel pendente. RD-03.02 em proposta, sem implementação. |
 | 0.19 | 20/12/2026 | RD-03.01 publicada e verificada: [59e3557](https://github.com/cbeluzo/cbeluzo.github.io/commit/59e355717beaa9a4bb8bd70202557488015c863a); [GitHub Pages 50602920725](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602920725) e [Validate Portal 50602921883](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602921883) e [50602918813](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50602918813), concluídos com sucesso em 20/12/2026. OM-ET-001 v1.5, 101 IDs. RD-03.02 em proposta, revisão pendente. |
 | 0.20 | 20/12/2026 | Solicitações de correção e repriorização registradas: RD-01.05/06 (menu e Sobre), RD-04.05 (perfil 60+) e evolução V3 em RD-06.05 (instalação local Flask). Evidências bibliográficas e propostas de aceite registradas. RD-03.02 permanece não iniciada; nenhuma mudança funcional ou de dados, nem alteração dos 101 IDs homologados. |
+| 0.21 | 20/12/2026 | Lista bibliográfica aprovada pelo responsável; RD-01.06 candidata em branch isolada, OM-CR-006. Testes estáticos e contrato de contexto aprovados; teste em navegador bloqueado pela ausência do executável Chromium. Aguardando homologação e autorização de integração. Os 101 IDs e dados homologados permanecem inalterados. |

@@ -155,7 +155,7 @@
     }
     el('territorialProfileSelect').addEventListener('change',()=>select(el('territorialProfileSelect').value));
     for(const [id,delta] of [['territorialPrev',-1],['territorialNext',1]])el(id).addEventListener('click',()=>{if(payload){const list=profiles(payload),i=list.findIndex(x=>x.id===group);if(list[i+delta])select(list[i+delta].id);}});
-    el('territorialOverview').addEventListener('click',e=>{const b=e.target.closest('[data-territorial-profile]');if(b){select(b.dataset.territorialProfile);el('territorialProfileSelect').scrollIntoView?.({block:'center'});}});
+    el('territorialOverview').addEventListener('click',e=>{const b=e.target.closest('[data-territorial-profile]');if(b){select(b.dataset.territorialProfile);el('territorialProfile').scrollIntoView?.({block:'start'});}});
     el('territorialCSV').addEventListener('click',()=>{if(payload)download(profiles(payload),'todos');});
     el('territorialSelectedCSV').addEventListener('click',()=>{if(payload)download([profiles(payload).find(p=>p.id===group)],group);});
     el('territorialPrintBtn').addEventListener('click',()=>{if(payload){preparePrint();w.print();}});

@@ -23,6 +23,7 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('href="project.css"','href="../project.css"')
  result=result.replace('href="journey.css"','href="../journey.css"')
  result=result.replace('href="glossary.css"','href="../glossary.css"')
+ result=result.replace('href="integrated_context.css"','href="../integrated_context.css"')
  result=render_help_markers(result,lang)
  result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
  result=result.replace('data-context-href="inicio.html">Início</a>', 'data-context-href="inicio.html">'+('Home' if lang=='en' else 'Inicio')+'</a>')

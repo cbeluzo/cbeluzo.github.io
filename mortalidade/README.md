@@ -4,6 +4,8 @@
 
 ## Documentação da versão territorial
 
+- [Contexto e filtros integrados — OM-CR-005](FILTROS_OM_CR_005.md): RD-03.01 candidata à homologação nesta branch; recorte editável no relatório territorial, sem novos controles na entrada. Produção inalterada.
+
 - [Glossário e ajuda contextual — OM-CR-004](GLOSSARIO_OM_CR_004.md): RD-02.03 publicada; 23 termos, três idiomas, busca local e retorno contextual.
 
 - [Exploração guiada — OM-CR-003](EXPLORACAO_OM_CR_003.md): RD-02.02 publicada, três etapas, seis objetivos e contexto preservado. Sem novas opções na entrada ou alterações de dados.
@@ -120,3 +122,4 @@ O teste verifica os dezesseis anos e os 26 perfis de cada idioma, a equivalênci
 ### Glossário e ajuda contextual — RD-02.03
 
 [OM-CR-004](GLOSSARIO_OM_CR_004.md): 23 conceitos em PT/EN/ES, com fontes e âncoras, busca local por termos e sinônimos, cinco categorias, links contextuais em dez seções e no guia. Nenhum novo cartão na entrada, cálculo, dado, telemetria ou biblioteca. Retorno preserva os parâmetros suportados da consulta e a seção quando válida. Sem JavaScript: leitura e navegação estáticas; busca e conservação dinâmica de contexto requerem JS. Homologada e publicada em 19/12/2026; especificação OM-ET-001 v1.4, RF-065–067. [Glossário PT](glossario.html), [EN](en/glossario.html), [ES](es/glossario.html). Publicação funcional: [5931acf](https://github.com/cbeluzo/cbeluzo.github.io/commit/5931acf24ff4899247ada8544113e539563d8867).
+

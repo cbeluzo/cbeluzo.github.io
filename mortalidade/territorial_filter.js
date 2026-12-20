@@ -76,6 +76,7 @@
     const standard=standardFactory?.({window:w,document:d,getLoader,catalogue,onChange:()=>persist(yearSelect.value,lastCode),
       onSelectTerritory:code=>apply(code),onSelectYear:year=>{if(Array.from(yearSelect.options).some(o=>o.value===year)){yearSelect.value=year;w.MortalidadeNational?.refresh();return apply(lastCode);}}});
     select.innerHTML=optionHTML(lang);
+    const contextBar=w.MortalidadeIntegratedContext?.mount(w,d);
     function getLoader(){return loader||(loader=loaderFactory());}
     function query(){return new URL(w.location.href);}
     function persist(year,code){
@@ -87,6 +88,7 @@
       comparison?.appendParams(u.searchParams,code!==null);trend?.appendParams(u.searchParams,code!==null);standard?.appendParams(u.searchParams,code!==null);
       w.history.replaceState(null,'',u.pathname+u.search+u.hash);
       w.MortalidadeProjectNav?.refresh(u.searchParams);
+      contextBar?.refresh();
       for(const id of ['langPt','langEn','langEs']){
         const a=el(id),target=new URL(a.href,w.location.href);
         target.searchParams.set('ano',String(year));if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
@@ -119,6 +121,7 @@
       lastCode=code;
       const geo=Object.prototype.hasOwnProperty.call(byCode,code)?byCode[code]:null;
       select.value=code===null?'0':geo?code:'';
+      contextBar?.setMode(code!==null,'loading');
       if(write)persist(year,code);
       if(code===null){
         if(loader)loader.cancel();
@@ -133,7 +136,7 @@
       showNational(false);clearPreview();previewContext(year,geo);
       if(!geo){
         if(loader)loader.cancel();
-        status(l.invalid,true);
+        status(l.invalid,true);contextBar?.setMode(true,'invalid');
         return null;
       }
       status(l.loading);
@@ -147,13 +150,13 @@
         el('territorialInfant').textContent=dec(profiles.infantil.rate);
         el('territorialNeo').textContent=dec(profiles.neonatal.rate);
         report.show(payload,geo.name,desiredGroup);desiredGroup=report.group();
-        el('territorialStats').hidden=false;status(l.ready);
+        el('territorialStats').hidden=false;status(l.ready);contextBar?.setMode(true,'ready');
         persist(year,code);comparison?.show(payload,desiredGroup);trend?.show(payload,desiredGroup,geo.name);standard?.show(payload,geo.name);
         return payload;
       }catch(error){
         if(request!==generation||error?.name==='AbortError')return null;
         clearPreview();status(['UNSUPPORTED_CRYPTO','UNSUPPORTED_COMPRESSION','UNSUPPORTED_FETCH'].includes(error?.code)?l.unsupported:l.failed,true);
-        el('territorialRetry').hidden=false;return null;
+        el('territorialRetry').hidden=false;contextBar?.setMode(true,'failed');return null;
       }
     }
     select.addEventListener('change',()=>apply(select.value));

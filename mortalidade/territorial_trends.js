@@ -34,6 +34,7 @@
       other.territory.metadata.kind!==base.territory.metadata.kind||other.data_status!==edition(year)||
       other.population_reference_date!==String(year)+'-07-01'||a.unit!==b.unit||
       !['sim','sinasc','ibge'].every(k=>/^[0-9a-f]{64}$/.test(other.source_hashes?.[k]||'')))throw new Error('Incompatible historical edition');
+    if(id==='60+'&&!C.sameSupplement(base,other))throw new Error('Incompatible 60+ supplement');
     return b;
   }
   function observation(base,payload,year,group,cause,limits){
@@ -41,7 +42,7 @@
     if(!payload)return {...meta,status:'unavailable'};
     try{
       const p=assertHistorical(base,payload,year,group);
-      return {...meta,status:'verified',...C.measure(p,cause,limits),sourceHashes:payload.source_hashes,populationReference:payload.population_reference_date};
+      return {...meta,status:'verified',...C.measure(p,cause,limits),sourceHashes:payload.source_hashes,populationReference:payload.population_reference_date,...(group==='60+'?{supplement:payload.supplement}:{})};
     }catch{return {...meta,status:'unavailable'};}
   }
   function value(row,metric){
@@ -124,7 +125,7 @@
   const columns=['ano','territorio_codigo','territorio_nome','grupo_id','grupo','causa_cid10','descricao_causa','edicao','estado','indicador_visualizado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV({payload,group,cause,dict,metric,rows,lang,geo}){
     const i=R.locale(lang),m=locale(lang),p=profile(payload,group),desc=cause==='total'?m.total:dict[cause];
-    const out=[columns,...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?C.LOOKUP_SHA:null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang])];
+    const senior=group==='60+',out=[senior?[...columns,...R.supplementColumns]:columns,...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -164,7 +165,7 @@
           if(abort.signal.aborted)return {year};
           try{
             let data=Number(payload.year)===year?payload:cache.get(year);
-            if(!data)data=await getLoader().load(year,payload.code,{signal:abort.signal});
+            if(!data||group==='60+'&&!data.territory.older60plus)data=await getLoader().load(year,payload.code,{signal:abort.signal,include60plus:group==='60+'});
             if(abort.signal.aborted)return {year};
             const p=assertHistorical(payload,data,year,group);cache.set(year,data);
             return {year,data,p};
@@ -172,7 +173,7 @@
         });
         if(current!==sequence||abort.signal.aborted)return [];
         let limits=null;
-        if(packets.some(x=>x.p&&C.needsLimits(x.p,cause))){try{limits=await loadLimits();}catch{/* affected observations remain unavailable */}}
+        if(packets.some(x=>x.p&&C.needsLimits(x.p,cause))){try{limits=await loadLimits(group);}catch{/* affected observations remain unavailable */}}
         if(current!==sequence||abort.signal.aborted)return [];
         rows=packets.map(x=>observation(payload,x.data,x.year,group,cause,limits));
         const failed=rows.filter(r=>r.status!=='verified').length;

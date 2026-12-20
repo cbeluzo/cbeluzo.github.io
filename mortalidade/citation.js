@@ -9,11 +9,11 @@
   const paths={pt:'index.html',en:'en/index.html',es:'es/index.html'};
   const styles=['abnt','ieee','apa','vancouver'];
   const texts={
-    pt:{site:'Observatório da Mortalidade',territorial:'Brasil, Grandes Regiões e Unidades da Federação, 2010–2025',national:'Brasil, 2010–2025',edition:'Edição',type:'Relatório interativo',preliminary:'dados preliminares de 2025',groupAll:'Todas as idades',group90:'90 anos ou mais (agregado)',age:(a,b)=>a+' a '+b+' anos',age100:'100 anos ou mais',infantil:'Mortalidade infantil (menores de 1 ano)',neonatal:'Mortalidade neonatal (0–27 dias)',precoce:'Neonatal precoce (0–6 dias)',tardia:'Neonatal tardia (7–27 dias)',pos:'Pós-neonatal (28 dias a menos de 1 ano)',regions:['Brasil','Norte','Nordeste','Sudeste','Sul','Centro-Oeste'],retrieve:d=>'Recuperado em '+d.day+' de '+d.ptFull+' de '+d.year+', de ',modules:{cmp:'comparação territorial',cmp_map:'mapa',serie:'série histórica 2010–2025',pad:'padronização por idade (todas as idades)'}},
-    en:{site:'Mortality Observatory',territorial:'Brazil, Major Regions and Federative Units, 2010–2025',national:'Brazil, 2010–2025',edition:'Edition',type:'Interactive report',preliminary:'preliminary 2025 data',groupAll:'All ages',group90:'Ages 90+ (aggregate)',age:(a,b)=>'Ages '+a+'–'+b,age100:'Ages 100+',infantil:'Infant mortality (under 1 year)',neonatal:'Neonatal mortality (0–27 days)',precoce:'Early neonatal (0–6 days)',tardia:'Late neonatal (7–27 days)',pos:'Post-neonatal (28 days to under 1 year)',regions:['Brazil','North','Northeast','Southeast','South','Central-West'],retrieve:d=>'Retrieved '+d.enFull+' '+d.day+', '+d.year+', from ',modules:{cmp:'territorial comparison',cmp_map:'map',serie:'2010–2025 time series',pad:'age standardization (all ages)'}},
-    es:{site:'Observatorio de la Mortalidad',territorial:'Brasil, Grandes Regiones y Unidades de la Federación, 2010–2025',national:'Brasil, 2010–2025',edition:'Edición',type:'Informe interactivo',preliminary:'datos preliminares de 2025',groupAll:'Todas las edades',group90:'90 años o más (agregado)',age:(a,b)=>a+' a '+b+' años',age100:'100 años o más',infantil:'Mortalidad infantil (menores de 1 año)',neonatal:'Mortalidad neonatal (0–27 días)',precoce:'Neonatal precoz (0–6 días)',tardia:'Neonatal tardía (7–27 días)',pos:'Posneonatal (28 días a menos de 1 año)',regions:['Brasil','Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],retrieve:d=>'Recuperado el '+d.day+' de '+d.esFull+' de '+d.year+', de ',modules:{cmp:'comparación territorial',cmp_map:'mapa',serie:'serie histórica 2010–2025',pad:'estandarización por edad (todas las edades)'}}
+    pt:{site:'Observatório da Mortalidade',territorial:'Brasil, Grandes Regiões e Unidades da Federação, 2010–2025',national:'Brasil, 2010–2025',edition:'Edição',type:'Relatório interativo',preliminary:'dados preliminares de 2025',groupAll:'Todas as idades',group90:'90 anos ou mais (agregado)',group60:'60 anos ou mais (agregado)',age:(a,b)=>a+' a '+b+' anos',age100:'100 anos ou mais',infantil:'Mortalidade infantil (menores de 1 ano)',neonatal:'Mortalidade neonatal (0–27 dias)',precoce:'Neonatal precoce (0–6 dias)',tardia:'Neonatal tardia (7–27 dias)',pos:'Pós-neonatal (28 dias a menos de 1 ano)',regions:['Brasil','Norte','Nordeste','Sudeste','Sul','Centro-Oeste'],retrieve:d=>'Recuperado em '+d.day+' de '+d.ptFull+' de '+d.year+', de ',modules:{cmp:'comparação territorial',cmp_map:'mapa',serie:'série histórica 2010–2025',pad:'padronização por idade (todas as idades)'}},
+    en:{site:'Mortality Observatory',territorial:'Brazil, Major Regions and Federative Units, 2010–2025',national:'Brazil, 2010–2025',edition:'Edition',type:'Interactive report',preliminary:'preliminary 2025 data',groupAll:'All ages',group90:'Ages 90+ (aggregate)',group60:'Ages 60+ (aggregate)',age:(a,b)=>'Ages '+a+'–'+b,age100:'Ages 100+',infantil:'Infant mortality (under 1 year)',neonatal:'Neonatal mortality (0–27 days)',precoce:'Early neonatal (0–6 days)',tardia:'Late neonatal (7–27 days)',pos:'Post-neonatal (28 days to under 1 year)',regions:['Brazil','North','Northeast','Southeast','South','Central-West'],retrieve:d=>'Retrieved '+d.enFull+' '+d.day+', '+d.year+', from ',modules:{cmp:'territorial comparison',cmp_map:'map',serie:'2010–2025 time series',pad:'age standardization (all ages)'}},
+    es:{site:'Observatorio de la Mortalidad',territorial:'Brasil, Grandes Regiones y Unidades de la Federación, 2010–2025',national:'Brasil, 2010–2025',edition:'Edición',type:'Informe interactivo',preliminary:'datos preliminares de 2025',groupAll:'Todas las edades',group90:'90 años o más (agregado)',group60:'60 años o más (agregado)',age:(a,b)=>a+' a '+b+' años',age100:'100 años o más',infantil:'Mortalidad infantil (menores de 1 año)',neonatal:'Mortalidad neonatal (0–27 días)',precoce:'Neonatal precoz (0–6 días)',tardia:'Neonatal tardía (7–27 días)',pos:'Posneonatal (28 días a menos de 1 año)',regions:['Brasil','Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],retrieve:d=>'Recuperado el '+d.day+' de '+d.esFull+' de '+d.year+', de ',modules:{cmp:'comparación territorial',cmp_map:'mapa',serie:'serie histórica 2010–2025',pad:'estandarización por edad (todas las edades)'}}
   };
-  const groups=new Set(M.groups),territorialGroups=new Set([...M.groups,'all','90+']),causes=new Set(M.causes);
+  const groups=new Set(M.groups),territorialGroups=new Set([...M.groups,'all','90+','60+']),causes=new Set(M.causes);
   function language(raw){return Object.hasOwn(texts,raw)?raw:'pt';}
   function localDate(date=new Date()){
     return String(date.getFullYear()).padStart(4,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
@@ -58,7 +58,7 @@
     return {edition,valid:true,year,uf:territorial?uf:null,group,params:q};
   }
   function groupName(group,t){
-    if(group==='all')return t.groupAll;if(group==='90+')return t.group90;if(group==='100')return t.age100;
+    if(group==='all')return t.groupAll;if(group==='90+')return t.group90;if(group==='60+')return t.group60;if(group==='100')return t.age100;
     if(groups.has(group)&&!/^\d+$/.test(group))return t[group];
     return t.age(Number(group),Number(group)+4);
   }
@@ -77,7 +77,7 @@
   function makeRecord(selection,scope,lang,iso){
     lang=language(lang);dateParts(iso);
     if(!['edition','selection'].includes(scope)||scope==='selection'&&!selection.valid)throw Error('Invalid reference scope');
-    const t=texts[lang],ed=selection.edition,version=M.versions[ed],specific=scope==='selection';
+    const t=texts[lang],ed=selection.edition,specific=scope==='selection',senior=ed==='territorial'&&selection.valid&&selection.group==='60+',version=senior?M.supplement.version:M.versions[ed];
     const project=t.site+': '+t[ed];
     const modules=specific?moduleNames(selection,t):[];
     const hasSeries=specific&&(selection.params.get('serie')==='1'||selection.params.get('pad_view')==='series');
@@ -86,15 +86,17 @@
     // Project-wide reference identifies the edition; detailed reference describes the
     // actual rendered query. The publication year describes the edition, not data year.
     const title=specific?t.site+': '+description+(prelim?' ('+t.preliminary+')':''):project;
-    const params=specific?selection.params:new URLSearchParams(ed==='territorial'?{uf:'0'}:{});
+    const params=specific?selection.params:new URLSearchParams(ed==='territorial'?(senior?{ano:'2025',uf:'0',grupo:'60+'}:{uf:'0'}):{});
     const url=BASE+paths[lang]+(params.size?'?'+params.toString():'');
-    const hash=specific?(ed==='territorial'?M.territorial[selection.year][selection.uf]:M.national[selection.year]):null;
-    const archive=REPO+'tree/'+M.archive+'/mortalidade';
-    const manifest=REPO+'blob/'+M.archive+'/mortalidade/'+(ed==='territorial'?'dados/territorial/v1/manifest.json':'baseline-v2.5.json');
+    const baseHash=specific?(ed==='territorial'?M.territorial[selection.year][selection.uf]:M.national[selection.year]):null;
+    const hash=specific&&senior?M.supplement.territorial[selection.year][selection.uf]:baseHash;
+    const archiveCommit=senior?M.supplement.archive:M.archive,archive=REPO+'tree/'+archiveCommit+'/mortalidade';
+    const manifest=REPO+'blob/'+archiveCommit+'/mortalidade/'+(senior?'dados/territorial/60plus_r1/manifest.json':ed==='territorial'?'dados/territorial/v1/manifest.json':'baseline-v2.5.json');
     return {author:M.author,orcid:'https://orcid.org/0000-0003-1760-5121',title,site:t.site,version,editionYear:M.editionYear,scope,language:lang,type:t.type,url,accessDate:iso,
       description,preliminary2025:specific?prelim:true,parameters:Object.fromEntries(params),query:specific?{year:Number(selection.year),territory:selection.uf,group:selection.group,modules}:null,
       selectedDataSHA256:hash,hashKind:specific?(ed==='territorial'?'uncompressed JSON payload':'annual JavaScript file'):null,
-      dataManifestSHA256:ed==='territorial'?M.manifestHash:M.baselineHash,dataManifestURL:manifest,archivedDataCommit:M.archive,archivedDataURL:archive,nationalBaselineCommit:ed==='national'?M.baselineCommit:null,
+      dataManifestSHA256:senior?M.supplement.manifestHash:ed==='territorial'?M.manifestHash:M.baselineHash,dataManifestURL:manifest,archivedDataCommit:archiveCommit,archivedDataURL:archive,nationalBaselineCommit:ed==='national'?M.baselineCommit:null,
+      ...(senior?{baseSelectedDataSHA256:baseHash,baseDataManifestSHA256:M.manifestHash,baseArchivedDataCommit:M.archive,supplementaryGarwoodSHA256:M.supplement.lookupHash}:{}),
       note:'Archived revision identifies the frozen data and methodology; record the actual published code SHA separately. No DOI is asserted.'};
   }
   function references(r){
@@ -130,7 +132,7 @@
     scope.value=selection.valid&&q.get('cite_scope')!=='edition'?'selection':'edition';
     const today=localDate();
     try{dateParts(q.get('cite_access')||today);date.value=q.get('cite_access')||today;}catch{date.value=today;}
-    el('citeEdition').textContent=M.versions[selection.edition]+' · '+M.editionYear;
+    el('citeEdition').textContent=(selection.valid&&selection.group==='60+'?M.supplement.version:M.versions[selection.edition])+' · '+M.editionYear;
     el('citeContext').textContent=selection.valid?describe(selection,lang):(selection.reason==='none'?messages.none:messages.invalid);
     let current=null,formatted=null;
     function refreshFlags(){

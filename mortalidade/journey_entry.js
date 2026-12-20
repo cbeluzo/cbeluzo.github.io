@@ -14,7 +14,7 @@
  'use strict';
  const keys=['ano','uf','grupo','cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'];
  const states=['12','27','16','13','29','23','53','32','52','21','51','50','31','15','25','41','26','22','33','24','43','11','14','42','35','28','17'];
- const geos=new Set(['0','1','2','3','4','5',...states]), groups=new Set(['all','90+','infantil','neonatal','precoce','tardia','pos',...Array.from({length:21},(_,i)=>String(i*5))]);
+ const geos=new Set(['0','1','2','3','4','5',...states]), groups=new Set(['all','90+','60+','infantil','neonatal','precoce','tardia','pos',...Array.from({length:21},(_,i)=>String(i*5))]);
  const query=input=>new URLSearchParams(input);
  function context(input){const src=query(input),out=query();for(const k of keys){const v=src.get(k);if(v!==null&&v.length>0&&v.length<=200&&/^[A-Za-z0-9+,\-]+$/.test(v))out.set(k,v);}return out;}
  function entry(input){
@@ -37,13 +37,13 @@
  function validContext(params){
   const q=context(params);const y=q.get('ano'),uf=q.get('uf'),g=q.get('grupo');
   if(!/^(201[0-9]|202[0-5])$/.test(y||'')||(uf!==null&&!geos.has(uf))||(g!==null&&!groups.has(g)))return null;
-  if(uf===null&&(['all','90+'].includes(g)||['cmp','serie','pad'].some(k=>q.has(k))))return null;
+  if(uf===null&&(['all','90+','60+'].includes(g)||['cmp','serie','pad'].some(k=>q.has(k))))return null;
   return q;
  }
  function analysis(task,params){
   const c=validContext(params),q=new URLSearchParams();
   q.set('ano',c?.get('ano')||'2025');
-  if(task==='legacy'){q.set('grupo',c?.get('grupo')&&!['all','90+'].includes(c.get('grupo'))?c.get('grupo'):'0');return {query:q.toString(),anchor:''};}
+  if(task==='legacy'){q.set('grupo',c?.get('grupo')&&!['all','90+','60+'].includes(c.get('grupo'))?c.get('grupo'):'0');return {query:q.toString(),anchor:''};}
   q.set('uf',c?.get('uf')||'0');
   q.set('grupo',task==='infant'?'infantil':(c?.get('uf')!==null&&c?.get('grupo')?c.get('grupo'):'all'));
   const anchors={causes:'territorialProfile',infant:'territorialProfile',comparison:'comparisonHost',map:'mapHost',series:'trendHost',standard:'stdHost',method:'territorialMethods'};

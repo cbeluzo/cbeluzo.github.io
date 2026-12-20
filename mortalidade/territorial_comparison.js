@@ -2,10 +2,11 @@
 (function(root,factory){
   const browser=typeof module!=='object'||!module.exports;
   const base=browser&&root.document?.currentScript?new URL('dados/territorial/comparison_v1/',root.document.currentScript.src).href:null;
-  const api=factory(browser?root.MortalidadeReport:require('./territorial_report.js'),base,browser?root.MortalidadeMap:require('./territorial_map.js'));
+  const api=factory(browser?root.MortalidadeReport:require('./territorial_report.js'),base,browser?root.MortalidadeMap:require('./territorial_map.js'),browser?root.MortalidadeTerritorial:require('./territorial_loader.js'));
   if(browser)root.MortalidadeComparison=api;else module.exports=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(reportAPI,defaultBase,mapAPI){
+})(typeof globalThis!=='undefined'?globalThis:this,function(reportAPI,defaultBase,mapAPI,loaderAPI){
   'use strict';
+  const SUPPLEMENT=loaderAPI.SUPPLEMENT;
   const LOOKUP_SHA='b33277acc5f545c48a442de892ba3a82b157d7947ece79c30babfd25d80126f5';
   const MANIFEST_SHA='d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,9 +51,13 @@
   function assertComparable(base,other,id,code){
     if(!other||other.code!==code||base.schema_version!==other.schema_version||String(base.year)!==String(other.year)||base.data_status!==other.data_status||base.population_reference_date!==other.population_reference_date||
        ['sim','sinasc','ibge'].some(k=>base.source_hashes?.[k]!==other.source_hashes?.[k]))throw new Error('Incompatible territorial edition');
+    if(id==='60+'&&!sameSupplement(base,other))throw new Error('Incompatible 60+ supplement');
     const a=findProfile(base,id),b=findProfile(other,id);
     if(a.unit!==b.unit||(a.denominator===null)!==(b.denominator===null))throw new Error('Incompatible exposure');
     return b;
+  }
+  function sameSupplement(a,b){
+    return [a,b].every(p=>p?.supplement?.version===SUPPLEMENT.version&&p.supplement.manifest_sha256===SUPPLEMENT.manifestSHA&&/^[a-f0-9]{64}$/.test(p.supplement.raw_sha256));
   }
   function needsLimits(p,cause){return cause!=='total'&&p.denominator!==null&&!p.top.some(r=>r.code===cause);}
   function measure(p,cause,limits){
@@ -73,16 +78,16 @@
     }
     return {count,denominator:den,rate,ci95,share:p.total?100*count/p.total:null,unit:p.unit,
       precision:den===null?'no_denominator':count===0?'zero_count':count<20?'small_count':'none',
-      denominatorReason:p.denominator_unavailable_reason??null,lookupUsed};
+      denominatorReason:p.denominator_unavailable_reason??null,lookupUsed,...(lookupUsed&&limits?.supplementCounts?.has(count)?{lookupSHA:SUPPLEMENT.lookupSHA}:{})};
   }
   function relativeToBrazil(rows){
     const ref=rows.find(r=>r.code==='0'&&r.status==='verified')?.rate??null;
     return rows.map(r=>({...r,difference:r.status==='verified'&&r.rate!==null&&ref!==null?r.rate-ref:null,
       ratio:r.status==='verified'&&r.rate!==null&&ref!==null&&ref>0?r.rate/ref:null}));
   }
-  function createLimitsLoader({baseUrl=defaultBase,fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto}={}){
-    let promise=null;
-    return function load(){
+  function createLimitsLoader({baseUrl=defaultBase,supplementBaseUrl=defaultBase?new URL('../60plus_r1/',defaultBase).href:null,fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto}={}){
+    let promise=null,seniorPromise=null;
+    function baseLimits(){
       if(!promise)promise=(async()=>{
         if(!baseUrl||typeof fetchImpl!=='function'||!cryptoImpl?.subtle)throw new Error('Count limits loader unavailable');
         const res=await fetchImpl(new URL('poisson_counts.json',baseUrl).href);
@@ -100,6 +105,28 @@
         return map;
       })().catch(e=>{promise=null;throw e;});
       return promise;
+    }
+    return function load(group){
+      if(group!=='60+')return baseLimits();
+      if(!seniorPromise)seniorPromise=(async()=>{
+        const base=await baseLimits();
+        if(!supplementBaseUrl)throw new Error('60+ limits unavailable');
+        const response=await fetchImpl(new URL('poisson_counts.json',supplementBaseUrl).href);
+        if(!response.ok)throw new Error('60+ limits unavailable');
+        const bytes=await response.arrayBuffer();
+        const hash=Array.from(new Uint8Array(await cryptoImpl.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+        if(hash!==SUPPLEMENT.lookupSHA)throw new Error('60+ limits SHA-256 mismatch');
+        const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+        if(data.schema_version!==1||data.version!==SUPPLEMENT.version||data.base_manifest_sha256!==MANIFEST_SHA||
+          data.base_count_limits_sha256!==LOOKUP_SHA||data.count_limits?.length!==SUPPLEMENT.lookupCount)throw new Error('Incorrect 60+ lookup identity');
+        const merged=new Map(base),extras=new Set();
+        for(const [n,lo,hi] of data.count_limits){
+          if(!Number.isSafeInteger(n)||n<=0||!Number.isFinite(lo)||!Number.isFinite(hi)||lo<0||lo>n||hi<n||merged.has(n))throw new Error('Invalid supplementary limits');
+          merged.set(n,[lo,hi]);extras.add(n);
+        }
+        merged.supplementCounts=extras;return merged;
+      })().catch(e=>{seniorPromise=null;throw e;});
+      return seniorPromise;
     };
   }
   const role=(code,base)=>code===base?'selected':code==='0'?'brazil':defaults(base).includes(code)?'region':'additional';
@@ -134,7 +161,7 @@
   const columns=['ano','territorio_base_codigo','grupo_id','grupo','causa_cid10','descricao_causa','territorio_codigo','territorio_nome','papel','edicao','estado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','diferenca_vs_brasil','razao_vs_brasil','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV(payload,group,cause,dict,rows,lang='pt'){
     const i=reportAPI.locale(lang),p=findProfile(payload,group),d=cause==='total'?message(lang,'total'):dict[cause],h=payload.source_hashes;
-    const out=[columns,...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?LOOKUP_SHA:null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang])];
+    const senior=group==='60+',out=[senior?[...columns,...reportAPI.supplementColumns]:columns,...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?(r.lookupSHA||LOOKUP_SHA):null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?reportAPI.supplementFields(r.supplement):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -186,22 +213,22 @@
           if(abort.signal.aborted)return {code,error:true};
           try{
             let data=code===payload.code?payload:cache.get(code);
-            if(!data)data=await getLoader().load(payload.year,code,{signal:abort.signal});
+            if(!data||group==='60+'&&!data.territory.older60plus)data=await getLoader().load(payload.year,code,{signal:abort.signal,include60plus:group==='60+'});
             if(abort.signal.aborted)return {code,error:true};
             const p=assertComparable(payload,data,group,code);cache.set(code,data);
-            return {code,p};
+            return {code,p,supplement:group==='60+'?data.supplement:undefined};
           }catch{return {code,error:true};}
         });
         if(current!==sequence||abort.signal.aborted)return [];
         let limits=null;
         if(packets.some(x=>x.p&&needsLimits(x.p,cause))){
-          try{limits=await loadLimits();}catch{/* affected rows explicitly unavailable */}
+          try{limits=await loadLimits(group);}catch{/* affected rows explicitly unavailable */}
         }
         if(current!==sequence||abort.signal.aborted)return [];
         const raw=packets.map(x=>{
           const meta={code:x.code,name:byCode[x.code].name,role:role(x.code,payload.code)};
           if(x.error)return {...meta,status:'unavailable'};
-          try{return {...meta,status:'verified',...measure(x.p,cause,limits)};}catch{return {...meta,status:'unavailable'};}
+          try{return {...meta,status:'verified',...measure(x.p,cause,limits),...(x.supplement?{supplement:x.supplement}:{})};}catch{return {...meta,status:'unavailable'};}
         });
         rows=relativeToBrazil(raw);
         const failed=rows.filter(x=>x.status!=='verified').length;
@@ -242,5 +269,5 @@
     el('cmpRetry').addEventListener('click',refresh);el('cmpExport').addEventListener('click',download);
     return {show,clear,reset,restore,updateGroup,appendParams:(params,enabled)=>writeParams(params,state,enabled),ready:()=>pending,rows:()=>rows,map,loadLimits};
   }
-  return {mount,defaults,comparisonCodes,readParams,writeParams,assertComparable,measure,needsLimits,relativeToBrazil,createLimitsLoader,tableHTML,exportCSV,columns,LOOKUP_SHA,MANIFEST_SHA,L};
+  return {mount,defaults,comparisonCodes,readParams,writeParams,assertComparable,sameSupplement,measure,needsLimits,relativeToBrazil,createLimitsLoader,tableHTML,exportCSV,columns,LOOKUP_SHA,MANIFEST_SHA,L};
 });

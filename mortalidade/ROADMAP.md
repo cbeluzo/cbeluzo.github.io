@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.27 |
+| Revisão | 0.28 |
 | Data | 20/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -72,7 +72,7 @@ Dependência: arquitetura e protótipo aprovados; integração progressiva somen
 | RD-04.02 | Agrupamentos de causas | Definir capítulos e listas CID-10 versionados, regras de não sobreposição e documentação de códigos residuais. Distinguir análise de causa básica de causas múltiplas. |
 | RD-04.03 | Raça/cor e desigualdades | Estudar completude e disponibilidade de exposições estratificadas comparáveis. Quando inadequadas, limitar-se a medidas de composição explicitamente rotuladas, sem gerar taxas inválidas. |
 | RD-04.04 | Outras dimensões e cruzamentos | Avaliar escolaridade, estado civil ou outras dimensões; investigar possíveis riscos de células pequenas, critérios de publicação, dependência de denominadores e custos computacionais. |
-| RD-04.05 | Agregação etária 60+ — **PROTÓTIPO ANALÍTICO AUDITADO; INTEGRAÇÃO PENDENTE, ANTES DE RD-03.02** | Acrescentar perfil suplementar a partir das contagens completas de 60–64 a 100+ e população IBGE 60–64 a 85–89 + 90+; preservar o legado e a padronização de todas as idades. | Validação e versionamento científicos |
+| RD-04.05 | Agregação etária 60+ — **INTEGRAÇÃO CANDIDATA EM TESTE; ANTES DE RD-03.02** | Acrescentar perfil suplementar a partir das contagens completas de 60–64 a 100+ e população IBGE 60–64 a 85–89 + 90+; preservar o legado e a padronização de todas as idades. | Validação e versionamento científicos |
 
 ### Fase 05 — Aprofundamento epidemiológico e demográfico
 
@@ -212,3 +212,6 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 
 
 **Complementação curricular — 20/12/2026:** incluídos o vínculo de pesquisador colaborador IFCH/Unicamp e o plano trienal de pesquisa, o Observatório de Nascidos Vivos com três frentes descritivas (engenharia de dados, consulta em linguagem natural, indicadores e modelagem preditiva), SaMI e Malária (Co-PI), entrevista IFCH de 18/04/2024, artigo IJPS (v. 5, n. 2, 2019, DOI 10.18063/ijps.v5i2.1130) e trabalho CoBICET 2026. O total passa a 12 produções bibliográficas e quatro registros de projetos/plataformas em PT/EN/ES. A entrada PAA 2023 continua removida. Os títulos formais dos demais trabalhos IFSP aguardam confirmação; não são inferidos das frentes de desenvolvimento. O endereço informado para Malária não teve funcionamento confirmado; há links institucionais alternativos. Sem alteração de dados, estimadores, requisitos ou escopo das funcionalidades.
+
+
+| 0.28 | 20/12/2026 | RD-04.05: suplemento imutável, 528 envelopes e 924 limites adicionais no [commit a27d2ed](https://github.com/cbeluzo/cbeluzo.github.io/commit/a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c); integração candidata dos módulos e testes, sem publicação. Aguardar validação final/homologação. 102 requisitos vigentes. |

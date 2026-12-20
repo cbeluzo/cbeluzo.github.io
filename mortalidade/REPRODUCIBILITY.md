@@ -208,3 +208,19 @@ O controle cobre os arquivos congelados, não uma garantia de correção de toda
 Branch de trabalho `feature/mortalidade-territorial`; produção `master` preservada. A integração deve ocorrer somente após aprovação expressa do responsável e preservando os 16 commits planejados (merge/fast-forward sem squash; não force-push). O commit 14 encerra o escopo técnico original; o commit 15 acrescenta a página Sobre; o commit 16 acrescenta a página Como citar; integração e verificação da página publicada são atos posteriores.
 
 Antes de atualizar anos/revisões, obter os arquivos novos, preservar a edição anterior, documentar status e hashes, comparar totais e diferenças por UF/causa/idade, recalcular e revisar os indicadores e artefatos dependentes, executar as suítes de regressão e abrir revisão de nova versão. Divergências esperadas por revisão não justificam sobrescrever hashes sem trilha de alteração. Atualizar referências, mensagens, regras de atualização, `audit_territorial_release.py` e a edição do manifesto de forma explícita. Não usar o relatório como substituto de avaliação oficial de cobertura. Se uma funcionalidade for rejeitada, revertê-la por commit e, se houver dependências, reavaliar os posteriores em ordem inversa, conforme [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Suplemento 60+ (OM-CR-008; candidato)
+
+A base v1 congelada e a edição nacional 2.5 permanecem intactas. O suplemento e o lookup adicional estão no commit `a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c`. Para verificar a derivação sobre o checkout integral:
+
+```bash
+cd mortalidade
+python -m pip install scipy==1.17.0 openpyxl==3.1.5
+python -m unittest -v test_territorial_60plus
+python build_60plus_store.py --verify
+node test_60plus_integration.cjs
+```
+
+O gerador exige o manifesto v1 e o lookup original com SHA-256 fixo e verifica 33 territórios × 16 anos. Reproduz cada envelope, compara a versão armazenada byte a byte (`--verify`) e reconcilia Brasil e regiões com as UFs. O contrato de armazenamento inclui 528 envelopes, 924 limites Garwood adicionais e manifesto imutável; a verificação não altera os dados. A interface fixa o SHA-256 do manifesto complementar e do lookup, verifica a vinculação ao payload v1 e não usa outro grupo se a seleção explícita 60+ falhar. Perfis v1 continuam consultáveis com aviso quando o suplemento está indisponível. A padronização permanece no conjunto de 19 estratos e as exportações exclusivamente v1 mantêm o contrato anterior.
+
+Para homologação funcional em navegador, instale Playwright e Chromium e execute `node test_60plus_browser.cjs`. Abrange filtro 60+, comparação, mapa, série, CSV, templates de impressão, citação, locales, legado, indisponibilidade e regressão de padronização.

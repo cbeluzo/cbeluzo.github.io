@@ -22,7 +22,7 @@
     pt:{locale:'pt-BR',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sul','Centro-Oeste'],regionGroup:'Grandes regiões',stateGroup:'Unidades da Federação',
       choose:'Selecione um território',heading:'Consulta territorial',eyebrow:'Relatório técnico-científico',
       summary:'Indicadores por território de residência, com dados do SIM, SINASC e IBGE.',
-      loading:'Carregando e verificando os dados territoriais…',ready:'Dados territoriais verificados · relatório completo.',
+      loading:'Carregando e verificando os dados territoriais…',ready:'Dados territoriais verificados · relatório completo.',partial:'Dados territoriais v1 verificados. O suplemento 60+ não pôde ser verificado; tente novamente.',seniorFailed:'O perfil 60+ não pôde ser verificado. Nenhum grupo foi usado como substituto.',
       invalid:'O território informado na URL não está disponível. Selecione uma opção válida.',
       failed:'Não foi possível carregar ou verificar os dados deste território. Tente novamente; nenhum resultado nacional foi usado como substituto.',
       unsupported:'Este navegador não oferece os recursos necessários para descompactar ou verificar os dados territoriais. Use um navegador compatível.',
@@ -30,7 +30,7 @@
     en:{locale:'en-US',br:'Brazil',regions:['North','Northeast','Southeast','South','Central-West'],regionGroup:'Major regions',stateGroup:'Federative units',
       choose:'Select a territory',heading:'Territorial query',eyebrow:'Technical and scientific report',
       summary:'Indicators by territory of residence, using SIM, SINASC and IBGE data.',
-      loading:'Loading and verifying territorial data…',ready:'Territorial data verified · full report.',
+      loading:'Loading and verifying territorial data…',ready:'Territorial data verified · full report.',partial:'Territorial v1 data verified. The 60+ supplement could not be verified; try again.',seniorFailed:'The 60+ profile could not be verified. No group was substituted.',
       invalid:'The territory in the URL is unavailable. Select a valid option.',
       failed:'Territorial data could not be loaded or verified. Try again; no national results were substituted.',
       unsupported:'This browser cannot decompress or verify territorial data. Use a compatible browser.',
@@ -38,7 +38,7 @@
     es:{locale:'es-ES',br:'Brasil',regions:['Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],regionGroup:'Grandes regiones',stateGroup:'Unidades de la Federación',
       choose:'Seleccione un territorio',heading:'Consulta territorial',eyebrow:'Informe técnico-científico',
       summary:'Indicadores por territorio de residencia, con datos del SIM, SINASC e IBGE.',
-      loading:'Cargando y verificando los datos territoriales…',ready:'Datos territoriales verificados · informe completo.',
+      loading:'Cargando y verificando los datos territoriales…',ready:'Datos territoriales verificados · informe completo.',partial:'Datos territoriales v1 verificados. No se pudo verificar el suplemento 60+; inténtelo de nuevo.',seniorFailed:'No se pudo verificar el perfil 60+. No se sustituyó por otro grupo.',
       invalid:'El territorio indicado en la URL no está disponible. Seleccione una opción válida.',
       failed:'No se pudieron cargar o verificar los datos del territorio. Intente de nuevo; no se sustituyeron por resultados nacionales.',
       unsupported:'Este navegador no puede descomprimir o verificar los datos territoriales. Utilice un navegador compatible.',
@@ -127,7 +127,7 @@
         if(loader)loader.cancel();
         clearPreview();comparison?.reset();trend?.reset();standard?.reset();showNational(true);
         w.MortalidadeNational?.refresh();
-        w.MortalidadeNational?.selectProfile(desiredGroup==='all'||desiredGroup==='90+'?'0':desiredGroup);
+        w.MortalidadeNational?.selectProfile(['all','90+','60+'].includes(desiredGroup)?'0':desiredGroup);
         desiredGroup=w.MortalidadeNational?.profile()||'0';
         // Remove uf from the legacy links.
         if(write)persist(year,code);
@@ -141,21 +141,22 @@
       }
       status(l.loading);
       try{
-        const payload=await getLoader().select(year,code);
+        const payload=await getLoader().select(year,code,{require60plus:desiredGroup==='60+'});
         if(request!==generation)return null;
         if(String(payload.year)!==year||payload.code!==code)throw new Error('Incorrect territorial identity');
+        if(desiredGroup==='60+'&&!payload.territory.older60plus)throw new Error('Missing 60+ profile');
         const t=payload.territory,profiles=Object.fromEntries(t.profiles.map(p=>[p.id,p]));
         el('territorialDeaths').textContent=fmt(t.deaths);
         el('territorialBirths').textContent=fmt(t.births);
         el('territorialInfant').textContent=dec(profiles.infantil.rate);
         el('territorialNeo').textContent=dec(profiles.neonatal.rate);
         report.show(payload,geo.name,desiredGroup);desiredGroup=report.group();
-        el('territorialStats').hidden=false;status(l.ready);contextBar?.setMode(true,'ready');
+        el('territorialStats').hidden=false;status(payload.supplementUnavailable?l.partial:l.ready,!!payload.supplementUnavailable);el('territorialRetry').hidden=!payload.supplementUnavailable;contextBar?.setMode(true,'ready');
         persist(year,code);comparison?.show(payload,desiredGroup);trend?.show(payload,desiredGroup,geo.name);standard?.show(payload,geo.name);
         return payload;
       }catch(error){
         if(request!==generation||error?.name==='AbortError')return null;
-        clearPreview();status(['UNSUPPORTED_CRYPTO','UNSUPPORTED_COMPRESSION','UNSUPPORTED_FETCH'].includes(error?.code)?l.unsupported:l.failed,true);
+        clearPreview();status(desiredGroup==='60+'?l.seniorFailed:['UNSUPPORTED_CRYPTO','UNSUPPORTED_COMPRESSION','UNSUPPORTED_FETCH'].includes(error?.code)?l.unsupported:l.failed,true);
         el('territorialRetry').hidden=false;contextBar?.setMode(true,'failed');return null;
       }
     }
@@ -179,7 +180,7 @@
     const initial=query().searchParams.get('uf');
     // Preserve the legacy national URL when no UF parameter was supplied.
     if(initial!==null)lastCode=initial; // retain explicitly requested supplemental profile
-    const ready=apply(initial,{write:initial!==null});
+    const ready=apply(initial,{write:initial!==null||query().searchParams.get('grupo')==='60+'});
     return {apply,ready,comparison,trend,standard};
   }
   return {catalogue,optionHTML,mount};

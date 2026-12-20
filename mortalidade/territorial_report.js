@@ -29,8 +29,8 @@
     es:'c3963d12c44706be2bc629c2beb401cd249a51db45cc24a4e22198f771824765'
   };
   const title=(id,lang='pt')=>locale(lang).title(id);
-  const profiles=p=>[p.territory.overall,...p.territory.profiles,p.territory.older90plus];
-  const role=id=>id==='all'?'overall':id==='90+'?'supplementary':'main';
+  const profiles=p=>[p.territory.overall,...p.territory.profiles,p.territory.older90plus,...(p.territory.older60plus?[p.territory.older60plus]:[])];
+  const role=id=>id==='all'?'overall':['90+','60+'].includes(id)?'supplementary':'main';
   const small=n=>n===0?'zero':n<20?'low_count':'none';
   function labels(territorialNames,lang='pt'){
     const {t}=locale(lang);
@@ -59,6 +59,7 @@
     const warnings=[
       p.total<20?'† '+t(p.total===0?'warnZero':'warnSmall'):'',
       p.denominator_unavailable_reason==='IBGE_90PLUS_ONLY'?t('warn90',{n:fmt(o.total),den:fmt(o.denominator),rate:dec(o.rate),ci:range(o.ci95)}):p.denominator==null?t('warnDen'):'',
+      p.id==='60+'?t('warn60'):'',
       p.id==='0'?t('warnLegacy',{ratio:dec(p.legacy_0_4_ratio_per_1000_births)}):'',
       ['infantil','neonatal','precoce','tardia','pos'].includes(p.id)?t('warnOverlap'):''
     ].filter(Boolean);
@@ -68,7 +69,7 @@
     const leadSensitivity=lead?' '+t('leadSensitivity',{share:range(lead.age_uncertainty_share_bounds),rate:range(lead.age_uncertainty_rate_bounds)})+' '+(sc?t('redistribution',{share:dec(sc.share_percent),rate:dec(sc.rate),bounds:range(lead.unclear_cause_rate_bounds)}):t('noRedistribution')):'';
     const qualityText=t('quality',{r:fmt(q.ill_defined),missing:fmt(q.cause_missing),invalid:fmt(q.cause_invalid_format),q:fmt(q.unclear_cause),share:dec(q.unclear_cause_share),dates:fmt(p.record_quality.invalid_or_missing_birthdate||0),diff:fmt(p.record_quality.group_diff||0)});
     const allocation=t('allocation',{n:fmt(s.possible_unassigned_age_or_infant_subperiod),counts:range(s.count_bounds,fmt),rates:range(s.rate_bounds)});
-    return '<article class="tr-profile" lang="'+i.htmlLang+'"><header class="tr-profile-head"><div class="muted">'+esc(geo)+' · '+payload.year+' · '+esc(status(payload))+' · '+esc(t('base'))+'</div><h3>'+esc(title(p.id))+'</h3></header>'+
+    return '<article class="tr-profile" lang="'+i.htmlLang+'"><header class="tr-profile-head"><div class="muted">'+esc(geo)+' · '+payload.year+' · '+esc(status(payload))+' · '+esc(p.id==='60+'?payload.supplement?.version:t('base'))+'</div><h3>'+esc(title(p.id))+'</h3></header>'+
       '<div class="profile-stats">'+card(t('deaths'),fmt(p.total),t('sex',{m:fmt(p.sex.male),f:fmt(p.sex.female),u:fmt(p.sex.unknown)}))+card(t('rateObserved'),dec(p.rate),t('den',{unit:unit(p.unit),den:fmt(p.denominator)}))+card(t('poisson'),range(p.ci95),t('fixed'))+'</div>'+
       (warnings.length?'<p class="tr-warning">'+esc(warnings.join(' '))+'</p>':'')+table(p,dict,i)+
       '<p class="tr-small">'+esc(t('precisionNote'))+'</p><h4>'+esc(t('descriptive'))+'</h4><p>'+esc(leadAnalysis+' '+t('notCausal'))+'</p>'+
@@ -101,7 +102,7 @@
     const li=(url,k,v)=>'<li>'+link(url,k,v)+'</li>';
     const hashes=[...Object.entries(payload.source_hashes).map(([k,v])=>[k.toUpperCase(),v]),[t('hashPT'),SOURCE.pt],[t('hashEN08'),SOURCE.en08],[t('hashEN19'),SOURCE.en19],[t('hashES'),SOURCE.es]];
     return '<section class="panel tr-methods" lang="'+i.htmlLang+'"><h3>'+h('methodsHeading')+'</h3><p>'+h('intro')+'</p>'+
-      para('denominators','denText',{date:payload.population_reference_date})+para('uncertainty','uncText')+para('missing','missText')+
+      para('denominators','denText',{date:payload.population_reference_date})+(payload.supplement?'<p>'+h('seniorMethod')+' <code>'+esc(payload.supplement.version)+'</code></p><p>SHA-256 (manifest): <code>'+esc(payload.supplement.manifest_sha256)+'</code> · SHA-256 (60+): <code>'+esc(payload.supplement.raw_sha256)+'</code></p>':'')+para('uncertainty','uncText')+para('missing','missText')+
       para('audit','auditText',{deaths:fmt(territory.deaths),births:fmt(territory.births),age:fmt(a.unknown_age),sub:fmt(a.unknown_infant_subperiod),dates:fmt(q.invalid_or_missing_birthdate||0),both:fmt(q.both_ages||0),diff:fmt(q.age_year_diff||0),groupDiff:fmt(q.group_diff||0),status:status(payload)})+
       '<ol>'+li('sim','sourceSIM',{year:payload.year})+li('sinasc','sourceSINASC',{year:payload.year})+li('ibge','sourceIBGE')+
       '<li>'+link('cid','sourceCID')+' '+h('mirrorIntro')+' '+link('mirror1','mirror1')+' '+h('mirrorAnd')+' '+link('mirror2','mirror2')+'. '+h('mirrorLimit')+' '+h('a97Note')+' '+link('a97','sourceA97')+'. '+h('residual')+'</li>'+
@@ -111,13 +112,15 @@
   }
   // Semicolon-delimited, UTF-8 BOM, machine-readable decimal point. Total rows retain even zero-count profiles.
   const columns=['ano','territorio_codigo','territorio_nome','territorio_tipo','edicao','schema_version','grupo_id','grupo','grupo_tipo','linha_tipo','posicao','cid10','descricao','categoria_tipo','obitos','total_grupo','percentual','denominador','unidade_taxa','taxa_por_mil','ic95_li','ic95_ls','ic95_largura_relativa','alerta_contagem','flag_precisao','motivo_denominador_ausente','sexo_masculino','sexo_feminino','sexo_ignorado','causas_R','causas_ausentes','causas_invalidas','causas_incertas','causas_incertas_pct','registros_idade_subperiodo_incerto','sens_idade_obitos_li','sens_idade_obitos_ls','sens_idade_taxa_li','sens_idade_taxa_ls','sens_idade_pct_li','sens_idade_pct_ls','cenario_proporcional_obitos','cenario_proporcional_taxa','cenario_proporcional_pct','sens_causa_taxa_li','sens_causa_taxa_ls','idade_por_datas_obitos','idade_por_datas_taxa','idade_ignorada_recuperavel','legado_0_4_por_mil_nv','idade_ignorada_territorio','subperiodo_ignorado_territorio','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_cid10_categorias_espelho','fonte_descricao_cid10','idioma','sha256_fonte_descricao_cid10'];
+  const supplementColumns=['versao_suplemento','sha256_manifesto_suplemento','sha256_payload_suplemento','sha256_payload_base'];
+  const supplementFields=(p)=>p?[p.version,p.manifest_sha256,p.raw_sha256,p.base_raw_sha256]:[null,null,null,null];
   function exportCSV(payload,selected,dict,lang='pt',geo=payload.territory.metadata.name){
-    const i=locale(lang),t=payload.territory,rows=[columns],pair=x=>x??[null,null];
+    const i=locale(lang),t=payload.territory,withSenior=selected.some(p=>p.id==='60+'),rows=[withSenior?[...columns,...supplementColumns]:columns],pair=x=>x??[null,null];
     for(const p of selected){
       const q=quality(p),s=p.sensitivity;
       for(const [j,r] of [null,...p.top].entries()){
         const a=r||p,sc=r?.unclear_cause_proportional_scenario;
-        rows.push([payload.year,payload.code,geo,t.metadata.kind,payload.data_status,payload.schema_version,p.id,i.title(p.id),role(p.id),r?'ranking':'total',r?j:null,r?.code,r?label(r.code,dict,i):null,r?.kind,r?r.count:p.total,p.total,r?r.share_percent:(p.total?100:null),p.denominator,p.unit,a.rate,...pair(a.ci95),a.relative_ci_width,small(r?r.count:p.total),a.precision_flag,p.denominator_unavailable_reason,p.sex.male,p.sex.female,p.sex.unknown,q.ill_defined,q.cause_missing,q.cause_invalid_format,q.unclear_cause,q.unclear_cause_share,s.possible_unassigned_age_or_infant_subperiod,...pair(r?null:s.count_bounds),...pair(r?r.age_uncertainty_rate_bounds:s.rate_bounds),...pair(r?.age_uncertainty_share_bounds),sc?.count,sc?.rate,sc?.share_percent,...pair(r?.unclear_cause_rate_bounds),s.date_based_age_total,s.date_based_age_rate,s.date_recoverable_unknown_age,p.legacy_0_4_ratio_per_1000_births,t.audit.unknown_age,t.audit.unknown_infant_subperiod,payload.population_reference_date,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,SOURCE.pt,labelSource(r?.code,dict,i.lang)[0],i.lang,labelSource(r?.code,dict,i.lang)[1]]);
+        rows.push([payload.year,payload.code,geo,t.metadata.kind,payload.data_status,payload.schema_version,p.id,i.title(p.id),role(p.id),r?'ranking':'total',r?j:null,r?.code,r?label(r.code,dict,i):null,r?.kind,r?r.count:p.total,p.total,r?r.share_percent:(p.total?100:null),p.denominator,p.unit,a.rate,...pair(a.ci95),a.relative_ci_width,small(r?r.count:p.total),a.precision_flag,p.denominator_unavailable_reason,p.sex.male,p.sex.female,p.sex.unknown,q.ill_defined,q.cause_missing,q.cause_invalid_format,q.unclear_cause,q.unclear_cause_share,s.possible_unassigned_age_or_infant_subperiod,...pair(r?null:s.count_bounds),...pair(r?r.age_uncertainty_rate_bounds:s.rate_bounds),...pair(r?.age_uncertainty_share_bounds),sc?.count,sc?.rate,sc?.share_percent,...pair(r?.unclear_cause_rate_bounds),s.date_based_age_total,s.date_based_age_rate,s.date_recoverable_unknown_age,p.legacy_0_4_ratio_per_1000_births,t.audit.unknown_age,t.audit.unknown_infant_subperiod,payload.population_reference_date,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,SOURCE.pt,labelSource(r?.code,dict,i.lang)[0],i.lang,labelSource(r?.code,dict,i.lang)[1],...(withSenior?supplementFields(p.id==='60+'?payload.supplement:null):[])]);
       }
     }
     return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
@@ -130,6 +133,7 @@
     function clear(){payload=null;el('territorialReport').hidden=true;el('territorialProfile').innerHTML='';el('territorialPrint').innerHTML='';el('territorialMethods').innerHTML='';el('territorialOverview').innerHTML='';}
     function select(id,write=true){
       if(!payload)return;
+      if(id==='60+'&&!payload.territory.older60plus)throw new Error('60+ unavailable');
       const list=profiles(payload),p=list.find(x=>x.id===id)||list.find(x=>x.id==='0');group=p.id;
       el('territorialProfileSelect').value=group;el('territorialProfile').innerHTML=profileHTML(payload,p,dict,geo,i.lang);
       const index=list.indexOf(p);el('territorialPrev').disabled=index===0;el('territorialNext').disabled=index===list.length-1;
@@ -162,5 +166,5 @@
     w.addEventListener('beforeprint',preparePrint);
     return {clear,show,select,group:()=>group,payload:()=>payload,preparePrint};
   }
-  return {mount,profiles,labels,profileHTML,methodsHTML,exportCSV,filename,title,columns,locale,labelSource,SOURCE};
+  return {mount,profiles,labels,profileHTML,methodsHTML,exportCSV,filename,title,columns,supplementColumns,supplementFields,locale,labelSource,SOURCE};
 });

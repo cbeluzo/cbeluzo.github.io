@@ -50,6 +50,8 @@ COPY = {
 }
 }
 
+SUPPLEMENT_ARCHIVE = "a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c"
+
 def metadata():
     manifest_path = ROOT/"dados/territorial/v1/manifest.json"
     baseline_path = ROOT/"baseline-v2.5.json"
@@ -58,7 +60,15 @@ def metadata():
     raw=json.loads((ROOT/"dados/2025.js").read_text().split("MORTALIDADE_DATA[2025]=")[1].rstrip(";\n"))
     groups=[p["id"] for p in raw["profiles"]]
     codes=re.findall(r'^\s*"([A-Z][0-9]{2})":', (ROOT/"territorial_cid_pt.js").read_text(), re.M)
-    return {"author":"Carlos Eduardo Beluzo","editionYear":2026,"archive":ARCHIVE,"baselineCommit":b["source_commit"],
+    supplement_path=ROOT/"dados/territorial/60plus_r1/manifest.json"
+    supplement=json.loads(supplement_path.read_text())
+    assert supplement["version"]=="territorial-v1+60plus-r1"
+    assert supplement["base_manifest_sha256"]==hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    supplement_meta={"version":supplement["version"],"archive":SUPPLEMENT_ARCHIVE,
+          "manifestHash":hashlib.sha256(supplement_path.read_bytes()).hexdigest(),
+          "lookupHash":supplement["count_limits"]["sha256"],
+          "territorial":{y:{c:f["raw_sha256"] for c,f in meta["files"].items()} for y,meta in supplement["years"].items()}}
+    return {"supplement":supplement_meta,"author":"Carlos Eduardo Beluzo","editionYear":2026,"archive":ARCHIVE,"baselineCommit":b["source_commit"],
             "versions":{"territorial":m["version"],"national":b["version"]},"territories":m["territories"],"groups":groups,"causes":sorted(set(codes)|{"SEM","INV","total"}),
             "national":{str(y):b["annual_files"][f"dados/{y}.js"] for y in range(2010,2026)},
             "territorial":{y:{c:f["raw_sha256"] for c,f in meta["files"].items()} for y,meta in m["years"].items()},
@@ -103,7 +113,7 @@ def render(lang):
 <section class="section" aria-labelledby="guide-title"><h2 id="guide-title">{t("style")}</h2><div class="panel"><p>{t("styleNote")}</p>
 <ul class="citation-sources">{guidance}</ul>
 <h3>{t("repro")}</h3><ul class="citation-sources">
-<li>{link(REPO+"dados/territorial/v1/manifest.json",c["allManifest"])}</li><li>{link(REPO+"baseline-v2.5.json",c["baseline"])}</li><li>{link("https://github.com/cbeluzo/cbeluzo.github.io/tree/"+ARCHIVE+"/mortalidade",c["archive"])}</li><li>{link(REPO+"TERRITORIAL_METHODOLOGY.md",c["method"])}</li><li>{link(REPO+"territorial_release_audit.json",c["audit"])}</li>
+<li>{link(REPO+"dados/territorial/v1/manifest.json",c["allManifest"])}</li><li>{link("https://github.com/cbeluzo/cbeluzo.github.io/blob/"+SUPPLEMENT_ARCHIVE+"/mortalidade/dados/territorial/60plus_r1/manifest.json","60+ · "+c["allManifest"])}</li><li>{link(REPO+"baseline-v2.5.json",c["baseline"])}</li><li>{link("https://github.com/cbeluzo/cbeluzo.github.io/tree/"+ARCHIVE+"/mortalidade",c["archive"])}</li><li>{link(REPO+"TERRITORIAL_METHODOLOGY.md",c["method"])}</li><li>{link(REPO+"territorial_release_audit.json",c["audit"])}</li>
 </ul><div class="actions">{link("index.html",c["back"],True,"btn primary")}</div></div></section>
 </div></main>
 <footer class="footer"><div class="shell"><span>{t("foot")}</span>{link("index.html",c["back"],True)}</div></footer>

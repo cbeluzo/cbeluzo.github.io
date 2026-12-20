@@ -27,3 +27,13 @@ Cinco testes unitários da validação local inicial aprovados: referência do c
 5. Homologar em branch candidata separada, sem alterar master, antes de publicar. Manter 2025 preliminar e padronização etária de todas as idades, com 19 pesos fixos. Controles existentes e a edição nacional histórica permanecem disponíveis.
 
 **Fora do escopo:** RD-03.02 (busca CID-10), RD-03.05 (Dados e notebooks SIM) e RD-06.05 (Flask local/V3). 
+
+
+
+## Integração candidata — 20/12/2026
+
+Autorizado o avanço da implementação em branch isolada. Gerador `build_60plus_store.py`, [artefatos versionados](https://github.com/cbeluzo/cbeluzo.github.io/tree/a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c/mortalidade/dados/territorial/60plus_r1): 528 envelopes (3.013.704 bytes), lookup complementar (924 contagens; 40.727 bytes) e manifesto SHA-256 `828819a4cf6894032c9645cd56644c7d9bc92cbbe60493ba12dca98235119213`. Workflow [50644419116](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50644419116) gerou e verificou a compilação; ZIP recuperado e verificado por SHA-256 antes do commit. Não há alteração da base congelada v1, arquivos nacionais, estimadores ou pesos de padronização.
+
+A interface passa a carregar 60+ por suplemento verificado, sem incorporar o grupo à partição disjunta. Se o suplemento não estiver disponível, a consulta v1 continua com aviso; uma seleção explícita 60+ falha sem substituição. Comparação/mapa e série carregam o suplemento apenas se necessário, validam edição e recuperam IC de lookup original ou complementar. O CSV 60+ (e completo com 60+) estende o esquema anterior por quatro colunas de proveniência; exportações exclusivamente v1 preservam os cabeçalhos e valores. PDF/relatório informa versão e sobreposição. Citação detalhada usa manifesto/commit/recorte suplementares e referências base. Navegação e exploração preservam `grupo=60%2B` nos três idiomas, sem apresentar 60+ no legado nacional. Guia/glossário/metodologia foram revistos.
+
+Testes locais: seis testes Python e testes de referência da integração aprovados para SP/2024, incluindo comparação de 28 perfis originais, IC para CID não ranqueada, falha por hash, modo v1 degradado, citação, CSV e invariância da padronização. Exploração guiada: 61.776 combinações; testes de navegação, guia, glossário e contexto aprovados. Auditoria funcional integral e navegador são exigidos no workflow candidato; não antecipar homologação.

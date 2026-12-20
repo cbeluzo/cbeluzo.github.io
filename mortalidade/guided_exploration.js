@@ -5,7 +5,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(J){
  'use strict';
  const objectives=['causes','infant','comparison','map','series','standard'];
- const ages=['all',...Array.from({length:21},(_,i)=>String(i*5)),'90+'];
+ const ages=['all',...Array.from({length:21},(_,i)=>String(i*5)),'90+','60+'];
  const infant=['infantil','neonatal','precoce','tardia','pos'];
  const groups=[...ages,...infant], geos=['0','1','2','3','4','5','12','27','16','13','29','23','53','32','52','21','51','50','31','15','25','41','26','22','33','24','43','11','14','42','35','28','17'];
  const years=Array.from({length:16},(_,i)=>String(2010+i));

@@ -176,3 +176,9 @@ Integração [b72f7fa](https://github.com/cbeluzo/cbeluzo.github.io/commit/b72f7
 ## Auditoria do protótipo RD-04.05 — 20/12/2026
 
 [Audit Mortality 60+ candidate 50636590277](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50636590277) e [Validate Portal 50636590291](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50636590291), concluídos com sucesso no commit [b8f0109](https://github.com/cbeluzo/cbeluzo.github.io/commit/b8f01095e70be96b3c4f82c9d1b8abbd2d8a7dfa). Seis testes unitários, 528 perfis (33 territórios × 16 anos) verificados contra o manifesto v1 e 96 reconciliações geográficas (Brasil e cinco regiões a partir das UFs). Medição dos 528 envelopes experimentais gzip+base64, sem gravar arquivos: 2.992.392 bytes (2,99 MB, +7,93% frente aos 37.719.848 bytes dos envelopes v1), excluídos manifesto novo, lookup complementar e código de interface; 924 valores distintos de contagem adicionais exigem IC Garwood para causas não ranqueadas (4.717 atuais; união 5.641). Branch candidata [feature/mortalidade-60plus](https://github.com/cbeluzo/cbeluzo.github.io/tree/feature/mortalidade-60plus/mortalidade); nenhuma atuação na interface ou base publicada. Resultados e métodos descritos em [OM-CR-008](PERFIL_60PLUS_OM_CR_008.md). Próximo portão: revisão e autorização da implementação do suplemento versionado e sua conexão aos módulos do portal; homologação e publicação posterior. Não se alteram 102 IDs normativos. RD-03.05, RD-06.05 e RD-03.02 não iniciadas.
+
+
+
+## Integração candidata RD-04.05
+
+Suplemento imutável, [commit a27d2ed](https://github.com/cbeluzo/cbeluzo.github.io/commit/a27d2ed7c8649e3827fc8def86d43b00ebd1fd6c). Ver [OM-CR-008](PERFIL_60PLUS_OM_CR_008.md) e `REPRODUCIBILITY.md`. Integração de relatório, comparação/mapa, série, navegação, exportações e citação em teste; publicação depende da homologação.

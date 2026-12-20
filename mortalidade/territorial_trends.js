@@ -73,7 +73,7 @@
   }
   function contextTitle(payload,group,cause,dict,metric,lang,geo){
     const m=locale(lang),i=R.locale(lang),p=profile(payload,group);
-    return [geo,i.title(group),cause==='total'?m.total:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric]].join(' · ');
+    return [geo,i.title(group),cause==='total'?m.total:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])].join(' · ');
   }
   function rowDescription(row,metric,lang,unit){
     const m=locale(lang),i=R.locale(lang),v=value(row,metric);

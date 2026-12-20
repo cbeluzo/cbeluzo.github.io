@@ -132,7 +132,7 @@
   const role=(code,base)=>code===base?'selected':code==='0'?'brazil':defaults(base).includes(code)?'region':'additional';
   function contextLabel(payload,group,cause,dict,lang){
     const i=reportAPI.locale(lang);
-    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)});
+    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)})+(group==='60+'?' · '+payload.supplement.version:'');
   }
   function displayNumber(n,lang){
     if(n==null)return message(lang,'nd');

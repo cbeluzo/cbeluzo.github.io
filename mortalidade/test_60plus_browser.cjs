@@ -37,6 +37,7 @@ const server=http.createServer(async(req,res)=>{try{
    await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
    assert.equal(await p.locator('#territorialPrint .tr-print-page').count(),29);
    assert((await p.locator('#territorialPrint .tr-print-page').last().textContent()).includes(R.title('60+',lang)));
+   if(lang==='pt'){const pdf=await p.pdf({format:'A4',printBackground:true});assert(pdf.subarray(0,4).toString()==='%PDF');assert(pdf.length>10000);}
    await p.locator('#projectNav [data-om-nav="cite"]').click();
    await p.locator('#citeHash').waitFor();
    assert.equal(await p.locator('#citeHash').textContent(),M.supplement.territorial['2024']['35']);
@@ -59,6 +60,7 @@ const server=http.createServer(async(req,res)=>{try{
   assert((await p.locator('#trendResult').innerText()).includes('3.919'));
   const cmpdl=p.waitForEvent('download');await p.locator('#cmpExport').click();const cmp=await fs.readFile(await (await cmpdl).path(),'utf8');assert(cmp.includes(L.SUPPLEMENT.lookupSHA));
   const stdBefore=await p.locator('#stdResult').textContent();
+  if((await p.locator('#omContextBar').getAttribute('open'))===null)await p.locator('#omContextBar summary').click();
   await p.locator('#territorialProfileSelect').selectOption('90+');
   await p.locator('#cmpResult table').waitFor();
   assert.equal(await p.locator('#stdResult').textContent(),stdBefore);

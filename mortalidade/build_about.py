@@ -11,6 +11,20 @@ PATHS = {"pt": "sobre.html", "en": "en/about.html", "es": "es/acerca.html"}
 LANG = {"pt": "pt-BR", "en": "en", "es": "es"}
 LANG_LABEL = {"pt": "Português", "en": "English", "es": "Español"}
 SOURCES = {
+    'ijps': 'https://doi.org/10.18063/ijps.v5i2.1130',
+    'cobicet': 'https://www.even3.com.br/anais/cobicet2026-628540/1640153-modelagem-de-dados-relacional-dos-microdados-do-sinasc-como-ferramenta-de-suporte-para-analise-de-indicadores/',
+    'linkedin': 'https://www.linkedin.com/in/cbeluzo/',
+    'ifch': 'https://docentes.dados.unicamp.br/perfil?docente=330089&nome_programa=&nome_unidade=INSTITUTO+DE+FILOSOFIA+E+CIENCIAS+HUMANAS&origem=unidades&sigla_unidade=IFCH',
+    'sinasc_platform': 'https://laddem.nepo.unicamp.br:8890/',
+    'sinasc_team': 'https://laddem.nepo.unicamp.br:8890/equipe',
+    'sinasc_etl': 'https://github.com/fjmeneguini/TCC',
+    'sami': 'https://plataformasami.com.br/',
+    'sami_grant': 'https://gcgh.grandchallenges.org/grant/decision-making-support-platform-based-visual-analytics-and-machine-learning-subsidize-public',
+    'malaria_grant': 'https://gcgh.grandchallenges.org/grant/data-science-applied-epidemiological-and-demographic-information-strategy-simulation-and',
+    'malaria_ifsp': 'https://www.ifsp.edu.br/component/content/article/17-ultimas-noticias/4303-docentes-do-ifsp-participam-de-projeto-da-chamada-grand-challenges-brazil',
+    'malaria_video': 'https://www.youtube.com/watch?v=El3yzPkaaB0',
+    'malaria': 'https://malaria.nepo.unicamp.br/',
+
     "lattes": "https://lattes.cnpq.br/0351306309236913",
     "orcid": "https://orcid.org/0000-0003-1760-5121",
     "github": "https://github.com/cbeluzo",
@@ -171,6 +185,189 @@ CONTENT = {
 }
 
 
+# Projects are distinct from the selected scholarly output. SINASC items are
+# descriptive workstreams, not unverified formal research-project titles.
+PROJECT_CONTENT = {'pt': {'role': 'Professor · IFSP, Câmpus Campinas · Doutor em Demografia · Pesquisador colaborador no '
+                'IFCH/Unicamp',
+        'heading': 'Projetos e plataformas de pesquisa',
+        'intro': 'Iniciativas de pesquisa e desenvolvimento em ciência de dados aplicada à demografia e à saúde '
+                 'pública.',
+        'projects': [('IFCH/Unicamp · NEPO/LADDEM · Pesquisador colaborador',
+                      'Demografia da Saúde e Ciência de Dados: Estudos Avançados sobre Mortalidade Neonatal e '
+                      'Prematuridade no Brasil com Big Data e Machine Learning',
+                      'Plano trienal de colaboração científica sob coordenação da Profª. Drª. Luciana Correia '
+                      'Alves. Abrange mortalidade neonatal, prematuridade e baixo peso ao nascer, com registros '
+                      'administrativos de saúde, engenharia de dados e aprendizado de máquina. Vincula-se à linha '
+                      'de pesquisa sobre fatores associados aos nascimentos prematuros e de baixo peso no Brasil, '
+                      '2012–2022.',
+                      [('ifch', 'Perfil institucional IFCH/Unicamp'), ('lattes', 'Currículo Lattes')],
+                      []),
+                     ('IFSP, Câmpus Campinas · Coordenação e orientação de pesquisa',
+                      'Observatório de Nascidos Vivos (SINASC)',
+                      'Plataforma de análise de dados públicos do SINASC/DATASUS, desenvolvida a partir de '
+                      'trabalhos de pesquisa do IFSP. Reúne três frentes complementares de desenvolvimento e '
+                      'investigação:',
+                      [('sinasc_platform', 'Acessar o Observatório de Nascidos Vivos'),
+                       ('sinasc_team', 'Equipe e coordenação'),
+                       ('sinasc_etl', 'Repositório de modelagem de dados'),
+                       ('cobicet', 'Trabalho em anais do CoBICET 2026')],
+                      ['Engenharia e modelagem relacional dos microdados do SINASC, com ingestão, harmonização e '
+                       'dados estruturados para pesquisa.',
+                       'Consulta dos dados em linguagem natural (Fale com o SINASC), com uso de modelos de '
+                       'linguagem para facilitar a exploração da base.',
+                       'Análise de indicadores de saúde materno-infantil e investigação de métodos preditivos '
+                       'para prematuridade e baixo peso ao nascer.']),
+                     ('2018–2020 · IFSP e Unicamp · Co-investigador principal (Co-PI)',
+                      'Plataforma SaMI',
+                      'Projeto de apoio à decisão para políticas públicas de saúde gestacional, com visualização '
+                      'de informações e aprendizado de máquina. Financiado pela Fundação Bill & Melinda Gates, '
+                      'Ministério da Saúde e CNPq no âmbito do Grand Challenges Brazil.',
+                      [('sami', 'Plataforma SaMI'), ('sami_grant', 'Registro do projeto Grand Challenges')],
+                      []),
+                     ('2020–2024 · Unicamp / NEPO · Co-investigador principal (Co-PI)',
+                      'Projeto Malária',
+                      'Ciência de dados aplicada a informações epidemiológicas e demográficas para simulação e '
+                      'vigilância de casos de malária na Amazônia brasileira. Projeto financiado pela Fundação '
+                      'Bill & Melinda Gates, Ministério da Saúde e CNPq. Em 18/04/2024, participei com a Profª. '
+                      'Drª. Luciana Correia Alves de uma entrevista do IFCH/Unicamp, conduzida por Valério Paiva, '
+                      'sobre o projeto e seus resultados.',
+                      [('malaria', 'Plataforma Malária (endereço informado)'),
+                       ('malaria_grant', 'Registro do projeto Grand Challenges'),
+                       ('malaria_ifsp', 'Notícia institucional do IFSP'),
+                       ('malaria_video', 'Assistir à entrevista: Malaria Project – VideoCast (IFCH/Unicamp)')],
+                      [])],
+        'ijps': ('2019 · International Journal of Population Studies · Artigo',
+                 'Maternal characteristics and the risk of neonatal mortality in Brazil between 2006 and 2016',
+                 'Estudo da associação entre características maternas e risco de mortalidade neonatal no Brasil, '
+                 'baseado em registros de nascimentos e óbitos. Volume 5, número 2, páginas 24–33.'),
+        'cobicet': ('2026 · VII CoBICET · Trabalho em anais',
+                    'Modelagem de dados relacional dos microdados do SINASC como ferramenta de suporte para '
+                    'análise de indicadores',
+                    'Trabalho de Francisco Meneguini, Carlos Eduardo Beluzo e Luciana Correia Alves sobre '
+                    'infraestrutura reprodutível de engenharia e modelagem de dados para indicadores de saúde.')},
+ 'en': {'role': 'Professor · IFSP, Campinas Campus · PhD in Demography · Collaborating researcher at IFCH/Unicamp',
+        'heading': 'Research projects and platforms',
+        'intro': 'Research and development initiatives in data science applied to demography and public health.',
+        'projects': [('IFCH/Unicamp · NEPO/LADDEM · Collaborating researcher',
+                      'Health demography and data science: advanced studies on neonatal mortality and prematurity '
+                      'in Brazil using big data and machine learning',
+                      'Three-year scientific collaboration plan coordinated by Prof. Dr. Luciana Correia Alves. '
+                      'It focuses on neonatal mortality, prematurity and low birth weight using administrative '
+                      'health records, data engineering and machine learning, in connection with research on '
+                      'factors associated with preterm and low-birth-weight births in Brazil, 2012–2022. Plan '
+                      'title translated from Portuguese.',
+                      [('ifch', 'IFCH/Unicamp institutional profile'), ('lattes', 'Lattes CV')],
+                      []),
+                     ('IFSP, Campinas Campus · Research coordination and supervision',
+                      'Live Birth Observatory (SINASC)',
+                      'A public SINASC/DATASUS data analysis platform developed from research at IFSP. It brings '
+                      'together three complementary areas of development and investigation:',
+                      [('sinasc_platform', 'Open the Live Birth Observatory'),
+                       ('sinasc_team', 'Team and coordination'),
+                       ('sinasc_etl', 'Data modeling repository'),
+                       ('cobicet', 'CoBICET 2026 proceedings paper')],
+                      ['Engineering and relational modeling of SINASC microdata, including ingestion, '
+                       'harmonization and structured research data.',
+                       'Natural-language data queries (Talk to SINASC), using language models to facilitate data '
+                       'exploration.',
+                       'Analysis of maternal and child health indicators and research into predictive methods for '
+                       'prematurity and low birth weight.']),
+                     ('2018–2020 · IFSP and Unicamp · Co-principal investigator (Co-PI)',
+                      'SaMI Platform',
+                      'Decision-support project for maternal health public policies using information '
+                      'visualization and machine learning. Funded by the Bill & Melinda Gates Foundation, '
+                      'Brazil’s Ministry of Health and CNPq within Grand Challenges Brazil.',
+                      [('sami', 'SaMI platform'), ('sami_grant', 'Grand Challenges project record')],
+                      []),
+                     ('2020–2024 · Unicamp / NEPO · Co-principal investigator (Co-PI)',
+                      'Malaria Project',
+                      'Data science applied to epidemiological and demographic information for malaria simulation '
+                      'and surveillance in the Brazilian Amazon. Funded by the Bill & Melinda Gates Foundation, '
+                      'Brazil’s Ministry of Health and CNPq. On April 18, 2024, I joined Prof. Dr. Luciana '
+                      'Correia Alves in an IFCH/Unicamp interview conducted by Valério Paiva about the project '
+                      'and its results.',
+                      [('malaria', 'Malaria platform (provided address)'),
+                       ('malaria_grant', 'Grand Challenges project record'),
+                       ('malaria_ifsp', 'IFSP institutional news'),
+                       ('malaria_video', 'Watch the interview: Malaria Project – VideoCast (IFCH/Unicamp)')],
+                      [])],
+        'ijps': ('2019 · International Journal of Population Studies · Journal article',
+                 'Maternal characteristics and the risk of neonatal mortality in Brazil between 2006 and 2016',
+                 'Study of the association between maternal characteristics and neonatal mortality risk in '
+                 'Brazil, based on birth and death records. Volume 5, issue 2, pages 24–33.'),
+        'cobicet': ('2026 · 7th CoBICET · Conference proceedings',
+                    'Relational data modeling of SINASC microdata to support indicator analysis',
+                    'Paper by Francisco Meneguini, Carlos Eduardo Beluzo and Luciana Correia Alves on '
+                    'reproducible data engineering and modeling infrastructure for health indicators. Title '
+                    'translated from Portuguese.')},
+ 'es': {'role': 'Profesor · IFSP, Campus Campinas · Doctor en Demografía · Investigador colaborador en '
+                'IFCH/Unicamp',
+        'heading': 'Proyectos y plataformas de investigación',
+        'intro': 'Iniciativas de investigación y desarrollo en ciencia de datos aplicada a la demografía y la '
+                 'salud pública.',
+        'projects': [('IFCH/Unicamp · NEPO/LADDEM · Investigador colaborador',
+                      'Demografía de la salud y ciencia de datos: estudios avanzados sobre mortalidad neonatal y '
+                      'prematuridad en Brasil con big data y aprendizaje automático',
+                      'Plan trienal de colaboración científica coordinado por la Prof. Dra. Luciana Correia '
+                      'Alves. Aborda mortalidad neonatal, prematuridad y bajo peso al nacer mediante registros '
+                      'administrativos de salud, ingeniería de datos y aprendizaje automático. Se vincula a la '
+                      'investigación de los factores asociados a los nacimientos prematuros y de bajo peso en '
+                      'Brasil, 2012–2022. Título del plan traducido del portugués.',
+                      [('ifch', 'Perfil institucional IFCH/Unicamp'), ('lattes', 'Currículo Lattes')],
+                      []),
+                     ('IFSP, Campus Campinas · Coordinación y dirección de investigación',
+                      'Observatorio de Nacidos Vivos (SINASC)',
+                      'Plataforma de análisis de datos públicos del SINASC/DATASUS, desarrollada a partir de '
+                      'trabajos de investigación del IFSP. Reúne tres líneas complementarias de desarrollo e '
+                      'investigación:',
+                      [('sinasc_platform', 'Acceder al Observatorio de Nacidos Vivos'),
+                       ('sinasc_team', 'Equipo y coordinación'),
+                       ('sinasc_etl', 'Repositorio de modelado de datos'),
+                       ('cobicet', 'Trabajo en actas del CoBICET 2026')],
+                      ['Ingeniería y modelado relacional de los microdatos del SINASC, con ingesta, armonización '
+                       'y datos estructurados para la investigación.',
+                       'Consultas de datos en lenguaje natural (Habla con el SINASC), mediante modelos de '
+                       'lenguaje para facilitar la exploración de la base.',
+                       'Análisis de indicadores de salud maternoinfantil e investigación de métodos predictivos '
+                       'para prematuridad y bajo peso al nacer.']),
+                     ('2018–2020 · IFSP y Unicamp · Coinvestigador principal (Co-PI)',
+                      'Plataforma SaMI',
+                      'Proyecto de apoyo a la toma de decisiones en políticas públicas de salud gestacional '
+                      'mediante visualización de información y aprendizaje automático. Financiado por la '
+                      'Fundación Bill & Melinda Gates, el Ministerio de Salud de Brasil y el CNPq en Grand '
+                      'Challenges Brazil.',
+                      [('sami', 'Plataforma SaMI'), ('sami_grant', 'Registro del proyecto Grand Challenges')],
+                      []),
+                     ('2020–2024 · Unicamp / NEPO · Coinvestigador principal (Co-PI)',
+                      'Proyecto Malaria',
+                      'Ciencia de datos aplicada a información epidemiológica y demográfica para la simulación y '
+                      'vigilancia de casos de malaria en la Amazonía brasileña. Financiado por la Fundación Bill '
+                      '& Melinda Gates, el Ministerio de Salud de Brasil y el CNPq. El 18/04/2024 participé con '
+                      'la Prof. Dra. Luciana Correia Alves en una entrevista del IFCH/Unicamp, dirigida por '
+                      'Valério Paiva, sobre el proyecto y sus resultados.',
+                      [('malaria', 'Plataforma Malaria (dirección indicada)'),
+                       ('malaria_grant', 'Registro del proyecto Grand Challenges'),
+                       ('malaria_ifsp', 'Noticia institucional del IFSP'),
+                       ('malaria_video', 'Ver la entrevista: Malaria Project – VideoCast (IFCH/Unicamp)')],
+                      [])],
+        'ijps': ('2019 · International Journal of Population Studies · Artículo',
+                 'Maternal characteristics and the risk of neonatal mortality in Brazil between 2006 and 2016',
+                 'Estudio de la asociación entre características maternas y riesgo de mortalidad neonatal en '
+                 'Brasil, basado en registros de nacimientos y defunciones. Volumen 5, número 2, páginas 24–33.'),
+        'cobicet': ('2026 · VII CoBICET · Trabajo en actas',
+                    'Modelado relacional de los microdatos del SINASC como herramienta de apoyo al análisis de '
+                    'indicadores',
+                    'Trabajo de Francisco Meneguini, Carlos Eduardo Beluzo y Luciana Correia Alves sobre una '
+                    'infraestructura reproducible de ingeniería y modelado de datos para indicadores de salud. '
+                    'Título traducido del portugués.')}}
+
+for lang, info in PROJECT_CONTENT.items():
+    CONTENT[lang]["role"] = info["role"]
+    CONTENT[lang]["links"].append(("linkedin", "LinkedIn"))
+    CONTENT[lang]["works"].insert(0, ("ijps", *info["ijps"]))
+    CONTENT[lang]["works"].insert(-2, ("cobicet", *info["cobicet"]))
+
+
 def link(url, label, context=False, cls="", current=False):
     return f'<a href="{escape(url)}"'+(f' data-context-href="{escape(url)}"' if context else "")+(f' class="{escape(cls)}"' if cls else "")+(' aria-current="page"' if current else '')+f'>{escape(label)}</a>'
 
@@ -193,6 +390,13 @@ def render(lang):
     }[lang]
     alap_extra = f'<p>{escape(alap_note[0])} {link(SOURCES["alap2022_profile_fulltext"], alap_note[1])}.</p>'
     work="".join(f'<li><div class="publication-info">{escape(meta)}</div><h3>{link(SOURCES[key], title)}</h3><p>{escape(desc)}</p>{alap_extra if key=="alap2022_profile" else ""}</li>\n' for key,meta,title,desc in c["works"])
+    info = PROJECT_CONTENT[lang]
+    projects = []
+    for meta, title, desc, links, topics in info["projects"]:
+        topic_html = ('<ul class="project-topics">' + "".join(f"<li>{escape(topic)}</li>" for topic in topics) + "</ul>") if topics else ""
+        project_links = "".join(link(SOURCES[k], label) for k, label in links)
+        projects.append(f'<article class="panel project-entry"><div class="publication-info">{escape(meta)}</div><h3>{escape(title)}</h3><p>{escape(desc)}</p>{topic_html}<div class="profile-links">{project_links}</div></article>')
+    projects_html = "".join(projects)
     principles="".join(f'<article class="panel"><h3>{escape(title)}</h3><p>{escape(desc)}</p></article>' for title,desc in c["principles"])
     profile_links="".join(link(SOURCES[k],v) for k,v in c["links"])
     return f'''<!doctype html>
@@ -221,6 +425,7 @@ def render(lang):
 <aside class="panel"><h3>{escape(c["qual"])}</h3><dl class="qualifications">{degrees}</dl></aside>
 </div></section>
 <section class="section" aria-labelledby="why-title"><h2 id="why-title">{escape(c["why"])}</h2><article class="panel">{paragraphs(c["motivation"])}</article></section>
+<section class="section" aria-labelledby="projects-title"><h2 id="projects-title">{escape(info["heading"])}</h2><p class="muted">{escape(info["intro"])}</p><div class="project-stack">{projects_html}</div></section>
 <section class="section" aria-labelledby="research-title"><h2 id="research-title">{escape(c["research"])}</h2><p class="muted">{escape(c["research_intro"])}</p><article class="panel"><ul class="research-list">{work}</ul></article></section>
 <section class="section" aria-labelledby="scope-title"><h2 id="scope-title">{escape(c["scope"])}</h2><p>{escape(c["scope_text"])}</p>
 <div class="principles">{principles}</div><p class="note">{escape(c["independent"])}</p>

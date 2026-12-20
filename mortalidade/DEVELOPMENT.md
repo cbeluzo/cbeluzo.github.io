@@ -222,3 +222,11 @@ Autorizada pelo responsável em 20/12/2026. [OM-CR-010](MENU_LATERAL_OM_CR_010.m
 ## Homologação RD-01.07 — 20/12/2026
 
 O responsável homologou OM-CR-010 e autorizou a integração e publicação. [candidato b52281f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b52281f45bb9fd1614db3e57f2b82db459b14f70), [Validate Mortality sidebar candidate 50668732048](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048) e [Validate Portal 50668731987](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668731987) aprovados. OM-ET-001 v1.9 revisa RF-071 e incorpora RF-073 (104 IDs permanentes), sem alteração de dados ou critérios científicos. Implantação a confirmar; RD-03.03 próxima proposta, RD-03.05/Dados e RD-06.05/V3 em backlog.
+
+## Publicação RD-01.07 — 20/12/2026
+
+[integração b3a10e0](https://github.com/cbeluzo/cbeluzo.github.io/commit/b3a10e044d70ac4702d24867cd3d03ffaff42517), [GitHub Pages 50669308758](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669308758), [Validate Mortality sidebar candidate 50669293772](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669293772), [Validate Portal 50669309721](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669309721) e [50669293752](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669293752) — concluídos com sucesso.
+
+Em navegador público desktop (1363 px), a página Início apresentou a revisão de CSS `20261220-sidebar-r1`, os 12 destinos e os três destaques. Painel inicialmente aberto com reserva de 248 px; recolhimento recuperou toda a largura, sem ocultar os destaques; reabertura e clique no atalho Mapa por UF reproduziram [São Paulo, 2024, grupo 60+](https://cbeluzo.github.io/mortalidade/index.html?ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_map=1#mapHost), com 27 UFs renderizadas e edição territorial-v1+60plus-r1. Demais idiomas, larguras e cenários cobertos pela CI; inspeção pública manual não exaustiva. Nenhuma mudança de dados ou estimadores.
+
+OM-ET-001 v1.9 e roadmap 0.39; RD-03.03 próxima proposta, sem implantação; RD-03.05/Dados e RD-06.05/Flask V3 em backlog.

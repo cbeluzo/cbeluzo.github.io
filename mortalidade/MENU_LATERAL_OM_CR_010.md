@@ -1,6 +1,6 @@
 # OM-CR-010 — Navegação lateral e destaques (RD-01.07)
 
-**Data:** 20/12/2026. **Estado:** proposta autorizada pelo responsável; implementação validada, homologada pelo responsável em 20/12/2026, integração/publicação autorizadas; implantação a confirmar. Base publicada: commit 82d8e996b3cc6e392c55b449204cfe63eebd74a6, OM-ET-001 v1.8 (103 IDs).
+**Data:** 20/12/2026. **Estado:** proposta autorizada pelo responsável; implementação validada, homologada pelo responsável em 20/12/2026, integração/publicação concluídas e verificadas. Base publicada: commit 82d8e996b3cc6e392c55b449204cfe63eebd74a6, OM-ET-001 v1.8 (103 IDs).
 
 ## Escopo e decisão de arquitetura
 
@@ -33,3 +33,11 @@ A primeira rodada identificou uma asserção antiga que proibia link de explora�
 ## Homologação — 20/12/2026
 
 [candidato b52281f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b52281f45bb9fd1614db3e57f2b82db459b14f70), [Validate Mortality sidebar candidate 50668732048](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048) e [Validate Portal 50668731987](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668731987), ambos os workflows concluídos com sucesso. Responsável aprovou a integração e publicação da nova navegação. OM-ET-001 v1.9 vigente após integração; implantação e conferência pública serão registradas separadamente.
+
+## Publicação — 20/12/2026
+
+[integração b3a10e0](https://github.com/cbeluzo/cbeluzo.github.io/commit/b3a10e044d70ac4702d24867cd3d03ffaff42517), [GitHub Pages 50669308758](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669308758), [Validate Mortality sidebar candidate 50669293772](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669293772), [Validate Portal 50669309721](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669309721) e [50669293752](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50669293752) — concluídos com sucesso.
+
+Em navegador público desktop (1363 px), a página Início apresentou a revisão de CSS `20261220-sidebar-r1`, os 12 destinos e os três destaques. Painel inicialmente aberto com reserva de 248 px; recolhimento recuperou toda a largura, sem ocultar os destaques; reabertura e clique no atalho Mapa por UF reproduziram [São Paulo, 2024, grupo 60+](https://cbeluzo.github.io/mortalidade/index.html?ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_map=1#mapHost), com 27 UFs renderizadas e edição territorial-v1+60plus-r1. Demais idiomas, larguras e cenários cobertos pela CI; inspeção pública manual não exaustiva. Nenhuma mudança de dados ou estimadores.
+
+OM-ET-001 v1.9 vigente, 104 IDs. RD-03.03 próxima proposta, sem implementação; RD-03.05 e RD-06.05 permanecem no backlog.

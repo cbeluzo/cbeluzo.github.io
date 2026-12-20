@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape as e
 from urllib.parse import urlencode
 from build_journey_home import T as HOME
+from build_glossary import TEXT as GLOSSARY
 ROOT=Path(__file__).resolve().parent
 EXAMPLES=[
  ('causes','▥',2024,0,'60',{},'territorialProfile'),
@@ -88,7 +89,7 @@ def render(lang):
   f'<p>{esc("source")}</p><div class="om-guide-sources">{sources}</div><p class="om-guide-note">{esc("status")}</p>',
   f'<div class="om-guide-case om-tone-guide"><p>{esc("explore_note")}</p><a class="om-btn" href="explorar.html" data-guide-explore>{esc("explore")}</a></div><p>{esc("goals")}</p><div class="om-card-grid om-guide-examples">{cards}</div>',
   f'<p>{esc("filters")}</p><div class="om-guide-case om-tone-infant"><h3>{esc("example_title")}</h3><p>{esc("example_text")}</p><a class="om-btn" href="{example(1)}" data-example="case">{esc("example_link")}</a></div><p>{esc("filter_note")}</p>',
-  f'<dl class="om-guide-metrics">{metrics}</dl><p class="om-guide-note">{esc("legacy")}</p><p><a href="{method}" data-guide-method>{esc("method")}</a></p>',
+  f'<dl class="om-guide-metrics">{metrics}</dl><p class="om-guide-note">{esc("legacy")}</p><p><a href="{method}" data-guide-method>{esc("method")}</a> · <a href="glossario.html?retorno=guia" data-guide-glossary>{e(GLOSSARY[lang]["title"])}</a></p>',
   f'<p>{esc("export")}</p><p>{esc("share")}</p><p><a href="{cite}" data-guide-cite>{esc("cite")}</a></p>',
  ]
  tabs=''.join(f'<li><a href="#passo-{i}" data-guide-step="{i}"><span>{i}</span> {e(title)}</a></li>' for i,title in enumerate(t['steps'],1))

@@ -2,6 +2,7 @@
 The language-specific displays share the original annual JS data."""
 from pathlib import Path
 import re
+from build_glossary import render_help_markers
 ROOT=Path(__file__).resolve().parent
 template=(ROOT/'index.html').read_text()
 entries=[line.split('\t') for line in (ROOT/'translations.tsv').read_text().splitlines() if line]
@@ -21,6 +22,8 @@ for lang,i,attr in [('en',1,'en'),('es',2,'es')]:
  result=result.replace('src="dados/','src="../dados/')
  result=result.replace('href="project.css"','href="../project.css"')
  result=result.replace('href="journey.css"','href="../journey.css"')
+ result=result.replace('href="glossary.css"','href="../glossary.css"')
+ result=render_help_markers(result,lang)
  result=result.replace('src="journey_entry.js"','src="../journey_entry.js"')
  result=result.replace('data-context-href="inicio.html">Início</a>', 'data-context-href="inicio.html">'+('Home' if lang=='en' else 'Inicio')+'</a>')
  result=result.replace('>Início do Observatório</a>', '>'+('Observatory home' if lang=='en' else 'Inicio del Observatorio')+'</a>')

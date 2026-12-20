@@ -27,6 +27,12 @@
       if(!/^(?:\.\.\/)?(?:(?:en|es)\/)?(?:index|inicio|sobre|about|acerca|citar|cite|guia)\.html$/.test(target))continue;
       a.setAttribute('href',target+(query?'?'+query:''));
     }
+    for(const a of doc.querySelectorAll('[data-glossary-term]')){
+      const term=a.dataset?.glossaryTerm,anchor=a.dataset?.glossaryReturn;
+      if(!term||!/^(?:todos|[a-z][a-z0-9-]*)$/.test(term)||!['visao','infantil','perfis','metodo','territorialProfile','territorialMethods','comparisonHost','mapHost','trendHost','stdHost'].includes(anchor))continue;
+      const params=new URLSearchParams(query);params.set('retorno',anchor);
+      a.setAttribute('href','glossario.html?'+params.toString()+(term==='todos'?'':'#termo-'+term));
+    }
   }
   return {context,refresh};
 });

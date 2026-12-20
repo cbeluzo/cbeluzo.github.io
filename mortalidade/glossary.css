@@ -1,0 +1,26 @@
+/* RD-02.03: textual help; editorial palette, independent of analytical colours. */
+.om-glossary [hidden],.om-glossary-help[hidden]{display:none!important}
+.om-glossary-lead{max-width:780px;margin-top:10px!important}
+.om-glossary-context{margin-top:12px!important;padding:10px 14px;background:#e7f4f3;border-left:4px solid #08676c;border-radius:6px}
+.om-glossary-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+.om-glossary-filters label{display:block;font-weight:650;margin-bottom:5px}
+.om-glossary-filters input,.om-glossary-filters select,.om-glossary-filters button{font:inherit;min-height:44px;width:100%;padding:8px 12px;border:1px solid #87a5a8;border-radius:8px;background:#fff;color:#18353f}
+.om-glossary-filters button{cursor:pointer;font-weight:650}
+.om-glossary-filters button:hover{background:#e7f4f3}
+.om-glossary-filters :focus-visible,.om-glossary-help a:focus-visible{outline:3px solid #173b42;outline-offset:3px}
+#omGlossaryCount{grid-column:1/-1;font-size:14px}
+.om-glossary-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:19px 0}
+.om-glossary-nav a{font-size:14px;font-weight:650}
+.om-glossary-category{margin-top:26px;scroll-margin-top:16px}
+.om-glossary-category h2{margin-bottom:12px;border-bottom:1px solid var(--om-line);padding-bottom:8px;color:#475569}
+.om-glossary-term{background:white;border:1px solid var(--om-line);border-radius:10px;padding:17px 19px;margin:9px 0;scroll-margin-top:16px}
+.om-glossary-term h3{color:#18353f;font-size:1.12rem}
+.om-glossary-term p{margin-top:7px}
+.om-glossary-term:target,.om-glossary-category:target{outline:3px solid #08676c;outline-offset:3px}
+.om-glossary-anchor{font-weight:500;font-size:15px;margin-left:4px}
+.om-glossary-sources{font-size:13px;overflow-wrap:anywhere}
+.om-glossary-help{font-size:13px;margin:8px 0 13px;line-height:1.75;color:#45636e;overflow-wrap:anywhere}
+.om-glossary-help span{font-weight:650}
+.om-glossary-help a{color:#08676c;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.om-glossary-filters{grid-template-columns:1fr}.om-glossary-term{padding:14px}.om-glossary-filters input,.om-glossary-filters select{min-width:0}}
+@media print{.om-glossary-help,.om-glossary-filters,.om-glossary-nav,.om-glossary .om-header{display:none!important}}

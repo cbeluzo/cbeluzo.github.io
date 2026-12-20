@@ -19,6 +19,7 @@
   for(const a of d.querySelectorAll('[data-guide-resume]')){a.href=state.resume;if(state.valid)a.textContent=a.dataset.resume;}
   if(state.raw){message.hidden=false;message.textContent=state.valid?message.dataset.valid:message.dataset.invalid;}
   for(const a of d.querySelectorAll('[data-guide-method]'))a.href=state.method;
+  for(const a of d.querySelectorAll('[data-guide-glossary]')){const p=new URLSearchParams(state.valid?state.raw:'');p.set('retorno','guia');a.href='glossario.html?'+p.toString();}
   for(const a of d.querySelectorAll('[data-guide-cite]')){const u=new URL(a.href,w.location.href);u.search=state.raw;a.href=u.href;}
   const panels=[...d.querySelectorAll('[data-guide-panel]')],nav=[...d.querySelectorAll('[data-guide-step]')];
   function show(focus){

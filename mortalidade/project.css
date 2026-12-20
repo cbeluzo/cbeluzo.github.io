@@ -116,3 +116,10 @@
 .editorial .citation-page .actions+.muted,.editorial.citation-page .actions+.muted{margin:14px 0 0}
 @media(max-width:850px){.editorial .citation-grid,.editorial .citation-controls,.editorial .citation-info{grid-template-columns:minmax(0,1fr)}.editorial .citation-info{gap:4px}.editorial .citation-info dd{margin-bottom:10px}}
 @media print{.citation-page button,.citation-page .citation-controls,.citation-page #citeFeedback{display:none!important}.citation-page .citation-grid{grid-template-columns:1fr}.citation-page .citation-card{break-inside:avoid}}
+
+/* Related research projects, separate from bibliographic entries. */
+.editorial .project-stack{display:grid;gap:14px}
+.editorial .project-entry .publication-info{font-size:13px;color:var(--muted);margin:0 0 5px}
+.editorial .project-topics{padding-left:22px;margin:10px 0 14px}
+.editorial .project-topics li{margin:5px 0}
+.editorial .project-entry .profile-links{margin-top:12px}

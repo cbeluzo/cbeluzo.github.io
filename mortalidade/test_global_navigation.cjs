@@ -16,4 +16,13 @@ assert.equal(globalHref('about','sobre.html','ano=%3Cscript%3E&uf=35'),'sobre.ht
 const nodes=['home','report','method','guide','glossary','about','cite'].map((kind,i)=>({attrs:{'data-om-nav':kind,'data-om-target':['inicio.html','index.html','index.html','guia.html','glossario.html','sobre.html','citar.html'][i]},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v}}));
 refresh(q,{querySelectorAll(selector){return selector==='[data-om-nav][data-om-target]'?nodes:[]}});
 for(const a of nodes)assert.equal(a.attrs.href,globalHref(a.attrs['data-om-nav'],a.attrs['data-om-target'],q));
-console.log('OK: seven global destinations, context propagation, legacy/territorial methodology anchors, no external redirects.');
+assert.equal(globalHref('explore','explorar.html',q),'explorar.html?'+q);
+for(const [k,anchor,flags] of [['comparison','comparisonHost',['cmp']],['map','mapHost',['cmp','cmp_map']],['series','trendHost',['serie']],['standard','stdHost',['pad']]]){
+ const u=new URL(globalHref(k,'index.html',q),'https://example.test/');
+ for(const [key,val] of new URLSearchParams(q))assert.equal(u.searchParams.get(key),val);
+ assert.equal(u.hash,'#'+anchor);for(const flag of flags)assert.equal(u.searchParams.get(flag),'1');
+ const v=new URL(globalHref(k,'index.html','ano=2017&grupo=neonatal'),'https://example.test/');
+ assert.equal(v.searchParams.get('ano'),'2017');assert.equal(v.searchParams.get('grupo'),'neonatal');assert.equal(v.searchParams.get('uf'),'0');
+ assert.equal(globalHref(k,'https://example.org',q),null);
+}
+console.log('OK: twelve sidebar destinations, three highlights, direct module flags, context, legacy anchors, no external redirects.');

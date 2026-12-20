@@ -1,0 +1,63 @@
+name: Validate Mortality sidebar candidate
+on:
+  push:
+    branches:
+      - feature/mortalidade-sidebar
+permissions:
+  contents: read
+jobs:
+  validate-sidebar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install scientific dependencies
+        run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - name: Verify audited supplement and exact reproduction
+        run: |
+          python -m unittest -v test_territorial_60plus test_global_navigation test_about_static
+          python build_60plus_store.py --verify
+          python build_citation.py --verify
+          python build_guided_exploration.py --verify
+          python build_getting_started.py --verify
+          python build_glossary.py --verify
+      - name: Verify 528 integrated profiles, original 28, all CID count limits and exports
+        run: node test_60plus_integration.cjs
+      - name: Verify original territorial reports and navigation
+        run: |
+          node test_territorial_locales.cjs
+          node test_territorial_selection.cjs
+          node test_guided_exploration.cjs
+          node test_journey_entry.cjs
+          node test_journey_navigation.cjs
+          node test_getting_started.cjs
+          node test_glossary.cjs
+          node test_integrated_context.cjs
+          node test_global_navigation.cjs
+      - name: Install browser for functional testing
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Verify local CID catalogue contract
+        run: node test_cid_search.cjs
+      - name: Verify 60+ and CID search in actual browser
+        run: |
+          node test_60plus_browser.cjs
+          node test_cid_search_browser.cjs
+      - name: Verify existing public navigation and citation
+        run: |
+          SIDEBAR_FULL=1 node test_global_navigation_browser.cjs
+          node test_citation.cjs
+          node test_about.cjs
+      - name: Confirm committed data unchanged
+        run: git diff --exit-code -- dados
+          git diff --exit-code 82d8e996b3cc6e392c55b449204cfe63eebd74a6 HEAD -- dados

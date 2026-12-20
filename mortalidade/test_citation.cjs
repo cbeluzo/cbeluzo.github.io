@@ -88,7 +88,7 @@ async function run(){
   assert(await p.locator('#citeLink').isVisible());await p.locator('#citeLink').click();assert.equal(await p.locator('#citeHash').textContent(),manifest.years['2024'].files['35'].raw_sha256);
   await p.locator('#projectNav [data-om-nav="about"]').click();assert.equal(new URL(p.url()).searchParams.get('grupo'),'90+');await p.locator('#projectNav [data-om-nav="cite"]').click();assert.equal(await p.locator('#citeScope').inputValue(),'selection');
   assert.deepEqual(errors,[]);
-  const nojs=await browser.newContext({javaScriptEnabled:false});const offline=await nojs.newPage();await offline.goto(base+'en/cite.html');assert(await offline.locator('noscript').isVisible());assert(await offline.locator('#projectNav [data-om-nav="report"]').isVisible());await nojs.close();
+  const nojs=await browser.newContext({javaScriptEnabled:false});const offline=await nojs.newPage();await offline.goto(base+'en/cite.html');assert(await offline.locator('noscript').isVisible());await offline.locator('#omNavToggle').click();assert(await offline.locator('#projectNav [data-om-nav="report"]').isVisible());await nojs.close();
   console.log('Citation: 1584 territorial references, 416 national selections, 4 styles, 3 exports, 3 languages, clipboard, mobile/desktop, context, invalid dates and queries, frozen hashes, zero data requests and no-JS navigation verified.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 }

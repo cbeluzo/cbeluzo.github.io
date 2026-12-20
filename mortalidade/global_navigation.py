@@ -1,4 +1,4 @@
-"""Common static masthead for the seven Observatory destinations, PT/EN/ES."""
+"""Common collapsible side navigation and curated header highlights, PT/EN/ES."""
 from html import escape
 import re
 from pathlib import Path
@@ -9,12 +9,17 @@ PAGES = {
     "en": {"home":"inicio.html","report":"index.html","method":"index.html","guide":"guia.html","explore":"explorar.html","glossary":"glossario.html","about":"about.html","cite":"cite.html"},
     "es": {"home":"inicio.html","report":"index.html","method":"index.html","guide":"guia.html","explore":"explorar.html","glossary":"glossario.html","about":"acerca.html","cite":"citar.html"},
 }
-ORDER = ("home","report","method","guide","glossary","about","cite")
+ORDER = ("home","report","comparison","map","series","standard","explore","method","guide","glossary","about","cite")
+HIGHLIGHTS = ("report","explore","guide")
+MODULES = {"comparison":("cmp=1","comparisonHost"),"map":("cmp=1&cmp_map=1","mapHost"),"series":("serie=1","trendHost"),"standard":("pad=1","stdHost")}
 LABELS = {
-    "pt": ("Início","Relatório","Metodologia","Guia","Glossário","Sobre","Como citar"),
-    "en": ("Home","Report","Methodology","Guide","Glossary","About","How to cite"),
-    "es": ("Inicio","Informe","Metodología","Guía","Glosario","Acerca de","Cómo citar"),
+    "pt": ("Início","Relatório","Comparação geográfica","Mapa por UF","Série histórica","Padronização por idade","Exploração guiada","Metodologia","Guia","Glossário","Sobre","Como citar"),
+    "en": ("Home","Report","Geographic comparison","Map by state","Time series","Age standardisation","Guided exploration","Methodology","Guide","Glossary","About","How to cite"),
+    "es": ("Inicio","Informe","Comparación geográfica","Mapa por UF","Serie histórica","Estandarización por edad","Exploración guiada","Metodología","Guía","Glosario","Acerca de","Cómo citar"),
 }
+MENU = {"pt":("Menu","Navegação principal","Análise e exploração","Referência e apoio","Em destaque","Recolher menu"),"en":("Menu","Main navigation","Analysis and exploration","Reference and help","Featured pages","Collapse menu"),"es":("Menú","Navegación principal","Análisis y exploración","Referencia y ayuda","Páginas destacadas","Contraer menú")}
+NAV_ICONS = {"home":"⌂","report":"▥","comparison":"⇄","map":"▧","series":"▤","standard":"≋","explore":"↗","method":"≡","guide":"?","glossary":"Aa","about":"i","cite":"❞"}
+NAV_REV = "20261220-sidebar-r1"
 TITLES = {"pt":"Observatório da Mortalidade","en":"Mortality Observatory","es":"Observatorio de la Mortalidad"}
 NAV_LABEL = {"pt":"Navegação do Observatório","en":"Observatory navigation","es":"Navegación del Observatorio"}
 LANG_LABEL = {"pt":"Idioma da página","en":"Page language","es":"Idioma de la página"}
@@ -26,18 +31,26 @@ FLAGS = {'pt': '<svg class="flag" viewBox="0 0 28 20" aria-hidden="true" focusab
 
 def render_header(lang, page, secondary=""):
     """Render identical primary destinations; retain page-specific language state hooks."""
-    files=PAGES[lang]; nav=[]
-    for key,label in zip(ORDER,LABELS[lang]):
-        target=files[key]
+    files=PAGES[lang]; nav=[]; highlights=[]; labels=dict(zip(ORDER,LABELS[lang]))
+    def link(key,highlight=False):
+        target=files["report"] if key in MODULES else files[key]
         href=target
         if key in ("report","method"):
             href+="?"+DEFAULT_QUERY+("#territorialMethods" if key=="method" else "")
-        current=' aria-current="page"' if key==page else ' aria-current="location"' if page=="explore" and key=="guide" else ''
-        ident={"about":"aboutLink","cite":"citeLink","guide":"guideLink"}.get(key) if page=="report" else None
+        if key in MODULES:
+            params,anchor=MODULES[key]; href+="?"+DEFAULT_QUERY+"&"+params+"#"+anchor
+        current=' aria-current="page"' if key==page else ''
+        ident={"about":"aboutLink","cite":"citeLink","guide":"guideLink"}.get(key) if page=="report" and not highlight else None
         ident_attr=f' id="{ident}"' if ident else ''
-        # Keep the existing context attribute on report links consumed by the legacy contract.
         compat=f' data-context-href="{target}"' if ident else ''
-        nav.append(f'<a{ident_attr} href="{escape(href)}"{compat} data-om-nav="{key}" data-om-target="{target}"{current}>{escape(label)}</a>')
+        icon='' if highlight else f'<span class="om-nav-icon" aria-hidden="true">{NAV_ICONS[key]}</span>'
+        css=' class="om-nav-module"' if key in MODULES else ''
+        return f'<a{ident_attr}{css} href="{escape(href)}"{compat} data-om-nav="{key}" data-om-target="{target}"{current}>{icon}<span>{escape(labels[key])}</span></a>'
+    for key in ORDER:
+        if key=="report":nav.append(f'<span class="om-nav-section">{MENU[lang][2]}</span>')
+        if key=="method":nav.append(f'<span class="om-nav-section">{MENU[lang][3]}</span>')
+        nav.append(link(key))
+    highlights=[link(key,True) for key in HIGHLIGHTS]
     locale=[]
     for l in ("pt","en","es"):
         path=PAGES[l][page]
@@ -47,11 +60,16 @@ def render_header(lang, page, secondary=""):
         current=' aria-current="page"' if l==lang else ''
         locale.append(f'<a{hooks} href="{escape(target)}" hreflang="{LANG[l]}" lang="{LANG[l]}" title="{LANG_NAME[l]}" aria-label="{LANG_NAME[l]}"{current}>{FLAGS[l]}<span>{l.upper()}</span></a>')
     local=f'<div class="om-global-local">{secondary}</div>' if secondary else ''
+    menu,main,_,__,featured,close=MENU[lang]
     return ('<!-- om-global-nav:start -->'
             f'<header class="top om-global-header" id="omGlobalHeader"><div class="om-global-inner">'
-            f'<div class="om-global-topline"><a class="om-global-brand" href="inicio.html" data-om-nav="home" data-om-target="inicio.html"><span class="om-global-mark" aria-hidden="true">▥</span><span>{TITLES[lang]}</span></a>'
+            f'<div class="om-global-topline"><details id="omNavDisclosure" class="om-nav-disclosure">'
+            f'<summary id="omNavToggle" aria-controls="projectNav"><span class="om-toggle-icon" aria-hidden="true">☰</span><span>{menu}</span></summary>'
+            f'<nav id="projectNav" class="om-global-links" aria-label="{NAV_LABEL[lang]}">'
+            f'<div class="om-nav-title"><span>{main}</span><button type="button" id="omNavClose" hidden aria-label="{close}">×</button></div>{"".join(nav)}</nav></details>'
+            f'<a class="om-global-brand" href="inicio.html" data-om-nav="home" data-om-target="inicio.html"><span class="om-global-mark" aria-hidden="true">▥</span><span>{TITLES[lang]}</span></a>'
             f'<div class="language-selection om-global-languages" role="navigation" aria-label="{LANG_LABEL[lang]}">{"".join(locale)}</div></div>'
-            f'<nav id="projectNav" class="om-global-links" aria-label="{NAV_LABEL[lang]}">{"".join(nav)}</nav>{local}</div></header>'
+            f'<nav id="omHighlights" class="om-global-highlights" aria-label="{featured}">{"".join(highlights)}</nav>{local}</div></header>'
             '<!-- om-global-nav:end -->')
 
 def install_report_header(html,lang):

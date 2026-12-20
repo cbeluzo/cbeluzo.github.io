@@ -91,7 +91,7 @@ def render(lang,meta):
     fallback='index.html?ano=2025&amp;uf=0&amp;grupo=all'
     secondary=f'''<nav class="om-global-context-links" aria-label="{LOCAL_LABEL[lang]}"><a href="guia.html#passo-2" data-explore-guide>{x('guide')}</a><a href="{fallback}" data-explore-direct>{x('direct')}</a></nav>'''
     return f'''<!doctype html>
-<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{x('title')} · {e(h['name'])}</title><meta name="description" content="{x('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}guided_exploration.css"><link rel="stylesheet" href="{prefix}global_navigation.css"></head>
+<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{x('title')} · {e(h['name'])}</title><meta name="description" content="{x('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}guided_exploration.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head>
 <body class="om-home om-explore"><a class="om-skip" href="#conteudo">{x('skip')}</a>{render_header(lang, "explore", secondary)}
 <main class="om-wrap om-main" id="conteudo" tabindex="-1"><div class="om-explore-head"><h1>{x('title')}</h1><p>{x('lead')}</p><p id="omExploreMessage" role="status" hidden></p></div>
 <div id="omExploreFallback" class="om-panel"><p>{x('fallback')}</p><div class="om-explore-actions"><a class="om-btn om-btn-alt" href="guia.html#passo-2" data-explore-guide>{x('guide')}</a><a class="om-btn" href="{fallback}" data-explore-direct>{x('direct')}</a></div></div>
@@ -104,7 +104,7 @@ def render(lang,meta):
 <div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="1">{x('back')}</button><button type="button" class="om-btn" data-explore-go="3">{x('next')}</button></div></section>
 <section class="om-panel om-explore-panel" data-explore-panel="3" aria-labelledby="omExploreHeading3" hidden><h2 id="omExploreHeading3" tabindex="-1">{x('review')}</h2><p>{x('reviewLead')}</p><dl class="om-explore-summary">{rows}</dl><p>{x('source')}</p><div class="om-explore-actions"><button type="button" class="om-btn om-btn-alt" data-explore-go="2">{x('back')}</button><a class="om-btn" id="omExploreOpen">{x('open')}</a></div></section>
 <div class="om-explore-cancel" id="omExploreCancel" hidden><a data-explore-guide href="guia.html#passo-2">{x('cancel')}</a></div></div>
-<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}guided_exploration.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js"></script></body></html>'''
+<div hidden>{texts}</div></main><footer class="om-footer"><div class="om-wrap"><span>{e(h['independent'])}</span><a href="{prefix}../">{e(h['personal'])}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}guided_exploration.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script></body></html>'''
 
 if __name__=='__main__':
     meta=metadata()

@@ -104,6 +104,7 @@ async function run(){
      return;
    }
    // National selection (including a group change, whose URL may not be rewritten).
+   await p.setViewportSize({width:1280,height:900});
    await p.goto(base+'?ano=2017&grupo=0');
    await p.selectOption('#profileSelect','neonatal');
    assert(await p.locator('#aboutLink').isVisible());

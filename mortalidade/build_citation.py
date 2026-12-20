@@ -89,7 +89,7 @@ def render(lang):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{BASE}{PATHS["pt"]}">
 <link rel="stylesheet" href="{prefix}project.css">
-<link rel="stylesheet" href="{prefix}global_navigation.css"></head><body class="editorial citation-page">
+<link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head><body class="editorial citation-page">
 {render_header(lang, "cite")}
 <main><header class="editorial-hero"><div class="shell"><h1>{t("title")}</h1><p>{t("intro")}</p></div></header>
 <div class="shell editorial-content">
@@ -118,7 +118,7 @@ def render(lang):
 </div></main>
 <footer class="footer"><div class="shell"><span>{t("foot")}</span>{link("index.html",c["back"],True)}</div></footer>
 <script type="application/json" id="citationMessages">{json.dumps(c,ensure_ascii=False)}</script>
-<script src="{prefix}project_navigation.js"></script>
+<script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script>
 <script src="{prefix}citation_metadata.js?v=20261220-60plus-r1"></script>
 <script src="{prefix}citation.js?v=20261220-60plus-r1"></script>
 </body></html>

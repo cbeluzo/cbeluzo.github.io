@@ -8,6 +8,7 @@ const nav=p=>p.locator('#projectNav'),toggle=p=>p.locator('#omNavToggle'),open=p
 async function layout(p,width,name){
  assert(await p.locator('#omGlobalHeader').evaluate(h=>h.scrollWidth<=h.clientWidth+1),name+' header overflow '+width);
  assert(await p.locator('#omHighlights').evaluate(h=>h.scrollWidth<=h.clientWidth+1),name+' highlights overflow '+width);
+ if(name.endsWith('inicio.html'))assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' page overflow '+width);
  if(await open(p)){
   assert(await nav(p).isVisible(),name+' sidebar invisible');
   const r=await nav(p).boundingBox();assert(r.x>=0&&r.x+r.width<=width+1,name+' sidebar off screen');

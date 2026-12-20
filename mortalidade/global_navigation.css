@@ -14,7 +14,7 @@
 #omGlobalHeader #omNavToggle::-webkit-details-marker{display:none}
 #omGlobalHeader #omNavToggle .om-toggle-icon{font-size:18px;line-height:1}
 #omGlobalHeader .om-nav-disclosure[open] #omNavToggle{background:#e7f4f3;border-color:#88bcba;color:#08545a}
-#omGlobalHeader #projectNav{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;position:absolute;left:0;top:100%;width:min(310px,calc(100vw - 20px));max-height:72vh;max-height:72dvh;overflow:auto;overscroll-behavior:contain;margin:0;padding:13px 12px 18px;background:#fff;border:1px solid #d8e4e7;border-left:0;border-radius:0 0 12px 0;box-shadow:0 12px 30px #15364b28;z-index:12}
+#omGlobalHeader #projectNav{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;position:absolute;left:0;top:100%;width:min(310px,calc(100vw - 20px));max-height:min(80vh,calc(100vh - 110px));max-height:min(80dvh,calc(100dvh - 110px));overflow:auto;overscroll-behavior:contain;margin:0;padding:13px 12px 18px;background:#fff;border:1px solid #d8e4e7;border-left:0;border-radius:0 0 12px 0;box-shadow:0 12px 30px #15364b28;z-index:12}
 #omGlobalHeader #projectNav .om-nav-title{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 5px 10px;color:#123348;font-size:15px;font-weight:800}
 #omGlobalHeader #omNavClose{min-width:34px;min-height:34px;border:1px solid #cbdadd;border-radius:6px;background:#fff;color:#123348;font:600 23px/1 system-ui;cursor:pointer}
 #omGlobalHeader #omNavClose[hidden]{display:none!important}

@@ -73,7 +73,7 @@ async function run(){
      assert.equal(await p.locator('.qualifications div').count(),3);
      assert.equal(await p.locator('.profile-grid .profile-links a').count(),6);
      assert(await p.locator('a[href="https://orcid.org/0000-0003-1760-5121"]').isVisible());
-     assert(await p.locator('.profile-links a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
+     assert(await p.locator('.profile-grid .profile-links a[href="https://lattes.cnpq.br/0351306309236913"]').isVisible());
      assert.equal(await p.locator('.language-selection a[aria-current="page"]').count(),1);
      for(const l of langs)assertContext(await href(p,'.language-selection a[hreflang="'+l[1]+'"]'),{ano:'2024',uf:'35',grupo:'90+'});
      const target=await href(p,'#projectNav [data-om-nav="report"]');

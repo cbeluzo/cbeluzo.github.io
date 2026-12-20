@@ -40,14 +40,13 @@ async function run(){
  const browser=await chromium.launch(options);
  const p=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
- const expectedResearchYears=['2020','2020','2022','2022','2022','2023','2024','2025','2025','2026','2026'];
+ const expectedResearchYears=['2020','2020','2022','2022','2022','2024','2025','2025','2026','2026'];
  const expectedResearchLinks=[
   'https://doi.org/10.1016/j.dib.2020.106093',
   'https://doi.org/10.1016/j.imu.2020.100398',
   'https://www.encontro2022.abep.org.br/conteudo/view?ID_CONTEUDO=1998',
   'https://proceedings.science/proceedings/alap-2022/paper/153890?lang=es',
-  'https://proceedings.science/alap-2022/trabalhos/maternal-and-assistance-profile-associated-with-neonatal-mortality-preventable-u?lang=es',
-  'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/b4300158-63a2-4507-94be-1bfed95d94b7/UploadedImages/PAA_2023/PAA2023Program_Final.pdf#page=98',
+  'https://chuva-inc.github.io/galoa-static-files/realm/alap/PROGRAMACION_ALAP%202022.pdf#page=38',
   'https://www.nepo.unicamp.br/ano/2024/',
   'https://higherlogicdownload.s3.amazonaws.com/POPULATIONASSOCIATION/3e04a602-09fe-49d8-93e4-1dd0069a7f14/UploadedFiles/5OPsevlrTli2bk84jFBs_PAA2025ProgramBook_Final.pdf#page=102',
   'https://lattes.cnpq.br/0351306309236913',
@@ -65,7 +64,7 @@ async function run(){
      assert.equal(await p.locator('.research-list li').count(),expectedResearchLinks.length);
      assert.deepEqual(await p.locator('.research-list h3 a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),expectedResearchLinks);
      assert.deepEqual((await p.locator('.research-list .publication-info').allTextContents()).map(meta=>meta.slice(0,4)),expectedResearchYears);
-     assert.equal(await p.locator('.research-list h3 a').nth(4).textContent(),await p.locator('.research-list h3 a').nth(5).textContent(),'ALAP 2022 / PAA 2023 contribution title');
+     assert.equal(await p.locator('.research-list li').nth(4).locator('p a').getAttribute('href'),'https://proceedings.science/proceedings/100294/_papers/153783/download/fulltext_file1/galoa-proceedings-alap-2022-maternal-and-assistance-profile-associated-with-neonatal-mortali.pdf#page=1');
      assert.equal(await p.locator('.qualifications div').count(),3);
      assert.equal(await p.locator('.profile-links a').count(),5);
      assert(await p.locator('a[href="https://orcid.org/0000-0003-1760-5121"]').isVisible());
@@ -96,7 +95,7 @@ async function run(){
    await staticCtx.close();
    if(process.env.ABOUT_EDITORIAL_ONLY==='1'){
      assert.deepEqual(errors,[]);
-     console.log('About editorial: 3 locales, 11 works each, precise sources and chronology, 320/390/1280px, no data requests, query propagation and no-JS verified.');
+     console.log('About editorial: 3 locales, 10 works each, precise sources and chronology, 320/390/1280px, no data requests, query propagation and no-JS verified.');
      return;
    }
    // National selection (including a group change, whose URL may not be rewritten).
@@ -131,7 +130,7 @@ async function run(){
    assert.equal(await p.locator('#geoSelect').inputValue(),'35');
    assert.equal(await p.locator('#yearSelect').inputValue(),'2024');
    assert.deepEqual(errors,[]);
-   console.log('About: 3 localized static pages, 11 linked research and teaching contributions, qualifications, mobile/desktop, no data loading, language round trip, national and territorial context, and no-JS navigation verified.');
+   console.log('About: 3 localized static pages, 10 linked research and teaching contributions, qualifications, mobile/desktop, no data loading, language round trip, national and territorial context, and no-JS navigation verified.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 }
 run().catch(e=>{console.error(e);server.close();process.exitCode=1});

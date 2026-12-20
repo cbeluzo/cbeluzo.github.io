@@ -4,11 +4,11 @@
 |---|---|
 | Data | 20/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
-| Estado | Candidata isolada; aguarda homologação e autorização de integração |
+| Estado | Homologada pelo responsável; integração autorizada; publicação a confirmar |
 | Branch | feature/mortalidade-menu-global |
 | Base | 5e9fc51fcf2c76b81c89563c4ae83d24becae6a0 |
-| Especificação | OM-ET-001 v1.5, 101 IDs vigentes |
-| Roadmap | OM-RD-001 r0.23 |
+| Especificação | OM-ET-001 v1.6, 102 IDs (RF-071 consolidado) |
+| Roadmap | OM-RD-001 r0.25 |
 
 ## Escopo e decisões
 
@@ -24,9 +24,14 @@ Requisitos afetados por apresentação/navegação: OM-RF-008, 048, 050, 051, 05
 
 - `global_navigation.py`: fonte única da marca, menu, idiomas e destinos. `global_navigation.css`: apresentação responsiva e foco de teclado. `project_navigation.js`: propagação da seleção e resolução de destino com allowlist.
 - Sete geradores atualizados (seis páginas editoriais/entrada e relatório localizado); saída de 21 páginas. Relatório PT: `python global_navigation.py`; EN/ES: `python build_locales.py`. Os seis outros geradores são executados individualmente e oferecem `--verify`.
-- `python -m unittest -v test_global_navigation test_about_static`: aprovado; 21 páginas × 7 destinos, 3 idiomas, destinos estáticos válidos, IDs únicos, página corrente, CSS/JS e hooks legados; Sobre mantém 11 produções.
+- `python -m unittest -v test_global_navigation test_about_static`: aprovado; 21 páginas × 7 destinos, 3 idiomas, destinos estáticos válidos, IDs únicos, página corrente, CSS/JS e hooks legados; Sobre mantém 12 produções após complementação curricular.
 - Seis geradores editoriais/entrada `--verify`: aprovados; relatórios PT/EN/ES comparados byte a byte com a base após remover exclusivamente cabeçalho e nova folha de estilo: conteúdo restante exatamente igual.
 - Node: `test_global_navigation.cjs`, `test_journey_entry.cjs`, `test_journey_navigation.cjs`, `test_getting_started.cjs`, `test_guided_exploration.cjs`, `test_glossary.cjs`, `test_integrated_context.cjs`: aprovados. Regressão da exploração validou 59.664 combinações e resultado real de mortalidade neonatal. Testes de About e Citation receberam seletores semânticos em vez de posição ordinal; sintaxe verificada.
 - `test_global_navigation_browser.cjs`: roteiro preparado para 21 páginas, 1280/390/320 px, teclado, destinos sem JS e contexto. Tentativa bloqueada na inicialização do navegador: /usr/lib/chromium/chromium ausente. Inspeção visual, teclado real, impressão e fluxo completo em navegador permanecem pendentes. A regressão integral de territórios não foi executada no espelho local parcial por ausência dos demais envelopes; nenhuma mudança nesses arquivos. Não se reivindica homologação visual ou auditoria completa desta candidata.
 
 A integração fast-forward e a publicação dependem de aceite expresso. RD-04.05 (60+) permanece proposta e é a próxima correção a revisar. RD-03.02 continua não iniciada; RD-06.05/V3 registrada, sem desenvolvimento.
+
+
+## Homologação — 20/12/2026
+
+O responsável autorizou prosseguir com a homologação e integração. Candidata [0ca8ce7](https://github.com/cbeluzo/cbeluzo.github.io/commit/0ca8ce7e36dafdf8c94cd03b7c00f372625e2589); [Validate Portal 50634841550](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50634841550) concluída com sucesso. Repetidos os dois testes estáticos, seis geradores `--verify`, testes Node de navegação global, jornada, guia, exploração, glossário e contexto integrado: aprovados. A suíte `test_global_navigation_browser.cjs` continua bloqueada pelo executável `/usr/lib/chromium/chromium` ausente. O diff da candidata frente a master restringe-se aos 41 arquivos previstos de navegação, testes e documentação; não há alteração de dados. RF-071 incorporado à especificação 1.6 (102 IDs); integração fast-forward autorizada. Inspeção pública pós-implantação, responsividade real e impressão permanecem a verificar. A próxima etapa RD-04.05 segue para diagnóstico técnico sem publicar antes da validação científica.

@@ -214,3 +214,7 @@ O responsável homologou OM-CR-009 e autorizou integração e publicação. [can
 ## RD-01.07 — navegação lateral (candidata)
 
 Autorizada pelo responsável em 20/12/2026. [OM-CR-010](MENU_LATERAL_OM_CR_010.md), 21 páginas PT/EN/ES, menu recolhível com 12 destinos e três destaques configurados centralmente. Testes estáticos e contrato aprovados; auditoria e testes em Chromium na CI pendentes. Sem mudança de dados, estimadores ou linha de base 1.8 (103 IDs). Aguarda homologação; RD-03.03 adiada até a conclusão da rodada.
+
+## Validação integral RD-01.07 — 20/12/2026
+
+[candidato b52281f](https://github.com/cbeluzo/cbeluzo.github.io/commit/b52281f45bb9fd1614db3e57f2b82db459b14f70), [Validate Mortality sidebar candidate 50668732048](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668732048) e [Validate Portal 50668731987](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50668731987), concluídos com sucesso. 528 recortes e 308.302 estimativas Garwood, 3.102 verificações de catálogo CID, 61.776 combinações de exploração guiada, regressões científicas e testes Chromium em 21 páginas, 320/390/1280 px, três idiomas, navegação lateral/destaques, teclado, sem JS, PDF/CSV, links diretos, citação, Sobre e legado aprovados. Artefato visual 17382738232, capturas inspecionadas. Dois ajustes em testes preexistentes (exploração na home e seletor Lattes) e melhoria da altura móvel; nenhuma alteração de dados/estimadores. [OM-CR-010](MENU_LATERAL_OM_CR_010.md) em homologação, RF-073 reservado; aguardar integração e publicação autorizadas.

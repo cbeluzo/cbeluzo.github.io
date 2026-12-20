@@ -1,6 +1,6 @@
 # OM-CR-011 — Compartilhamento e conservação da consulta (RD-03.03)
 
-**Data:** 20/12/2026. **Estado:** implementação autorizada pelo responsável; candidata em validação, sem homologação ou publicação. Base: master c2374f8478b21258a4117bd6148c4c9bbcc24421, OM-ET-001 v1.9 (104 IDs).
+**Data:** 20/12/2026. **Estado:** implementação autorizada pelo responsável; candidata validada integralmente; aguarda homologação e autorização de integração/publicação. Base: master c2374f8478b21258a4117bd6148c4c9bbcc24421, OM-ET-001 v1.9 (104 IDs).
 
 ## Escopo
 
@@ -33,3 +33,9 @@ RF-074 reservado (não normativo) até homologação. Requisitos existentes rela
 ## Segunda rodada CI — 20/12/2026
 
 [Commit acdff30](https://github.com/cbeluzo/cbeluzo.github.io/commit/acdff3082a2a74f710496c81e45778211bd573a2): [Validate Portal 50670971464](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50670971464) aprovado; [Validate Mortality share candidate 50670971401](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50670971401) aprovou auditoria, contratos, 60+, CID, menu e citação, mas o teste preexistente Sobre verificou o valor do seletor histórico antes de o relatório concluir a inicialização. Aguarda-se explicitamente a restauração de ano/perfil (mantidas as asserções). Nenhum ajuste no motor de dados. Repetição CI.
+
+## Validação integral — 20/12/2026
+
+[candidato 60da22a](https://github.com/cbeluzo/cbeluzo.github.io/commit/60da22a424c54b28422b9300246e9f22209d45ee), [Validate Mortality share candidate 50671273827](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50671273827) e [Validate Portal 50671273838](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50671273838), ambos concluídos com sucesso. Auditoria de 528 recortes, 96 reconciliações, 308.302 estimativas Garwood, 3.102 verificações CID-10, 61.776 combinações de exploração e regressões dos módulos, navegação, citação e Sobre aprovadas. 7.584 verificações de links (6.336 territoriais e 1.248 nacionais), PT/EN/ES; Chromium em 320/390/1280 px, cópia efetiva/fallback, grupo 60+ e legado, âncoras, recarga e resultados idênticos da comparação/mapa/série/padronização, edição e hashes, aviso de divergência, teclado e impressão. Capturas finais inspecionadas ([artefato 17384551575](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50671273827#artifacts)). Comparação dos arquivos de dados com a linha de base c2374f8 aprovada após obtenção do commit-base na CI; diff do repositório confirma ausência de mudanças em dados e estimadores.
+
+RF-074 reservado até homologação. OM-ET-001 v1.9 (104 IDs) e master permanecem inalteradas. RD-03.04, relatórios personalizados, é a próxima proposta após integração e conferência pública. RD-03.05/Dados e RD-06.05/Flask V3 continuam no backlog.

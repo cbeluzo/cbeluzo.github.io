@@ -1,0 +1,53 @@
+.om-custom-dialog{width:min(740px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line,#d8e4e7);border-radius:14px;background:#fff;color:var(--text);padding:clamp(12px,3vw,24px);box-shadow:0 14px 50px #17314244}
+.om-custom-dialog::backdrop{background:#102d3d80}
+.om-custom-dialog h2{margin:0 0 8px;font-size:1.4rem}
+.om-custom-dialog fieldset{min-width:0;margin:12px 0;border:1px solid #c8dadd;border-radius:8px;padding:10px}
+.om-custom-dialog legend{font-weight:700;padding:0 5px;color:var(--ink)}
+.om-custom-dialog p{margin:6px 0;font-size:.86rem}
+.om-custom-age-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:4px 10px;max-height:220px;overflow:auto;margin:6px 0 10px}
+.om-custom-mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:5px 12px}
+.om-custom-check{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:.88rem;line-height:1.35;cursor:pointer;min-width:0}
+.om-custom-check input{appearance:auto;accent-color:#126b75;width:17px;height:17px;flex:none;margin:1px 0 0}
+.om-custom-check:has(input:disabled){opacity:.58;cursor:default}
+.om-custom-actions,.om-custom-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.om-custom-dialog .btn,.om-custom-toolbar .btn{background:white;color:#126b75;border:1px solid #126b75}
+.om-custom-dialog .primary,.om-custom-toolbar .primary{background:#126b75;color:white}
+.om-custom-dialog .btn:disabled{opacity:.5;cursor:not-allowed}
+.om-custom-dialog :focus-visible,.om-custom-toolbar :focus-visible{outline:2px solid #126b75;outline-offset:3px}
+.om-custom-context{font-weight:650;color:var(--ink)}
+#omCustomOutput[hidden]{display:none!important}
+html.om-custom-preview body{margin:0!important;padding:0!important;background:#f1f5f6}
+html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
+.om-custom-output{width:min(1060px,100%);margin:auto;padding:18px}
+.om-custom-toolbar{position:sticky;top:0;z-index:2;padding:12px;background:white;border:1px solid #d6e3e6;border-radius:9px;margin-bottom:12px}
+.om-custom-document{background:white;padding:clamp(14px,4vw,36px);overflow-wrap:anywhere;border-radius:8px;color:var(--ink)}
+.om-custom-document h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:8px 0 12px}
+.om-custom-header{border-bottom:2px solid #126b75;padding-bottom:12px}
+.om-custom-section{margin:22px 0}
+.om-custom-section h3{margin-top:0}
+.om-custom-section .table-wrap{overflow:auto}
+.om-custom-den{display:block;color:var(--muted);font-size:.83em}
+.om-custom-provenance{overflow-wrap:anywhere}
+.om-custom-provenance p{font-size:.86rem;line-height:1.45}
+@media(max-width:500px){.om-custom-output{padding:7px}.om-custom-document{padding:12px}.om-custom-toolbar{padding:8px}.om-custom-age-grid{max-height:175px}}
+@media print{
+ .om-custom-dialog,#omCustomOpen{display:none!important}
+ html.om-custom-preview body{background:white}
+ #omCustomOutput{width:100%;max-width:none;padding:0;margin:0}
+ .om-custom-toolbar{display:none!important}
+ .om-custom-document{padding:0;border:0;border-radius:0;font-size:9pt}
+ .om-custom-document h1{font-size:22pt}
+ .om-custom-header{break-inside:avoid;page-break-inside:avoid}
+ .om-custom-section{break-before:page;page-break-before:always;margin:0}
+ .om-custom-profile .tr-profile{break-inside:auto;page-break-inside:auto}
+ .om-custom-section .table-wrap{overflow:visible}
+ .om-custom-section table{min-width:0;table-layout:auto;width:100%}
+ .om-custom-section td,.om-custom-section th{white-space:normal;overflow-wrap:anywhere}
+ .om-custom-section tr{break-inside:avoid}
+ .om-custom-section thead{display:table-header-group}
+ .om-custom-section h3,.om-custom-section h4{break-after:avoid}
+ .om-custom-section .uf-map-print,.om-custom-section .trend-print,.om-custom-section .std-print{break-inside:auto;break-after:auto;page-break-after:auto}
+ .om-custom-section .trend-chart-wrap,.om-custom-section .uf-map-layout{break-inside:avoid}
+ .om-custom-section .tr-methods{box-shadow:none;border:0;padding:0}
+ .om-custom-provenance p{font-size:8pt}
+}

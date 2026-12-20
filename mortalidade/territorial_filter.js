@@ -177,6 +177,7 @@
       lastCode=u.searchParams.get('uf');
       apply(lastCode,{write:false});
     });
+    w.MortalidadeCustomReport?.mount({window:w,document:d,report,comparison,trend,standard});
     const initial=query().searchParams.get('uf');
     // Preserve the legacy national URL when no UF parameter was supplied.
     if(initial!==null)lastCode=initial; // retain explicitly requested supplemental profile

@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import json
           d=json.load(open('/tmp/opas-diagnostic.json'))
-          n=json.load(open('mortalidade/estudos/rd0402_opas_diagnostic_national.json'))
+          n=json.load(open('mortalidade/estudos/rd0402_opas_diagnostic_reconciled_national.json'))
           assert d['national_totals']==n['national_totals']
           assert d['national_all_ages']==n['national_all_ages']
           assert d['taxonomy']==n['taxonomy']

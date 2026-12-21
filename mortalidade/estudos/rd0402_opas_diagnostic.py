@@ -11,6 +11,7 @@ import base64
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 from extract_opas_pt import (PDF_SHA, CAT_SHA, CATEGORY, CHAPTER, HEADING, parse,
@@ -29,7 +30,7 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def source_sets(pdf):
+def source_sets(pdf, abridged=False):
     require_hash(pdf, PDF_SHA)
     pages = subprocess.check_output(['pdftotext', '-layout', '-f', '37', '-l', '112',
                                      str(pdf), '-']).decode().split('\f')[:76]
@@ -62,6 +63,44 @@ def source_sets(pdf):
     assert len(direct) == 263 and len(inclusive) == 273
     for s in inclusive.values():
         assert sum(s <= v for v in chapters.values()) == 1
+    # Cross-check the detailed tabular section of the SAME pinned volume.
+    # The abridged 3-character list omits three explicit category headings.
+    # Detailed pages also resolve the N80-N99 heading and show C00-C75.
+    recovered = {'R47': (839, 'chapter:XVIII', ('R47','R49')),
+                 'R65': (846, 'chapter:XVIII', ('R50','R69')),
+                 'W88': (1033, 'chapter:XX', ('W85','W99'))}
+    if not abridged:
+        raw = subprocess.check_output(['pdftotext','-layout','-f','113','-l','1137',
+                                       str(pdf),'-'],stderr=subprocess.DEVNULL).decode()
+        detailed = raw.split('\f')
+        cat_re = re.compile(r'^\s*([A-Z]\d{2})[†*‡]?\s+\S',re.M)
+        detailed_codes = set(cat_re.findall(raw))
+        assert detailed_codes-set(categories)==set(recovered)
+        # Some condensed-list categories have collective headings (F10-F19)
+        # or inconsistent detailed heading codes (L91, L94). Do not discard
+        # their explicit condensed-list categories or silently fix the PDF.
+        assert set(categories)-detailed_codes==set([f'F{i}' for i in range(10,20)]+['L91','L94'])
+        for code,(page,chapter,block) in recovered.items():
+            assert code in cat_re.findall(detailed[page-113]), (code,page)
+            assert code not in categories
+            categories[code] = None  # diagnostic membership only; no title distribution
+            chapters[chapter].add(code)
+            direct[block].add(code)
+        # These headings are explicitly confirmed in the detailed tabular text.
+        assert 'N80-N98' in detailed[657-113] and 'N80-N98' in detailed[684-113]
+        assert 'C00-C75' in detailed[183-113] and 'C00-C75' in detailed[187-113]
+        direct[('N80','N98')]=direct.pop(('N80','N99'))
+        corrected_ranges=(set(headings)-{('N80','N99')})|{('N80','N98'),('C00','C75')}
+        inclusive={r:direct[r] if r in direct else {c for c in categories if r[0]<=c<=r[1]}
+                   for r in corrected_ranges}
+        assert len(categories)==2053 and len(inclusive)==274 and len(direct)==263
+        assert Counter(c for v in direct.values() for c in v)==Counter(categories.keys())
+        assert Counter(c for v in chapters.values() for c in v)==Counter(categories.keys())
+        # No occurrence anywhere in the detailed text of the nine remaining
+        # historic codes, not merely a missing three-character heading.
+        for code in ('A90','A91','B59','I84','U80','U81','U88','U89','U99'):
+            assert not re.search(r'(?<![A-Z0-9])'+code+r'(?![0-9])',raw),code
+        for v in inclusive.values(): assert sum(v<=s for s in chapters.values())==1
     return set(categories), chapters, inclusive, dict(direct)
 
 
@@ -84,6 +123,7 @@ def main():
     p.add_argument('--pdf', type=Path, required=True)
     p.add_argument('--data', type=Path, default=ROOT / 'dados/territorial')
     p.add_argument('--national-only', action='store_true')
+    p.add_argument('--abridged', action='store_true', help='Reproduce initial three-character-list-only scenario')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     hist_path = ROOT / 'estudos/rd0402_catalog_series.json'
@@ -94,9 +134,9 @@ def main():
     hc = {k: set(v) for k,v in h['block_members'].items()}
     assert Counter(c for s in hist_ch.values() for c in s) == Counter(hist)
     assert Counter(c for k in h['terminal_blocks'] for c in hc[k]) == Counter(hist)
-    src, sch, sb, direct = source_sets(a.pdf)
+    src, sch, sb, direct = source_sets(a.pdf, a.abridged)
     absent, added = hist-src, src-hist
-    assert len(hist)==2059 and len(src)==2050 and (len(absent),len(added))==(12,3)
+    assert len(hist)==2059 and len(src)==(2050 if a.abridged else 2053) and (len(absent),len(added))==((12,3) if a.abridged else (9,3))
     cmap = {g:[k for k,s in sb.items() if s==v] for g,v in hc.items()}
     chapter_deltas = {k:{'removed':sorted(v-sch[k]),'added':sorted(sch[k]-v)}
                       for k,v in hist_ch.items() if v!=sch[k]}
@@ -212,6 +252,7 @@ def main():
                 checks['national_UF_reconciliations']+=1
     assert checks['envelopes']==16*(1 if a.national_only else 33)*3
     out={'scope':'national only' if a.national_only else 'all 33 territories',
+         'source_scope':'abridged list only' if a.abridged else 'abridged list plus verified detailed tabular reconciliation',
          'citation':CITATION,'license':LICENSE,'license_url':LICENSE_URL,'adaptation_notice':NOTICE,
          'pdf_sha256':PDF_SHA,'historical_catalog_sha256':CAT_SHA,'manifest_sha256':MANIFESTS,
          'taxonomy':{'historical_categories':len(hist),'source_categories':len(src),
@@ -224,7 +265,9 @@ def main():
                      'exact_membership_regardless_of_range':sum(bool(v) for v in cmap.values()),
                      'chapter_deltas':chapter_deltas,'changed_same_range':changed_same_range,
                      'no_exact_range':no_range,'new_ranges':[list(r) for r in new_ranges],
-                     'N80_N99_note':'direct N80-N98; N99 separately listed; never double counted.'},
+                     'N80_N99_note':'direct N80-N98; N99 separately listed; never double counted.',
+                     'detailed_recovered_pages':{} if a.abridged else {'R47':839,'R65':846,'W88':1033,'N80-N98':[657,684],'C00-C75':[183,187]},
+                     'detailed_heading_discrepancies':[] if a.abridged else ['F10-F19 collective heading','L91 and L94 abridged codes retained; inconsistent detailed heading codes F91 and L95']},
          'checks':dict(checks),'national_totals':dict(modes_totals),'national_all_ages':annual,'territorial_all_ages':geo_annual,
          'max_observed_loss_percent_min_100_deaths':maxima,
          'note':'National all-ages totals only; modes overlap and must not be added. Original and revised 2025 distinct/preliminary. Residuals SEM/INV separate. Diagnostic, no recoding or published catalogue.'}

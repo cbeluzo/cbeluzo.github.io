@@ -35,3 +35,5 @@ A substituição dos títulos pela fonte portuguesa com licença explícita redu
 
 
 **Continuação (revisão 0.62):** [diagnóstico de adoção exclusiva OPAS](DIAGNOSTICO_CATALOGO_OPAS_RD_04_02.md). Não modifica a versão candidata; proposta sujeita à decisão metodológica e homologação.
+
+**Reconciliação posterior (0.63):** a referência de 2.050 categorias e 14 blocos sem equivalência acima corresponde apenas à extração das páginas 37–112. A lista tabular detalhada do mesmo PDF contém R47, R65 e W88 e confirma N80–N98 e C00–C75; consultar a seção 5 do [diagnóstico](DIAGNOSTICO_CATALOGO_OPAS_RD_04_02.md). Essa descoberta não altera o dicionário candidato 0.61; recomenda nova revisão antes de homologar.

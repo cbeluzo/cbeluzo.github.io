@@ -1,0 +1,39 @@
+name: RD-04.02 Audit grouping full series
+on:
+  push:
+    branches: ['study/mortalidade-rd0402']
+    paths: ['mortalidade/estudos/rd0402_series.py', '.github/workflows/rd0402-series-study.yml']
+permissions:
+  contents: read
+jobs:
+  series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up numerical audit
+        run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Obtain official WHO metadata (pinned hash checked by script)
+        run: |
+          mkdir -p /tmp/rd0402sources /tmp/rd0402results
+          for ed in 2008 2019; do
+            url="https://icdcdn.who.int/icd10/meta/icd10${ed}enMeta.zip"
+            file="/tmp/rd0402sources/icd10${ed}enMeta.zip"
+            if ! curl -fL --connect-timeout 15 --max-time 90 --retry 1 "$url" -o "$file"; then
+              rm -f "$file"
+              echo "::warning::Official WHO ${ed} ZIP unavailable; script records limitation."
+            fi
+          done
+      - name: Audit all published aggregate selections without deployment
+        run: python -u mortalidade/estudos/rd0402_series.py . /tmp/rd0402sources /tmp/rd0402results
+      - name: Preserve scientific evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0402-series-audit
+          path: /tmp/rd0402results
+          if-no-files-found: warn
+          retention-days: 30

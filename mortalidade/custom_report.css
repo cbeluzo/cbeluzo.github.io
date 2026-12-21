@@ -60,3 +60,11 @@ html.om-custom-preview body > :not(#omCustomOutput){display:none!important}
  .om-custom-provenance{break-before:auto;page-break-before:auto;margin-top:6mm}
  .om-custom-provenance p{font-size:8pt}
 }
+
+/* Experimental scientific reports keep the opening context with the first profile,
+   and the archival references together on their own page. Legacy printing unchanged. */
+@media print{
+ #omCustomOutput[data-analysis-edition="sexo-r2"] .om-custom-header+.om-custom-section{break-before:auto;page-break-before:auto;margin-top:4mm}
+ #omCustomOutput[data-analysis-edition="sexo-r2"] .om-custom-provenance{break-before:page;page-break-before:always;margin-top:0}
+ #omCustomOutput[data-analysis-edition="sexo-r2"] .om-custom-provenance p{break-inside:avoid;page-break-inside:avoid}
+}

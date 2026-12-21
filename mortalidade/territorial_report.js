@@ -19,7 +19,7 @@
         return String(v[name]);
       });
     };
-    return {lang,htmlLang:m.htmlLang,fmt,dec,range,t,status:p=>t(p.data_status==='preliminary'?'preliminary':'published'),
+    return {lang,htmlLang:m.htmlLang,fmt,dec,range,t,status:p=>p.analysisEdition&&p.data_status!=='preliminary'?({pt:'Dados históricos publicados',en:'Published historical source data',es:'Datos históricos publicados'}[lang]):t(p.data_status==='preliminary'?'preliminary':'published'),
       title:id=>Object.hasOwn(m,id)?t(id):t('age',{from:id,to:Number(id)+4}),unit:id=>t(id)};
   }
   const SOURCE={
@@ -69,7 +69,7 @@
     const leadSensitivity=lead?' '+t('leadSensitivity',{share:range(lead.age_uncertainty_share_bounds),rate:range(lead.age_uncertainty_rate_bounds)})+' '+(sc?t('redistribution',{share:dec(sc.share_percent),rate:dec(sc.rate),bounds:range(lead.unclear_cause_rate_bounds)}):t('noRedistribution')):'';
     const qualityText=t('quality',{r:fmt(q.ill_defined),missing:fmt(q.cause_missing),invalid:fmt(q.cause_invalid_format),q:fmt(q.unclear_cause),share:dec(q.unclear_cause_share),dates:fmt(p.record_quality.invalid_or_missing_birthdate||0),diff:fmt(p.record_quality.group_diff||0)});
     const allocation=t('allocation',{n:fmt(s.possible_unassigned_age_or_infant_subperiod),counts:range(s.count_bounds,fmt),rates:range(s.rate_bounds)});
-    return '<article class="tr-profile" lang="'+i.htmlLang+'"><header class="tr-profile-head"><div class="muted">'+esc(geo)+' · '+payload.year+' · '+esc(status(payload))+' · '+esc((p.id==='60+'?payload.supplement?.version:t('base'))+(S?.label(payload,lang)||''))+'</div><h3>'+esc(title(p.id))+'</h3></header>'+
+    return '<article class="tr-profile" lang="'+i.htmlLang+'"><header class="tr-profile-head"><div class="muted">'+esc(geo)+' · '+payload.year+' · '+esc(status(payload))+' · '+esc((payload.analysisEdition?payload.analysisEdition+(p.id==='60+'?' · '+payload.supplement?.version:''):(p.id==='60+'?payload.supplement?.version:t('base')))+(S?.label(payload,lang)||''))+'</div><h3>'+esc(title(p.id))+'</h3></header>'+
       '<div class="profile-stats">'+card(t('deaths'),fmt(p.total),t('sex',{m:fmt(p.sex.male),f:fmt(p.sex.female),u:fmt(p.sex.unknown)}))+card(t('rateObserved'),dec(p.rate),t('den',{unit:unit(p.unit),den:fmt(p.denominator)}))+card(t('poisson'),range(p.ci95),t('fixed'))+'</div>'+
       (p.sexContext?'<p class="tr-small">'+esc(S.L[lang].note)+' · '+esc(t('sex',{m:fmt(p.sexContext.male),f:fmt(p.sexContext.female),u:fmt(p.sexContext.unknown)}))+'</p>':'')+(warnings.length?'<p class="tr-warning">'+esc(warnings.join(' '))+'</p>':'')+table(p,dict,i)+
       '<p class="tr-small">'+esc(t('precisionNote'))+'</p><h4>'+esc(t('descriptive'))+'</h4><p>'+esc(leadAnalysis+' '+t('notCausal'))+'</p>'+

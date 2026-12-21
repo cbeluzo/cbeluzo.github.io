@@ -22,6 +22,7 @@ jobs:
           sparse-checkout: mortalidade/dados/territorial/sex_candidate_r2
       - run: python mortalidade/materialize_sex_candidate.py _sex_archive/mortalidade/dados/territorial/sex_candidate_r2
       - run: python mortalidade/build_sex_citation_catalog.py --archive 9f4ba2cdcd3bd68e38d4f2b43dbbac3a08486e36 --check
+      - run: python mortalidade/build_citation.py --verify
       - run: node mortalidade/test_sex_citation.cjs
       - run: FULL_CANDIDATE=1 node mortalidade/test_sex_candidate.cjs
       - run: |

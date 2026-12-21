@@ -105,7 +105,7 @@
       params=specific?s.params:new URLSearchParams({ano:'2025',uf:'0',grupo:'all',edicao:X.version,sexo:'all'});
     return {author:M.author,orcid:'https://orcid.org/0000-0003-1760-5121',title,site:t.site,version:X.version,dataVersion:X.dataVersion,editionYear:2026,scope,language:lang,type:e.archive,url:archive,accessDate:iso,
       description:desc,experimental:true,releaseStatus:X.status,preliminary2025:prelim,parameters:Object.fromEntries(params),query:specific?{year:Number(s.year),territory:s.uf,group:s.group,sex:s.sex,modules:moduleNames(s,t)}:null,
-      selectedDataSHA256:recut?.payloadSHA256??null,hashKind:specific?'uncompressed JSON payload (sex envelope contains all recorded sex categories; selected sex is a query parameter)':null,
+      selectedDataSHA256:recut?.payloadSHA256??null,hashKind:specific?(s.sex==='all'?'uncompressed aggregate JSON payload; supplementary 60+ payload identified separately':'uncompressed sex-stratified JSON envelope; sex selection is a query parameter'):null,
       dataManifestSHA256:X.manifestHash,dataManifestURL:manifest,archivedDataCommit:X.archive,archivedDataURL:archive,nationalBaselineCommit:null,
       baseSelectedDataSHA256:recut?.baseSHA256??null,baseDataManifestSHA256:recut?.baseManifestSHA256??null,
       supplementarySelectedDataSHA256:recut?.plusSHA256??null,supplementaryManifestSHA256:recut?.plusManifestSHA256??null,

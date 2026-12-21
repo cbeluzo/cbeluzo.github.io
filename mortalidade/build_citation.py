@@ -120,6 +120,7 @@ def render(lang):
 <script type="application/json" id="citationMessages">{json.dumps(c,ensure_ascii=False)}</script>
 <script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script>
 <script src="{prefix}citation_metadata.js?v=20261220-60plus-r1"></script>
+<script src="{prefix}sex_citation_catalog.js?v=20261221-sex-r2"></script>
 <script src="{prefix}citation.js?v=20261220-60plus-r1"></script>
 </body></html>
 '''

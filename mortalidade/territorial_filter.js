@@ -163,7 +163,7 @@
         if(request!==generation)return null;
         if(String(payload.year)!==year||payload.code!==code)throw new Error('Incorrect territorial identity');
         if(desiredGroup==='60+'&&!payload.territory.older60plus)throw new Error('Missing 60+ profile');
-        if(payload.analysisEdition){el('yearStatus').textContent=(Number(year)===2025?l.preliminary:l.published)+S.label(payload,lang);el('territorialTitle').textContent+=S.label(payload,lang);}
+        if(payload.analysisEdition){el('yearStatus').textContent=(Number(year)===2025?l.preliminary:({pt:'Dados históricos publicados',en:'Published historical source data',es:'Datos históricos publicados'}[lang]||l.published))+S.label(payload,lang);el('territorialTitle').textContent+=S.label(payload,lang);}
         const t=payload.territory,profiles=Object.fromEntries(t.profiles.map(p=>[p.id,p]));
         el('territorialDeaths').textContent=fmt(t.deaths);
         el('territorialBirths').textContent=fmt(t.births);

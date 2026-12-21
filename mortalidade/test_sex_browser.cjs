@@ -30,7 +30,8 @@ const server=http.createServer(async(req,res)=>{try{const f=path.resolve(root,'.
   const bibPromise=p.waitForEvent('download');await p.locator('[data-export="bib"]').click();const bib=await bibPromise;assert(bib.suggestedFilename().includes('female'));
   await p.goto(shared);await p.locator('#territorialProfile').waitFor({state:'visible'});assert.equal(await p.locator('#sexSelect').inputValue(),'female');assert.equal(await p.locator('#omShareNotice').getAttribute('role'),'status');
   const changed=new URL(shared);changed.searchParams.set('sexo','male');await p.goto(changed.href);await p.locator('#omShareNotice[role="alert"]').waitFor();
-  await p.goto(base+dir+'index.html?ano=2025&uf=0&grupo=all&edicao=sexo-r2&sexo=all');await p.locator('#territorialProfile').waitFor({state:'visible'});assert.match(await p.locator('#territorialProfile').innerText(),new RegExp(S.L[lang].revised));
+  await p.goto(base+dir+'index.html?ano=2025&uf=0&grupo=all&edicao=sexo-r2&sexo=all');await p.locator('#territorialProfile').waitFor({state:'visible'});assert((await p.locator('#territorialProfile').innerText()).includes(S.L[lang].revised));
+  await p.goto(base+dir+'index.html?ano=2025&uf=0&grupo=all');await p.locator('#territorialProfile').waitFor({state:'visible'});assert(!(await p.locator('#territorialProfile').innerText()).includes('sexo-r2'));assert.equal(await p.locator('#sexSelect').inputValue(),'all');
   await p.goto(base+dir+'index.html?ano=2025&uf=0&grupo=all&sexo=bad');await p.locator('#territorialStatus[role=alert]').waitFor();assert(await p.locator('#territorialReport').isHidden());
  }
  assert.deepEqual(errors,[]);console.log('PT/EN/ES: candidate loaded, comparators, historical series, standardization, sex switch, URLs, CSV, map, complete custom PDF, archived citations and shared links, altered links and malformed selection rejected.');

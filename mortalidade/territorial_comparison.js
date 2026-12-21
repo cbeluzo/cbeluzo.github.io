@@ -134,7 +134,7 @@
   const role=(code,base)=>code===base?'selected':code==='0'?'brazil':defaults(base).includes(code)?'region':'additional';
   function contextLabel(payload,group,cause,dict,lang){
     const i=reportAPI.locale(lang);
-    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)})+(group==='60+'?' · '+payload.supplement.version:'')+reportAPI.analysisLabel(payload,lang);
+    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):G?.isGroup(cause)?dict[cause]:cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)})+(group==='60+'?' · '+payload.supplement.version:'')+reportAPI.analysisLabel(payload,lang);
   }
   function displayNumber(n,lang){
     if(n==null)return message(lang,'nd');
@@ -163,7 +163,7 @@
   const columns=['ano','territorio_base_codigo','grupo_id','grupo','causa_cid10','descricao_causa','territorio_codigo','territorio_nome','papel','edicao','estado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','diferenca_vs_brasil','razao_vs_brasil','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV(payload,group,cause,dict,rows,lang='pt'){
     const i=reportAPI.locale(lang),p=findProfile(payload,group),d=cause==='total'?message(lang,'total'):dict[cause],h=payload.source_hashes;
-    const senior=group==='60+',out=[[...columns,...(senior?reportAPI.supplementColumns:[]),...(payload.analysisEdition?reportAPI.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?(r.lookupSHA||LOOKUP_SHA):null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?reportAPI.supplementFields(r.supplement):[]),...(payload.analysisEdition?reportAPI.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause):[])])];
+    const senior=group==='60+',out=[[...columns,...(senior?reportAPI.supplementColumns:[]),...(payload.analysisEdition?reportAPI.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?(r.lookupSHA||LOOKUP_SHA):null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?reportAPI.supplementFields(r.supplement):[]),...(payload.analysisEdition?reportAPI.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -185,7 +185,7 @@
     const effectiveExtras=()=>state.map?[...state.extras,...items.filter(x=>x.kind==='uf').map(x=>x.code)]:state.extras;
     function showMap(){
       if(!map||!context||!state.active||!state.map)return;
-      return map.show({...context,rows,causeLabel:state.cause==='total'?m('total'):state.cause+' — '+dict[state.cause],metric:state.metric});
+      return map.show({...context,rows,causeLabel:state.cause==='total'?m('total'):G?.isGroup(state.cause)?dict[state.cause]:state.cause+' — '+dict[state.cause],metric:state.metric});
     }
     function status(text,error=false){el('cmpStatus').textContent=text;el('cmpStatus').setAttribute('role',error?'alert':'status');}
     function clearResult(){map?.clear();rows=[];el('cmpResult').innerHTML='';el('cmpResult').hidden=true;el('cmpExport').disabled=true;el('cmpRetry').hidden=true;el('comparisonHost').className='section cmp-section';}

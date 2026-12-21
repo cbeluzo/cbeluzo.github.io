@@ -74,7 +74,7 @@
   }
   function contextTitle(payload,group,cause,dict,metric,lang,geo){
     const m=locale(lang),i=R.locale(lang),p=profile(payload,group);
-    return [geo,i.title(group),cause==='total'?m.total:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])] .join(' · ')+R.analysisLabel(payload,lang);
+    return [geo,i.title(group),cause==='total'?m.total:G?.isGroup(cause)?dict[cause]:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])] .join(' · ')+R.analysisLabel(payload,lang);
   }
   function rowDescription(row,metric,lang,unit){
     const m=locale(lang),i=R.locale(lang),v=value(row,metric);
@@ -126,7 +126,7 @@
   const columns=['ano','territorio_codigo','territorio_nome','grupo_id','grupo','causa_cid10','descricao_causa','edicao','estado','indicador_visualizado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV({payload,group,cause,dict,metric,rows,lang,geo}){
     const i=R.locale(lang),m=locale(lang),p=profile(payload,group),desc=cause==='total'?m.total:dict[cause];
-    const senior=group==='60+',out=[[...columns,...(senior?R.supplementColumns:[]),...(payload.analysisEdition?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[]),...(payload.analysisEdition?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause):[])])];
+    const senior=group==='60+',out=[[...columns,...(senior?R.supplementColumns:[]),...(payload.analysisEdition?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[]),...(payload.analysisEdition?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){

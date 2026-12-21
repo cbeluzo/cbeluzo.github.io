@@ -30,6 +30,7 @@ const fixture={total:11,counts:{I21:5,I25:2,D96:1,SEM:1,INV:2},denominator:1000,
 assert.equal(G.sum(fixture.counts,'block:I20-I25'),7);assert.equal(G.sum(fixture.counts,G.RES),1);assert.equal(G.sum(fixture.counts,'chapter:IX'),7);assert.equal(C.needsLimits(fixture,'chapter:IX'),false);assert.equal(C.measure({...fixture,denominator:null},'chapter:IX').rate,null);
 assert.equal(C.measure(fixture,'chapter:X').count,0);assertClose(C.measure(fixture,'chapter:X').ci95[1],3.688879454113936);assert.equal(G.rank(fixture,'block').filter(r=>!G.residuals.includes(r.id)).every(r=>G.terminal.includes(r.id)),true);
 assert.equal(G.sum({C86:3},'block:C81-C96'),3);assert.equal(G.sum({G14:1},'block:G10-G13'),1);assert.equal(G.sum({K64:1},'block:K55-K63'),1);assert.equal(G.sum({U07:2},'supplement:XXII:U00:'),2);
+const tiny={...fixture,total:11,denominator:4532100};const display=G.rankHTML(tiny,'chapter',{SEM:'SEM',INV:'INV'},R.locale('pt'));assert.match(display,/0,000[0-9]/);
 const lang=['pt','en','es'];
 for(const l of lang){
  const dict=G.extend({},l);assert.ok(dict['chapter:IX']);assert.ok(dict['block:I20-I25']);assert.ok(dict[G.RES]);

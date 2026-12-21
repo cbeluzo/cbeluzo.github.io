@@ -113,12 +113,22 @@
  function rankHTML(p,level,dict,i){
   if(!['chapter','block'].includes(level))return '';
   const m=text(i.lang),rows=rank(p,level);
-  return '<section class="om-group-rank"><h4>'+esc(m.rank+' · '+m[level])+'</h4><div class="table-wrap"><table class="data-table"><caption>'+esc(i.unit(p.unit))+'</caption><thead><tr>'+[m[level],m.deaths,m.share,m.rate,m.ci].map((x,j)=>'<th'+(j?' class="num"':'')+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(labelsFor(r.id,dict,i.lang))+'</td><td class="num">'+i.fmt(r.count)+(r.count===0?' ‡':r.count<20?' †':'')+'</td><td class="num">'+i.dec(r.share)+'</td><td class="num">'+i.dec(r.rate)+'</td><td class="num">'+i.range(r.ci95)+'</td></tr>').join('')+'</tbody></table></div><p class="tr-small">'+esc(m.rankNote)+'</p>'+noteHTML(chapters[0],i.lang)+'</section>';
+  const precise=new Intl.NumberFormat({pt:'pt-BR',en:'en-US',es:'es-ES'}[i.lang]||'pt-BR',{maximumSignificantDigits:4});
+  const metric=n=>n!==null&&n!==0&&Math.abs(n)<.01?precise.format(n):i.dec(n);
+  return '<section class="om-group-rank"><h4>'+esc(m.rank+' · '+m[level])+'</h4><div class="table-wrap"><table class="data-table"><caption>'+esc(i.unit(p.unit))+'</caption><thead><tr>'+[m[level],m.deaths,m.share,m.rate,m.ci].map((x,j)=>'<th'+(j?' class="num"':'')+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(labelsFor(r.id,dict,i.lang))+'</td><td class="num">'+i.fmt(r.count)+(r.count===0?' ‡':r.count<20?' †':'')+'</td><td class="num">'+metric(r.share)+'</td><td class="num">'+metric(r.rate)+'</td><td class="num">'+i.range(r.ci95,metric)+'</td></tr>').join('')+'</tbody></table></div><p class="tr-small">'+esc(m.rankNote)+'</p>'+noteHTML(chapters[0],i.lang)+'</section>';
  }
- const provenanceColumns=['nivel_causa','catalogo_agrupamentos','sha256_catalogo_agrupamentos'];
- function fields(id){return [residuals.includes(id)?'residual':groupType(id),C.version,C.sha256];}
+ const provenanceColumns=['nivel_causa','catalogo_agrupamentos','sha256_catalogo_agrupamentos','sha256_manifesto_agrupamento_dados','sha256_recorte_agrupamento_dados'];
+ function fields(id,payload){
+  // The data loader verified the envelope against the frozen manifest. Use the
+  // immutable publication metadata for original rows, and the actual sex-edition
+  // verification fields for sex-r2 (no hash is invented for an unavailable row).
+  const M=typeof module==='object'&&module.exports?require('./citation_metadata.js'):globalThis.MortalidadeCitationMetadata;
+  const manifest=payload?(payload.analysisManifestSHA||M?.manifestHash):null;
+  const recut=payload?(payload.analysisPayloadSHA||M?.territorial?.[payload.year]?.[payload.code]):null;
+  return [residuals.includes(id)?'residual':groupType(id),C.version,C.sha256,manifest,recut];
+ }
  function rankCSV(payload,p,level,dict,i,baseColumns,baseFields){
-  const t=text(i.lang),rows=[['ano','territorio','perfil','nivel','id_agrupamento','descricao','particao_terminal','obitos','total_perfil','denominador','unidade','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','edicao','sha256_sim','sha256_sinasc','sha256_ibge',...provenanceColumns,...baseColumns],...rank(p,level,true).map(r=>[payload.year,payload.code,p.id,level,r.id,labelsFor(r.id,dict,i.lang),residuals.includes(r.id)?'residual':level==='chapter'||terminal.includes(r.id)?'sim':'nao',r.count,p.total,r.denominator,r.unit,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,payload.analysisEdition||payload.data_status,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,...fields(r.id),...baseFields])];
+  const t=text(i.lang),rows=[['ano','territorio','perfil','nivel','id_agrupamento','descricao','particao_terminal','obitos','total_perfil','denominador','unidade','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','edicao','sha256_sim','sha256_sinasc','sha256_ibge',...provenanceColumns,...baseColumns],...rank(p,level,true).map(r=>[payload.year,payload.code,p.id,level,r.id,labelsFor(r.id,dict,i.lang),residuals.includes(r.id)?'residual':level==='chapter'||terminal.includes(r.id)?'sim':'nao',r.count,p.total,r.denominator,r.unit,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,payload.analysisEdition||payload.data_status,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,...fields(r.id,payload),...baseFields])];
   return '\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
  }
  // New level control is independent for each existing cause selector. Category

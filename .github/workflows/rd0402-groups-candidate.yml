@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Install Chromium testing dependency
         run: |
           npm install --prefix /tmp/om-rd0402-browser playwright@1.51.1
-          /tmp/om-rd0402-browser/node_modules/.bin/playwright install --with-deps chromium
+          /tmp/om-rd0402-browser/node_modules/.bin/playwright install chromium
       - name: Browser integration PT EN ES, downloads, PDF and URL compatibility
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/om-groups-http.log 2>&1 &

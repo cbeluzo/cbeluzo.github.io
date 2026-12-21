@@ -5,6 +5,15 @@ import rd0401_series as p
 import rd0401_series_stats as st
 
 class TestSeries(unittest.TestCase):
+    def test_historical_sinasc_letter_domain(self):
+        import rd0401_series as series
+        self.assertEqual(series.birth_raw_code('M',2014),'M')
+        self.assertEqual(series.birth_raw_code('F',2014),'F')
+        self.assertEqual(series.birth_raw_code('I',2014),'I')
+        self.assertEqual(series.birth_raw_code('M',2015),'other_nonstandard')
+        self.assertEqual(series.aggregate_sexes({'M':9,'F':8,'I':1},birth=True),{'male':9,'female':8,'unknown':1})
+        self.assertEqual(series.aggregate_sexes({'M':9,'F':8,'I':1}),{'male':0,'female':0,'unknown':18})
+
     def test_historical_padding_and_quality(self):
         h=list(p.sim.FIELDS)
         # 2020–23 normalizations must match the original ETL, not a new filter.

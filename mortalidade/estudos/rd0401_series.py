@@ -44,6 +44,12 @@ def raw_code(raw):
     # Do not expose unexpected field values from individual records.
     return raw if raw in ('1','2','0','9','') else 'other_nonstandard'
 def sex(raw): return {'1':'male','2':'female'}.get(raw,'unknown')
+def birth_raw_code(raw,year):
+    # Authenticated SINASC 2014 release has letter codes M/F/I throughout.
+    # Keep literal aggregate representation; never recode the SIM or other years.
+    if year==2014 and raw in ('M','F','I'):return raw
+    return raw_code(raw)
+def birth_sex(raw):return {'1':'male','2':'female','M':'male','F':'female'}.get(raw,'unknown')
 def sum_counter(counters):
     out=Counter()
     for c in counters:out.update(c)
@@ -82,7 +88,7 @@ def observe_births(rows,header,year,domains):
     i,j,k=(header.index(t) for t in keys);y=str(year)
     for row in rows:
         if len(row)==len(header) and row[i][-4:]==y and (uf:=row[j][:2]) in sinasc.UF_SET:
-            domains[uf][raw_code(row[k])]+=1
+            domains[uf][birth_raw_code(row[k],year)]+=1
         yield row
 
 def one_csv(z,ctx):
@@ -153,9 +159,10 @@ def by_profile(cube,group):
         if g in gs:result[s][c]+=n
     return result
 
-def aggregate_sexes(raw):
+def aggregate_sexes(raw,birth=False):
     out=Counter()
-    for k,v in raw.items():out[sex(k)]+=v
+    classifier=birth_sex if birth else sex
+    for k,v in raw.items():out[classifier(k)]+=v
     return {s:out[s] for s in SEXS}
 
 def exposure(pop,births,g,s):
@@ -180,7 +187,7 @@ def project_geo(code, counts, raw_sim, raw_births, aux, pop, base_root, plus_roo
     t=base['territory']
     profiles={p['id']:p for p in [t['overall'],*t['profiles'],t['older90plus'],plus['profile']]}
     must(set(profiles)==set(PROFILES),f'{code} profile coverage')
-    births=aggregate_sexes(raw_births); deaths=aggregate_sexes(raw_sim)
+    births=aggregate_sexes(raw_births,birth=True); deaths=aggregate_sexes(raw_sim)
     must(sum(births.values())==t['births'] and sum(deaths.values())==t['deaths'],f'{code} total margins')
     must(pop['total']['both']==t['population'],f'{code} population margin')
     data={g:by_profile(counts,g) for g in (*PROFILES,*RESIDUALS)}
@@ -265,6 +272,9 @@ def main():
     print('SIM original marginals reconciled. Counting SINASC.',flush=True)
     birth_domains,birth_summary=parse_births(a.inputs/f'SINASC_{YEAR}.zip',baseline,YEAR)
     print('SINASC original marginals reconciled. Extracting IBGE.',flush=True)
+    if YEAR==2014:
+        domain=sum_counter(birth_domains.values())
+        must(domain==Counter({'M':1526907,'F':1451693,'I':659}),'SINASC 2014 authenticated diagnostic regression')
     population=parse_pop(a.inputs/'ibge_2024_quinquenal.xlsx',baseline,YEAR)
     br=root/'dados'/'territorial'/'v1';pr=root/'dados'/'territorial'/'60plus_r1'
     must(digest(br/'manifest.json')==BASE_MANIFEST and digest(pr/'manifest.json')==PLUS_MANIFEST,'frozen manifest hashes')

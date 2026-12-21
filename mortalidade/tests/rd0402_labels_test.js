@@ -19,14 +19,16 @@ for(const lang of ['pt','en','es']){
  for(const id of G.blocks){
   const label=G.label(id,lang),[start,end]=cat.block_display_range[id],supp=id.startsWith('supplement:');
   assert.equal(chaptersByBlock.get(id).length,1,id+' chapter');
-  assert.ok(label.startsWith(start+'–'+end+' · '),id+' range');
+  assert.ok(label===start+'–'+end||label.startsWith(start+'–'+end+' · '),id+' range');
+  assert.equal(G.descriptionFields(id)[1],G.named(id)?'pt':null);
+  if(G.named(id))assert.ok(label.includes(G.groupTitles[id]),id+' Portuguese title');
   assert.equal(label.includes(t.nonterminal),!G.terminal.includes(id),id+' non-terminal');
   assert.equal(label.includes(t.supplement),supp,id+' supplement');
   assert.equal(label.includes(t.historical),!supp&&id.slice(6)!==[start,end].join('-'),id+' historical ID');
   assert.equal(dict[id],label);
  }
  assert.ok(G.noteHTML(G.chapters[0],lang).includes(t.naming));
- assert.ok(G.noteHTML(G.chapters[0],lang).includes('https://icd.who.int/browse10/2019/en'));
+ assert.ok(G.noteHTML(G.chapters[0],lang).includes('https://doi.org/10.37774/9789275732137'));
  assert.ok(G.noteHTML(G.chapters[0],lang).includes(cat.sha256));
  console.log('LABELS_OK='+lang+' 22 chapters + 276 block sets + residual; unique, explicit group type, effective range and historical ID');
 }

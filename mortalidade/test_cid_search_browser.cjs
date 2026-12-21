@@ -22,7 +22,7 @@ const server=http.createServer(async(req,res)=>{try{
   async function allReady(){await Promise.all([ready('cmp'),ready('trend'),ready('std'),p.locator('#mapResult svg').waitFor()]);}
   async function csv(prefix){const promise=p.waitForEvent('download');await p.locator('#'+prefix+'Export').click();return fs.readFile(await (await promise).path(),'utf8');}
   async function visibleText(prefix){return p.locator('#'+prefix+'Result').innerText();}
-  for(const [lang,folder,word] of [['pt','','MIOCARDIO'],['en','en/','MYOCARDIAL'],['es','es/','MIOCARDIO']]){
+  for(const [lang,folder,word] of [['pt','','MIOCARDIO'],['en','en/','MIOCARDIO'],['es','es/','MIOCARDIO']]){
    await p.goto(base+folder+'index.html?ano=2024&uf=35&grupo=60%2B&cmp=1&cmp_cid=C18&cmp_map=1&serie=1&serie_cid=I21&pad=1&pad_cid=J18');
    await allReady();assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'60+');
    const originalURL=p.url(),before=await visibleText('cmp'),trendBefore=await visibleText('trend'),stdBefore=await visibleText('std'),requests=dataFetches;
@@ -88,3 +88,4 @@ const server=http.createServer(async(req,res)=>{try{
   console.log('CID search browser: 3 languages, 320/390/1280, case/accent, chapter, residual, no result, keyboard clear, no data fetch while filtering, 27 UF map, 16 year series, independent causes, identical CSV/results after canonical reload, locale, print and legacy verified.');
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+

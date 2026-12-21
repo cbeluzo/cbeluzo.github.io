@@ -19,6 +19,10 @@ jobs:
           node-version: '22'
       - name: Exact membership, estimators and reproducibility
         run: OM_FULL=1 node mortalidade/tests/rd0402_groups_test.js
+      - name: Original selector contract and all territorial locale regressions
+        run: |
+          node mortalidade/test_cid_search.cjs
+          node mortalidade/test_territorial_locales.cjs
       - name: Install Chromium testing dependency
         run: |
           npm install --prefix /tmp/om-rd0402-browser playwright@1.51.1
@@ -38,3 +42,4 @@ jobs:
             /tmp/om-groups-http.log
           if-no-files-found: warn
           retention-days: 30
+

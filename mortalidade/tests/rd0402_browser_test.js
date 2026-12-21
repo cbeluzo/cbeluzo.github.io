@@ -8,6 +8,7 @@ const hash=G.C.sha256;
 async function checkedCSV(page,id,expected){
  const [download]=await Promise.all([page.waitForEvent('download'),page.locator(id).click()]);
  const bytes=fs.readFileSync(await download.path(),'utf8');assert.ok(bytes.includes(hash),id+' missing catalogue hash');assert.ok(bytes.includes(expected),id+' missing '+expected);
+ assert.ok(bytes.includes(G.source.pdf_sha256),id+' missing OPAS source hash');assert.ok(bytes.includes(G.source.license_url),id+' missing OPAS license');
  const lines=bytes.trim().split(/\r?\n/);assert.ok(lines.length>1);
  // Quoted values may include semicolons: count delimiters outside quotes.
  const count=l=>{let n=1,q=false;for(let i=0;i<l.length;i++){if(l[i]==='"'){if(q&&l[i+1]==='"')i++;else q=!q;}else if(l[i]===';'&&!q)n++;}return n;};
@@ -39,10 +40,19 @@ async function checkedCSV(page,id,expected){
     await page.locator('#mapResult svg.uf-map-svg').waitFor({timeout:90000});assert.equal(await page.locator('#mapResult path[data-map-uf]').count(),27);
     for(const [id,cause] of [['#rankGroupedCSV','chapter:IX'],['#cmpExport','chapter:IX'],['#trendExport','block:I20-I25'],['#stdExport','chapter:IX'],['#stdStrataCSV','chapter:IX']])await checkedCSV(page,id,cause);
     await page.locator('#omCustomOpen').click();await page.locator('input[name="module"][value="comparison"]').check();await page.locator('input[name="module"][value="trend"]').check();await page.locator('input[name="module"][value="standard"]').check();await page.locator('#omCustomPreview').click();
-    await page.locator('#omCustomOutput .om-group-rank').waitFor();assert.ok((await page.locator('#omCustomOutput').innerText()).includes(hash));await page.pdf({path:path.join(dir,'grouped_custom_report.pdf'),format:'A4',printBackground:true});await page.locator('#omCustomBack').click();
+    await page.locator('#omCustomOutput .om-group-rank').waitFor();assert.ok((await page.locator('#omCustomOutput').innerText()).includes(hash));assert.ok((await page.locator('#omCustomOutput').innerText()).includes(G.source.adaptation_notice));await page.pdf({path:path.join(dir,'grouped_custom_report.pdf'),format:'A4',printBackground:true});await page.locator('#omCustomBack').click();
     await page.locator('#cmpCauseLevel').selectOption('block');await page.locator('#cmpCauseGroupSearch').fill('I20');await page.locator('#cmpCause').selectOption('block:I20-I25');await page.locator('#cmpResult .cmp-selected').waitFor({timeout:90000});assert.equal(new URL(page.url()).searchParams.get('cmp_cid'),'block:I20-I25');assert.equal(await page.locator('#stdCause').inputValue(),'chapter:IX');
     await page.locator('#cmpCauseLevel').selectOption('category');await page.locator('#cmpCause').selectOption('I21');await page.locator('#cmpResult .cmp-selected').waitFor({timeout:90000});assert.equal(await page.locator('#cmpCause').inputValue(),'I21');
    }
+   // Verify the official Portuguese description and code-only fallbacks in every UI language.
+   await page.locator('#trendCauseLevel').selectOption('category');
+   const a90=page.locator('#trendCause option[value="A90"]'),a91=page.locator('#trendCause option[value="A91"]'),i21=page.locator('#trendCause option[value="I21"]');
+   await a90.waitFor({state:'attached'});
+   assert.equal(await a90.innerText(),'A90');assert.equal(await a91.innerText(),'A91');
+   assert.equal(await i21.innerText(),'I21 — '+require('../territorial_cid_pt.js').I21);
+   await page.locator('#trendCauseLevel').selectOption('block');
+   await page.locator('#trendCause').selectOption('block:I20-I25');
+   await page.locator('#trendResult .trend-print').waitFor({timeout:90000});
    await page.locator('#territorialProfile').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,lang+'-ranking.png')});
    // Inspect the citation page using the same canonical grouped parameters.
    const cite=lang==='en'?'cite.html':'citar.html';

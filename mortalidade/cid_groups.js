@@ -2,9 +2,9 @@
 (function(root,factory){
  const node=typeof module==='object'&&module.exports;
  const api=factory(node?require('./cid_groups_catalog.js'):root.MortalidadeCIDGroupsCatalog,
- node?require('./cid_search.js'):root.MortalidadeCIDSearch);
+ node?require('./cid_search.js'):root.MortalidadeCIDSearch,node?require('./territorial_cid_pt.js'):root.MortalidadeCidPT);
  if(node)module.exports=api;else root.MortalidadeCIDGroups=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(C,S){
+})(typeof globalThis!=='undefined'?globalThis:this,function(C,S,CID){
  'use strict';
  if(!C||C.sha256!=='88402c2dece5fd1861dc6cd528548e16f4f530af7a5e116babb88f20354375bb'||C.version!=='rd0402-historical-union-series-r3')throw Error('Unexpected CID grouping catalogue');
  const members=new Map(Object.entries({...C.chapter_members,...C.block_members}).map(([k,v])=>[k,new Set(v)]));
@@ -15,29 +15,21 @@
  const RES='residual:UNMAPPED',residuals=['SEM','INV',RES],isGroup=id=>members.has(id)||id===RES;
  const groupType=id=>id?.startsWith('chapter:')||id===RES?'chapter':id?.startsWith('block:')||id?.startsWith('supplement:')?'block':'category';
  const L={
- pt:{level:'Nível de análise',category:'Categoria CID-10',chapter:'Capítulo CID-10',block:'Bloco CID-10',rank:'Agrupamentos do perfil',original:'Somente ranking original',csv:'Exportar agrupamentos (CSV)',search:'Filtrar agrupamentos',residual:'Código CID-10 não mapeado',supplement:'Subconjunto suplementar',nonterminal:'Grupo não terminal',historical:'ID histórico',naming:'Rótulos de navegação do Observatório, não títulos oficiais da CID-10. As faixas são indicativas: prevalece a lista explícita de categorias.',source:'Referência CID-10 da OMS (2019; em inglês)',deaths:'Óbitos',share:'% do perfil',rate:'Taxa',ci:'IC95%',den:'Denominador',note:'Catálogo histórico experimental; grupos definidos por conjuntos explícitos de categorias. Não some grupos sobrepostos. Residuais não são diagnósticos. IC95% recalculado a partir da contagem do grupo.',rankNote:'Dez grupos com maior contagem e os três residuais. Nos blocos, somente os terminais formam uma partição; CSV inclui todos os grupos do nível e residuais. O ranking original é preservado.',mismatch:'Catálogo de agrupamentos incompatível com a consulta. Os resultados solicitados não serão tratados como reprodução.',unavailable:'Agrupamento indisponível'},
- en:{level:'Level of analysis',category:'ICD-10 category',chapter:'ICD-10 chapter',block:'ICD-10 block',rank:'Profile groupings',original:'Original ranking only',csv:'Export groupings (CSV)',search:'Filter groupings',residual:'Unmapped ICD-10 code',supplement:'Supplementary subset',nonterminal:'Non-terminal group',historical:'Historical ID',naming:'Observatory navigation labels, not official ICD-10 titles. Ranges are indicative: the explicit category list determines membership.',source:'WHO ICD-10 reference (2019)',deaths:'Deaths',share:'% of profile',rate:'Rate',ci:'95% CI',den:'Denominator',note:'Experimental historical catalogue; groups defined by explicit sets of categories. Do not add overlapping groups. Residuals are not diagnoses. 95% CIs are recalculated from the group count.',rankNote:'Ten groups with the highest counts and the three residuals. Only terminal blocks form a partition; CSV includes every group at the selected level and residuals. Original ranking is retained.',mismatch:'Grouping catalogue is incompatible with this query. Requested results will not be treated as a reproduction.',unavailable:'Grouping unavailable'},
- es:{level:'Nivel de análisis',category:'Categoría CIE-10',chapter:'Capítulo CIE-10',block:'Bloque CIE-10',rank:'Agrupaciones del perfil',original:'Solo clasificación original',csv:'Exportar agrupaciones (CSV)',search:'Filtrar agrupaciones',residual:'Código CIE-10 no asignado',supplement:'Subconjunto suplementario',nonterminal:'Grupo no terminal',historical:'ID histórico',naming:'Rótulos de navegación del Observatorio, no títulos oficiales de la CIE-10. Los intervalos son indicativos: prevalece la lista explícita de categorías.',source:'Referencia CIE-10 de la OMS (2019; en inglés)',deaths:'Defunciones',share:'% del perfil',rate:'Tasa',ci:'IC95%',den:'Denominador',note:'Catálogo histórico experimental; grupos definidos por conjuntos explícitos de categorías. No sume grupos superpuestos. Los residuales no son diagnósticos. Los IC95% se recalculan a partir del recuento del grupo.',rankNote:'Diez grupos con mayor recuento y los tres residuales. Solo los bloques terminales forman una partición; CSV incluye todos los grupos del nivel y residuales. Se conserva la clasificación original.',mismatch:'Catálogo de agrupaciones incompatible con la consulta. Los resultados solicitados no se tratarán como reproducción.',unavailable:'Agrupación no disponible'}
+ pt:{level:'Nível de análise',category:'Categoria CID-10',chapter:'Capítulo CID-10',block:'Bloco CID-10',rank:'Agrupamentos do perfil',original:'Somente ranking original',csv:'Exportar agrupamentos (CSV)',search:'Filtrar agrupamentos',residual:'Código CID-10 não mapeado',supplement:'Subconjunto suplementar',nonterminal:'Grupo não terminal',historical:'ID histórico',naming:'Descrições em português da edição OPAS 2019 (2026), quando há correspondência; nos demais blocos, apenas a faixa e o ID. A denominação do capítulo não implica igualdade de composição histórica. Prevalece a lista explícita de categorias.',source:'OPAS — CID-10 em português (2026)',deaths:'Óbitos',share:'% do perfil',rate:'Taxa',ci:'IC95%',den:'Denominador',note:'Catálogo histórico experimental; grupos definidos por conjuntos explícitos de categorias. Não some grupos sobrepostos. Residuais não são diagnósticos. IC95% recalculado a partir da contagem do grupo.',rankNote:'Dez grupos com maior contagem e os três residuais. Nos blocos, somente os terminais formam uma partição; CSV inclui todos os grupos do nível e residuais. O ranking original é preservado.',mismatch:'Catálogo de agrupamentos incompatível com a consulta. Os resultados solicitados não serão tratados como reprodução.',unavailable:'Agrupamento indisponível'},
+ en:{level:'Level of analysis',category:'ICD-10 category',chapter:'ICD-10 chapter',block:'ICD-10 block',rank:'Profile groupings',original:'Original ranking only',csv:'Export groupings (CSV)',search:'Filter groupings',residual:'Unmapped ICD-10 code',supplement:'Supplementary subset',nonterminal:'Non-terminal group',historical:'Historical ID',naming:'Descriptions are in Portuguese, from the PAHO 2019 edition (2026), where matched; other blocks show only the range and ID. Chapter titles do not imply identical historical membership. The explicit category list determines membership.',source:'PAHO — ICD-10 in Portuguese (2026)',deaths:'Deaths',share:'% of profile',rate:'Rate',ci:'95% CI',den:'Denominator',note:'Experimental historical catalogue; groups defined by explicit sets of categories. Do not add overlapping groups. Residuals are not diagnoses. 95% CIs are recalculated from the group count.',rankNote:'Ten groups with the highest counts and the three residuals. Only terminal blocks form a partition; CSV includes every group at the selected level and residuals. Original ranking is retained.',mismatch:'Grouping catalogue is incompatible with this query. Requested results will not be treated as a reproduction.',unavailable:'Grouping unavailable'},
+ es:{level:'Nivel de análisis',category:'Categoría CIE-10',chapter:'Capítulo CIE-10',block:'Bloque CIE-10',rank:'Agrupaciones del perfil',original:'Solo clasificación original',csv:'Exportar agrupaciones (CSV)',search:'Filtrar agrupaciones',residual:'Código CIE-10 no asignado',supplement:'Subconjunto suplementario',nonterminal:'Grupo no terminal',historical:'ID histórico',naming:'Descripciones en portugués de la edición OPS 2019 (2026), cuando hay correspondencia; los demás bloques muestran solo el intervalo y el ID. El título del capítulo no implica identidad histórica. Prevalece la lista explícita de categorías.',source:'OPS — CIE-10 en portugués (2026)',deaths:'Defunciones',share:'% del perfil',rate:'Tasa',ci:'IC95%',den:'Denominador',note:'Catálogo histórico experimental; grupos definidos por conjuntos explícitos de categorías. No sume grupos superpuestos. Los residuales no son diagnósticos. Los IC95% se recalculan a partir del recuento del grupo.',rankNote:'Diez grupos con mayor recuento y los tres residuales. Solo los bloques terminales forman una partición; CSV incluye todos los grupos del nivel y residuales. Se conserva la clasificación original.',mismatch:'Catálogo de agrupaciones incompatible con la consulta. Los resultados solicitados no se tratarán como reproducción.',unavailable:'Agrupación no disponible'}
  };
  const text=lang=>L[lang]||L.pt,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- // Concise navigational labels (not the full official tabular descriptions).
- const short={
- 'I20-I25':['Doenças isquêmicas do coração','Ischaemic heart disease','Enfermedades isquémicas del corazón'],
- 'I60-I69':['Doenças cerebrovasculares','Cerebrovascular diseases','Enfermedades cerebrovasculares'],
- 'I10-I15':['Doenças hipertensivas','Hypertensive diseases','Enfermedades hipertensivas'],
- 'E10-E14':['Diabetes mellitus','Diabetes mellitus','Diabetes mellitus'],
- 'C00-C97':['Neoplasias malignas','Malignant neoplasms','Neoplasias malignas'],
- 'J40-J47':['Doenças crônicas das vias aéreas inferiores','Chronic lower respiratory diseases','Enfermedades crónicas de las vías respiratorias inferiores'],
- 'J10-J18':['Influenza e pneumonia','Influenza and pneumonia','Influenza y neumonía']
- };
- const locIndex=lang=>lang==='en'?1:lang==='es'?2:0;
- function chapter(id){return chapters.find(k=>[...members.get(id)||[]].every(code=>members.get(k).has(code)));}
- function chapterName(id,lang){const no=id.split(':')[1],row=S?.CHAPTERS?.find(x=>x[0]===no);return row?row[3+locIndex(lang)]:text(lang).chapter+' '+no;}
- function label(id,lang='pt'){
+ // Titles are separated from the immutable historical membership catalogue.
+ const source=CID.metadata,groupTitles=CID.groupTitles;
+ function named(id){return Object.hasOwn(groupTitles,id)||Object.hasOwn(CID,id)&&CID[id]!==id;}
+ const descriptionColumns=['fonte_nomenclatura_cid10','idioma_descricao_cid10','sha256_documento_descricao_cid10','referencia_descricao_cid10','licenca_descricao_cid10','citacao_descricao_cid10','aviso_adaptacao_descricao_cid10'];
+ function descriptionFields(id){return named(id)?[source.id,source.language,source.pdf_sha256,source.reference,source.license_url,source.citation,source.adaptation_notice]:descriptionColumns.map(()=>null);}
+  function label(id,lang='pt'){
   if(id===RES)return text(lang).residual;
   if(!members.has(id))throw Error('Unknown group');
-  if(id.startsWith('chapter:'))return id.split(':')[1]+' · '+chapterName(id,lang);
-  const span=C.block_display_range[id].join('–'),name=short[id.slice(6)]?.[locIndex(lang)]||chapterName(chapter(id),lang);
+  if(id.startsWith('chapter:'))return id.split(':')[1]+' · '+groupTitles[id];
+  const span=C.block_display_range[id].join('–'),name=groupTitles[id];
   const t=text(lang),supplement=id.startsWith('supplement:'),legacy=id.slice(6);
   // The interval describes the historical union, not an official tabular title
   // or a promise that every category in the interval belongs to the set.
@@ -113,7 +105,7 @@
   return [...selected.map(x=>x.id),...residuals].map(id=>({id,...measure(p,id)}));
  }
  function labelsFor(id,dict,lang){return isGroup(id)?label(id,lang):dict[id]||id;}
- function noteHTML(id,lang){return isGroup(id)?'<p class="tr-small om-group-provenance">'+esc(text(lang).note)+' '+esc(text(lang).naming)+' <a href="https://icd.who.int/browse10/2019/en">'+esc(text(lang).source)+'</a> · '+esc(C.version)+' · SHA-256: <code style="overflow-wrap:anywhere">'+C.sha256+'</code></p>':'';}
+ function noteHTML(id,lang){return isGroup(id)?'<p class="tr-small om-group-provenance">'+esc(text(lang).note)+' '+esc(text(lang).naming)+' <a href="'+esc(source.reference)+'">'+esc(text(lang).source)+'</a> · <a href="'+esc(source.license_url)+'">'+esc(source.license)+'</a> · '+esc(C.version)+' · SHA-256: <code style="overflow-wrap:anywhere">'+C.sha256+'</code></p>':'';}
  function rankHTML(p,level,dict,i){
   if(!['chapter','block'].includes(level))return '';
   const m=text(i.lang),rows=rank(p,level);
@@ -132,7 +124,7 @@
   return [residuals.includes(id)?'residual':groupType(id),C.version,C.sha256,manifest,recut];
  }
  function rankCSV(payload,p,level,dict,i,baseColumns,baseFields){
-  const t=text(i.lang),rows=[['ano','territorio','perfil','nivel','id_agrupamento','descricao','particao_terminal','obitos','total_perfil','denominador','unidade','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','edicao','sha256_sim','sha256_sinasc','sha256_ibge',...provenanceColumns,...baseColumns],...rank(p,level,true).map(r=>[payload.year,payload.code,p.id,level,r.id,labelsFor(r.id,dict,i.lang),residuals.includes(r.id)?'residual':level==='chapter'||terminal.includes(r.id)?'sim':'nao',r.count,p.total,r.denominator,r.unit,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,payload.analysisEdition||payload.data_status,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,...fields(r.id,payload),...baseFields])];
+  const t=text(i.lang),rows=[['ano','territorio','perfil','nivel','id_agrupamento','descricao','particao_terminal','obitos','total_perfil','denominador','unidade','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','edicao','sha256_sim','sha256_sinasc','sha256_ibge',...provenanceColumns,...baseColumns,...descriptionColumns],...rank(p,level,true).map(r=>[payload.year,payload.code,p.id,level,r.id,labelsFor(r.id,dict,i.lang),residuals.includes(r.id)?'residual':level==='chapter'||terminal.includes(r.id)?'sim':'nao',r.count,p.total,r.denominator,r.unit,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,payload.analysisEdition||payload.data_status,payload.source_hashes.sim,payload.source_hashes.sinasc,payload.source_hashes.ibge,...fields(r.id,payload),...baseFields,...descriptionFields(r.id)])];
   return '\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
  }
  // New level control is independent for each existing cause selector. Category
@@ -182,5 +174,5 @@
   notice.textContent=text(lang).mismatch;
  }
  function stamp(params,enabled=true){if(enabled&&uses(params))params.set('cid_catalog',C.sha256);else params.delete('cid_catalog');}
- return {C,chapters,blocks,terminal,residuals,isGroup,groupType,extend,label,sum,measure,garwood,rank,rankHTML,rankCSV,selector,provenanceColumns,fields,noteHTML,uses,invalid,guardURL,stamp,text,RES};
+ return {C,source,groupTitles,named,descriptionColumns,descriptionFields,chapters,blocks,terminal,residuals,isGroup,groupType,extend,label,sum,measure,garwood,rank,rankHTML,rankCSV,selector,provenanceColumns,fields,noteHTML,uses,invalid,guardURL,stamp,text,RES};
 });

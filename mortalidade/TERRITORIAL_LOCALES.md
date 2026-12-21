@@ -1,5 +1,7 @@
 # Etapa 09 — Internacionalização dos relatórios territoriais
 
+> **Atualização candidata RD-04.02 (21/12/2026):** [nomenclatura PT/OPAS](NOMENCLATURA_PT_OPAS_OM_CR_014.md) candidata na branch experimental, sem implantação. O responsável confirmou finalidade acadêmica, gratuita e não comercial em 21/12/2026. As descrições de causa são exclusivamente em português, da edição OPAS 2019 publicada em 2026, com códigos/faixas sem descrição onde não há correspondência; os registros históricos de proveniência abaixo não são a fonte das novas descrições. A licença CC BY-NC-SA 3.0 IGO aplica-se ao conteúdo de descrições derivado, condicionada à finalidade não comercial, e não elimina a pendência sobre a composição histórica. O portal publicado e a edição histórica 2.5 não foram alterados.
+
 > **Atualização da etapa 14:** os bloqueios de navegador descritos neste registro histórico foram superados; o teste real com Chromium e a verificação física de PDF nos três idiomas passaram. Ver [TERRITORIAL_METHODOLOGY.md](TERRITORIAL_METHODOLOGY.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md) e [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Interface, impressão e exportação

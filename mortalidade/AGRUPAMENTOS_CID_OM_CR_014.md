@@ -1,5 +1,7 @@
 # OM-CR-014 — Agrupamentos de causas CID-10 (RD-04.02)
 
+> **Atualização candidata RD-04.02 (21/12/2026):** [nomenclatura PT/OPAS](NOMENCLATURA_PT_OPAS_OM_CR_014.md) candidata na branch experimental, sem implantação. O responsável confirmou finalidade acadêmica, gratuita e não comercial em 21/12/2026. As descrições de causa são exclusivamente em português, da edição OPAS 2019 publicada em 2026, com códigos/faixas sem descrição onde não há correspondência; os registros históricos de proveniência abaixo não são a fonte das novas descrições. A licença CC BY-NC-SA 3.0 IGO aplica-se ao conteúdo de descrições derivado, condicionada à finalidade não comercial, e não elimina a pendência sobre a composição histórica. O portal publicado e a edição histórica 2.5 não foram alterados.
+
 **Data:** 21/12/2026. **Estado:** candidato funcional validado; revisão estrutural de rótulos concluída; homologação bloqueada até esclarecer redistribuição. Não integrado ao site GitHub Pages; a branch do repositório público é acessível. **Branch:** `feature/mortalidade-cid-groups`. A autorização do responsável contempla o desenvolvimento experimental da interface e a referência taxonômica histórica proposta, não a incorporação à master.
 
 ## 1. Fundamentação e escopo

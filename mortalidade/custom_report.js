@@ -43,7 +43,7 @@
   const el=id=>d.getElementById(id),R=w.MortalidadeReport,C=w.MortalidadeCitation;
   const host=d.querySelector('.tr-actions');if(!host||!R||!C)return;
   const lang=(d.documentElement.lang||'pt').split('-')[0],t=L[lang]||L.pt,i=R.locale(lang);
-  const dict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+  const dict=R.labels(w.MortalidadeCidPT,lang);
   const node=(tag,text,cls)=>{const e=d.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const button=(text,id,cls='btn')=>{const e=node('button',text,cls);e.type='button';e.id=id;return e;};
   const trigger=button(t.open,'omCustomOpen','btn screen-only');host.append(trigger);

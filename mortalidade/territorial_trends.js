@@ -74,7 +74,7 @@
   }
   function contextTitle(payload,group,cause,dict,metric,lang,geo){
     const m=locale(lang),i=R.locale(lang),p=profile(payload,group);
-    return [geo,i.title(group),cause==='total'?m.total:G?.isGroup(cause)?dict[cause]:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])] .join(' · ')+R.analysisLabel(payload,lang);
+    return [geo,i.title(group),cause==='total'?m.total:R.causeLabel(cause,dict),metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])] .join(' · ')+R.analysisLabel(payload,lang);
   }
   function rowDescription(row,metric,lang,unit){
     const m=locale(lang),i=R.locale(lang),v=value(row,metric);
@@ -119,14 +119,14 @@
     return '<div class="trend-print"><h3 class="print-only">'+esc(m.heading)+'</h3><p class="muted trend-context">'+esc(contextTitle(payload,group,cause,dict,metric,lang,geo))+'</p>'+
       (metric==='rate'&&p.denominator===null?'<p class="tr-warning">'+esc(m.noRate)+'</p>':'')+
       (metric==='share'&&rows.some(r=>r.status==='verified'&&r.share===null)?'<p class="tr-warning">'+esc(m.missingPct)+'</p>':'')+
-      (G?.noteHTML(cause,lang)||'')+(['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
+      (G?.noteHTML(cause,lang)||'')+R.descriptionAttributionHTML(lang)+(['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
       renderChart(payload,rows,group,metric,lang)+tableHTML(payload,rows,group,metric,lang)+
       '<p class="tr-small">† '+esc(m.small)+'; ‡ '+esc(m.zero)+'. '+esc(m.chartNote)+'</p></div>';
   }
   const columns=['ano','territorio_codigo','territorio_nome','grupo_id','grupo','causa_cid10','descricao_causa','edicao','estado','indicador_visualizado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV({payload,group,cause,dict,metric,rows,lang,geo}){
-    const i=R.locale(lang),m=locale(lang),p=profile(payload,group),desc=cause==='total'?m.total:dict[cause];
-    const senior=group==='60+',out=[[...columns,...(senior?R.supplementColumns:[]),...(payload.analysisEdition?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[]),...(payload.analysisEdition?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[])])];
+    const i=R.locale(lang),m=locale(lang),p=profile(payload,group),desc=cause==='total'?m.total:R.description(cause,dict);
+    const senior=group==='60+',out=[[...columns,...(senior?R.supplementColumns:[]),...(payload.analysisEdition?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[]),...R.descriptionColumns],...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[]),...(payload.analysisEdition?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[]),...R.descriptionFields(cause)])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -136,7 +136,7 @@
   }
   function mount({window:w,document:d,getLoader,onChange,onSelectYear,loadLimits=C.createLimitsLoader()}){
     const el=id=>d.getElementById(id),lang=R.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=locale(lang);
-    const baseDict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const baseDict=R.labels(w.MortalidadeCidPT,lang);
     const dict=G?G.extend(baseDict,lang):baseDict;
     const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('trendCause'),dict:baseDict,lang});
     const groupSelector=G?.selector({document:d,select:el('trendCause'),dict,lang,cidSearch,change:c=>{state.cause=c;changed();}});
@@ -149,7 +149,7 @@
       el('trendToggle').textContent=state.active?m.close:m.open;el('trendToggle').setAttribute('aria-expanded',String(state.active));el('trendPanel').hidden=!state.active;
       if(!state.active)return;
       const {payload,group}=context,p=profile(payload,group),top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),topSet=new Set(top);
-      const opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
+      const opt=k=>'<option value="'+esc(k)+'">'+esc(R.causeLabel(k,dict))+'</option>';
       el('trendCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(baseDict).filter(k=>!topSet.has(k)).sort().map(opt).join('')+'</optgroup>';
       el('trendCause').value=state.cause;if(groupSelector)groupSelector.sync(state.cause,m.total);else cidSearch?.sync();el('trendMetric').value=state.metric;
       el('trendYear').innerHTML='<option value="">'+esc(m.chooseYear)+'</option>'+YEARS.map(y=>'<option value="'+y+'">'+y+(y===2025?' — '+esc(m.preliminary):'')+'</option>').join('');

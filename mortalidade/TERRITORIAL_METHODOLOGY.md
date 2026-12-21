@@ -1,5 +1,7 @@
 # Observatório da Mortalidade — metodologia técnico-científica e reprodução
 
+> **Atualização candidata RD-04.02 (21/12/2026):** [nomenclatura PT/OPAS](NOMENCLATURA_PT_OPAS_OM_CR_014.md) candidata na branch experimental, sem implantação. O responsável confirmou finalidade acadêmica, gratuita e não comercial em 21/12/2026. As descrições de causa são exclusivamente em português, da edição OPAS 2019 publicada em 2026, com códigos/faixas sem descrição onde não há correspondência; os registros históricos de proveniência abaixo não são a fonte das novas descrições. A licença CC BY-NC-SA 3.0 IGO aplica-se ao conteúdo de descrições derivado, condicionada à finalidade não comercial, e não elimina a pendência sobre a composição histórica. O portal publicado e a edição histórica 2.5 não foram alterados.
+
 **Edição de dados:** territorial-v1 · Brasil, cinco Grandes Regiões e 27 UFs · 2010–2025.  
 **Estado:** candidata à publicação, revisão técnica de 17/12/2026; aprovação científica do responsável ainda necessária.  
 **Natureza:** recurso independente, desenvolvido com assistência de IA, não publicação oficial do Ministério da Saúde ou do IBGE, nem artigo avaliado por pares.

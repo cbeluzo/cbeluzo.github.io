@@ -129,7 +129,7 @@
     return '<p>'+esc(m.standard)+'</p><div class="table-wrap"><table class="data-table std-weights"><thead><tr><th>'+esc(m.age)+'</th><th class="num">'+esc(m.pop)+'</th><th class="num">'+esc(m.weight)+'</th></tr></thead><tbody>'+WEIGHTS.map(w=>'<tr><td>'+esc(i.title(w.id))+'</td><td class="num">'+i.fmt(w.pop)+'</td><td class="num">'+fmt(100*w.weight,lang)+'</td></tr>').join('')+'</tbody></table></div>';
   }
   function render({payload,geo,rows,cause,dict,view,lang}){
-    const i=R.locale(lang),m=msg(lang),series=view==='series',title=[series?geo+' · 2010–2025':payload.year+' · '+i.status(payload),cause==='total'?m.total:G?.isGroup(cause)?dict[cause]:cause+' — '+dict[cause],m.context].join(' · ')+R.analysisLabel(payload,lang);
+    const i=R.locale(lang),m=msg(lang),series=view==='series',title=[series?geo+' · 2010–2025':payload.year+' · '+i.status(payload),cause==='total'?m.total:R.causeLabel(cause,dict),m.context].join(' · ')+R.analysisLabel(payload,lang);
     const headers=[series?m.year:m.territory,...(series?[m.edition]:[]),m.known,m.unknown,m.crude,m.rate,m.ci,...(!series?[m.ratio]:[]),m.sensitivity];
     const table='<div class="table-wrap"><table class="data-table std-table"><thead><tr>'+headers.map((h,j)=>'<th'+(j>(series?1:0)?' class="num"':'')+'>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>{
       const current=series?r.year===Number(payload.year):r.code===payload.code,name=series?r.year:r.name,attr=series?'data-trend-year="'+r.year+'"':'data-std-code="'+r.code+'"';
@@ -140,29 +140,29 @@
       return start+'<td class="num">'+i.fmt(r.count)+mark+'</td><td class="num">'+i.fmt(r.unknown)+'</td><td class="num">'+f(r.crude)+'</td><td class="num std-rate"><strong>'+f(r.rate)+'</strong></td><td class="num">'+range(r.ci95)+'</td>'+(!series?'<td class="num">'+f(r.ratio)+'</td>':'')+'<td class="num">'+(r.unknown?range(r.sensitivity):'—')+'</td></tr>';
     }).join('')+'</tbody></table></div>';
     return '<div class="std-print"><h3 class="print-only">'+esc(m.heading)+'</h3><p class="muted std-context">'+esc(title)+'</p><p class="tr-small">'+esc(m.standard)+'</p>'+
-      (G?.noteHTML(cause,lang)||'')+(['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
+      (G?.noteHTML(cause,lang)||'')+R.descriptionAttributionHTML(lang)+(['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
       (series?T.renderChart(payload,rows,'all','rate',lang,{heading:m.chart,whisker:m.ci}):'')+table+
       '<p class="tr-small">'+esc(m.note)+' <a href="'+STD.source_url+'">'+esc(m.source)+'</a>; <a href="https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf">'+esc(m.paper)+'</a>.</p></div>';
   }
   const columns=['ano','territorio_codigo','territorio_nome','edicao','estado','causa_cid10','descricao_causa','grupo','unidade','metodo','padrao_id','data_padrao','populacao_padrao','sha256_fonte_padrao','sha256_payload_padrao','sha256_artefato_padrao','obitos_todas_idades','obitos_idade_conhecida','obitos_idade_ignorada','populacao','taxa_bruta_todos_por_mil','taxa_bruta_idade_conhecida_por_mil','taxa_padronizada_por_mil','ic95_li','ic95_ls','variancia','cenario_idade_ignorada_min','cenario_idade_ignorada_max','diferenca_vs_brasil','razao_vs_brasil','flag_precisao','data_referencia_populacao','sha256_sim','sha256_ibge','sha256_sinasc','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function csv(out){return '\uFEFF'+out.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');}
   function exportCSV({rows,cause,dict,lang}){
-    const m=msg(lang),desc=cause==='total'?m.total:dict[cause];
-    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...columns,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[r.year,r.code,r.name,r.edition,r.status,cause,desc,'all_standardized_19',UNIT,METHOD,STD.id,STD.reference_date,STD.total,STD.source_sha256,STD.territorial_payload_sha256,STD_SHA,r.countAll,r.count,r.unknown,r.denominator,r.crude,r.crudeKnown,r.rate,r.ci95?.[0],r.ci95?.[1],r.variance,r.sensitivity?.[0],r.sensitivity?.[1],r.difference,r.ratio,r.precision,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.ibge,r.sourceHashes?.sinasc,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[])])]);
+    const m=msg(lang),desc=cause==='total'?m.total:R.description(cause,dict);
+    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...columns,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[]),...R.descriptionColumns],...rows.map(r=>[r.year,r.code,r.name,r.edition,r.status,cause,desc,'all_standardized_19',UNIT,METHOD,STD.id,STD.reference_date,STD.total,STD.source_sha256,STD.territorial_payload_sha256,STD_SHA,r.countAll,r.count,r.unknown,r.denominator,r.crude,r.crudeKnown,r.rate,r.ci95?.[0],r.ci95?.[1],r.variance,r.sensitivity?.[0],r.sensitivity?.[1],r.difference,r.ratio,r.precision,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.ibge,r.sourceHashes?.sinasc,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[]),...R.descriptionFields(cause)])]);
   }
   function exportStrata({rows,cause,dict,lang}){
-    const i=R.locale(lang),desc=cause==='total'?msg(lang).total:dict[cause];
+    const i=R.locale(lang),desc=cause==='total'?msg(lang).total:R.description(cause,dict);
     const fields=['ano','territorio_codigo','territorio_nome','edicao','estado','causa_cid10','descricao_causa','padrao_id','idade_id','idade','populacao_padrao_estrato','peso','obitos_estrato','populacao_estrato','taxa_especifica_por_mil','coeficiente_por_obito','contribuicao_por_mil','sha256_sim','sha256_ibge','sha256_artefato_padrao','idioma'];
-    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...fields,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.flatMap(r=>WEIGHTS.map((w,j)=>{
+    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...fields,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[]),...R.descriptionColumns],...rows.flatMap(r=>WEIGHTS.map((w,j)=>{
       const a=r.status==='verified'?r.details[j]:null;
-      return [r.year,r.code,r.name,r.edition,r.status,cause,desc,STD.id,w.id,i.title(w.id),w.pop,w.weight,a?.count,a?.denominator,a?.rate,a?.coefficient,a?.contribution,r.sourceHashes?.sim,r.sourceHashes?.ibge,STD_SHA,lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[])];
+      return [r.year,r.code,r.name,r.edition,r.status,cause,desc,STD.id,w.id,i.title(w.id),w.pop,w.weight,a?.count,a?.denominator,a?.rate,a?.coefficient,a?.contribution,r.sourceHashes?.sim,r.sourceHashes?.ibge,STD_SHA,lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause,r.analysis):[]),...R.descriptionFields(cause)];
     }))]);
   }
   function exportWeights(lang){const i=R.locale(lang);return csv([['padrao_id','idade_id','idade','populacao','peso','data_referencia','sha256_fonte','sha256_payload','idioma'],...WEIGHTS.map(w=>[STD.id,w.id,i.title(w.id),w.pop,w.weight,STD.reference_date,STD.source_sha256,STD.territorial_payload_sha256,lang])]);}
   async function parallel(items,limit,fn){let next=0;const out=new Array(items.length);await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(next<items.length){const j=next++;out[j]=await fn(items[j]);}}));return out;}
   function mount({window:w,document:d,getLoader,catalogue,onChange,onSelectTerritory,onSelectYear}){
     const el=id=>d.getElementById(id),lang=R.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=msg(lang),items=catalogue(lang),byCode=Object.fromEntries(items.map(t=>[t.code,t]));
-    const baseDict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const baseDict=R.labels(w.MortalidadeCidPT,lang);
     const dict=G?G.extend(baseDict,lang):baseDict;
     const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('stdCause'),dict:baseDict,lang});
     const groupSelector=G?.selector({document:d,select:el('stdCause'),dict,lang,cidSearch,change:c=>{state.cause=c;changed();}});
@@ -175,7 +175,7 @@
       if(!context)return;
       el('stdToggle').textContent=state.active?m.close:m.open;el('stdToggle').setAttribute('aria-expanded',String(state.active));el('stdPanel').hidden=!state.active;
       if(!state.active)return;
-      const p=context.payload.territory.overall,top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),set=new Set(top),opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
+      const p=context.payload.territory.overall,top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),set=new Set(top),opt=k=>'<option value="'+esc(k)+'">'+esc(R.causeLabel(k,dict))+'</option>';
       el('stdCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(baseDict).filter(k=>!set.has(k)).sort().map(opt).join('')+'</optgroup>';
       el('stdCause').value=state.cause;if(groupSelector)groupSelector.sync(state.cause,m.total);else cidSearch?.sync();el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
     }

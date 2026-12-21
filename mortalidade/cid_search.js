@@ -1,41 +1,41 @@
 /* OM-CR-009: local search within the frozen cause catalogue, never an estimator.
-   Chapter ranges: WHO ICD-10 (2019); labels are concise navigation translations.
+   Historical navigation ranges; chapter descriptions from OPAS Portuguese ICD-10.
    Only categories present in the existing selector can be offered. */
 (function(root,factory){
-  const api=factory();
+  const api=factory(typeof module==='object'&&module.exports?require('./territorial_cid_pt.js'):root.MortalidadeCidPT);
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.MortalidadeCIDSearch=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(){
+})(typeof globalThis!=='undefined'?globalThis:this,function(CID){
   'use strict';
   const CHAPTERS=Object.freeze([
-    ['I','A00','B99','Infecções e parasitoses','Infectious and parasitic diseases','Enfermedades infecciosas y parasitarias'],
-    ['II','C00','D48','Neoplasias','Neoplasms','Neoplasias'],
-    ['III','D50','D89','Sangue e imunidade','Blood and immune disorders','Sangre e inmunidad'],
-    ['IV','E00','E90','Endócrinas, nutricionais e metabólicas','Endocrine, nutritional and metabolic','Endocrinas, nutricionales y metabólicas'],
-    ['V','F00','F99','Transtornos mentais e comportamentais','Mental and behavioural disorders','Trastornos mentales y del comportamiento'],
-    ['VI','G00','G99','Sistema nervoso','Nervous system','Sistema nervioso'],
-    ['VII','H00','H59','Olho e anexos','Eye and adnexa','Ojo y anexos'],
-    ['VIII','H60','H95','Ouvido e mastoide','Ear and mastoid','Oído y mastoides'],
-    ['IX','I00','I99','Aparelho circulatório','Circulatory system','Sistema circulatorio'],
-    ['X','J00','J99','Aparelho respiratório','Respiratory system','Sistema respiratorio'],
-    ['XI','K00','K93','Aparelho digestivo','Digestive system','Sistema digestivo'],
-    ['XII','L00','L99','Pele e tecido subcutâneo','Skin and subcutaneous tissue','Piel y tejido subcutáneo'],
-    ['XIII','M00','M99','Sistema osteomuscular e tecido conjuntivo','Musculoskeletal and connective tissue','Sistema osteomuscular y tejido conjuntivo'],
-    ['XIV','N00','N99','Aparelho geniturinário','Genitourinary system','Sistema genitourinario'],
-    ['XV','O00','O99','Gravidez, parto e puerpério','Pregnancy, childbirth and puerperium','Embarazo, parto y puerperio'],
-    ['XVI','P00','P96','Afecções perinatais','Perinatal conditions','Afecciones perinatales'],
-    ['XVII','Q00','Q99','Malformações e anomalias congênitas','Congenital anomalies','Malformaciones y anomalías congénitas'],
-    ['XVIII','R00','R99','Sintomas, sinais e achados anormais','Symptoms, signs and abnormal findings','Síntomas, signos y hallazgos anormales'],
-    ['XIX','S00','T99','Lesões e envenenamentos','Injuries and poisoning','Lesiones y envenenamientos'],
-    ['XX','V01','Y98','Causas externas','External causes','Causas externas'],
-    ['XXI','Z00','Z99','Fatores de saúde e contato com serviços','Health status and service contact','Factores de salud y contacto con servicios'],
-    ['XXII','U00','U99','Códigos para propósitos especiais','Codes for special purposes','Códigos para propósitos especiales']
-  ].map(Object.freeze));
+    ['I','A00','B99'],
+    ['II','C00','D48'],
+    ['III','D50','D89'],
+    ['IV','E00','E90'],
+    ['V','F00','F99'],
+    ['VI','G00','G99'],
+    ['VII','H00','H59'],
+    ['VIII','H60','H95'],
+    ['IX','I00','I99'],
+    ['X','J00','J99'],
+    ['XI','K00','K93'],
+    ['XII','L00','L99'],
+    ['XIII','M00','M99'],
+    ['XIV','N00','N99'],
+    ['XV','O00','O99'],
+    ['XVI','P00','P96'],
+    ['XVII','Q00','Q99'],
+    ['XVIII','R00','R99'],
+    ['XIX','S00','T99'],
+    ['XX','V01','Y98'],
+    ['XXI','Z00','Z99'],
+    ['XXII','U00','U99']
+  ].map(row=>{const title=CID?.groupTitles?.['chapter:'+row[0]]||row[0];return Object.freeze([...row,title,title,title]);}));
   const residual=new Set(['SEM','INV']);
   const L={
-    pt:{summary:'Buscar CID-10 por código ou descrição',active:'Filtros ativos',search:'Código ou descrição',placeholder:'Ex.: P36 ou septicemia',chapter:'Capítulo CID-10',all:'Todos os capítulos e residuais',residual:'Residuais (não diagnósticos)',unmapped:'Sem capítulo mapeado',current:'Causa selecionada (fora do filtro)',clear:'Limpar busca',count:n=>n+' '+(n===1?'item encontrado':'itens encontrados'),empty:'Nenhum item encontrado. A causa atual permanece selecionada.',help:'Filtra apenas o catálogo disponível; não soma causas do capítulo. Selecione uma categoria no campo de causa abaixo para atualizar a análise.'},
-    en:{summary:'Search ICD-10 by code or description',active:'Filters active',search:'Code or description',placeholder:'E.g. P36 or sepsis',chapter:'ICD-10 chapter',all:'All chapters and residuals',residual:'Residuals (not diagnoses)',unmapped:'No mapped chapter',current:'Selected cause (outside filter)',clear:'Clear search',count:n=>n+' '+(n===1?'item found':'items found'),empty:'No items found. The current cause remains selected.',help:'Filters only the available catalogue; it does not aggregate causes by chapter. Select a category in the cause field below to update the analysis.'},
-    es:{summary:'Buscar CIE-10 por código o descripción',active:'Filtros activos',search:'Código o descripción',placeholder:'Ej.: P36 o septicemia',chapter:'Capítulo CIE-10',all:'Todos los capítulos y residuales',residual:'Residuales (no diagnósticos)',unmapped:'Sin capítulo asignado',current:'Causa seleccionada (fuera del filtro)',clear:'Limpiar búsqueda',count:n=>n+' '+(n===1?'elemento encontrado':'elementos encontrados'),empty:'No se encontraron elementos. La causa actual permanece seleccionada.',help:'Filtra solo el catálogo disponible; no agrega causas por capítulo. Seleccione una categoría en el campo de causa de abajo para actualizar el análisis.'}
+    pt:{summary:'Buscar CID-10 por código ou descrição',active:'Filtros ativos',search:'Código ou descrição',placeholder:'Ex.: P36 ou sepse',chapter:'Capítulo CID-10',all:'Todos os capítulos e residuais',residual:'Residuais (não diagnósticos)',unmapped:'Sem capítulo mapeado',current:'Causa selecionada (fora do filtro)',clear:'Limpar busca',count:n=>n+' '+(n===1?'item encontrado':'itens encontrados'),empty:'Nenhum item encontrado. A causa atual permanece selecionada.',help:'Descrições em português (OPAS); quando não houver correspondência, somente o código. Filtra apenas o catálogo disponível; não soma causas do capítulo. Selecione uma categoria no campo de causa abaixo para atualizar a análise.'},
+    en:{summary:'Search ICD-10 by code or description',active:'Filters active',search:'Code or description',placeholder:'E.g. P36 or sepse (Portuguese)',chapter:'ICD-10 chapter',all:'All chapters and residuals',residual:'Residuals (not diagnoses)',unmapped:'No mapped chapter',current:'Selected cause (outside filter)',clear:'Clear search',count:n=>n+' '+(n===1?'item found':'items found'),empty:'No items found. The current cause remains selected.',help:'Descriptions are in Portuguese (PAHO); where no match exists, only the code is shown. Filters only the available catalogue; it does not aggregate causes by chapter. Select a category in the cause field below to update the analysis.'},
+    es:{summary:'Buscar CIE-10 por código o descripción',active:'Filtros activos',search:'Código o descripción',placeholder:'Ej.: P36 o sepse (portugués)',chapter:'Capítulo CIE-10',all:'Todos los capítulos y residuales',residual:'Residuales (no diagnósticos)',unmapped:'Sin capítulo asignado',current:'Causa seleccionada (fuera del filtro)',clear:'Limpiar búsqueda',count:n=>n+' '+(n===1?'elemento encontrado':'elementos encontrados'),empty:'No se encontraron elementos. La causa actual permanece seleccionada.',help:'Descripciones en portugués (OPS); si no hay correspondencia, solo se muestra el código. Filtra solo el catálogo disponible; no agrega causas por capítulo. Seleccione una categoría en el campo de causa de abajo para actualizar el análisis.'}
   };
   const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   function chapterOf(code){

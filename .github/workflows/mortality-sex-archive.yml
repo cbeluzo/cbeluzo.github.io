@@ -1,0 +1,32 @@
+name: Archive verified mortality sex-r2 aggregates
+on:
+  push:
+    branches: ['archive/mortalidade-sex-r2']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rd0401-complete-revised-candidate
+          run-id: 50712316970
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sex-data
+      - run: python mortalidade/materialize_sex_candidate.py "${{ runner.temp }}/sex-data"
+      - name: Commit verified aggregate archive to isolated branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/archive/mortalidade-sex-r2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f mortalidade/dados/territorial/sex_candidate_r2
+          if git diff --cached --quiet; then echo "Archive already present"; exit 0; fi
+          test "$(git diff --cached --name-only | wc -l)" -eq 599
+          test "$(git diff --cached --name-only | grep -c '^mortalidade/dados/territorial/sex_candidate_r2/')" -eq 599
+          git commit -m "Archive 599 SHA-256 verified experimental sex-r2 aggregate objects"
+          git push origin HEAD:refs/heads/archive/mortalidade-sex-r2
+          git rev-parse HEAD | tee "$GITHUB_STEP_SUMMARY"

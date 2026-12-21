@@ -7,7 +7,7 @@ import numpy as np
 from scipy import special, stats
 import scipy
 
-VERSION="rd0402-historical-union-series-r2"
+VERSION="rd0402-historical-union-series-r3"
 MIRROR_SHA={
  "CID-10-CATEGORIAS.CSV":"173e82ac3075b88da286f5bf3ca12621ef657ec1a2423490388a259188e403c9",
  "CID-10-GRUPOS.CSV":"32a9857b3610eb9306c9aed04f78b430f4f9d844a8f8c10ead0c52eadd7f7d0a",
@@ -48,20 +48,28 @@ def read_who(directory):
                 try:
                     with zipfile.ZipFile(io.BytesIO(raw)) as z:
                         rows=csv.reader(z.read(member).decode(enc).splitlines(),delimiter=";")
-                        codes={}
+                        codes={}; layout=None
                         for r in rows:
                             if len(r)>8 and r[0]=="3":
                                 code=r[6].strip()
                                 if not re.fullmatch(r"[A-Z][0-9]{2}",code) or code in codes:
                                     raise ValueError("duplicate or unexpected category: "+code)
-                                chap=int(r[4])
-                                block=r[5].strip()
-                                if not 1<=chap<=22 or not re.fullmatch(r"[A-Z][0-9]{2}",block):
-                                    raise ValueError("unexpected hierarchy")
+                                layouts=[]
+                                for j in (2,3,4):
+                                    v=r[j].strip()
+                                    chap=int(v) if v.isdigit() else ROMAN.index(v)+1 if v in ROMAN else 0
+                                    block=r[j+1].strip()
+                                    if 1<=chap<=22 and re.fullmatch(r"[A-Z][0-9]{2}",block):
+                                        layouts.append((j,chap,block))
+                                if len(layouts)!=1:
+                                    raise ValueError("unexpected hierarchy positions: "+repr(r[:8]))
+                                j,chap,block=layouts[0]
+                                if layout is None: layout=j
+                                assert j==layout,repr(r[:8])
                                 codes[code]={"chapter":ROMAN[chap-1],"block_start":block}
                         assert len(codes)>2000
                     editions[edition]=codes
-                    info.update(status="verified",categories=len(codes))
+                    info.update(status="verified",categories=len(codes),chapter_column_zero_based=layout,block_start_column_zero_based=layout+1)
                 except Exception as e:
                     info.update(status="parse_error",error=str(e))
         provenance[edition]=info
@@ -91,7 +99,9 @@ def build_catalog(repo,sources):
         historical=next(g for g,s in ch.items() if k in s).split(":")[1]
         if any(c!=historical for _,c in known): conflicts[k]={"historical":historical,"who":known}
     # Preserve the historic Brazilian category and hierarchy in the case of a conflict.
-    initial_blocks=list(bl)
+    historical={k:set(v) for k,v in bl.items()}
+    initial_blocks=list(historical)
+    oldleaves=set(original["terminal_blocks"])
     for code in sorted(official-base):
         y="2019" if code in editions.get("2019",{}) else "2008" if code in editions.get("2008",{}) else "2019-tabular-page"
         m=PAGE_VERIFIED[code] if code in PAGE_VERIFIED else editions[y][code]
@@ -99,24 +109,23 @@ def build_catalog(repo,sources):
         if code in PAGE_VERIFIED and code in archive_codes:
             assert all(x[code]["chapter"]==m["chapter"] for x in editions.values() if code in x)
         ch[chapter].add(code)
-        related=[]
+        matches=[]
         for k in initial_blocks:
             lo,hi=k.removeprefix("block:").split("-")
-            if lo<=code<=hi and bl[k]<=ch[chapter]:
-                related.append(k)
-        if not related:
-            # A source can extend an existing terminal interval (e.g. G10-G13 -> G10-G14).
-            # Match the exact WHO block start within the chapter, extending the smallest
-            # matching historic set and its ancestors. Stable historic IDs are retained;
-            # full explicit membership and updated display range are recorded below.
-            same_start=[k for k in initial_blocks if k.removeprefix("block:").split("-")[0]==m["block_start"] and bl[k]<=ch[chapter]]
-            if same_start:
-                leaf=min(same_start,key=lambda k:len(bl[k]))
-                related=[k for k in initial_blocks if bl[leaf]<=bl[k]]
-        if not related:
-            # Officially recognized additional category outside historic blocks:
-            # a separate supplemental terminal subset, not a claim of the full WHO block.
-            related=["supplement:"+m["chapter"]+":"+m["block_start"]]
+            if lo<=code<=hi and historical[k]<=ch[chapter]:
+                matches.append(k)
+        terminal=[k for k in matches if k in oldleaves]
+        if not terminal:
+            terminal=[k for k in oldleaves if k.removeprefix("block:").split("-")[0]==m["block_start"] and historical[k]<=ch[chapter]]
+        if len(terminal)>1:
+            raise ValueError("ambiguous historic terminal block: "+code+" "+repr(terminal))
+        if terminal:
+            leaf=terminal[0]
+            related=[k for k in initial_blocks if historical[leaf]<=historical[k]]
+        else:
+            # New WHO subset as a distinct terminal membership; add to historical ancestors
+            # if their original code range contains this newly recognized category.
+            related=matches+["supplement:"+m["chapter"]+":"+m["block_start"]+":"+",".join(matches)]
         for k in related: bl.setdefault(k,set()).add(code)
         additions[code]={"who_edition":y,"chapter":chapter,"who_block_start":m["block_start"],"memberships":related,**({"verified_tabular_url":m["url"],"who_block_end":m["block_end"]} if code in PAGE_VERIFIED else {})}
     codes=set.union(*ch.values())
@@ -371,6 +380,9 @@ def main(repo,sources,out):
     taxonomy=build_catalog(repo,sources)
     codes,ch,bl,leaves,cat=taxonomy
     (out/"catalog_rd0402_series.json").write_bytes(packed(cat))
+    # Chunked lossless evidence for independent retrieval from the workflow log.
+    encoded=base64.b64encode(gzip.compress(packed(cat),mtime=0)).decode()
+    for i in range(0,len(encoded),3000): print("CATALOG_CHUNK="+encoded[i:i+3000],flush=True)
     print("TAXONOMY="+json.dumps({"sources":cat["who_sources"],"categories":len(codes),"blocks":len(bl),"terminal":len(leaves),"additions":cat["who_additions"],"chapter_conflicts":cat["chapter_conflicts_preserved_historic"]},separators=(",",":")),flush=True)
     years=[]
     for year in range(2010,2026):

@@ -7,7 +7,7 @@ import numpy as np
 from scipy import special, stats
 import scipy
 
-VERSION="rd0402-historical-union-series-r1"
+VERSION="rd0402-historical-union-series-r2"
 MIRROR_SHA={
  "CID-10-CATEGORIAS.CSV":"173e82ac3075b88da286f5bf3ca12621ef657ec1a2423490388a259188e403c9",
  "CID-10-GRUPOS.CSV":"32a9857b3610eb9306c9aed04f78b430f4f9d844a8f8c10ead0c52eadd7f7d0a",
@@ -67,6 +67,14 @@ def read_who(directory):
         provenance[edition]=info
     return editions,provenance
 
+# Independent check of the categories actually found in the two 2025 national editions.
+# Direct official tabular pages confirm the category, chapter and block start/end.
+PAGE_VERIFIED={
+    "C86":{"chapter":"II","block_start":"C81","block_end":"C96","url":"https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=C90"},
+    "G14":{"chapter":"VI","block_start":"G10","block_end":"G14","url":"https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=G12"},
+    "K64":{"chapter":"XI","block_start":"K55","block_end":"K64","url":"https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=K64"},
+    "R65":{"chapter":"XVIII","block_start":"R50","block_end":"R69","url":"https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R52"},
+}
 def build_catalog(repo,sources):
     raw=(repo/"mortalidade/estudos/rd0402_catalog_pilot.json").read_bytes()
     assert digest(raw)=="28d3d678b6a1405522cd0795f9821b04c78ea98367d8b301222e92889e826df4"
@@ -75,7 +83,8 @@ def build_catalog(repo,sources):
     bl={k:set(v) for k,v in original["block_members"].items()}
     base=set.union(*ch.values())
     editions,provenance=read_who(sources)
-    official=set().union(*(set(x) for x in editions.values())) if editions else set()
+    archive_codes=set().union(*(set(x) for x in editions.values())) if editions else set()
+    official=archive_codes|set(PAGE_VERIFIED)
     additions={}; conflicts={}
     for k in sorted(base & official):
         known=[(y,x[k]["chapter"]) for y,x in editions.items() if k in x]
@@ -84,8 +93,11 @@ def build_catalog(repo,sources):
     # Preserve the historic Brazilian category and hierarchy in the case of a conflict.
     initial_blocks=list(bl)
     for code in sorted(official-base):
-        y="2019" if code in editions.get("2019",{}) else "2008"
-        m=editions[y][code]; chapter="chapter:"+m["chapter"]
+        y="2019" if code in editions.get("2019",{}) else "2008" if code in editions.get("2008",{}) else "2019-tabular-page"
+        m=PAGE_VERIFIED[code] if code in PAGE_VERIFIED else editions[y][code]
+        chapter="chapter:"+m["chapter"]
+        if code in PAGE_VERIFIED and code in archive_codes:
+            assert all(x[code]["chapter"]==m["chapter"] for x in editions.values() if code in x)
         ch[chapter].add(code)
         related=[]
         for k in initial_blocks:
@@ -93,11 +105,20 @@ def build_catalog(repo,sources):
             if lo<=code<=hi and bl[k]<=ch[chapter]:
                 related.append(k)
         if not related:
+            # A source can extend an existing terminal interval (e.g. G10-G13 -> G10-G14).
+            # Match the exact WHO block start within the chapter, extending the smallest
+            # matching historic set and its ancestors. Stable historic IDs are retained;
+            # full explicit membership and updated display range are recorded below.
+            same_start=[k for k in initial_blocks if k.removeprefix("block:").split("-")[0]==m["block_start"] and bl[k]<=ch[chapter]]
+            if same_start:
+                leaf=min(same_start,key=lambda k:len(bl[k]))
+                related=[k for k in initial_blocks if bl[leaf]<=bl[k]]
+        if not related:
             # Officially recognized additional category outside historic blocks:
             # a separate supplemental terminal subset, not a claim of the full WHO block.
             related=["supplement:"+m["chapter"]+":"+m["block_start"]]
         for k in related: bl.setdefault(k,set()).add(code)
-        additions[code]={"who_edition":y,"chapter":chapter,"who_block_start":m["block_start"],"memberships":related}
+        additions[code]={"who_edition":y,"chapter":chapter,"who_block_start":m["block_start"],"memberships":related,**({"verified_tabular_url":m["url"],"who_block_end":m["block_end"]} if code in PAGE_VERIFIED else {})}
     codes=set.union(*ch.values())
     assert all(sum(c in v for v in ch.values())==1 for c in codes)
     for a in bl.values(): assert a and sum(a<=b for b in ch.values())==1
@@ -108,12 +129,12 @@ def build_catalog(repo,sources):
     for c in codes: assert sum(c in bl[k] for k in leaves)==1
     catalog={"version":VERSION,"status":"experimental","source_hashes_latin1":MIRROR_SHA,
        "pilot_catalog_sha256":digest(raw),"who_sources":provenance,
-       "who_additions":additions,"chapter_conflicts_preserved_historic":conflicts,
-       "historical_codes_not_in_recovered_who":sorted(base-official),
+       "who_additions":additions,"direct_tabular_verification":PAGE_VERIFIED,"chapter_conflicts_preserved_historic":conflicts,
+       "historical_codes_not_in_recovered_who":sorted(base-archive_codes),"block_display_range":{k:[min(v),max(v)] for k,v in bl.items()},
        "chapter_members":{k:sorted(v) for k,v in ch.items()},
        "block_members":{k:sorted(v) for k,v in bl.items()},"terminal_blocks":leaves,
        "operational_residuals":["SEM","INV","UNMAPPED"],
-       "note":"Historic Brazilian 2008 mirror+A97 and SHA-256-verified WHO categories where available; historic block ranges and hierarchy preserved. Supplements are explicitly additional subsets, not full official WHO blocks. Not clinical validation."}
+       "note":"Historic Brazilian 2008 mirror+A97, explicitly verified 2019 tabular categories found in 2025, and SHA-256-verified WHO archives where available. Stable historical IDs, explicit memberships and display ranges. Supplements are additional subsets, not full official WHO blocks. Not clinical validation."}
     return codes,catalog["chapter_members"],catalog["block_members"],leaves,catalog
 
 def manifest(root,path,expected,year):

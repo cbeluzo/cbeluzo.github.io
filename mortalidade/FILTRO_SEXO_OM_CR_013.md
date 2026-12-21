@@ -1,0 +1,10 @@
+# OM-CR-013 — RD-04.01: interface experimental de estratificação por sexo
+Data: 21/12/2026. Escopo autorizado: construir candidato, sem integração à produção.
+ 
+O filtro Todos / Masculino / Feminino é territorial. A edição original mantém a consulta e os arquivos anteriores; ao selecionar sexo, ativa-se `edicao=sexo-r2`, com `sexo=male|female|all`. O retorno a Todos permanece na edição experimental; a seleção explícita da edição original restaura a base congelada. 2010–2024 permanecem congelados; 2025 revisado continua preliminar. Registros ignorados não são redistribuídos; denominadores específicos por sexo, IBGE e SINASC; os pesos fixos de padronização são os mesmos. O indicador histórico legado 0–4 por mil NV não é extrapolado para sexo.
+
+Candidato: 16 anos, 33 territórios, 29 perfis, 528 envelopes por sexo. Materialização verifica 599 objetos e seus SHA-256 originais, sem microdados. Artefato-base: [execução 50712316970](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/50712316970#artifacts), artefato 17400782536, sujeito à retenção. A versão pública não deve carregar esses dados até homologação.
+
+Aceitação: rankings, taxas, IC, incerteza, 60+, comparação, mapa, série, padronização, CSV e impressão; trilinguismo, histórico de navegação, integridade sem fallback, separação de edição e sexo nas caches e exportações. Os relatórios personalizados devem registrar hashes experimentais. A criação de links públicos e citações do recorte experimental fica bloqueada até a existência de uma edição arquivada imutável e URL pública aprovada; os parâmetros da consulta continuam navegáveis dentro do candidato.
+
+Verificação local: 33 territórios × 3 recortes em 2025, 29 perfis por recorte, padronização, rejeição de mistura de sexo e corrupção, exportação e apresentação PT/EN/ES. Brasil 2025: 1.537.397 óbitos, dos quais 837.977 masculinos, 698.926 femininos e 494 ignorados. Resultados da CI completa e homologação devem ser registrados separadamente. Próximo passo: validar CI e consolidar catálogo de proveniência/citação experimental antes da publicação.

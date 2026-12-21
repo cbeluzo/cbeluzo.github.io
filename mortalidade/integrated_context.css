@@ -32,3 +32,4 @@ html.om-context-active{scroll-padding-top:calc(var(--om-context-header,78px) + v
 @media print{.om-context-bar{display:none!important}html.om-context-active{scroll-padding-top:0}}
 .om-context-field .territory-selection select{min-width:0;width:100%;max-width:100%}
 .om-context-field .territory-selection label{white-space:normal}
+.om-context-sex-fields{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}@media(max-width:620px){.om-context-sex-fields{grid-template-columns:1fr}}

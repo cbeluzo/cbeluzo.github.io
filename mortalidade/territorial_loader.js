@@ -226,5 +226,5 @@
     return {manifest,load,select,cancel(){if(active)active.abort();},clearCache(){cache.clear();supplements.clear();}};
   }
 
-  return {createLoader,TerritorialDataError,SUPPLEMENT};
+  return {createLoader,TerritorialDataError,SUPPLEMENT,decode,sha256};
 });

@@ -85,7 +85,7 @@
   function open(){
    const payload=report.payload();if(!payload)return;
    opened={payload,group:report.group(),url:w.location.href,geo:w.MortalidadeGeography.catalogue(lang).find(x=>x.code===payload.code)?.name||el('geoSelect').selectedOptions[0].textContent,enabled:modules.filter(moduleReady)};
-   context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.supplement?.version||t.base);
+   context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.supplement?.version||t.base)+R.analysisLabel(payload,lang);
    warning.hidden=!payload.supplementUnavailable;warning.textContent=t.missing60;
    ageGrid.replaceChildren();modGrid.replaceChildren();feedback.hidden=true;rank.input.checked=true;
    const ordered=R.profiles(payload),priority=[opened.group,'all','60+','90+','infantil','neonatal','precoce','tardia','pos'];
@@ -120,6 +120,7 @@
    if(sel.modules.includes('standard'))groups.add('all');
    const section=node('section',null,'om-custom-section om-custom-provenance');
    section.append(node('h3',t.citation));
+   if(p.analysisEdition){section.append(node('p',R.analysisLabel(p,lang)));for(const [j,h] of R.analysisFields(p).entries())section.append(node('p',R.analysisColumns[j]+': '+h,'tr-hashes'));root.append(section);return;}
    const addLink=(label,url)=>{const row=node('p');row.append(node('strong',label+': '));const a=node('a',url);a.href=url;row.append(a);section.append(row);};
    for(const group of groups){
     const params=new URLSearchParams({ano:String(p.year),uf:p.code,grupo:group});

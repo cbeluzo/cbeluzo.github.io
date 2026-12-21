@@ -41,6 +41,7 @@
   }catch{return 'mismatch';}
  }
  function effective(w,d){
+  const query=new URLSearchParams(w.location.search);if(query.has('edicao')||query.has('sexo'))return null;
   const el=id=>d.getElementById(id),year=el('yearSelect');
   if(!year||year.disabled||!year.value)return null;
   const territorial=!el('territorialMain').hidden;

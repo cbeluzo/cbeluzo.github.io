@@ -1,0 +1,34 @@
+name: Validate mortality sex UI candidate
+on:
+  push:
+    branches: ['feature/mortalidade-sex-ui']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rd0401-complete-revised-candidate
+          run-id: 50712316970
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sex-data
+      - run: python mortalidade/materialize_sex_candidate.py "${{ runner.temp }}/sex-data"
+      - run: FULL_CANDIDATE=1 node mortalidade/test_sex_candidate.cjs
+      - run: |
+          npm install --no-save --prefix "${{ runner.temp }}/browser" playwright
+          "${{ runner.temp }}/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: NODE_PATH="${{ runner.temp }}/browser/node_modules" node mortalidade/test_sex_browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mortality-sex-ui-experimental
+          path: mortalidade/
+          retention-days: 30

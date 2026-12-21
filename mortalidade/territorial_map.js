@@ -78,7 +78,7 @@
     const sourceRows=new Map(rows.filter(r=>CODES.includes(r.code)).map(r=>[r.code,r]));
     const s=scale(rows,metric),selected=geometry.features.find(f=>f.code===payload.code),profile=reportAPI.profiles(payload).find(p=>p.id===group);
     const unit=metric==='count'?m.count:i.unit(profile.unit),dataStatus=i.status(payload);
-    const title=[payload.year,i.title(group),causeLabel,unit,dataStatus,...(group==='60+'?[payload.supplement.version]:[])].join(' · ');
+    const title=[payload.year,i.title(group),causeLabel,unit,dataStatus,...(group==='60+'?[payload.supplement.version]:[])].join(' · ')+reportAPI.analysisLabel(payload,lang);
     const svg='<svg class="uf-map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="'+geometry.view_box.join(' ')+'" role="group" aria-label="'+escape(m.heading+' — '+title)+'">'+
       '<defs><pattern id="mapUnavailable" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#c8cdd1"/><path d="M0 0L8 8M8 0L0 8" stroke="#848d95" stroke-width="1.2"/></pattern><pattern id="mapNoDen" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f9eed7"/><path d="M0 7L7 0" stroke="#a28045" stroke-width="1.5"/></pattern></defs>'+
       geometry.features.map(f=>{

@@ -33,6 +33,7 @@
     const original=new URLSearchParams(input),p=NAV.context(original);
     // Direct access without report context cites the territorial edition. The national
     // edition is selected only for an actual legacy report (no uf, explicit context).
+    if(original.has('edicao')||original.has('sexo'))return {edition:'territorial',valid:false,reason:'experimental',params:p};
     const supplied=original.has('ano')||original.has('uf')||original.has('grupo')||['cmp','serie','pad'].some(k=>original.has(k));
     const territorial=!supplied||original.has('uf'),edition=territorial?'territorial':'national';
     if(!supplied)return {edition,valid:false,reason:'none',params:new URLSearchParams()};

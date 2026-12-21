@@ -9,13 +9,13 @@
  'use strict';
  const fields={share_edition:'version',share_manifest:'dataManifestSHA256',share_payload:'selectedDataSHA256'};
  const candidateFields={share_sex:'sex',share_base:'baseSelectedDataSHA256',share_60plus:'supplementarySelectedDataSHA256',share_archive:'archivedDataCommit',share_context:'reproductionQuery'};
- const allShareKeys=[...Object.keys(fields),...Object.keys(candidateFields)];
+ const allShareKeys=[...Object.keys(fields),...Object.keys(candidateFields),'share_grouping'];
  const candidateText={
   pt:{note:'Link interativo da edição por sexo. Para citar ou reproduzir posteriormente, utilize o arquivo imutável, os parâmetros e os hashes. 2025 revisado permanece preliminar.',matched:'Os parâmetros e hashes correspondem ao catálogo versionado arquivado; aguarde a verificação dos dados do relatório.',mismatch:'Os parâmetros, sexo ou hashes não correspondem ao catálogo versionado arquivado. Não trate esta consulta como reprodução da referência original.',sex:'Sexo',plus:'SHA-256 do recorte 60+',commit:'Commit do arquivo'},
   en:{note:'Interactive link for the sex-stratified edition. For citation and later reproduction, use the immutable archive, parameters and hashes. Revised 2025 remains preliminary.',matched:'Parameters and hashes match the archived versioned catalogue; wait for the report data verification.',mismatch:'Parameters, sex or hashes do not match the archived versioned catalogue. Do not treat this query as a reproduction of the original reference.',sex:'Sex',plus:'60+ payload SHA-256',commit:'Archive commit'},
   es:{note:'Enlace interactivo de la edición por sexo. Para citar o reproducir posteriormente, utilice el archivo inmutable, los parámetros y los hashes. 2025 revisado sigue siendo preliminar.',matched:'Los parámetros y hashes coinciden con el catálogo experimental archivado; espere la verificación de datos del informe.',mismatch:'Los parámetros, sexo o hashes no coinciden con el catálogo experimental archivado. No trate esta consulta como reproducción de la referencia original.',sex:'Sexo',plus:'SHA-256 del recorte 60+',commit:'Commit del archivo'}
  };
- function assertions(s,r){return {...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,r[f]])),...(s.experimental?Object.fromEntries(Object.entries(candidateFields).map(([k,f])=>[k,f==='sex'?s.sex:r[f]])): {})};}
+ function assertions(s,r){return {...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,r[f]])),...(s.experimental?Object.fromEntries(Object.entries(candidateFields).map(([k,f])=>[k,f==='sex'?s.sex:r[f]])): {}),...(r.groupingCatalogSHA256?{share_grouping:r.groupingCatalogSHA256}:{})};}
  const anchors={national:['visao','infantil','perfis','metodo','discussao','fontes'],territorial:['territorialMain','territorialOverview','territorialProfile','territorialMethods','comparisonHost','mapHost','trendHost','stdHost']};
  const requires={comparisonHost:'cmp',mapHost:'cmp_map',trendHost:'serie',stdHost:'pad'};
  const L={
@@ -127,6 +127,7 @@
     for(const [key,value] of [['edition',r.version],['manifest',r.dataManifestSHA256],['payload',r.selectedDataSHA256],['baseManifest',r.baseDataManifestSHA256],['basePayload',r.baseSelectedDataSHA256]]){
      if(value){const dt=node('dt',t[key]),dd=node('dd',value);metadata.append(dt,dd);}
     }
+    if(r.groupingCatalogSHA256)metadata.append(node('dt','CID-10 '+r.groupingCatalogVersion),node('dd',r.groupingCatalogSHA256));
     if(s.experimental)for(const [title,value] of [[ct.sex,C.EXP[lang][s.sex]],[ct.plus,r.supplementarySelectedDataSHA256],[ct.commit,r.archivedDataCommit]])metadata.append(node('dt',title),node('dd',value));
    }
    if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');

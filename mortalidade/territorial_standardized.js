@@ -6,6 +6,7 @@
   if(browser)root.MortalidadeStandardized=api;else module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(R,C,T,STD){
   'use strict';
+  const G=R.groups;
   const IDS=Array.from({length:18},(_,i)=>String(i*5)).concat('90+');
   const STD_SHA='06045a045d7ef9b8b8131e18f5745fb7edeb4e65f64a34580884973ad38b379a';
   const UNIT='per_1000_population',METHOD='direct_fay_feuer_1997';
@@ -69,12 +70,12 @@
   }
   function count(p,cause){
     if(!p||!Number.isSafeInteger(p.total)||p.total<0||!p.counts||typeof p.counts!=='object')throw new Error('Invalid profile');
-    const n=cause==='total'?p.total:Object.hasOwn(p.counts,cause)?p.counts[cause]:0;
+    const n=cause==='total'?p.total:G?.isGroup(cause)?G.sum(p.counts,cause):Object.hasOwn(p.counts,cause)?p.counts[cause]:0;
     if(!Number.isSafeInteger(n)||n<0||n>p.total)throw new Error('Invalid death count');
     return n;
   }
   function measure(payload,cause='total'){
-    if(cause!=='total'&&!/^(?:[A-Z][0-9]{2}|SEM|INV)$/.test(cause))throw new Error('Invalid category');
+    if(cause!=='total'&&!G?.isGroup(cause)&&!/^(?:[A-Z][0-9]{2}|SEM|INV)$/.test(cause))throw new Error('Invalid category');
     const t=payload.territory,all=t.overall,profiles=new Map(R.profiles(payload).map(p=>[p.id,p]));
     let rate=0,variance=0,known=0,population=0,minK=Infinity,maxK=0;
     const details=[];
@@ -87,7 +88,7 @@
     }
     const overall=count(all,cause),audit=t.audit,unknownBy=audit?.unknown_age_by_cause;
     if(!unknownBy||!Number.isSafeInteger(audit.unknown_age)||audit.unknown_age<0)throw new Error('Invalid unknown-age audit');
-    const unknown=cause==='total'?audit.unknown_age:Object.hasOwn(unknownBy,cause)?unknownBy[cause]:0;
+    const unknown=cause==='total'?audit.unknown_age:G?.isGroup(cause)?G.sum(unknownBy,cause):Object.hasOwn(unknownBy,cause)?unknownBy[cause]:0;
     if(!Number.isSafeInteger(unknown)||unknown<0||known+unknown!==overall||population!==t.population||population!==all.denominator||all.unit!==UNIT)throw new Error('Age reconciliation failed');
     const crude=1000*overall/population,crudeKnown=1000*known/population,ci95=fayFeuer(rate,variance,maxK);
     return {rate,ci95,variance,count:known,countAll:overall,unknown,denominator:population,crude,crudeKnown,unit:UNIT,minK,maxK,
@@ -139,7 +140,7 @@
       return start+'<td class="num">'+i.fmt(r.count)+mark+'</td><td class="num">'+i.fmt(r.unknown)+'</td><td class="num">'+f(r.crude)+'</td><td class="num std-rate"><strong>'+f(r.rate)+'</strong></td><td class="num">'+range(r.ci95)+'</td>'+(!series?'<td class="num">'+f(r.ratio)+'</td>':'')+'<td class="num">'+(r.unknown?range(r.sensitivity):'—')+'</td></tr>';
     }).join('')+'</tbody></table></div>';
     return '<div class="std-print"><h3 class="print-only">'+esc(m.heading)+'</h3><p class="muted std-context">'+esc(title)+'</p><p class="tr-small">'+esc(m.standard)+'</p>'+
-      (['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
+      (G?.noteHTML(cause,lang)||'')+(['SEM','INV'].includes(cause)?'<p class="tr-warning">'+esc(m.residual)+'</p>':'')+
       (series?T.renderChart(payload,rows,'all','rate',lang,{heading:m.chart,whisker:m.ci}):'')+table+
       '<p class="tr-small">'+esc(m.note)+' <a href="'+STD.source_url+'">'+esc(m.source)+'</a>; <a href="https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf">'+esc(m.paper)+'</a>.</p></div>';
   }
@@ -147,22 +148,24 @@
   function csv(out){return '\uFEFF'+out.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');}
   function exportCSV({rows,cause,dict,lang}){
     const m=msg(lang),desc=cause==='total'?m.total:dict[cause];
-    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...columns,...(candidate?R.analysisColumns:[])],...rows.map(r=>[r.year,r.code,r.name,r.edition,r.status,cause,desc,'all_standardized_19',UNIT,METHOD,STD.id,STD.reference_date,STD.total,STD.source_sha256,STD.territorial_payload_sha256,STD_SHA,r.countAll,r.count,r.unknown,r.denominator,r.crude,r.crudeKnown,r.rate,r.ci95?.[0],r.ci95?.[1],r.variance,r.sensitivity?.[0],r.sensitivity?.[1],r.difference,r.ratio,r.precision,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.ibge,r.sourceHashes?.sinasc,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(candidate?R.analysisFields(r.analysis):[])])]);
+    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...columns,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.map(r=>[r.year,r.code,r.name,r.edition,r.status,cause,desc,'all_standardized_19',UNIT,METHOD,STD.id,STD.reference_date,STD.total,STD.source_sha256,STD.territorial_payload_sha256,STD_SHA,r.countAll,r.count,r.unknown,r.denominator,r.crude,r.crudeKnown,r.rate,r.ci95?.[0],r.ci95?.[1],r.variance,r.sensitivity?.[0],r.sensitivity?.[1],r.difference,r.ratio,r.precision,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.ibge,r.sourceHashes?.sinasc,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause):[])])]);
   }
   function exportStrata({rows,cause,dict,lang}){
     const i=R.locale(lang),desc=cause==='total'?msg(lang).total:dict[cause];
     const fields=['ano','territorio_codigo','territorio_nome','edicao','estado','causa_cid10','descricao_causa','padrao_id','idade_id','idade','populacao_padrao_estrato','peso','obitos_estrato','populacao_estrato','taxa_especifica_por_mil','coeficiente_por_obito','contribuicao_por_mil','sha256_sim','sha256_ibge','sha256_artefato_padrao','idioma'];
-    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...fields,...(candidate?R.analysisColumns:[])],...rows.flatMap(r=>WEIGHTS.map((w,j)=>{
+    const candidate=rows.some(r=>r.analysis?.analysisEdition);return csv([[...fields,...(candidate?R.analysisColumns:[]),...(G?.isGroup(cause)?G.provenanceColumns:[])],...rows.flatMap(r=>WEIGHTS.map((w,j)=>{
       const a=r.status==='verified'?r.details[j]:null;
-      return [r.year,r.code,r.name,r.edition,r.status,cause,desc,STD.id,w.id,i.title(w.id),w.pop,w.weight,a?.count,a?.denominator,a?.rate,a?.coefficient,a?.contribution,r.sourceHashes?.sim,r.sourceHashes?.ibge,STD_SHA,lang,...(candidate?R.analysisFields(r.analysis):[])];
+      return [r.year,r.code,r.name,r.edition,r.status,cause,desc,STD.id,w.id,i.title(w.id),w.pop,w.weight,a?.count,a?.denominator,a?.rate,a?.coefficient,a?.contribution,r.sourceHashes?.sim,r.sourceHashes?.ibge,STD_SHA,lang,...(candidate?R.analysisFields(r.analysis):[]),...(G?.isGroup(cause)?G.fields(cause):[])];
     }))]);
   }
   function exportWeights(lang){const i=R.locale(lang);return csv([['padrao_id','idade_id','idade','populacao','peso','data_referencia','sha256_fonte','sha256_payload','idioma'],...WEIGHTS.map(w=>[STD.id,w.id,i.title(w.id),w.pop,w.weight,STD.reference_date,STD.source_sha256,STD.territorial_payload_sha256,lang])]);}
   async function parallel(items,limit,fn){let next=0;const out=new Array(items.length);await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(next<items.length){const j=next++;out[j]=await fn(items[j]);}}));return out;}
   function mount({window:w,document:d,getLoader,catalogue,onChange,onSelectTerritory,onSelectYear}){
     const el=id=>d.getElementById(id),lang=R.locale((d.documentElement.lang||'pt').split('-')[0]).lang,m=msg(lang),items=catalogue(lang),byCode=Object.fromEntries(items.map(t=>[t.code,t]));
-    const dict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
-    const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('stdCause'),dict,lang});
+    const baseDict=R.labels(lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[lang],lang);
+    const dict=G?G.extend(baseDict,lang):baseDict;
+    const cidSearch=w.MortalidadeCIDSearch?.mount({document:d,select:el('stdCause'),dict:baseDict,lang});
+    const groupSelector=G?.selector({document:d,select:el('stdCause'),dict,lang,cidSearch,change:c=>{state.cause=c;changed();}});
     let state=readParams(new URL(w.location.href).searchParams,dict),context=null,rows=[],sequence=0,abort=null,cache=new Map(),cacheKey=null,pending=Promise.resolve([]);
     el('stdWeights').innerHTML=weightsHTML(lang);
     function status(text,error=false){el('stdStatus').textContent=text;el('stdStatus').setAttribute('role',error?'alert':'status');}
@@ -173,8 +176,8 @@
       el('stdToggle').textContent=state.active?m.close:m.open;el('stdToggle').setAttribute('aria-expanded',String(state.active));el('stdPanel').hidden=!state.active;
       if(!state.active)return;
       const p=context.payload.territory.overall,top=p.top.filter(r=>Object.hasOwn(dict,r.code)).map(r=>r.code),set=new Set(top),opt=k=>'<option value="'+esc(k)+'">'+esc(k+' — '+dict[k])+'</option>';
-      el('stdCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(dict).filter(k=>!set.has(k)).sort().map(opt).join('')+'</optgroup>';
-      el('stdCause').value=state.cause;cidSearch?.sync();el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
+      el('stdCause').innerHTML='<option value="total">'+esc(m.total)+'</option>'+(top.length?'<optgroup label="'+esc(m.top)+'">'+top.map(opt).join('')+'</optgroup>':'')+'<optgroup label="'+esc(m.other)+'">'+Object.keys(baseDict).filter(k=>!set.has(k)).sort().map(opt).join('')+'</optgroup>';
+      el('stdCause').value=state.cause;if(groupSelector)groupSelector.sync(state.cause,m.total);else cidSearch?.sync();el('stdView').value=state.view;el('stdScope').value=state.scope;el('stdScopeWrap').hidden=state.view==='series';
     }
     function refresh(){
       cancel();clearResult();controls();if(!context||!state.active){pending=Promise.resolve([]);return pending;}
@@ -206,7 +209,7 @@
     function changed(){onChange?.();return refresh();}
     function show(payload,geo){context={payload,geo};el('stdHost').hidden=false;return refresh();}
     function clear(){cancel();clearResult();context=null;el('stdHost').hidden=true;}
-    function reset(){clear();cidSearch?.reset(true);cache.clear();cacheKey=null;state={active:false,cause:'total',view:'geo',scope:'default'};}
+    function reset(){clear();groupSelector?.reset();cidSearch?.reset(true);cache.clear();cacheKey=null;state={active:false,cause:'total',view:'geo',scope:'default'};}
     function download(content,name){const url=w.URL.createObjectURL(new w.Blob([content],{type:'text/csv;charset=utf-8'})),a=d.createElement('a');a.href=url;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);}
     function go(t){
       const code=t?.dataset.stdCode,year=t?.dataset.trendYear;

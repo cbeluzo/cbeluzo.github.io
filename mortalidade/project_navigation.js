@@ -10,12 +10,12 @@
   }
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  const keys=['ano','uf','grupo','edicao','sexo','cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'];
+  const keys=['ano','uf','grupo','edicao','sexo','cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope','rank_level','cid_catalog'];
   function context(input=''){
     const source=new URLSearchParams(input),out=new URLSearchParams();
     for(const key of keys){
       const value=source.get(key);
-      if(value!==null&&value.length>0&&value.length<=200&&/^[A-Za-z0-9+,\-]+$/.test(value))out.set(key,value);
+      if(value!==null&&value.length>0&&value.length<=200&&(/^[A-Za-z0-9+,\-]+$/.test(value)||(['cmp_cid','serie_cid','pad_cid'].includes(key)&&/^(?:chapter|block|supplement|residual):[A-Za-z0-9:\-]+$/.test(value))))out.set(key,value);
     }
     return out;
   }

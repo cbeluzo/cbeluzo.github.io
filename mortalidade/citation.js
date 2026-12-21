@@ -1,9 +1,9 @@
 /* Bibliographic templates and reproducibility metadata for the frozen Observatory editions. */
 (function(root,factory){
   const node=typeof module==='object'&&module.exports;
-  const api=factory(node?require('./citation_metadata.js'):root.MortalidadeCitationMetadata,node?require('./project_navigation.js'):root.MortalidadeProjectNav,node?require('./sex_citation_catalog.js'):root.MortalidadeSexCitation);
+  const api=factory(node?require('./citation_metadata.js'):root.MortalidadeCitationMetadata,node?require('./project_navigation.js'):root.MortalidadeProjectNav,node?require('./sex_citation_catalog.js'):root.MortalidadeSexCitation,node?require('./cid_groups.js'):root.MortalidadeCIDGroups);
   if(node)module.exports=api;else{root.MortalidadeCitation=api;api.mount(root,root.document);}
-})(typeof globalThis!=='undefined'?globalThis:this,function(M,NAV,X){
+})(typeof globalThis!=='undefined'?globalThis:this,function(M,NAV,X,G){
   'use strict';
   const BASE='https://cbeluzo.github.io/mortalidade/', REPO='https://github.com/cbeluzo/cbeluzo.github.io/';
   const paths={pt:'index.html',en:'en/index.html',es:'es/index.html'};
@@ -43,7 +43,7 @@
     const year=p.get('ano'),uf=p.get('uf'),group=p.get('grupo');
     const invalid=()=>({edition,experimental,valid:false,reason:'invalid',params:p});
     if(experimental&&(!X||!uf||p.has('edicao')&&p.get('edicao')!==X.version||!['all','male','female'].includes(sex)))return invalid();
-    for(const k of ['ano','uf','grupo','edicao','sexo',...['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope']]){
+    for(const k of ['ano','uf','grupo','edicao','sexo',...['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope','rank_level','cid_catalog']]){
       if(original.getAll(k).length>1||(original.has(k)&&!p.has(k)))return invalid();
     }
     if(!year||!Object.hasOwn(M.national,year)||!group||!(territorial?territorialGroups:groups).has(group)||territorial&&(!uf||!Object.hasOwn(M.territories,uf)))return invalid();
@@ -52,14 +52,16 @@
     q.set('grupo',group);if(experimental){q.set('edicao',X.version);q.set('sexo',sex);}
     const allowed={cmp:['1'],serie:['1'],pad:['1'],cmp_map:['1'],cmp_metric:['count','rate'],serie_ind:['rate','count','share'],pad_view:['geo','series'],pad_scope:['default','all']};
     for(const [k,vals] of Object.entries(allowed))if(p.has(k)&&(!territorial||!vals.includes(p.get(k))))return invalid();
-    for(const k of ['cmp_cid','serie_cid','pad_cid'])if(p.has(k)&&(!territorial||!causes.has(p.get(k))))return invalid();
+    for(const k of ['cmp_cid','serie_cid','pad_cid'])if(p.has(k)&&(!territorial||!causes.has(p.get(k))&&!G?.isGroup(p.get(k))))return invalid();
+    if((p.has('rank_level')||p.has('cid_catalog'))&&(!territorial||!G)||G?.invalid(p)||G?.uses(p)&&!territorial)return invalid();
     if(p.has('cmp_uf')&&(!territorial||p.get('cmp_uf').split(',').some(c=>!Object.hasOwn(M.territories,c))))return invalid();
     // Do not silently cite inactive submodule parameters or a query that cannot be reproduced.
     for(const k of [...p.keys()]){
       if(/^(cmp_|serie_|pad_)/.test(k)&&p.get(k.split('_')[0])!=='1')return invalid();
     }
     if(p.has('cmp_metric')&&p.get('cmp_map')!=='1')return invalid();
-    for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'])if(p.has(k))q.set(k,p.get(k));
+    for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope','rank_level','cid_catalog'])if(p.has(k))q.set(k,p.get(k));
+    G?.stamp(q);
     return {edition,valid:true,year,uf:territorial?uf:null,group,params:q,...(experimental?{experimental:true,sex}: {})};
   }
   function groupName(group,t){
@@ -77,7 +79,7 @@
   function describe(selection,lang){
     if(!selection.valid)return '';
     const t=texts[language(lang)],module=moduleNames(selection,t);
-    return [geoName(selection.uf,t),selection.year,groupName(selection.group,t),...(selection.experimental?[EXP[language(lang)][selection.sex],EXP[language(lang)].name]:[]),...module].join(' · ');
+    return [geoName(selection.uf,t),selection.year,groupName(selection.group,t),...(selection.experimental?[EXP[language(lang)][selection.sex],EXP[language(lang)].name]:[]),...module,...(G?.uses(selection.params)?['cmp_cid','serie_cid','pad_cid'].filter(k=>G.isGroup(selection.params.get(k))).map(k=>G.label(selection.params.get(k),lang)).concat(selection.params.has('rank_level')?[G.text(lang)[selection.params.get('rank_level')]]:[]):[])].join(' · ');
   }
   function candidateRecut(year,uf,sex){
     const y=X.years[year],hashes=y?.files[uf];if(!hashes)throw Error('Unknown archived selection');
@@ -114,7 +116,7 @@
       originalGarwoodSHA256:'b33277acc5f545c48a442de892ba3a82b157d7947ece79c30babfd25d80126f5',originalSupplementaryGarwoodSHA256:M.supplement.lookupHash,
       referencedRecuts:recuts,reproductionQuery:params.toString(),note:e.note};
   }
-  function makeRecord(selection,scope,lang,iso){
+  function makeBaseRecord(selection,scope,lang,iso){
     lang=language(lang);dateParts(iso);if(selection.experimental){if(!['edition','selection'].includes(scope))throw Error('Invalid reference scope');return experimentalRecord(selection,scope,lang,iso);}
     if(!['edition','selection'].includes(scope)||scope==='selection'&&!selection.valid)throw Error('Invalid reference scope');
     const t=texts[lang],ed=selection.edition,specific=scope==='selection',senior=ed==='territorial'&&selection.valid&&selection.group==='60+',version=senior?M.supplement.version:M.versions[ed];
@@ -139,6 +141,12 @@
       ...(senior?{baseSelectedDataSHA256:baseHash,baseDataManifestSHA256:M.manifestHash,baseArchivedDataCommit:M.archive,supplementaryGarwoodSHA256:M.supplement.lookupHash}:{}),
       note:'Archived revision identifies the frozen data and methodology; record the actual published code SHA separately. No DOI is asserted.'};
   }
+  function makeRecord(selection,scope,lang,iso){
+    const r=makeBaseRecord(selection,scope,lang,iso);
+    if(scope!=='selection'||!G?.uses(selection.params))return r;
+    const note={pt:'Agrupamentos experimentais; requerem a versão candidata do Observatório.',en:'Experimental groupings; require the Observatory candidate version.',es:'Agrupaciones experimentales; requieren la versión candidata del Observatorio.'}[r.language];
+    return {...r,groupingCatalogVersion:G.C.version,groupingCatalogSHA256:G.C.sha256,groupingCatalogURL:REPO+'blob/628b774f808fa1416db8985e912b428bf7b89053/mortalidade/estudos/rd0402_catalog_series.json',groupingReleaseStatus:'experimental',note:r.note+' '+note};
+  }
   function references(r){
     const d=dateParts(r.accessDate),t=texts[r.language],v=r.version,y=r.editionYear,name=r.title,u=r.url;
     // Segments expose only the title for consistent emphasis in the rendered web page.
@@ -154,11 +162,11 @@
   function exportReference(r,format){
     const key='beluzo'+r.editionYear+(r.scope==='edition'?'_'+r.version.replace(/[^a-z0-9]/gi,'_'):'_'+r.query.year+'_'+(r.query.territory??'br')+'_'+r.query.group.replace('+','plus')+(r.versioned?'_'+r.query.sex+'_'+r.version.replace(/[^a-z0-9]/gi,'_'):''));
     if(format==='bib'){
-      const fields={author:'Beluzo, Carlos Eduardo',title:r.title,year:r.editionYear,howpublished:r.type,version:r.version,url:r.url,urldate:r.accessDate,note:'Accessed '+r.accessDate+'; edition '+r.version+(r.versioned?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:'')};
+      const fields={author:'Beluzo, Carlos Eduardo',title:r.title,year:r.editionYear,howpublished:r.type,version:r.version,url:r.url,urldate:r.accessDate,note:'Accessed '+r.accessDate+'; edition '+r.version+(r.versioned?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:'')+(r.groupingCatalogSHA256?'; CID-10 '+r.groupingCatalogVersion+'; SHA-256 '+r.groupingCatalogSHA256+'; '+r.groupingCatalogURL:'')};
       return '@misc{'+key+',\n'+Object.entries(fields).map(([k,v])=>'  '+k+' = {'+safeBib(v)+'}').join(',\n')+'\n}\n';
     }
     if(format==='ris'){
-      return ['TY  - ELEC','AU  - Beluzo, Carlos Eduardo','TI  - '+r.title,'PY  - '+r.editionYear,'ET  - '+r.version,'T2  - '+r.site,'UR  - '+r.url,'Y2  - '+r.accessDate.replace(/-/g,'/')+'/','N1  - '+r.type+'; accessed '+r.accessDate+(r.versioned?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:''),'ER  - ',''].join('\r\n');
+      return ['TY  - ELEC','AU  - Beluzo, Carlos Eduardo','TI  - '+r.title,'PY  - '+r.editionYear,'ET  - '+r.version,'T2  - '+r.site,'UR  - '+r.url,'Y2  - '+r.accessDate.replace(/-/g,'/')+'/','N1  - '+r.type+'; accessed '+r.accessDate+(r.versioned?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:'')+(r.groupingCatalogSHA256?'; CID-10 '+r.groupingCatalogVersion+'; SHA-256 '+r.groupingCatalogSHA256+'; '+r.groupingCatalogURL:''),'ER  - ',''].join('\r\n');
     }
     if(format==='json')return JSON.stringify({schema_version:1,...r},null,2)+'\n';
     throw Error('Unknown export format');
@@ -208,6 +216,7 @@
         box.replaceChildren();for(const [key,value] of [['SHA-256 (manifest)',current.dataManifestSHA256],['SHA-256 (base)',current.baseSelectedDataSHA256],['SHA-256 (60+)',current.supplementarySelectedDataSHA256],['Git commit',current.archivedDataCommit],['Query',current.reproductionQuery]]){if(value){const line=d.createElement('p');line.textContent=key+': '+value;box.append(line);}}
         const link=d.createElement('a');link.href=current.dataManifestURL;link.textContent=EXP[lang].archive;box.append(link);
       }
+      let grouping=el('citeGroupingProvenance');if(current.groupingCatalogSHA256){if(!grouping){grouping=d.createElement('p');grouping.id='citeGroupingProvenance';el('citeHash').parentElement.after(grouping);}grouping.textContent='CID-10 '+current.groupingCatalogVersion+' · SHA-256: '+current.groupingCatalogSHA256+' · '+current.note;grouping.style.overflowWrap='anywhere';const a=d.createElement('a');a.href=current.groupingCatalogURL;a.textContent=' · CID-10 JSON';grouping.append(a);grouping.hidden=false;}else if(grouping)grouping.hidden=true;
       refreshFlags();
     }
     scope.addEventListener('change',render);date.addEventListener('input',render);

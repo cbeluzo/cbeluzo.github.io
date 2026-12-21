@@ -1,9 +1,9 @@
 /* Reports consume verified territorial-v1 data, never the legacy national rates. */
 (function(root,factory){
   const browser=typeof module!=='object'||!module.exports;
-  const api=factory(browser?root.MortalidadeTerritorialTexts:require('./territorial_texts.js'),browser?root.MortalidadeSex:require('./territorial_sex.js'));
+  const api=factory(browser?root.MortalidadeTerritorialTexts:require('./territorial_texts.js'),browser?root.MortalidadeSex:require('./territorial_sex.js'),browser?root.MortalidadeCIDGroups:require('./cid_groups.js'));
   if(browser)root.MortalidadeReport=api;else module.exports=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(TEXT,S){
+})(typeof globalThis!=='undefined'?globalThis:this,function(TEXT,S,G){
   'use strict';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normalizeLang=lang=>Object.hasOwn(TEXT,lang)?lang:'pt';
@@ -39,6 +39,7 @@
   const label=(code,dict,i)=>Object.hasOwn(dict,code)?dict[code]:i.t('noLabel');
   function labelSource(code,dict,lang){
     if(code==null)return [null,null];
+    if(G?.isGroup(code))return [G.C.version,G.C.sha256];
     if(code==='SEM'||code==='INV')return ['operational_residual',null];
     if(!Object.hasOwn(dict,code))return ['unavailable',null];
     if(code==='A97')return [lang==='en'?'WHO_ICD10_2019_EN':lang==='es'?'WHO_ICD10_2019_ES_TRANSLATION':'WHO_ICD10_2019',SOURCE.en19];
@@ -52,7 +53,7 @@
       (p.top.length?p.top.map((r,j)=>'<tr'+(r.kind!=='recorded_category'?' class="cmd"':'')+'><td>'+(j+1)+'</td><td><strong>'+esc(r.code)+'</strong></td><td>'+esc(label(r.code,dict,i))+'</td><td class="num">'+fmt(r.count)+(small(r.count)==='low_count'?' †':'')+'</td><td class="num">'+dec(r.share_percent)+'</td><td class="num">'+dec(r.rate)+'</td><td class="num">'+range(r.ci95)+'</td></tr>').join(''):'<tr><td colspan="7">'+esc(t('emptyRank'))+'</td></tr>')+'</tbody></table></div>';
   }
   const card=(name,value,detail)=>'<div class="stat"><div class="label">'+esc(name)+'</div><div class="value">'+esc(value)+'</div><div class="detail">'+esc(detail)+'</div></div>';
-  function profileHTML(payload,p,dict,geo,lang='pt'){
+  function profileHTML(payload,p,dict,geo,lang='pt',level='category'){
     const i=locale(lang),{t,fmt,dec,range,status,unit,title}=i;
     const territory=payload.territory,q=quality(p),s=p.sensitivity,lead=p.top[0],o=territory.older90plus;
     const sum=p.top.reduce((acc,r)=>acc+r.count,0);
@@ -71,7 +72,7 @@
     const allocation=t('allocation',{n:fmt(s.possible_unassigned_age_or_infant_subperiod),counts:range(s.count_bounds,fmt),rates:range(s.rate_bounds)});
     return '<article class="tr-profile" lang="'+i.htmlLang+'"><header class="tr-profile-head"><div class="muted">'+esc(geo)+' · '+payload.year+' · '+esc(status(payload))+' · '+esc((payload.analysisEdition?payload.analysisEdition+(p.id==='60+'?' · '+payload.supplement?.version:''):(p.id==='60+'?payload.supplement?.version:t('base')))+(S?.label(payload,lang)||''))+'</div><h3>'+esc(title(p.id))+'</h3></header>'+
       '<div class="profile-stats">'+card(t('deaths'),fmt(p.total),t('sex',{m:fmt(p.sex.male),f:fmt(p.sex.female),u:fmt(p.sex.unknown)}))+card(t('rateObserved'),dec(p.rate),t('den',{unit:unit(p.unit),den:fmt(p.denominator)}))+card(t('poisson'),range(p.ci95),t('fixed'))+'</div>'+
-      (p.sexContext?'<p class="tr-small">'+esc(S.L[lang].note)+' · '+esc(t('sex',{m:fmt(p.sexContext.male),f:fmt(p.sexContext.female),u:fmt(p.sexContext.unknown)}))+'</p>':'')+(warnings.length?'<p class="tr-warning">'+esc(warnings.join(' '))+'</p>':'')+table(p,dict,i)+
+      (p.sexContext?'<p class="tr-small">'+esc(S.L[lang].note)+' · '+esc(t('sex',{m:fmt(p.sexContext.male),f:fmt(p.sexContext.female),u:fmt(p.sexContext.unknown)}))+'</p>':'')+(warnings.length?'<p class="tr-warning">'+esc(warnings.join(' '))+'</p>':'')+table(p,dict,i)+(G?.rankHTML(p,level,dict,i)||'')+
       '<p class="tr-small">'+esc(t('precisionNote'))+'</p><h4>'+esc(t('descriptive'))+'</h4><p>'+esc(leadAnalysis+' '+t('notCausal'))+'</p>'+
       ((payload.year>=2020&&payload.year<=2022&&p.top.some(r=>r.code==='B34'))?'<p class="tr-small">'+esc(t('covid'))+'</p>':'')+
       '<h4>'+esc(t('qualityHeading'))+'</h4><p>'+esc(qualityText)+'</p>'+
@@ -126,16 +127,19 @@
     return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   function filename(p,id,ext='csv',lang='pt'){return 'mortalidade_territorial_'+p.year+'_uf'+p.code+'_'+id+(p.analysisEdition?'_'+p.analysisEdition+'_'+p.analysisSex:'')+(lang==='pt'?'':'_'+normalizeLang(lang))+'.'+ext;}
-  function mount({window:w,document:d,onProfile,initialGroup}){
+  function mount({window:w,document:d,onProfile,initialGroup,onRank}){
     const el=id=>d.getElementById(id),i=locale((d.documentElement.lang||'pt').split('-')[0]);
     const localized=i.lang==='pt'?w.MortalidadeCidPT:w.MortalidadeCidLocales?.[i.lang];
-    const dict=labels(localized,i.lang);let payload=null,group=initialGroup||'0',geo='';
+    const dict=labels(localized,i.lang);let payload=null,group=initialGroup||'0',geo='',level='category';
+    let rankSelect,rankDownload;
+    function restoreRank(url){const k=url.searchParams.get('rank_level');level=G&&['chapter','block'].includes(k)?k:'category';if(rankSelect)rankSelect.value=level;}
+    if(G&&d.createElement&&el('territorialProfile')?.parentNode){restoreRank(new URL(w.location.href));const m=G.text(i.lang),host=el('territorialProfile'),bar=d.createElement('div'),lab=d.createElement('label');bar.className='screen-only';bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0';rankSelect=d.createElement('select');rankSelect.id='rankLevel';lab.htmlFor=rankSelect.id;lab.textContent=m.rank;for(const [k,v] of [['category',m.original],['chapter',m.chapter],['block',m.block]]){const opt=d.createElement('option');opt.value=k;opt.textContent=v;rankSelect.append(opt);}rankSelect.value=level;rankDownload=d.createElement('button');rankDownload.type='button';rankDownload.className='btn';rankDownload.id='rankGroupedCSV';rankDownload.textContent=m.csv;rankDownload.hidden=level==='category';bar.append(lab,rankSelect,rankDownload);host.parentNode.insertBefore(bar,host);rankSelect.addEventListener('change',()=>{level=rankSelect.value;select(group,false);onRank?.();});rankDownload.addEventListener('click',()=>{if(!payload||level==='category')return;const p=profiles(payload).find(x=>x.id===group),sc=group==='60+'?supplementColumns:[],sf=group==='60+'?supplementFields(payload.supplement):[],ac=payload.analysisEdition?S.columns:[],af=payload.analysisEdition?S.fields(payload):[];downloadText(G.rankCSV(payload,p,level,dict,i,[...sc,...ac],[...sf,...af]),filename(payload,group+'_'+level,'csv',i.lang));});}
     function clear(){payload=null;el('territorialReport').hidden=true;el('territorialProfile').innerHTML='';el('territorialPrint').innerHTML='';el('territorialMethods').innerHTML='';el('territorialOverview').innerHTML='';}
     function select(id,write=true){
       if(!payload)return;
       if(id==='60+'&&!payload.territory.older60plus)throw new Error('60+ unavailable');
       const list=profiles(payload),p=list.find(x=>x.id===id)||list.find(x=>x.id==='0');group=p.id;
-      el('territorialProfileSelect').value=group;el('territorialProfile').innerHTML=profileHTML(payload,p,dict,geo,i.lang);
+      el('territorialProfileSelect').value=group;el('territorialProfile').innerHTML=profileHTML(payload,p,dict,geo,i.lang,level);if(rankDownload)rankDownload.hidden=level==='category';
       const index=list.indexOf(p);el('territorialPrev').disabled=index===0;el('territorialNext').disabled=index===list.length-1;
       if(write)onProfile(group);
     }
@@ -150,12 +154,14 @@
     }
     function download(ids,name){
       if(!payload)return;
-      const out=exportCSV(payload,ids,dict,i.lang,geo);
-      const url=w.URL.createObjectURL(new w.Blob([out],{type:'text/csv;charset=utf-8'})),a=d.createElement('a');a.href=url;a.download=filename(payload,name,'csv',i.lang);d.body.appendChild(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);
+      const out=exportCSV(payload,ids,dict,i.lang,geo);downloadText(out,filename(payload,name,'csv',i.lang));
+    }
+    function downloadText(out,name){
+      const url=w.URL.createObjectURL(new w.Blob([out],{type:'text/csv;charset=utf-8'})),a=d.createElement('a');a.href=url;a.download=name;d.body.appendChild(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),1000);
     }
     function preparePrint(){
       if(!payload)return;
-      el('territorialPrint').innerHTML=profiles(payload).map(p=>'<section class="tr-print-page">'+profileHTML(payload,p,dict,geo,i.lang)+'</section>').join('');
+      el('territorialPrint').innerHTML=profiles(payload).map(p=>'<section class="tr-print-page">'+profileHTML(payload,p,dict,geo,i.lang,level)+'</section>').join('');
     }
     el('territorialProfileSelect').addEventListener('change',()=>select(el('territorialProfileSelect').value));
     for(const [id,delta] of [['territorialPrev',-1],['territorialNext',1]])el(id).addEventListener('click',()=>{if(payload){const list=profiles(payload),i=list.findIndex(x=>x.id===group);if(list[i+delta])select(list[i+delta].id);}});
@@ -164,7 +170,7 @@
     el('territorialSelectedCSV').addEventListener('click',()=>{if(payload)download([profiles(payload).find(p=>p.id===group)],group);});
     el('territorialPrintBtn').addEventListener('click',()=>{if(payload){preparePrint();w.print();}});
     w.addEventListener('beforeprint',preparePrint);
-    return {clear,show,select,group:()=>group,payload:()=>payload,preparePrint};
+    return {clear,show,select,group:()=>group,payload:()=>payload,preparePrint,rankLevel:()=>level,restoreRank,appendRank:(params,enabled)=>{params.delete('rank_level');if(enabled&&level!=='category')params.set('rank_level',level);}};
   }
-  return {mount,profiles,labels,profileHTML,methodsHTML,exportCSV,filename,title,columns,supplementColumns,supplementFields,locale,labelSource,SOURCE,analysisLabel:S?.label||(()=>''),analysisFields:S?.fields,analysisColumns:S?.columns,analysisSame:S?.same,analysisAPI:S};
+  return {groups:G,mount,profiles,labels,profileHTML,methodsHTML,exportCSV,filename,title,columns,supplementColumns,supplementFields,locale,labelSource,SOURCE,analysisLabel:S?.label||(()=>''),analysisFields:S?.fields,analysisColumns:S?.columns,analysisSame:S?.same,analysisAPI:S};
 });

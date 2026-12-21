@@ -63,6 +63,7 @@
     const select=el('geoSelect'),yearSelect=el('yearSelect');
     if(!select||!yearSelect||yearSelect.disabled)return null;
     const lang=(d.documentElement.lang||'pt').split('-')[0],l=L[lang]||L.pt;
+    const G=w.MortalidadeCIDGroups;G?.guardURL(w,d,lang);
     const byCode=Object.fromEntries(catalogue(lang).map(g=>[g.code,g]));
     const nf=new Intl.NumberFormat(l.locale),df=new Intl.NumberFormat(l.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
     const fmt=n=>n==null?'—':nf.format(n),dec=n=>n==null?'—':df.format(n);
@@ -84,7 +85,7 @@
     function changeChoice(next){loader?.cancel();loader=null;choice=next;syncChoice();return apply(lastCode??'0');}
     if(S){syncChoice();sexSelect.addEventListener('change',()=>changeChoice({valid:true,edition:sexSelect.value==='all'?choice.edition:S.EDITION,sex:sexSelect.value}));
       editionSelect.addEventListener('change',()=>changeChoice({valid:true,edition:editionSelect.value==='original'?null:S.EDITION,sex:editionSelect.value==='original'?'all':choice.sex||'all'}));}
-    const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);comparison?.updateGroup(id);trend?.updateGroup(id);}});
+    const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onRank:()=>persist(yearSelect.value,lastCode),onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);comparison?.updateGroup(id);trend?.updateGroup(id);}});
     const comparison=comparisonFactory?.({window:w,document:d,getLoader,...(S&&originalLimits?{loadLimits:g=>getLoader().loadLimits?getLoader().loadLimits(g):originalLimits(g)}:{}),catalogue,onSelectTerritory:code=>apply(code),onChange:()=>persist(yearSelect.value,lastCode)});
     const trend=trendFactory?.({window:w,document:d,getLoader,loadLimits:comparison?.loadLimits,onChange:()=>persist(yearSelect.value,lastCode),
       onSelectYear:year=>{if(Array.from(yearSelect.options).some(o=>o.value===year)){yearSelect.value=year;w.MortalidadeNational?.refresh();return apply(lastCode);}}});
@@ -101,7 +102,7 @@
       if(code===null)u.searchParams.delete('uf');else u.searchParams.set('uf',code);
       const group=code===null?(w.MortalidadeNational?.profile()||el('profileSelect')?.value):desiredGroup;
       if(group)u.searchParams.set('grupo',group);
-      comparison?.appendParams(u.searchParams,code!==null);trend?.appendParams(u.searchParams,code!==null);standard?.appendParams(u.searchParams,code!==null);
+      comparison?.appendParams(u.searchParams,code!==null);trend?.appendParams(u.searchParams,code!==null);standard?.appendParams(u.searchParams,code!==null);report.appendRank?.(u.searchParams,code!==null);G?.stamp(u.searchParams,code!==null);
       w.history.replaceState(null,'',u.pathname+u.search+u.hash);
       w.MortalidadeProjectNav?.refresh(u.searchParams);
       contextBar?.refresh();
@@ -109,7 +110,7 @@
         const a=el(id),target=new URL(a.href,w.location.href);
         target.searchParams.set('ano',String(year));writeChoice(target.searchParams,code);if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
         if(group)target.searchParams.set('grupo',group);
-        comparison?.appendParams(target.searchParams,code!==null);trend?.appendParams(target.searchParams,code!==null);standard?.appendParams(target.searchParams,code!==null);
+        comparison?.appendParams(target.searchParams,code!==null);trend?.appendParams(target.searchParams,code!==null);standard?.appendParams(target.searchParams,code!==null);report.appendRank?.(target.searchParams,code!==null);G?.stamp(target.searchParams,code!==null);
         a.href=target.href;
       }
     }
@@ -185,7 +186,7 @@
     yearSelect.addEventListener('change',()=>apply(lastCode));
     el('territorialRetry').addEventListener('click',()=>apply(lastCode));
     w.addEventListener('popstate',()=>{
-      const u=query(),y=u.searchParams.get('ano');
+      G?.guardURL(w,d,lang);const u=query(),y=u.searchParams.get('ano');report.restoreRank?.(u);
       comparison?.restore(u);trend?.restore(u);standard?.restore(u);
       if(y&&Array.from(yearSelect.options).some(o=>o.value===y)){
         yearSelect.value=y;

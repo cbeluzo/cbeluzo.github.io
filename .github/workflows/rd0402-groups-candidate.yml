@@ -1,0 +1,40 @@
+name: Validate mortality CID group candidate
+on:
+  push:
+    branches: ['feature/mortalidade-cid-groups']
+    paths: ['mortalidade/**', '.github/workflows/rd0402-groups-candidate.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rd0402-groups-candidate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact membership, estimators and reproducibility
+        run: OM_FULL=1 node mortalidade/tests/rd0402_groups_test.js
+      - name: Install Chromium testing dependency
+        run: |
+          npm install --prefix /tmp/om-rd0402-browser playwright@1.51.1
+          /tmp/om-rd0402-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser integration PT EN ES, downloads, PDF and URL compatibility
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/om-groups-http.log 2>&1 &
+          sleep 1
+          NODE_PATH=/tmp/om-rd0402-browser/node_modules node mortalidade/tests/rd0402_browser_test.js
+      - name: Preserve candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0402-candidate-browser
+          path: |
+            /tmp/om-groups-browser
+            /tmp/om-groups-http.log
+          if-no-files-found: warn
+          retention-days: 30

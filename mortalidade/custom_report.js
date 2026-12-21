@@ -131,10 +131,13 @@
      if(include&&source.has(k)&&(!['cmp_map','cmp_metric'].includes(k)||sel.modules.includes('map')))params.set(k,source.get(k));
     }
     if(group==='all'&&sel.modules.includes('standard'))for(const k of ['pad','pad_cid','pad_scope','pad_view'])if(source.has(k))params.set(k,source.get(k));
+    if(sel.profiles.includes(group)&&rank.input.checked&&report.rankLevel?.()!=='category'&&report.rankLevel?.())params.set('rank_level',report.rankLevel());
+    w.MortalidadeCIDGroups?.stamp(params);
     const record=C.makeRecord(C.normalizeSelection(params),'selection',lang,C.localDate());
     const ref=C.references(record)[lang==='pt'?'abnt':'apa'];
     section.append(node('p',ref.before+ref.title+ref.after));
     section.append(node('p','SHA-256 ('+i.title(group)+'): '+record.selectedDataSHA256,'tr-hashes'));
+    if(record.groupingCatalogSHA256)section.append(node('p','CID-10 '+record.groupingCatalogVersion+' · SHA-256: '+record.groupingCatalogSHA256,'tr-hashes'));
     if(record.baseSelectedDataSHA256)section.append(node('p','SHA-256 ('+(record.versioned?'base':'v1')+'): '+record.baseSelectedDataSHA256,'tr-hashes'));
     if(record.versioned){section.append(node('p','SHA-256 (60+): '+record.supplementarySelectedDataSHA256,'tr-hashes'));section.append(node('p','Query: '+record.reproductionQuery,'tr-hashes'));section.append(node('p','Git commit: '+record.archivedDataCommit,'tr-hashes'));}
     // Archive and manifest are repeated only when the edition changes.
@@ -158,8 +161,8 @@
    body.append(head);
    for(const id of sel.profiles){
     const section=node('section',null,'om-custom-section om-custom-profile');section.dataset.customProfile=id;
-    section.innerHTML=R.profileHTML(p,available.find(x=>x.id===id),dict,opened.geo,lang);
-    if(!rank.input.checked)section.querySelector('.table-wrap')?.remove();
+    section.innerHTML=R.profileHTML(p,available.find(x=>x.id===id),dict,opened.geo,lang,report.rankLevel?.()||'category');
+    if(!rank.input.checked){section.querySelector('.table-wrap')?.remove();section.querySelector('.om-group-rank')?.remove();}
     body.append(section);
    }
    // Map and series graph always retain their numerical tables and notes.

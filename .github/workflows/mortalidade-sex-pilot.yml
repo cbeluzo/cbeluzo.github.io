@@ -1,0 +1,42 @@
+name: RD-04.01 frozen-source pilot 2024
+on:
+  push:
+    branches: [feature/mortalidade-sex-pilot]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scientific dependencies
+        run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - name: Verify synthetic edge cases (not evidence of real-data success)
+        run: python -m unittest discover -s estudos -p test_rd0401_pilot.py -v
+      - name: Retrieve public frozen inputs and verify exact SHA-256
+        run: |
+          python estudos/rd0401_sources.py --audit territorial_release_audit.json             --work "$RUNNER_TEMP/rd0401_inputs" --output "$RUNNER_TEMP/rd0401_evidence/sources.json"
+      - name: Verify 2024 sex by cause and denominators
+        run: |
+          python estudos/rd0401_pilot.py --inputs "$RUNNER_TEMP/rd0401_inputs"             --output "$RUNNER_TEMP/rd0401_evidence/audit.json"
+      - name: Ensure published analytical files unchanged
+        if: always()
+        run: git diff --exit-code -- dados territorial_sim.py territorial_sinasc.py territorial_ibge.py territorial_indicators.py
+      - name: Upload aggregate audit only, never microdata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0401-pilot-2024-audit
+          path: ${{ runner.temp }}/rd0401_evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove local input archives
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/rd0401_inputs"

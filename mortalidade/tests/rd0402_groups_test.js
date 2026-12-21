@@ -1,4 +1,5 @@
 'use strict';
+require('./rd0402_labels_test.js');
 const assert=require('node:assert/strict'),fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.join(__dirname,'..'),G=require('../cid_groups.js'),R=require('../territorial_report.js'),C=require('../territorial_comparison.js'),T=require('../territorial_trends.js'),S=require('../territorial_standardized.js'),Q=require('../query_share.js'),B=require('../citation.js'),N=require('../project_navigation.js');
 const raw=fs.readFileSync(path.join(root,'estudos/rd0402_catalog_series.json'));

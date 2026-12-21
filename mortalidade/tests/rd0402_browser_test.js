@@ -29,6 +29,10 @@ async function checkedCSV(page,id,expected){
    assert.equal(await page.locator('#cmpCause').inputValue(),'chapter:IX');assert.equal(await page.locator('#trendCause').inputValue(),'block:I20-I25');assert.equal(await page.locator('#stdCause').inputValue(),'chapter:IX');
    assert.match(await page.locator('#cmpResult .cmp-selected td').nth(1).innerText(),/40[.,\s]?040/);
    assert.ok(await page.locator('#territorialProfile .tr-ranking').count());
+   assert.ok((await page.locator('#territorialProfile .om-group-provenance').innerText()).includes(G.text(lang).naming));
+   assert.equal(await page.locator('#trendCause option:checked').innerText(),G.label('block:I20-I25',lang));
+   const groupOpts=await page.locator('#trendCause option').evaluateAll(opts=>opts.map(o=>({id:o.value,label:o.textContent})));
+   for(const id of ['block:C00-C97','block:B95-B97','supplement:XXII:U00:'])assert.equal(groupOpts.find(o=>o.id===id)?.label,G.label(id,lang));
    for(const id of ['#cmpResult','#trendResult','#stdResult'])assert.ok((await page.locator(id).innerText()).includes(hash),id+' missing provenance');
    assert.equal(new URL(page.url()).searchParams.get('cid_catalog'),hash);
    if(lang==='pt'){

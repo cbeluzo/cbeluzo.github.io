@@ -1,0 +1,73 @@
+name: RD-04.01 frozen-source sex ETL 2010-2025
+on:
+  push:
+    branches: [feature/mortalidade-sex-series]
+permissions:
+  contents: read
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        year: [2010, 2020, 2021, 2022, 2023, 2025, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2024]
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scientific dependencies
+        run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - name: Unit tests
+        run: python -m unittest discover -s estudos -p 'test_rd0401_*.py' -v
+      - name: Authenticate year sources
+        run: python estudos/rd0401_series_sources.py --year ${{ matrix.year }} --audit territorial_release_audit.json --work "$RUNNER_TEMP/rd0401_inputs" --output "$RUNNER_TEMP/rd0401_evidence/sources.json"
+      - name: Execute annual ETL and scientific reconciliation
+        run: python estudos/rd0401_series.py --year ${{ matrix.year }} --inputs "$RUNNER_TEMP/rd0401_inputs" --output "$RUNNER_TEMP/rd0401_evidence"
+      - name: Confirm no original analytical file changed
+        if: always()
+        run: git diff --exit-code -- dados territorial_sim.py territorial_sinasc.py territorial_ibge.py territorial_indicators.py
+      - name: Upload aggregate candidate and audit only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0401-series-${{ matrix.year }}
+          path: ${{ runner.temp }}/rd0401_evidence/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Remove original input archives
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/rd0401_inputs"
+  collect:
+    needs: year
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rd0401-series-*
+          path: ${{ runner.temp }}/annual
+      - name: Require all 16 annual audits and 528 linked candidate payloads
+        run: python estudos/rd0401_series_collect.py --artifacts "$RUNNER_TEMP/annual" --output "$RUNNER_TEMP/rd0401_complete"
+      - name: Preserve candidate and scientific evidence (no raw records)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0401-complete-candidate
+          path: ${{ runner.temp }}/rd0401_complete/
+          retention-days: 30
+          if-no-files-found: warn

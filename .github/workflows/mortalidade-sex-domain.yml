@@ -1,0 +1,25 @@
+name: RD-04.01 historical SINASC sex domain diagnosis
+on:
+  push:
+    branches: [feature/mortalidade-sex-domain-check]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2014]
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python estudos/rd0401_series_sources.py --year ${{ matrix.year }} --audit territorial_release_audit.json --work "$RUNNER_TEMP/rd0401_inputs" --output "$RUNNER_TEMP/rd0401_sources.json"
+      - run: PYTHONPATH=. python estudos/rd0401_sex_domain_diagnostic.py --year ${{ matrix.year }} --inputs "$RUNNER_TEMP/rd0401_inputs"
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/rd0401_inputs"

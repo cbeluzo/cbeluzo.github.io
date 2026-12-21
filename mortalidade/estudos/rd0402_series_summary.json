@@ -1,0 +1,547 @@
+{
+  "additions": {
+    "B98": {
+      "chapter": "chapter:I",
+      "memberships": [
+        "block:B95-B97"
+      ],
+      "who_block_start": "B95",
+      "who_edition": "2019"
+    },
+    "C86": {
+      "chapter": "chapter:II",
+      "memberships": [
+        "block:C00-C97",
+        "block:C81-C96"
+      ],
+      "verified_tabular_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=C90",
+      "who_block_end": "C96",
+      "who_block_start": "C81",
+      "who_edition": "2019"
+    },
+    "G14": {
+      "chapter": "chapter:VI",
+      "memberships": [
+        "block:G10-G13"
+      ],
+      "verified_tabular_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=G12",
+      "who_block_end": "G14",
+      "who_block_start": "G10",
+      "who_edition": "2019"
+    },
+    "K64": {
+      "chapter": "chapter:XI",
+      "memberships": [
+        "block:K55-K63"
+      ],
+      "verified_tabular_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=K64",
+      "who_block_end": "K64",
+      "who_block_start": "K55",
+      "who_edition": "2019"
+    },
+    "R65": {
+      "chapter": "chapter:XVIII",
+      "memberships": [
+        "block:R50-R69"
+      ],
+      "verified_tabular_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R52",
+      "who_block_end": "R69",
+      "who_block_start": "R50",
+      "who_edition": "2019"
+    },
+    "T76": {
+      "chapter": "chapter:XIX",
+      "memberships": [
+        "block:T66-T78"
+      ],
+      "who_block_start": "T66",
+      "who_edition": "2019"
+    },
+    "U07": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "supplement:XXII:U00:"
+      ],
+      "who_block_start": "U00",
+      "who_edition": "2019"
+    },
+    "U08": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "supplement:XXII:U00:"
+      ],
+      "who_block_start": "U00",
+      "who_edition": "2019"
+    },
+    "U09": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "supplement:XXII:U00:"
+      ],
+      "who_block_start": "U00",
+      "who_edition": "2019"
+    },
+    "U82": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "block:U80-U89"
+      ],
+      "who_block_start": "U82",
+      "who_edition": "2019"
+    },
+    "U83": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "block:U80-U89"
+      ],
+      "who_block_start": "U82",
+      "who_edition": "2019"
+    },
+    "U84": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "block:U80-U89"
+      ],
+      "who_block_start": "U82",
+      "who_edition": "2019"
+    },
+    "U85": {
+      "chapter": "chapter:XXII",
+      "memberships": [
+        "block:U80-U89"
+      ],
+      "who_block_start": "U82",
+      "who_edition": "2019"
+    }
+  },
+  "all_unmapped_codes": [
+    "D96",
+    "J48",
+    "K39"
+  ],
+  "audit_cpu_seconds": 73.271,
+  "blocks": 276,
+  "by_year": [
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1136947,
+        "female": 487137,
+        "male": 649378,
+        "original": 1136947
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2010
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1170498,
+        "female": 504415,
+        "male": 665551,
+        "original": 1170498
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2011
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1181166,
+        "female": 509885,
+        "male": 670743,
+        "original": 1181166
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2012
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1210474,
+        "female": 523195,
+        "male": 686668,
+        "original": 1210474
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2013
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1227039,
+        "female": 532362,
+        "male": 693922,
+        "original": 1227039
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2014
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1264175,
+        "female": 554383,
+        "male": 709117,
+        "original": 1264175
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2015
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1309774,
+        "female": 572359,
+        "male": 736842,
+        "original": 1309774
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2016
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1312663,
+        "female": 577573,
+        "male": 734469,
+        "original": 1312663
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2017
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1316719,
+        "female": 582457,
+        "male": 733616,
+        "original": 1316719
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2018
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1349801,
+        "female": 603725,
+        "male": 745519,
+        "original": 1349801
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2019
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1556824,
+        "female": 682027,
+        "male": 874167,
+        "original": 1556824
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2020
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1832649,
+        "female": 816616,
+        "male": 1015350,
+        "original": 1832649
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2021
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1544266,
+        "female": 698720,
+        "male": 844920,
+        "original": 1544266
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2022
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1465610,
+        "female": 661884,
+        "male": 803200,
+        "original": 1465610
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 99,
+      "year": 2023
+    },
+    {
+      "brazil_all_ages_residuals": {
+        "D96": 1,
+        "INV": 3,
+        "J48": 1,
+        "K39": 1
+      },
+      "brazil_national_totals": {
+        "all": 1527369,
+        "female": 692840,
+        "male": 834007,
+        "original": 1527369
+      },
+      "brazil_original_residuals": {
+        "D96": 1,
+        "INV": 3,
+        "J48": 1,
+        "K39": 1
+      },
+      "unmapped_codes": [
+        "D96",
+        "J48",
+        "K39"
+      ],
+      "verified_payloads": 99,
+      "year": 2024
+    },
+    {
+      "brazil_all_ages_residuals": {},
+      "brazil_national_totals": {
+        "all": 1537397,
+        "female": 698926,
+        "male": 837977,
+        "original": 1534588
+      },
+      "brazil_original_residuals": {},
+      "unmapped_codes": [],
+      "verified_payloads": 165,
+      "year": 2025
+    }
+  ],
+  "catalog_gzip_bytes": 11145,
+  "catalog_sha256": "88402c2dece5fd1861dc6cd528548e16f4f530af7a5e116babb88f20354375bb",
+  "categories_catalog": 2059,
+  "chapter_conflicts_preserved_historic": {},
+  "chapters": 22,
+  "count_vector_gzip_bytes": 9577268,
+  "count_vector_json_bytes": 41565807,
+  "original_revised_cause_cells_different_2025": 51871,
+  "selected_2025_group_differences": [
+    {
+      "group": "total",
+      "original": 1534588,
+      "revised": 1537397
+    },
+    {
+      "group": "chapter:I",
+      "original": 64660,
+      "revised": 64310
+    },
+    {
+      "group": "chapter:II",
+      "original": 269404,
+      "revised": 270579
+    },
+    {
+      "group": "chapter:III",
+      "original": 7517,
+      "revised": 7495
+    },
+    {
+      "group": "chapter:IV",
+      "original": 90923,
+      "revised": 91982
+    },
+    {
+      "group": "chapter:IX",
+      "original": 398122,
+      "revised": 400307
+    },
+    {
+      "group": "chapter:V",
+      "original": 19654,
+      "revised": 20246
+    },
+    {
+      "group": "chapter:VI",
+      "original": 61853,
+      "revised": 62584
+    },
+    {
+      "group": "chapter:VII",
+      "original": 37,
+      "revised": 42
+    },
+    {
+      "group": "chapter:VIII",
+      "original": 324,
+      "revised": 335
+    },
+    {
+      "group": "chapter:X",
+      "original": 199150,
+      "revised": 198746
+    },
+    {
+      "group": "chapter:XI",
+      "original": 83486,
+      "revised": 83785
+    },
+    {
+      "group": "chapter:XII",
+      "original": 12508,
+      "revised": 12414
+    },
+    {
+      "group": "chapter:XIII",
+      "original": 8335,
+      "revised": 8437
+    },
+    {
+      "group": "chapter:XIV",
+      "original": 64409,
+      "revised": 64385
+    },
+    {
+      "group": "chapter:XIX",
+      "original": 0,
+      "revised": 0
+    },
+    {
+      "group": "chapter:XV",
+      "original": 1458,
+      "revised": 1519
+    },
+    {
+      "group": "chapter:XVI",
+      "original": 16294,
+      "revised": 16306
+    },
+    {
+      "group": "chapter:XVII",
+      "original": 10399,
+      "revised": 10499
+    },
+    {
+      "group": "chapter:XVIII",
+      "original": 69172,
+      "revised": 65622
+    },
+    {
+      "group": "chapter:XX",
+      "original": 156883,
+      "revised": 157804
+    },
+    {
+      "group": "chapter:XXI",
+      "original": 0,
+      "revised": 0
+    },
+    {
+      "group": "chapter:XXII",
+      "original": 0,
+      "revised": 0
+    },
+    {
+      "group": "residual:SEM",
+      "original": 0,
+      "revised": 0
+    },
+    {
+      "group": "residual:INV",
+      "original": 0,
+      "revised": 0
+    },
+    {
+      "group": "residual:UNMAPPED",
+      "original": 0,
+      "revised": 0
+    }
+  ],
+  "status": "series_experimental",
+  "taxonomy": "rd0402-historical-union-series-r3",
+  "terminal_blocks": 265,
+  "total_observed_codes": 1601,
+  "totals": {
+    "direct_membership_reconciliations": 829632,
+    "geographic_group_reconciliations": 3363072,
+    "geographic_profile_reconciliations": 11136,
+    "missing_denominator_cells": 1913472,
+    "profile_cross_edition_cause_reconciliations": 15312,
+    "profile_mode_rows": 61248,
+    "proportion_cells": 18496896,
+    "rate_cells": 16583424,
+    "sex_specific_age_and_infant_identities": 7920,
+    "standardized_cells": 637824,
+    "standardized_reference_formula_checks": 637824,
+    "standardized_zero_cells": 203851,
+    "verified_payloads": 1650,
+    "zero_count_with_exposure_cells": 10679238
+  },
+  "validation_limits": "No microdata, no UI/CI browser, no clinical validation; exact historical code membership; only WHO archives with expected hashes used; separate 2025 editions. Runtime excludes retrieval.",
+  "who_sources": {
+    "2008": {
+      "block_start_column_zero_based": 4,
+      "categories": 2044,
+      "chapter_column_zero_based": 3,
+      "expected_sha256": "26f8889eff9d33bf86c64ecf9b82df28f4292b11fc1c812334bc922529dc707b",
+      "observed_sha256": "26f8889eff9d33bf86c64ecf9b82df28f4292b11fc1c812334bc922529dc707b",
+      "status": "verified",
+      "url": "https://icdcdn.who.int/icd10/meta/icd102008enMeta.zip"
+    },
+    "2019": {
+      "block_start_column_zero_based": 4,
+      "categories": 2050,
+      "chapter_column_zero_based": 3,
+      "expected_sha256": "a9fa787fa79076e199e46ca645bbc076449853e93e62cd3b2050b96dc96bbc1d",
+      "observed_sha256": "a9fa787fa79076e199e46ca645bbc076449853e93e62cd3b2050b96dc96bbc1d",
+      "status": "verified",
+      "url": "https://icdcdn.who.int/icd10/meta/icd102019enMeta.zip"
+    }
+  },
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ]
+}

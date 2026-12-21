@@ -56,7 +56,7 @@ async function checkedCSV(page,id,expected){
    await page.locator('#territorialProfile').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,lang+'-ranking.png')});
    // Inspect the citation page using the same canonical grouped parameters.
    const cite=lang==='en'?'cite.html':'citar.html';
-   await page.goto(base+folder+cite+'?'+p.toString(),{waitUntil:'domcontentloaded'});await page.locator('#citeGroupingProvenance').waitFor({timeout:30000});assert.ok((await page.locator('#citeGroupingProvenance').innerText()).includes(hash));
+   await page.goto(base+folder+cite+'?'+p.toString(),{waitUntil:'domcontentloaded'});assert.deepEqual(errors,[],lang+' citation dependency errors');assert.ok(await page.evaluate(()=>!!window.MortalidadeCidPT?.metadata&&!!window.MortalidadeCIDGroups),lang+' citation CID module dependencies');await page.locator('#citeGroupingProvenance').waitFor({timeout:30000});assert.ok((await page.locator('#citeGroupingProvenance').innerText()).includes(hash));
    assert.deepEqual(errors,[],lang+' page errors');await page.close();console.log('BROWSER_OK='+lang);
   }
   const page=await browser.newPage();const bad=new URLSearchParams({ano:'2024',uf:'0',grupo:'all',cmp:'1',cmp_cid:'chapter:IX',cid_catalog:'0'.repeat(64)});

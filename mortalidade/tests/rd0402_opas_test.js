@@ -2,6 +2,12 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),zlib=require('node:zlib'),fs=require('node:fs'),path=require('node:path');
 const CID=require('../territorial_cid_pt.js'),Locales=require('../territorial_cid_locales.js'),G=require('../cid_groups.js'),R=require('../territorial_report.js'),C=require('../territorial_comparison.js'),T=require('../territorial_trends.js'),S=require('../territorial_standardized.js'),Search=require('../cid_search.js');
 const source=CID.metadata;
+// The standalone citation pages do not use journey_entry's ordered loader.
+for(const file of ['citar.html','en/cite.html','es/citar.html']){
+ const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),order=['territorial_cid_pt.js','cid_search.js','cid_groups_catalog.js','cid_groups.js','citation.js'].map(x=>html.indexOf(x+'?v=20261221-cid-opas-r1'));
+ assert.ok(order.every((n,i)=>n>=0&&(!i||n>order[i-1])),file+' CID source loading order/version');
+}
+
 assert.equal(Object.keys(CID).length,506);
 assert.equal(crypto.createHash('sha256').update(Object.keys(CID).sort().join('\n')).digest('hex'),'b6e0008d1aad28ed7e7042a293471f0643bfc4ba6d9456a40146fa6ca2a5c745');
 assert.deepEqual(Object.keys(CID).filter(c=>CID[c]===c),['A90','A91']);

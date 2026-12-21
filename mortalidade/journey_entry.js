@@ -32,7 +32,7 @@
   const translated=['en','es'].includes(doc.documentElement.lang);
   const list=files[phase];if(!list||doc.readyState!=='loading')return;
   const names=phase==='before'&&translated?[...list,'locale_data.js']:list;
-  for(const name of names)doc.write('<'+'script src="'+(translated?'../':'')+name+(phase==='after'? (['custom_report.js','territorial_filter.js'].includes(name)?'?v=20261221-cid-groups-r1':['citation_metadata.js','sex_citation_catalog.js','citation.js','query_share.js'].includes(name)?'?v=20261221-cid-groups-r1':'?v=20261221-cid-groups-r1'):name==='project_navigation.js'?'?v=20261221-cid-groups-r1':'')+'"><'+'/script>');
+  for(const name of names)doc.write('<'+'script src="'+(translated?'../':'')+name+(phase==='after'? (['custom_report.js','territorial_filter.js'].includes(name)?'?v=20261221-cid-opas-r1':['citation_metadata.js','sex_citation_catalog.js','citation.js','query_share.js'].includes(name)?'?v=20261221-cid-opas-r1':'?v=20261221-cid-opas-r1'):name==='project_navigation.js'?'?v=20261221-cid-opas-r1':'')+'"><'+'/script>');
  }
  function validContext(params){
   const q=context(params);const y=q.get('ano'),uf=q.get('uf'),g=q.get('grupo');

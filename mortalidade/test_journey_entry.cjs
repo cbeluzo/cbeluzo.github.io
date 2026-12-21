@@ -19,8 +19,8 @@ for(const l of ['','en/','es/']){
  assert.equal(scripts.filter(s=>s.includes('locale_data.js')).length,l?1:0);
  assert(scripts.filter(s=>s.includes('dados/')).every(s=>!s.includes('?v=')));
  scripts=[];J.reportScripts('after',{readyState:'loading',documentElement:{lang:l?l.slice(0,-1):'pt-BR'},write(x){scripts.push(x)}},{MortalidadeJourneyHome:false});
- assert.equal(scripts.length,J.files.after.length);assert(scripts.every(s=>s.includes('?v=20261221-sexo-r2-cid')||s.includes('?v=20261221-sexo-r2-share')||s.includes('?v=20261221-sexo-r2-custom')));assert.equal(scripts.filter(s=>s.includes('?v=20261221-sexo-r2-share')).length,4);
- const report=fs.readFileSync(path.join(root,l,'index.html'),'utf8');assert(report.includes('journey_entry.js?v=20261221-sexo-r2-custom'));
+ assert.equal(scripts.length,J.files.after.length);assert(scripts.every(s=>s.includes('?v=20261221-cid-opas-r1')));assert(J.files.after.indexOf('territorial_cid_pt.js')<J.files.after.indexOf('cid_search.js'));assert(J.files.after.indexOf('territorial_cid_pt.js')<J.files.after.indexOf('cid_groups.js'));
+ const report=fs.readFileSync(path.join(root,l,'index.html'),'utf8');assert(report.includes('journey_entry.js?v=20261221-cid-opas-r1'));
 }
 for(const k of ['causes','infant','comparison','map','series','standard','report','method']){
  const r=J.analysis(k),q=new URLSearchParams(r.query);
@@ -37,3 +37,4 @@ assert.equal(J.validContext('ano=2030&uf=35'),null);
 assert.equal(J.context('ano=2024&uf=35&grupo=90%2B&view=home&cite_access=2026-12-19').toString(),'ano=2024&uf=35&grupo=90%2B');
 assert.equal(new URLSearchParams(J.analysis('series','ano=2024&uf=35&grupo=neonatal').query).get('grupo'),'neonatal');
 console.log('OK: 3 idiomas, rotas históricas, entrada leve, tarefas, retomada e carregamento condicional.');
+

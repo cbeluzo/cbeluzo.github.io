@@ -22,6 +22,7 @@ jobs:
       - name: Original selector contract and all territorial locale regressions
         run: |
           node mortalidade/test_cid_search.cjs
+          node mortalidade/test_journey_entry.cjs
           node mortalidade/test_territorial_locales.cjs
       - name: Install Chromium testing dependency
         run: |

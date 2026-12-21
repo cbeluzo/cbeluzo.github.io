@@ -1,0 +1,45 @@
+name: Audit OPAS-only CID coverage
+on:
+  push:
+    branches: ['feature/mortalidade-cid-groups']
+    paths:
+      - '.github/workflows/rd0402-opas-diagnostic.yml'
+      - 'mortalidade/estudos/rd0402_opas_diagnostic.py'
+      - 'mortalidade/estudos/extract_opas_pt.py'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact licensed OPAS source
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          curl --fail --location --retry 2 --max-time 120 'https://dive.saude.sc.gov.br/phocadownload/06-sistemas-informacoes/sim/manuais-protocolos/CID%2010%20volume%201.pdf' -o /tmp/opas.pdf
+          echo '119c21c82e8087e16267f9166d4cc654dee89e7f7e5d59035e235684aae7e54f  /tmp/opas.pdf' | sha256sum -c -
+      - name: Audit all territories and editions without recoding
+        run: |
+          python3 mortalidade/estudos/rd0402_opas_diagnostic.py --pdf /tmp/opas.pdf --output /tmp/opas-diagnostic.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/opas-diagnostic.json'))
+          n=json.load(open('mortalidade/estudos/rd0402_opas_diagnostic_national.json'))
+          assert d['national_totals']==n['national_totals']
+          assert d['national_all_ages']==n['national_all_ages']
+          assert d['taxonomy']==n['taxonomy']
+          assert d['checks']['envelopes']==1584
+          assert d['checks']['national_UF_reconciliations']==80
+          print('NATIONAL_REPRODUCTION_OK')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: opas-diagnostic
+          path: /tmp/opas-diagnostic.json
+          retention-days: 90
+          if-no-files-found: error

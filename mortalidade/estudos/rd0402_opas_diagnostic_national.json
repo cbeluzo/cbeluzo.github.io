@@ -1,0 +1,5200 @@
+{
+  "adaptation_notice": "Esta publicação é uma adaptação de uma obra original da Organização Pan-Americana da Saúde (OPAS). As opiniões expressas nesta adaptação são de responsabilidade exclusiva dos autores e não representam necessariamente a posição da OPAS.",
+  "checks": {
+    "envelopes": 48,
+    "national_reference_totals": 64,
+    "profile_mode_partitions": 9280,
+    "profile_modes": 2320
+  },
+  "citation": "Organização Pan-Americana da Saúde. Classificação Estatística Internacional de Doenças e Problemas Relacionados à Saúde. Décima Revisão. Edição 2019. Volume 1. Brasília, D.F.: OPAS; 2026. https://doi.org/10.37774/9789275732137",
+  "historical_catalog_sha256": "88402c2dece5fd1861dc6cd528548e16f4f530af7a5e116babb88f20354375bb",
+  "license": "CC BY-NC-SA 3.0 IGO",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+  "manifest_sha256": {
+    "60plus_r1": "828819a4cf6894032c9645cd56644c7d9bc92cbbe60493ba12dca98235119213",
+    "sex_candidate_r2": "7e2b758d07e258ca659dbc4ffdfacbae62e167711097569ec603296aed4b16b1",
+    "v1": "d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28"
+  },
+  "max_observed_loss_percent_min_100_deaths": {
+    "female": {
+      "codes": {
+        "A90": 14,
+        "A91": 17
+      },
+      "deaths": 1540,
+      "missing_source": 31,
+      "percent": 2.012987012987013,
+      "profile": "5",
+      "territory": "0",
+      "year": 2024
+    },
+    "female:all_ages": {
+      "codes": {
+        "A90": 2434,
+        "A91": 919,
+        "B59": 26,
+        "I84": 26
+      },
+      "deaths": 692840,
+      "missing_source": 3405,
+      "percent": 0.49145545869176144,
+      "profile": "all",
+      "territory": "0",
+      "year": 2024
+    },
+    "male": {
+      "codes": {
+        "A90": 17,
+        "A91": 14
+      },
+      "deaths": 1905,
+      "missing_source": 31,
+      "percent": 1.627296587926509,
+      "profile": "5",
+      "territory": "0",
+      "year": 2024
+    },
+    "male:all_ages": {
+      "codes": {
+        "A90": 2435,
+        "A91": 913,
+        "B59": 51,
+        "I84": 30
+      },
+      "deaths": 834007,
+      "missing_source": 3429,
+      "percent": 0.41114762825731677,
+      "profile": "all",
+      "territory": "0",
+      "year": 2024
+    },
+    "original": {
+      "codes": {
+        "A90": 31,
+        "A91": 31
+      },
+      "deaths": 3445,
+      "missing_source": 62,
+      "percent": 1.7997097242380262,
+      "profile": "5",
+      "territory": "0",
+      "year": 2024
+    },
+    "original:all_ages": {
+      "codes": {
+        "A90": 4869,
+        "A91": 1832,
+        "B59": 77,
+        "I84": 56
+      },
+      "deaths": 1527369,
+      "missing_source": 6834,
+      "percent": 0.4474360812613062,
+      "profile": "all",
+      "territory": "0",
+      "year": 2024
+    },
+    "revised_all": {
+      "codes": {
+        "A90": 31,
+        "A91": 31
+      },
+      "deaths": 3445,
+      "missing_source": 62,
+      "percent": 1.7997097242380262,
+      "profile": "5",
+      "territory": "0",
+      "year": 2024
+    },
+    "revised_all:all_ages": {
+      "codes": {
+        "A90": 4869,
+        "A91": 1832,
+        "B59": 77,
+        "I84": 56
+      },
+      "deaths": 1527369,
+      "missing_source": 6834,
+      "percent": 0.4474360812613062,
+      "profile": "all",
+      "territory": "0",
+      "year": 2024
+    },
+    "unknown": {
+      "codes": {
+        "A90": 2
+      },
+      "deaths": 573,
+      "missing_source": 2,
+      "percent": 0.34904013961605584,
+      "profile": "all",
+      "territory": "0",
+      "year": 2016
+    },
+    "unknown:all_ages": {
+      "codes": {
+        "A90": 2
+      },
+      "deaths": 573,
+      "missing_source": 2,
+      "percent": 0.34904013961605584,
+      "profile": "all",
+      "territory": "0",
+      "year": 2016
+    }
+  },
+  "national_all_ages": [
+    {
+      "absent_code_counts": {
+        "A90": 334,
+        "A91": 440,
+        "B59": 41,
+        "I84": 24
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -815,
+        "chapter:IX": -24,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -41,
+        "block:I80-I89": -24,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 856,
+        "block:C00-C75": 149153,
+        "block:N80-N98": 156,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07379411705207015,
+      "lost": 839,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 82,
+        "N80-N99": 156,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 839,
+      "sem": 0,
+      "total": 1136947,
+      "year": 2010
+    },
+    {
+      "absent_code_counts": {
+        "A90": 334,
+        "A91": 440,
+        "B59": 41,
+        "I84": 24
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -815,
+        "chapter:IX": -24,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -41,
+        "block:I80-I89": -24,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 856,
+        "block:C00-C75": 149153,
+        "block:N80-N98": 156,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07379411705207015,
+      "lost": 839,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 82,
+        "N80-N99": 156,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 839,
+      "sem": 0,
+      "total": 1136947,
+      "year": 2010
+    },
+    {
+      "absent_code_counts": {
+        "A90": 155,
+        "A91": 216,
+        "B59": 10,
+        "I84": 6
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -381,
+        "chapter:IX": -6,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -10,
+        "block:I80-I89": -6,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 403,
+        "block:C00-C75": 68609,
+        "block:N80-N98": 156,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07944377043829559,
+      "lost": 387,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 32,
+        "N80-N99": 156,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 387,
+      "sem": 0,
+      "total": 487137,
+      "year": 2010
+    },
+    {
+      "absent_code_counts": {
+        "A90": 179,
+        "A91": 224,
+        "B59": 31,
+        "I84": 18
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -434,
+        "chapter:IX": -18,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -31,
+        "block:I80-I89": -18,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 453,
+        "block:C00-C75": 80537,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.06960506823452596,
+      "lost": 452,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 50,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 452,
+      "sem": 0,
+      "total": 649378,
+      "year": 2010
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 7,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 432,
+      "year": 2010
+    },
+    {
+      "absent_code_counts": {
+        "A90": 256,
+        "A91": 348,
+        "B59": 55,
+        "I84": 26,
+        "R47": 2,
+        "W88": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -659,
+        "chapter:IX": -26,
+        "chapter:XVIII": -2,
+        "chapter:XX": -2,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -55,
+        "block:I80-I89": -26,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": -2,
+        "block:W00-X59": -2,
+        "block:W85-W99": -2
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 699,
+        "block:C00-C75": 153462,
+        "block:N80-N98": 183,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.058863834026200816,
+      "lost": 689,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 95,
+        "N80-N99": 183,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 689,
+      "sem": 0,
+      "total": 1170498,
+      "year": 2011
+    },
+    {
+      "absent_code_counts": {
+        "A90": 256,
+        "A91": 348,
+        "B59": 55,
+        "I84": 26,
+        "R47": 2,
+        "W88": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -659,
+        "chapter:IX": -26,
+        "chapter:XVIII": -2,
+        "chapter:XX": -2,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -55,
+        "block:I80-I89": -26,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": -2,
+        "block:W00-X59": -2,
+        "block:W85-W99": -2
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 699,
+        "block:C00-C75": 153462,
+        "block:N80-N98": 183,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.058863834026200816,
+      "lost": 689,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 95,
+        "N80-N99": 183,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 689,
+      "sem": 0,
+      "total": 1170498,
+      "year": 2011
+    },
+    {
+      "absent_code_counts": {
+        "A90": 125,
+        "A91": 154,
+        "B59": 11,
+        "I84": 14,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -290,
+        "chapter:IX": -14,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -11,
+        "block:I80-I89": -14,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 306,
+        "block:C00-C75": 71225,
+        "block:N80-N98": 183,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.060466084474093754,
+      "lost": 305,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 27,
+        "N80-N99": 183,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 305,
+      "sem": 0,
+      "total": 504415,
+      "year": 2011
+    },
+    {
+      "absent_code_counts": {
+        "A90": 131,
+        "A91": 194,
+        "B59": 44,
+        "I84": 12,
+        "R47": 2,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -369,
+        "chapter:IX": -12,
+        "chapter:XVIII": -2,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -44,
+        "block:I80-I89": -12,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 393,
+        "block:C00-C75": 82230,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.05769655518510227,
+      "lost": 384,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 68,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 384,
+      "sem": 0,
+      "total": 665551,
+      "year": 2011
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 7,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 532,
+      "year": 2011
+    },
+    {
+      "absent_code_counts": {
+        "A90": 173,
+        "A91": 217,
+        "B59": 49,
+        "I84": 37,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -439,
+        "chapter:IX": -37,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -49,
+        "block:I80-I89": -37,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 481,
+        "block:C00-C75": 159661,
+        "block:N80-N98": 177,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.04038382411955644,
+      "lost": 477,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 91,
+        "N80-N99": 177,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 477,
+      "sem": 0,
+      "total": 1181166,
+      "year": 2012
+    },
+    {
+      "absent_code_counts": {
+        "A90": 173,
+        "A91": 217,
+        "B59": 49,
+        "I84": 37,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -439,
+        "chapter:IX": -37,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -49,
+        "block:I80-I89": -37,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 481,
+        "block:C00-C75": 159661,
+        "block:N80-N98": 177,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.04038382411955644,
+      "lost": 477,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 91,
+        "N80-N99": 177,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 477,
+      "sem": 0,
+      "total": 1181166,
+      "year": 2012
+    },
+    {
+      "absent_code_counts": {
+        "A90": 75,
+        "A91": 85,
+        "B59": 12,
+        "I84": 19,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -172,
+        "chapter:IX": -19,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -12,
+        "block:I80-I89": -19,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 186,
+        "block:C00-C75": 74534,
+        "block:N80-N98": 177,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.03765554978083293,
+      "lost": 192,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 26,
+        "N80-N99": 177,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 192,
+      "sem": 0,
+      "total": 509885,
+      "year": 2012
+    },
+    {
+      "absent_code_counts": {
+        "A90": 98,
+        "A91": 132,
+        "B59": 37,
+        "I84": 18
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -267,
+        "chapter:IX": -18,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -37,
+        "block:I80-I89": -18,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 295,
+        "block:C00-C75": 85120,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0424901937105568,
+      "lost": 285,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 65,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 285,
+      "sem": 0,
+      "total": 670743,
+      "year": 2012
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 7,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 538,
+      "year": 2012
+    },
+    {
+      "absent_code_counts": {
+        "A90": 330,
+        "A91": 312,
+        "B59": 50,
+        "I84": 20
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -692,
+        "chapter:IX": -20,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -50,
+        "block:I80-I89": -20,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 723,
+        "block:C00-C75": 165160,
+        "block:N80-N98": 172,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.05881993334842384,
+      "lost": 712,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 81,
+        "N80-N99": 172,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 712,
+      "sem": 0,
+      "total": 1210474,
+      "year": 2013
+    },
+    {
+      "absent_code_counts": {
+        "A90": 330,
+        "A91": 312,
+        "B59": 50,
+        "I84": 20
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -692,
+        "chapter:IX": -20,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -50,
+        "block:I80-I89": -20,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 723,
+        "block:C00-C75": 165160,
+        "block:N80-N98": 172,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.05881993334842384,
+      "lost": 712,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 81,
+        "N80-N99": 172,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 712,
+      "sem": 0,
+      "total": 1210474,
+      "year": 2013
+    },
+    {
+      "absent_code_counts": {
+        "A90": 152,
+        "A91": 155,
+        "B59": 16,
+        "I84": 10
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -323,
+        "chapter:IX": -10,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -16,
+        "block:I80-I89": -10,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 340,
+        "block:C00-C75": 76766,
+        "block:N80-N98": 172,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.06364739724194612,
+      "lost": 333,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 33,
+        "N80-N99": 172,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 333,
+      "sem": 0,
+      "total": 523195,
+      "year": 2013
+    },
+    {
+      "absent_code_counts": {
+        "A90": 178,
+        "A91": 157,
+        "B59": 34,
+        "I84": 10
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -369,
+        "chapter:IX": -10,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -34,
+        "block:I80-I89": -10,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 383,
+        "block:C00-C75": 88377,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.05519406758433479,
+      "lost": 379,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 48,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 379,
+      "sem": 0,
+      "total": 686668,
+      "year": 2013
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 17,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 611,
+      "year": 2013
+    },
+    {
+      "absent_code_counts": {
+        "A90": 245,
+        "A91": 213,
+        "B59": 48,
+        "I84": 28,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -506,
+        "chapter:IX": -28,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -48,
+        "block:I80-I89": -28,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 537,
+        "block:C00-C75": 170056,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.043600896141035454,
+      "lost": 535,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 79,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 535,
+      "sem": 0,
+      "total": 1227039,
+      "year": 2014
+    },
+    {
+      "absent_code_counts": {
+        "A90": 245,
+        "A91": 213,
+        "B59": 48,
+        "I84": 28,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -506,
+        "chapter:IX": -28,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -48,
+        "block:I80-I89": -28,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 537,
+        "block:C00-C75": 170056,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.043600896141035454,
+      "lost": 535,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 79,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 535,
+      "sem": 0,
+      "total": 1227039,
+      "year": 2014
+    },
+    {
+      "absent_code_counts": {
+        "A90": 122,
+        "A91": 91,
+        "B59": 15,
+        "I84": 11
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -228,
+        "chapter:IX": -11,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -15,
+        "block:I80-I89": -11,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 239,
+        "block:C00-C75": 79545,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.044894263677723055,
+      "lost": 239,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 26,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 239,
+      "sem": 0,
+      "total": 532362,
+      "year": 2014
+    },
+    {
+      "absent_code_counts": {
+        "A90": 123,
+        "A91": 122,
+        "B59": 33,
+        "I84": 17,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -278,
+        "chapter:IX": -17,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -33,
+        "block:I80-I89": -17,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 298,
+        "block:C00-C75": 90485,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.04265609103040399,
+      "lost": 296,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 53,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 296,
+      "sem": 0,
+      "total": 693922,
+      "year": 2014
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 26,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 755,
+      "year": 2014
+    },
+    {
+      "absent_code_counts": {
+        "A90": 570,
+        "A91": 360,
+        "B59": 61,
+        "I84": 37,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -991,
+        "chapter:IX": -37,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -61,
+        "block:I80-I89": -37,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1063,
+        "block:C00-C75": 177077,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0813969584907153,
+      "lost": 1029,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 133,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1029,
+      "sem": 0,
+      "total": 1264175,
+      "year": 2015
+    },
+    {
+      "absent_code_counts": {
+        "A90": 570,
+        "A91": 360,
+        "B59": 61,
+        "I84": 37,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -991,
+        "chapter:IX": -37,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -61,
+        "block:I80-I89": -37,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1063,
+        "block:C00-C75": 177077,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0813969584907153,
+      "lost": 1029,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 133,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1029,
+      "sem": 0,
+      "total": 1264175,
+      "year": 2015
+    },
+    {
+      "absent_code_counts": {
+        "A90": 270,
+        "A91": 172,
+        "B59": 20,
+        "I84": 11
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -462,
+        "chapter:IX": -11,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -20,
+        "block:I80-I89": -11,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 489,
+        "block:C00-C75": 83032,
+        "block:N80-N98": 167,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.08532007655357397,
+      "lost": 473,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 47,
+        "N80-N99": 167,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 473,
+      "sem": 0,
+      "total": 554383,
+      "year": 2015
+    },
+    {
+      "absent_code_counts": {
+        "A90": 300,
+        "A91": 188,
+        "B59": 41,
+        "I84": 26,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -529,
+        "chapter:IX": -26,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -41,
+        "block:I80-I89": -26,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 574,
+        "block:C00-C75": 94023,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0784073714210772,
+      "lost": 556,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 86,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 556,
+      "sem": 0,
+      "total": 709117,
+      "year": 2015
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 22,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 675,
+      "year": 2015
+    },
+    {
+      "absent_code_counts": {
+        "A90": 554,
+        "A91": 299,
+        "B59": 66,
+        "I84": 30,
+        "R47": 1,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -919,
+        "chapter:IX": -30,
+        "chapter:XVIII": -1,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -30,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1372,
+        "block:C00-C75": 182331,
+        "block:N80-N98": 173,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07260794610367896,
+      "lost": 951,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 519,
+        "N80-N99": 173,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 951,
+      "sem": 0,
+      "total": 1309774,
+      "year": 2016
+    },
+    {
+      "absent_code_counts": {
+        "A90": 554,
+        "A91": 299,
+        "B59": 66,
+        "I84": 30,
+        "R47": 1,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -919,
+        "chapter:IX": -30,
+        "chapter:XVIII": -1,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -30,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1372,
+        "block:C00-C75": 182331,
+        "block:N80-N98": 173,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07260794610367896,
+      "lost": 951,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 519,
+        "N80-N99": 173,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 951,
+      "sem": 0,
+      "total": 1309774,
+      "year": 2016
+    },
+    {
+      "absent_code_counts": {
+        "A90": 255,
+        "A91": 143,
+        "B59": 15,
+        "I84": 7,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -413,
+        "chapter:IX": -7,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -15,
+        "block:I80-I89": -7,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 639,
+        "block:C00-C75": 85472,
+        "block:N80-N98": 173,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07355523369074304,
+      "lost": 421,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 241,
+        "N80-N99": 173,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 421,
+      "sem": 0,
+      "total": 572359,
+      "year": 2016
+    },
+    {
+      "absent_code_counts": {
+        "A90": 297,
+        "A91": 156,
+        "B59": 51,
+        "I84": 23,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -504,
+        "chapter:IX": -23,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -51,
+        "block:I80-I89": -23,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 731,
+        "block:C00-C75": 96849,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07165715309387902,
+      "lost": 528,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 278,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 528,
+      "sem": 0,
+      "total": 736842,
+      "year": 2016
+    },
+    {
+      "absent_code_counts": {
+        "A90": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -2,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 2,
+        "block:C00-C75": 10,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.34904013961605584,
+      "lost": 2,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 2,
+      "sem": 0,
+      "total": 573,
+      "year": 2016
+    },
+    {
+      "absent_code_counts": {
+        "A90": 112,
+        "A91": 98,
+        "B59": 66,
+        "I84": 38,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -276,
+        "chapter:IX": -38,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -38,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 824,
+        "block:C00-C75": 189291,
+        "block:N80-N98": 187,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.02399701979868405,
+      "lost": 315,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 614,
+        "N80-N99": 187,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 315,
+      "sem": 0,
+      "total": 1312663,
+      "year": 2017
+    },
+    {
+      "absent_code_counts": {
+        "A90": 112,
+        "A91": 98,
+        "B59": 66,
+        "I84": 38,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -276,
+        "chapter:IX": -38,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -38,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 824,
+        "block:C00-C75": 189291,
+        "block:N80-N98": 187,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.02399701979868405,
+      "lost": 315,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 614,
+        "N80-N99": 187,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 315,
+      "sem": 0,
+      "total": 1312663,
+      "year": 2017
+    },
+    {
+      "absent_code_counts": {
+        "A90": 42,
+        "A91": 50,
+        "B59": 15,
+        "I84": 16
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -107,
+        "chapter:IX": -16,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -15,
+        "block:I80-I89": -16,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 296,
+        "block:C00-C75": 89785,
+        "block:N80-N98": 187,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.02129600933561645,
+      "lost": 123,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 204,
+        "N80-N99": 187,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 123,
+      "sem": 0,
+      "total": 577573,
+      "year": 2017
+    },
+    {
+      "absent_code_counts": {
+        "A90": 70,
+        "A91": 48,
+        "B59": 51,
+        "I84": 22,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -169,
+        "chapter:IX": -22,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -51,
+        "block:I80-I89": -22,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 528,
+        "block:C00-C75": 99498,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.026141334760214522,
+      "lost": 192,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 410,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 192,
+      "sem": 0,
+      "total": 734469,
+      "year": 2017
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 8,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 621,
+      "year": 2017
+    },
+    {
+      "absent_code_counts": {
+        "A90": 111,
+        "A91": 128,
+        "B59": 92,
+        "I84": 25,
+        "R47": 3,
+        "W88": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -331,
+        "chapter:IX": -25,
+        "chapter:XVIII": -3,
+        "chapter:XX": -2,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -92,
+        "block:I80-I89": -25,
+        "block:R47-R49": -3,
+        "block:R50-R69": 0,
+        "block:V01-X59": -2,
+        "block:W00-X59": -2,
+        "block:W85-W99": -2
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 723,
+        "block:C00-C75": 194588,
+        "block:N80-N98": 199,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.027416631794634997,
+      "lost": 361,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 484,
+        "N80-N99": 199,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 361,
+      "sem": 0,
+      "total": 1316719,
+      "year": 2018
+    },
+    {
+      "absent_code_counts": {
+        "A90": 111,
+        "A91": 128,
+        "B59": 92,
+        "I84": 25,
+        "R47": 3,
+        "W88": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -331,
+        "chapter:IX": -25,
+        "chapter:XVIII": -3,
+        "chapter:XX": -2,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -92,
+        "block:I80-I89": -25,
+        "block:R47-R49": -3,
+        "block:R50-R69": 0,
+        "block:V01-X59": -2,
+        "block:W00-X59": -2,
+        "block:W85-W99": -2
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 723,
+        "block:C00-C75": 194588,
+        "block:N80-N98": 199,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.027416631794634997,
+      "lost": 361,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 484,
+        "N80-N99": 199,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 361,
+      "sem": 0,
+      "total": 1316719,
+      "year": 2018
+    },
+    {
+      "absent_code_counts": {
+        "A90": 56,
+        "A91": 64,
+        "B59": 29,
+        "I84": 12,
+        "R47": 1,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -149,
+        "chapter:IX": -12,
+        "chapter:XVIII": -1,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -29,
+        "block:I80-I89": -12,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 217,
+        "block:C00-C75": 92994,
+        "block:N80-N98": 199,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.027984898456023363,
+      "lost": 163,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 97,
+        "N80-N99": 199,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 163,
+      "sem": 0,
+      "total": 582457,
+      "year": 2018
+    },
+    {
+      "absent_code_counts": {
+        "A90": 55,
+        "A91": 64,
+        "B59": 63,
+        "I84": 13,
+        "R47": 2,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -182,
+        "chapter:IX": -13,
+        "chapter:XVIII": -2,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -63,
+        "block:I80-I89": -13,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 506,
+        "block:C00-C75": 101580,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.026989596737257638,
+      "lost": 198,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 387,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 198,
+      "sem": 0,
+      "total": 733616,
+      "year": 2018
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 14,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 646,
+      "year": 2018
+    },
+    {
+      "absent_code_counts": {
+        "A90": 513,
+        "A91": 389,
+        "B59": 85,
+        "I84": 30,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -987,
+        "chapter:IX": -30,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -85,
+        "block:I80-I89": -30,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1164,
+        "block:C00-C75": 200605,
+        "block:N80-N98": 206,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07541852465659753,
+      "lost": 1018,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 262,
+        "N80-N99": 206,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1018,
+      "sem": 0,
+      "total": 1349801,
+      "year": 2019
+    },
+    {
+      "absent_code_counts": {
+        "A90": 513,
+        "A91": 389,
+        "B59": 85,
+        "I84": 30,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -987,
+        "chapter:IX": -30,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -85,
+        "block:I80-I89": -30,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1164,
+        "block:C00-C75": 200605,
+        "block:N80-N98": 206,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07541852465659753,
+      "lost": 1018,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 262,
+        "N80-N99": 206,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1018,
+      "sem": 0,
+      "total": 1349801,
+      "year": 2019
+    },
+    {
+      "absent_code_counts": {
+        "A90": 243,
+        "A91": 181,
+        "B59": 18,
+        "I84": 12,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -442,
+        "chapter:IX": -12,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -18,
+        "block:I80-I89": -12,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 519,
+        "block:C00-C75": 95568,
+        "block:N80-N98": 204,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07536543956271481,
+      "lost": 455,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 95,
+        "N80-N99": 204,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 455,
+      "sem": 0,
+      "total": 603725,
+      "year": 2019
+    },
+    {
+      "absent_code_counts": {
+        "A90": 270,
+        "A91": 208,
+        "B59": 67,
+        "I84": 18
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -545,
+        "chapter:IX": -18,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -67,
+        "block:I80-I89": -18,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 645,
+        "block:C00-C75": 105028,
+        "block:N80-N98": 2,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.07551786071179943,
+      "lost": 563,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 167,
+        "N80-N99": 2,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 563,
+      "sem": 0,
+      "total": 745519,
+      "year": 2019
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 9,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 557,
+      "year": 2019
+    },
+    {
+      "absent_code_counts": {
+        "A90": 392,
+        "A91": 293,
+        "B59": 54,
+        "I84": 32,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -739,
+        "chapter:IX": -32,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -54,
+        "block:I80-I89": -32,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 815,
+        "block:C00-C75": 195811,
+        "block:N80-N98": 185,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.049652369182386705,
+      "lost": 773,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 130,
+        "N80-N99": 185,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 773,
+      "sem": 0,
+      "total": 1556824,
+      "year": 2020
+    },
+    {
+      "absent_code_counts": {
+        "A90": 392,
+        "A91": 293,
+        "B59": 54,
+        "I84": 32,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -739,
+        "chapter:IX": -32,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -54,
+        "block:I80-I89": -32,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 815,
+        "block:C00-C75": 195811,
+        "block:N80-N98": 185,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.049652369182386705,
+      "lost": 773,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 130,
+        "N80-N99": 185,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 773,
+      "sem": 0,
+      "total": 1556824,
+      "year": 2020
+    },
+    {
+      "absent_code_counts": {
+        "A90": 194,
+        "A91": 126,
+        "B59": 22,
+        "I84": 18,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -342,
+        "chapter:IX": -18,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -22,
+        "block:I80-I89": -18,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 363,
+        "block:C00-C75": 94396,
+        "block:N80-N98": 185,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.05293045583239373,
+      "lost": 361,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 43,
+        "N80-N99": 185,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 361,
+      "sem": 0,
+      "total": 682027,
+      "year": 2020
+    },
+    {
+      "absent_code_counts": {
+        "A90": 198,
+        "A91": 167,
+        "B59": 32,
+        "I84": 14,
+        "R47": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -397,
+        "chapter:IX": -14,
+        "chapter:XVIII": -1,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -32,
+        "block:I80-I89": -14,
+        "block:R47-R49": -1,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 452,
+        "block:C00-C75": 101409,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.047130582600349816,
+      "lost": 412,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 87,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 412,
+      "sem": 0,
+      "total": 874167,
+      "year": 2020
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 6,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 630,
+      "year": 2020
+    },
+    {
+      "absent_code_counts": {
+        "A90": 207,
+        "A91": 197,
+        "B59": 38,
+        "I84": 34,
+        "R47": 4,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -442,
+        "chapter:IX": -34,
+        "chapter:XVIII": -4,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -38,
+        "block:I80-I89": -34,
+        "block:R47-R49": -4,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 507,
+        "block:C00-C75": 200723,
+        "block:N80-N98": 220,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.026246160612315834,
+      "lost": 481,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 103,
+        "N80-N99": 220,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 481,
+      "sem": 0,
+      "total": 1832649,
+      "year": 2021
+    },
+    {
+      "absent_code_counts": {
+        "A90": 207,
+        "A91": 197,
+        "B59": 38,
+        "I84": 34,
+        "R47": 4,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -442,
+        "chapter:IX": -34,
+        "chapter:XVIII": -4,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -38,
+        "block:I80-I89": -34,
+        "block:R47-R49": -4,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 507,
+        "block:C00-C75": 200723,
+        "block:N80-N98": 220,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.026246160612315834,
+      "lost": 481,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 103,
+        "N80-N99": 220,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 481,
+      "sem": 0,
+      "total": 1832649,
+      "year": 2021
+    },
+    {
+      "absent_code_counts": {
+        "A90": 98,
+        "A91": 99,
+        "B59": 13,
+        "I84": 16,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -210,
+        "chapter:IX": -16,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -13,
+        "block:I80-I89": -16,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 235,
+        "block:C00-C75": 96530,
+        "block:N80-N98": 220,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.027920099532705703,
+      "lost": 228,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 38,
+        "N80-N99": 220,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 228,
+      "sem": 0,
+      "total": 816616,
+      "year": 2021
+    },
+    {
+      "absent_code_counts": {
+        "A90": 109,
+        "A91": 98,
+        "B59": 25,
+        "I84": 18,
+        "R47": 2,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -232,
+        "chapter:IX": -18,
+        "chapter:XVIII": -2,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -25,
+        "block:I80-I89": -18,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 272,
+        "block:C00-C75": 104177,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.02491751612744374,
+      "lost": 253,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 65,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 253,
+      "sem": 0,
+      "total": 1015350,
+      "year": 2021
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 16,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 683,
+      "year": 2021
+    },
+    {
+      "absent_code_counts": {
+        "A90": 809,
+        "A91": 470,
+        "B59": 66,
+        "I84": 42,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -1345,
+        "chapter:IX": -42,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -42,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1517,
+        "block:C00-C75": 207325,
+        "block:N80-N98": 248,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.08994564407945263,
+      "lost": 1389,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 238,
+        "N80-N99": 248,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1389,
+      "sem": 0,
+      "total": 1544266,
+      "year": 2022
+    },
+    {
+      "absent_code_counts": {
+        "A90": 809,
+        "A91": 470,
+        "B59": 66,
+        "I84": 42,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -1345,
+        "chapter:IX": -42,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -66,
+        "block:I80-I89": -42,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1517,
+        "block:C00-C75": 207325,
+        "block:N80-N98": 248,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.08994564407945263,
+      "lost": 1389,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 238,
+        "N80-N99": 248,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1389,
+      "sem": 0,
+      "total": 1544266,
+      "year": 2022
+    },
+    {
+      "absent_code_counts": {
+        "A90": 377,
+        "A91": 232,
+        "B59": 23,
+        "I84": 28
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -632,
+        "chapter:IX": -28,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -23,
+        "block:I80-I89": -28,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 724,
+        "block:C00-C75": 100547,
+        "block:N80-N98": 248,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.09445843828715365,
+      "lost": 660,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 115,
+        "N80-N99": 248,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 660,
+      "sem": 0,
+      "total": 698720,
+      "year": 2022
+    },
+    {
+      "absent_code_counts": {
+        "A90": 431,
+        "A91": 238,
+        "B59": 43,
+        "I84": 14,
+        "R47": 2
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -712,
+        "chapter:IX": -14,
+        "chapter:XVIII": -2,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -43,
+        "block:I80-I89": -14,
+        "block:R47-R49": -2,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 792,
+        "block:C00-C75": 106766,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.08616200350329026,
+      "lost": 728,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 123,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 728,
+      "sem": 0,
+      "total": 844920,
+      "year": 2022
+    },
+    {
+      "absent_code_counts": {
+        "A90": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -1,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1,
+        "block:C00-C75": 12,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.1597444089456869,
+      "lost": 1,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1,
+      "sem": 0,
+      "total": 626,
+      "year": 2022
+    },
+    {
+      "absent_code_counts": {
+        "A90": 839,
+        "A91": 483,
+        "B59": 68,
+        "I84": 42,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -1390,
+        "chapter:IX": -42,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -68,
+        "block:I80-I89": -42,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1550,
+        "block:C00-C75": 217890,
+        "block:N80-N98": 218,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.09777498788900185,
+      "lost": 1433,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 228,
+        "N80-N99": 218,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1433,
+      "sem": 0,
+      "total": 1465610,
+      "year": 2023
+    },
+    {
+      "absent_code_counts": {
+        "A90": 839,
+        "A91": 483,
+        "B59": 68,
+        "I84": 42,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -1390,
+        "chapter:IX": -42,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -68,
+        "block:I80-I89": -42,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1550,
+        "block:C00-C75": 217890,
+        "block:N80-N98": 218,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.09777498788900185,
+      "lost": 1433,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 228,
+        "N80-N99": 218,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 1433,
+      "sem": 0,
+      "total": 1465610,
+      "year": 2023
+    },
+    {
+      "absent_code_counts": {
+        "A90": 413,
+        "A91": 240,
+        "B59": 25,
+        "I84": 25
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -678,
+        "chapter:IX": -25,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -25,
+        "block:I80-I89": -25,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 754,
+        "block:C00-C75": 106299,
+        "block:N80-N98": 218,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.10621196463428637,
+      "lost": 703,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 101,
+        "N80-N99": 218,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 703,
+      "sem": 0,
+      "total": 661884,
+      "year": 2023
+    },
+    {
+      "absent_code_counts": {
+        "A90": 426,
+        "A91": 243,
+        "B59": 43,
+        "I84": 17,
+        "W88": 1
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -712,
+        "chapter:IX": -17,
+        "chapter:XVIII": 0,
+        "chapter:XX": -1,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -43,
+        "block:I80-I89": -17,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": -1,
+        "block:W00-X59": -1,
+        "block:W85-W99": -1
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 796,
+        "block:C00-C75": 111585,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.09088645418326693,
+      "lost": 730,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 127,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 730,
+      "sem": 0,
+      "total": 803200,
+      "year": 2023
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 6,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 526,
+      "year": 2023
+    },
+    {
+      "absent_code_counts": {
+        "A90": 4869,
+        "A91": 1832,
+        "B59": 77,
+        "I84": 56
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -6778,
+        "chapter:IX": -56,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -77,
+        "block:I80-I89": -56,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 3,
+      "historical_no_range_counts": {
+        "block:A90-A99": 7126,
+        "block:C00-C75": 224212,
+        "block:N80-N98": 274,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 3,
+      "loss_percent": 0.4474360812613062,
+      "lost": 6834,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 425,
+        "N80-N99": 274,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 1,
+      "opas_unmapped": 6837,
+      "sem": 0,
+      "total": 1527369,
+      "year": 2024
+    },
+    {
+      "absent_code_counts": {
+        "A90": 4869,
+        "A91": 1832,
+        "B59": 77,
+        "I84": 56
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -6778,
+        "chapter:IX": -56,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -77,
+        "block:I80-I89": -56,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 3,
+      "historical_no_range_counts": {
+        "block:A90-A99": 7126,
+        "block:C00-C75": 224212,
+        "block:N80-N98": 274,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 3,
+      "loss_percent": 0.4474360812613062,
+      "lost": 6834,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 425,
+        "N80-N99": 274,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 1,
+      "opas_unmapped": 6837,
+      "sem": 0,
+      "total": 1527369,
+      "year": 2024
+    },
+    {
+      "absent_code_counts": {
+        "A90": 2434,
+        "A91": 919,
+        "B59": 26,
+        "I84": 26
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -3379,
+        "chapter:IX": -26,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -26,
+        "block:I80-I89": -26,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 2,
+      "historical_no_range_counts": {
+        "block:A90-A99": 3537,
+        "block:C00-C75": 109689,
+        "block:N80-N98": 274,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 3,
+      "loss_percent": 0.49145545869176144,
+      "lost": 3405,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 184,
+        "N80-N99": 274,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 3407,
+      "sem": 0,
+      "total": 692840,
+      "year": 2024
+    },
+    {
+      "absent_code_counts": {
+        "A90": 2435,
+        "A91": 913,
+        "B59": 51,
+        "I84": 30
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": -3399,
+        "chapter:IX": -30,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": -51,
+        "block:I80-I89": -30,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 1,
+      "historical_no_range_counts": {
+        "block:A90-A99": 3589,
+        "block:C00-C75": 114515,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.41114762825731677,
+      "lost": 3429,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 241,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 1,
+      "opas_unmapped": 3430,
+      "sem": 0,
+      "total": 834007,
+      "year": 2024
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 8,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 522,
+      "year": 2024
+    },
+    {
+      "absent_code_counts": {
+        "R65": 67
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": -67,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": -67,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 2307,
+        "block:C00-C75": 229675,
+        "block:N80-N98": 264,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.004365992696411023,
+      "lost": 67,
+      "mode": "original",
+      "new_range_counts": {
+        "A92-A99": 2307,
+        "N80-N99": 264,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 2024,
+      "opas_unmapped": 67,
+      "sem": 0,
+      "total": 1534588,
+      "year": 2025
+    },
+    {
+      "absent_code_counts": {
+        "R47": 1,
+        "R65": 68
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": -69,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": -1,
+        "block:R50-R69": -68,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 2315,
+        "block:C00-C75": 231031,
+        "block:N80-N98": 281,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.004488105544631608,
+      "lost": 69,
+      "mode": "revised_all",
+      "new_range_counts": {
+        "A92-A99": 2315,
+        "N80-N99": 281,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 2037,
+      "opas_unmapped": 69,
+      "sem": 0,
+      "total": 1537397,
+      "year": 2025
+    },
+    {
+      "absent_code_counts": {
+        "R65": 29
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": -29,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": -29,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1133,
+        "block:C00-C75": 113030,
+        "block:N80-N98": 281,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.00414922323679474,
+      "lost": 29,
+      "mode": "female",
+      "new_range_counts": {
+        "A92-A99": 1133,
+        "N80-N99": 281,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 1026,
+      "opas_unmapped": 29,
+      "sem": 0,
+      "total": 698926,
+      "year": 2025
+    },
+    {
+      "absent_code_counts": {
+        "R47": 1,
+        "R65": 39
+      },
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": -40,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": -1,
+        "block:R50-R69": -39,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 1182,
+        "block:C00-C75": 117990,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.004773400701928573,
+      "lost": 40,
+      "mode": "male",
+      "new_range_counts": {
+        "A92-A99": 1182,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 1011,
+      "opas_unmapped": 40,
+      "sem": 0,
+      "total": 837977,
+      "year": 2025
+    },
+    {
+      "absent_code_counts": {},
+      "added_code_counts": {},
+      "changed_chapters": {
+        "chapter:I": 0,
+        "chapter:IX": 0,
+        "chapter:XVIII": 0,
+        "chapter:XX": 0,
+        "chapter:XXII": 0
+      },
+      "changed_same_range": {
+        "block:B50-B64": 0,
+        "block:I80-I89": 0,
+        "block:R47-R49": 0,
+        "block:R50-R69": 0,
+        "block:V01-X59": 0,
+        "block:W00-X59": 0,
+        "block:W85-W99": 0
+      },
+      "gained": 0,
+      "historic_unmapped": 0,
+      "historical_no_range_counts": {
+        "block:A90-A99": 0,
+        "block:C00-C75": 11,
+        "block:N80-N98": 0,
+        "block:U04-U04": 0,
+        "block:U80-U89": 0,
+        "block:U99-U99": 0,
+        "supplement:XXII:U00:": 0
+      },
+      "inv": 0,
+      "loss_percent": 0.0,
+      "lost": 0,
+      "mode": "unknown",
+      "new_range_counts": {
+        "A92-A99": 0,
+        "N80-N99": 0,
+        "U00-U49": 0,
+        "U82-U85": 0
+      },
+      "observed_A97": 0,
+      "opas_unmapped": 0,
+      "sem": 0,
+      "total": 494,
+      "year": 2025
+    }
+  ],
+  "national_totals": {
+    "female": {
+      "A90": 5011,
+      "A91": 2927,
+      "B59": 270,
+      "I84": 231,
+      "R47": 7,
+      "R65": 29,
+      "W88": 2,
+      "gained": 0,
+      "historic_unmapped": 2,
+      "lost": 8477,
+      "opas_unmapped": 8479,
+      "total": 9698504
+    },
+    "male": {
+      "A90": 5300,
+      "A91": 3152,
+      "B59": 646,
+      "I84": 270,
+      "R47": 11,
+      "R65": 39,
+      "W88": 7,
+      "gained": 0,
+      "historic_unmapped": 1,
+      "lost": 9425,
+      "opas_unmapped": 9426,
+      "total": 12235446
+    },
+    "original": {
+      "A90": 10314,
+      "A91": 6079,
+      "B59": 916,
+      "I84": 501,
+      "R47": 17,
+      "R65": 67,
+      "W88": 9,
+      "gained": 0,
+      "historic_unmapped": 3,
+      "lost": 17903,
+      "opas_unmapped": 17906,
+      "total": 21940562
+    },
+    "revised_all": {
+      "A90": 10314,
+      "A91": 6079,
+      "B59": 916,
+      "I84": 501,
+      "R47": 18,
+      "R65": 68,
+      "W88": 9,
+      "gained": 0,
+      "historic_unmapped": 3,
+      "lost": 17905,
+      "opas_unmapped": 17908,
+      "total": 21943371
+    },
+    "unknown": {
+      "A90": 3,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "lost": 3,
+      "opas_unmapped": 3,
+      "total": 9421
+    }
+  },
+  "note": "National all-ages totals only; modes overlap and must not be added. Original and revised 2025 distinct/preliminary. Residuals SEM/INV separate. Diagnostic, no recoding or published catalogue.",
+  "pdf_sha256": "119c21c82e8087e16267f9166d4cc654dee89e7f7e5d59035e235684aae7e54f",
+  "scope": "national only",
+  "taxonomy": {
+    "N80_N99_note": "direct N80-N98; N99 separately listed; never double counted.",
+    "absent_from_source": [
+      "A90",
+      "A91",
+      "B59",
+      "I84",
+      "R47",
+      "R65",
+      "U80",
+      "U81",
+      "U88",
+      "U89",
+      "U99",
+      "W88"
+    ],
+    "changed_same_range": {
+      "block:B50-B64": {
+        "added": [],
+        "removed": [
+          "B59"
+        ],
+        "source_range": [
+          "B50",
+          "B64"
+        ]
+      },
+      "block:I80-I89": {
+        "added": [],
+        "removed": [
+          "I84"
+        ],
+        "source_range": [
+          "I80",
+          "I89"
+        ]
+      },
+      "block:R47-R49": {
+        "added": [],
+        "removed": [
+          "R47"
+        ],
+        "source_range": [
+          "R47",
+          "R49"
+        ]
+      },
+      "block:R50-R69": {
+        "added": [],
+        "removed": [
+          "R65"
+        ],
+        "source_range": [
+          "R50",
+          "R69"
+        ]
+      },
+      "block:V01-X59": {
+        "added": [],
+        "removed": [
+          "W88"
+        ],
+        "source_range": [
+          "V01",
+          "X59"
+        ]
+      },
+      "block:W00-X59": {
+        "added": [],
+        "removed": [
+          "W88"
+        ],
+        "source_range": [
+          "W00",
+          "X59"
+        ]
+      },
+      "block:W85-W99": {
+        "added": [],
+        "removed": [
+          "W88"
+        ],
+        "source_range": [
+          "W85",
+          "W99"
+        ]
+      }
+    },
+    "chapter_deltas": {
+      "chapter:I": {
+        "added": [],
+        "removed": [
+          "A90",
+          "A91",
+          "B59"
+        ]
+      },
+      "chapter:IX": {
+        "added": [],
+        "removed": [
+          "I84"
+        ]
+      },
+      "chapter:XVIII": {
+        "added": [],
+        "removed": [
+          "R47",
+          "R65"
+        ]
+      },
+      "chapter:XX": {
+        "added": [],
+        "removed": [
+          "W88"
+        ]
+      },
+      "chapter:XXII": {
+        "added": [
+          "U10",
+          "U11",
+          "U12"
+        ],
+        "removed": [
+          "U80",
+          "U81",
+          "U88",
+          "U89",
+          "U99"
+        ]
+      }
+    },
+    "exact_membership_regardless_of_range": 263,
+    "exact_range_and_membership": 262,
+    "historical_blocks": 276,
+    "historical_categories": 2059,
+    "historical_terminal_blocks": 265,
+    "new_ranges": [
+      [
+        "A92",
+        "A99"
+      ],
+      [
+        "N80",
+        "N99"
+      ],
+      [
+        "U00",
+        "U49"
+      ],
+      [
+        "U82",
+        "U85"
+      ]
+    ],
+    "no_exact_range": {
+      "block:A90-A99": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "A90",
+          "A99"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 10,
+            "range": [
+              "A92",
+              "A99"
+            ],
+            "shared_codes": 8,
+            "source_count": 8
+          }
+        ]
+      },
+      "block:C00-C75": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "C00",
+          "C75"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 69,
+            "range": [
+              "C00",
+              "C14"
+            ],
+            "shared_codes": 15,
+            "source_count": 15
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C15",
+              "C26"
+            ],
+            "shared_codes": 12,
+            "source_count": 12
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C30",
+              "C39"
+            ],
+            "shared_codes": 8,
+            "source_count": 8
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C40",
+              "C41"
+            ],
+            "shared_codes": 2,
+            "source_count": 2
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C43",
+              "C44"
+            ],
+            "shared_codes": 2,
+            "source_count": 2
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C45",
+              "C49"
+            ],
+            "shared_codes": 5,
+            "source_count": 5
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C50",
+              "C50"
+            ],
+            "shared_codes": 1,
+            "source_count": 1
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C51",
+              "C58"
+            ],
+            "shared_codes": 8,
+            "source_count": 8
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C60",
+              "C63"
+            ],
+            "shared_codes": 4,
+            "source_count": 4
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C64",
+              "C68"
+            ],
+            "shared_codes": 5,
+            "source_count": 5
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C69",
+              "C72"
+            ],
+            "shared_codes": 4,
+            "source_count": 4
+          },
+          {
+            "historical_count": 69,
+            "range": [
+              "C73",
+              "C75"
+            ],
+            "shared_codes": 3,
+            "source_count": 3
+          }
+        ]
+      },
+      "block:N80-N98": {
+        "exact_membership_source_ranges": [
+          [
+            "N80",
+            "N99"
+          ]
+        ],
+        "historical_range": [
+          "N80",
+          "N98"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 19,
+            "range": [
+              "N80",
+              "N99"
+            ],
+            "shared_codes": 19,
+            "source_count": 19
+          }
+        ]
+      },
+      "block:U04-U04": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "U04",
+          "U04"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 1,
+            "range": [
+              "U00",
+              "U49"
+            ],
+            "shared_codes": 1,
+            "source_count": 7
+          }
+        ]
+      },
+      "block:U80-U89": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "U80",
+          "U89"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 8,
+            "range": [
+              "U82",
+              "U85"
+            ],
+            "shared_codes": 4,
+            "source_count": 4
+          }
+        ]
+      },
+      "block:U99-U99": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "U99",
+          "U99"
+        ],
+        "overlapping_direct_ranges": []
+      },
+      "supplement:XXII:U00:": {
+        "exact_membership_source_ranges": [],
+        "historical_range": [
+          "U07",
+          "U09"
+        ],
+        "overlapping_direct_ranges": [
+          {
+            "historical_count": 3,
+            "range": [
+              "U00",
+              "U49"
+            ],
+            "shared_codes": 3,
+            "source_count": 7
+          }
+        ]
+      }
+    },
+    "observed_absent_codes": [
+      "A90",
+      "A91",
+      "B59",
+      "I84",
+      "R47",
+      "R65",
+      "W88"
+    ],
+    "observed_source_only": [],
+    "source_categories": 2050,
+    "source_direct_blocks": 263,
+    "source_headings": 273,
+    "source_only": [
+      "U10",
+      "U11",
+      "U12"
+    ]
+  },
+  "territorial_all_ages": [
+    {
+      "A90": 334,
+      "A91": 440,
+      "B59": 41,
+      "I84": 24,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 839,
+      "mode": "original",
+      "opas_unmapped": 839,
+      "sem": 0,
+      "territory": "0",
+      "total": 1136947,
+      "year": 2010
+    },
+    {
+      "A90": 334,
+      "A91": 440,
+      "B59": 41,
+      "I84": 24,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 839,
+      "mode": "revised_all",
+      "opas_unmapped": 839,
+      "sem": 0,
+      "territory": "0",
+      "total": 1136947,
+      "year": 2010
+    },
+    {
+      "A90": 256,
+      "A91": 348,
+      "B59": 55,
+      "I84": 26,
+      "R47": 2,
+      "W88": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 689,
+      "mode": "original",
+      "opas_unmapped": 689,
+      "sem": 0,
+      "territory": "0",
+      "total": 1170498,
+      "year": 2011
+    },
+    {
+      "A90": 256,
+      "A91": 348,
+      "B59": 55,
+      "I84": 26,
+      "R47": 2,
+      "W88": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 689,
+      "mode": "revised_all",
+      "opas_unmapped": 689,
+      "sem": 0,
+      "territory": "0",
+      "total": 1170498,
+      "year": 2011
+    },
+    {
+      "A90": 173,
+      "A91": 217,
+      "B59": 49,
+      "I84": 37,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 477,
+      "mode": "original",
+      "opas_unmapped": 477,
+      "sem": 0,
+      "territory": "0",
+      "total": 1181166,
+      "year": 2012
+    },
+    {
+      "A90": 173,
+      "A91": 217,
+      "B59": 49,
+      "I84": 37,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 477,
+      "mode": "revised_all",
+      "opas_unmapped": 477,
+      "sem": 0,
+      "territory": "0",
+      "total": 1181166,
+      "year": 2012
+    },
+    {
+      "A90": 330,
+      "A91": 312,
+      "B59": 50,
+      "I84": 20,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 712,
+      "mode": "original",
+      "opas_unmapped": 712,
+      "sem": 0,
+      "territory": "0",
+      "total": 1210474,
+      "year": 2013
+    },
+    {
+      "A90": 330,
+      "A91": 312,
+      "B59": 50,
+      "I84": 20,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 712,
+      "mode": "revised_all",
+      "opas_unmapped": 712,
+      "sem": 0,
+      "territory": "0",
+      "total": 1210474,
+      "year": 2013
+    },
+    {
+      "A90": 245,
+      "A91": 213,
+      "B59": 48,
+      "I84": 28,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 535,
+      "mode": "original",
+      "opas_unmapped": 535,
+      "sem": 0,
+      "territory": "0",
+      "total": 1227039,
+      "year": 2014
+    },
+    {
+      "A90": 245,
+      "A91": 213,
+      "B59": 48,
+      "I84": 28,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 535,
+      "mode": "revised_all",
+      "opas_unmapped": 535,
+      "sem": 0,
+      "territory": "0",
+      "total": 1227039,
+      "year": 2014
+    },
+    {
+      "A90": 570,
+      "A91": 360,
+      "B59": 61,
+      "I84": 37,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1029,
+      "mode": "original",
+      "opas_unmapped": 1029,
+      "sem": 0,
+      "territory": "0",
+      "total": 1264175,
+      "year": 2015
+    },
+    {
+      "A90": 570,
+      "A91": 360,
+      "B59": 61,
+      "I84": 37,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1029,
+      "mode": "revised_all",
+      "opas_unmapped": 1029,
+      "sem": 0,
+      "territory": "0",
+      "total": 1264175,
+      "year": 2015
+    },
+    {
+      "A90": 554,
+      "A91": 299,
+      "B59": 66,
+      "I84": 30,
+      "R47": 1,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 951,
+      "mode": "original",
+      "opas_unmapped": 951,
+      "sem": 0,
+      "territory": "0",
+      "total": 1309774,
+      "year": 2016
+    },
+    {
+      "A90": 554,
+      "A91": 299,
+      "B59": 66,
+      "I84": 30,
+      "R47": 1,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 951,
+      "mode": "revised_all",
+      "opas_unmapped": 951,
+      "sem": 0,
+      "territory": "0",
+      "total": 1309774,
+      "year": 2016
+    },
+    {
+      "A90": 112,
+      "A91": 98,
+      "B59": 66,
+      "I84": 38,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 315,
+      "mode": "original",
+      "opas_unmapped": 315,
+      "sem": 0,
+      "territory": "0",
+      "total": 1312663,
+      "year": 2017
+    },
+    {
+      "A90": 112,
+      "A91": 98,
+      "B59": 66,
+      "I84": 38,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 315,
+      "mode": "revised_all",
+      "opas_unmapped": 315,
+      "sem": 0,
+      "territory": "0",
+      "total": 1312663,
+      "year": 2017
+    },
+    {
+      "A90": 111,
+      "A91": 128,
+      "B59": 92,
+      "I84": 25,
+      "R47": 3,
+      "W88": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 361,
+      "mode": "original",
+      "opas_unmapped": 361,
+      "sem": 0,
+      "territory": "0",
+      "total": 1316719,
+      "year": 2018
+    },
+    {
+      "A90": 111,
+      "A91": 128,
+      "B59": 92,
+      "I84": 25,
+      "R47": 3,
+      "W88": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 361,
+      "mode": "revised_all",
+      "opas_unmapped": 361,
+      "sem": 0,
+      "territory": "0",
+      "total": 1316719,
+      "year": 2018
+    },
+    {
+      "A90": 513,
+      "A91": 389,
+      "B59": 85,
+      "I84": 30,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1018,
+      "mode": "original",
+      "opas_unmapped": 1018,
+      "sem": 0,
+      "territory": "0",
+      "total": 1349801,
+      "year": 2019
+    },
+    {
+      "A90": 513,
+      "A91": 389,
+      "B59": 85,
+      "I84": 30,
+      "R47": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1018,
+      "mode": "revised_all",
+      "opas_unmapped": 1018,
+      "sem": 0,
+      "territory": "0",
+      "total": 1349801,
+      "year": 2019
+    },
+    {
+      "A90": 392,
+      "A91": 293,
+      "B59": 54,
+      "I84": 32,
+      "R47": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 773,
+      "mode": "original",
+      "opas_unmapped": 773,
+      "sem": 0,
+      "territory": "0",
+      "total": 1556824,
+      "year": 2020
+    },
+    {
+      "A90": 392,
+      "A91": 293,
+      "B59": 54,
+      "I84": 32,
+      "R47": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 773,
+      "mode": "revised_all",
+      "opas_unmapped": 773,
+      "sem": 0,
+      "territory": "0",
+      "total": 1556824,
+      "year": 2020
+    },
+    {
+      "A90": 207,
+      "A91": 197,
+      "B59": 38,
+      "I84": 34,
+      "R47": 4,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 481,
+      "mode": "original",
+      "opas_unmapped": 481,
+      "sem": 0,
+      "territory": "0",
+      "total": 1832649,
+      "year": 2021
+    },
+    {
+      "A90": 207,
+      "A91": 197,
+      "B59": 38,
+      "I84": 34,
+      "R47": 4,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 481,
+      "mode": "revised_all",
+      "opas_unmapped": 481,
+      "sem": 0,
+      "territory": "0",
+      "total": 1832649,
+      "year": 2021
+    },
+    {
+      "A90": 809,
+      "A91": 470,
+      "B59": 66,
+      "I84": 42,
+      "R47": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1389,
+      "mode": "original",
+      "opas_unmapped": 1389,
+      "sem": 0,
+      "territory": "0",
+      "total": 1544266,
+      "year": 2022
+    },
+    {
+      "A90": 809,
+      "A91": 470,
+      "B59": 66,
+      "I84": 42,
+      "R47": 2,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1389,
+      "mode": "revised_all",
+      "opas_unmapped": 1389,
+      "sem": 0,
+      "territory": "0",
+      "total": 1544266,
+      "year": 2022
+    },
+    {
+      "A90": 839,
+      "A91": 483,
+      "B59": 68,
+      "I84": 42,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1433,
+      "mode": "original",
+      "opas_unmapped": 1433,
+      "sem": 0,
+      "territory": "0",
+      "total": 1465610,
+      "year": 2023
+    },
+    {
+      "A90": 839,
+      "A91": 483,
+      "B59": 68,
+      "I84": 42,
+      "W88": 1,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 1433,
+      "mode": "revised_all",
+      "opas_unmapped": 1433,
+      "sem": 0,
+      "territory": "0",
+      "total": 1465610,
+      "year": 2023
+    },
+    {
+      "A90": 4869,
+      "A91": 1832,
+      "B59": 77,
+      "I84": 56,
+      "gained": 0,
+      "historic_unmapped": 3,
+      "inv": 3,
+      "lost": 6834,
+      "mode": "original",
+      "opas_unmapped": 6837,
+      "sem": 0,
+      "territory": "0",
+      "total": 1527369,
+      "year": 2024
+    },
+    {
+      "A90": 4869,
+      "A91": 1832,
+      "B59": 77,
+      "I84": 56,
+      "gained": 0,
+      "historic_unmapped": 3,
+      "inv": 3,
+      "lost": 6834,
+      "mode": "revised_all",
+      "opas_unmapped": 6837,
+      "sem": 0,
+      "territory": "0",
+      "total": 1527369,
+      "year": 2024
+    },
+    {
+      "R65": 67,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 67,
+      "mode": "original",
+      "opas_unmapped": 67,
+      "sem": 0,
+      "territory": "0",
+      "total": 1534588,
+      "year": 2025
+    },
+    {
+      "R47": 1,
+      "R65": 68,
+      "gained": 0,
+      "historic_unmapped": 0,
+      "inv": 0,
+      "lost": 69,
+      "mode": "revised_all",
+      "opas_unmapped": 69,
+      "sem": 0,
+      "territory": "0",
+      "total": 1537397,
+      "year": 2025
+    }
+  ]
+}

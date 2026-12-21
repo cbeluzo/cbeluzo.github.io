@@ -76,7 +76,7 @@
     return [geoName(selection.uf,t),selection.year,groupName(selection.group,t),...module].join(' · ');
   }
   function makeRecord(selection,scope,lang,iso){
-    lang=language(lang);dateParts(iso);
+    lang=language(lang);dateParts(iso);if(selection.reason==='experimental')throw Error('Experimental edition is not archived for citation');
     if(!['edition','selection'].includes(scope)||scope==='selection'&&!selection.valid)throw Error('Invalid reference scope');
     const t=texts[lang],ed=selection.edition,specific=scope==='selection',senior=ed==='territorial'&&selection.valid&&selection.group==='60+',version=senior?M.supplement.version:M.versions[ed];
     const project=t.site+': '+t[ed];
@@ -129,6 +129,10 @@
     const messages=JSON.parse(el('citationMessages').textContent),lang=language(d.documentElement.lang.split('-')[0]);
     const q=new URLSearchParams(w.location.search),selection=normalizeSelection(q);
     const scope=el('citeScope'),date=el('citeDate'),results=el('citationResults'),warning=el('citeWarning'),feedback=el('citeFeedback');
+    if(selection.reason==='experimental'){
+      const message={pt:'A edição experimental ainda não possui uma referência pública arquivada. Consulte os hashes no relatório exportado.',en:'The experimental edition does not yet have an archived public reference. See the hashes in the exported report.',es:'La edición experimental todavía no cuenta con una referencia pública archivada. Consulte los hashes en el informe exportado.'}[lang];
+      el('citeEdition').textContent='sexo-r2';el('citeContext').textContent=message;results.hidden=true;warning.hidden=false;warning.textContent=message;scope.disabled=date.disabled=true;app.hidden=false;return;
+    }
     scope.options[1].disabled=!selection.valid;
     scope.value=selection.valid&&q.get('cite_scope')!=='edition'?'selection':'edition';
     const today=localDate();

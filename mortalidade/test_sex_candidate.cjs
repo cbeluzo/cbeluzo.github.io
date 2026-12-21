@@ -24,6 +24,8 @@ const loaders=Object.fromEntries(['male','female','all'].map(sex=>[sex,S.createL
   }
   checked++;
  }
+ const citation=require('./citation.js'),selection=citation.normalizeSelection('ano=2025&uf=0&grupo=all&edicao=sexo-r2&sexo=male');
+ assert.equal(selection.reason,'experimental');assert.throws(()=>citation.makeRecord(selection,'edition','pt','2026-12-21'));assert.throws(()=>citation.makeRecord(selection,'selection','pt','2026-12-21'));
  assert.equal(S.selection(new URLSearchParams('sexo=bad')).valid,false);
  assert.equal(S.selection(new URLSearchParams('sexo=female')).edition,S.EDITION);
  const bad=S.createLoader({original,sex:'male',baseUrl:root+'sex_candidate_r2/',cryptoImpl,fetchImpl:async u=>u.endsWith('/payloads/2025/0.json')?new Response('{}'):fetchImpl(u),originalLimits});

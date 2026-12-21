@@ -110,7 +110,7 @@
    const p=effective(w,d),result=p&&makeLink({href:w.location.href,params:p,lang,anchor});
    feedback.textContent='';metadata.replaceChildren();provenance.open=false;
    if(!result){
-    summary.textContent=t.unavailable;input.value='';label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=true;
+    summary.textContent=new URLSearchParams(w.location.search).has('edicao')?({pt:'A edição experimental ainda não possui um endereço público ou catálogo de citação arquivado.',en:'The experimental edition is not yet publicly available or archived for citation.',es:'La edición experimental aún no está disponible públicamente ni archivada para citar.'}[lang]):t.unavailable;input.value='';label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=true;
    }else{
     label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=false;
     const {record:r,selection:s}=result;

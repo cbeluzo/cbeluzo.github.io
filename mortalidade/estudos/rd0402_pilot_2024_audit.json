@@ -1,0 +1,1455 @@
+{
+  "benchmark": {
+    "catalog_gzip_bytes": 9433,
+    "catalog_json_bytes": 39379,
+    "count_serialization_and_gzip_seconds": 0.676,
+    "count_shards": 132,
+    "gzip_bytes": 623891,
+    "json_bytes": 2610539,
+    "whole_audit_seconds": 4.887
+  },
+  "blocks": 275,
+  "brazil_all_ages_residuals": {
+    "D96": 1,
+    "INV": 3,
+    "J48": 1,
+    "K39": 1
+  },
+  "brazil_unknown_sex_deaths": 522,
+  "catalog_sha256": "28d3d678b6a1405522cd0795f9821b04c78ea98367d8b301222e92889e826df4",
+  "categories_catalog": 2046,
+  "chapters": 22,
+  "direct_membership_reconciliations": 51678,
+  "examples": {
+    "0/all/all/block:C00-C97": {
+      "count": 256972,
+      "denominator": 212583750,
+      "garwood95": [
+        1.2041343451531166,
+        1.2134864571826318
+      ],
+      "percent": 16.824487075487326,
+      "rate_per_1000": 1.2088035891736786,
+      "standardized_age_unknown_count": 18,
+      "standardized_age_unknown_sensitivity": [
+        1.1481968477609195,
+        1.1482100392612682
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.143682581060462,
+        1.152569758405227
+      ],
+      "standardized_all_ages_rate_per_1000": 1.148119411238773
+    },
+    "0/all/all/block:E10-E14": {
+      "count": 70415,
+      "denominator": 212583750,
+      "garwood95": [
+        0.32879208871854393,
+        0.33368986485029845
+      ],
+      "percent": 4.610215344163722,
+      "rate_per_1000": 0.33123416065433037,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        0.3129074839856477,
+        0.31290968256903917
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.3105869280477543,
+        0.31521570696856405
+      ],
+      "standardized_all_ages_rate_per_1000": 0.3128945778986233
+    },
+    "0/all/all/block:I10-I15": {
+      "count": 63874,
+      "denominator": 212583750,
+      "garwood95": [
+        0.29813943979957613,
+        0.3028044149460293
+      ],
+      "percent": 4.181962577478003,
+      "rate_per_1000": 0.3004651108092693,
+      "standardized_age_unknown_count": 5,
+      "standardized_age_unknown_sensitivity": [
+        0.283339126151361,
+        0.28334279045701344
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.28112403573355815,
+        0.28552466052654135
+      ],
+      "standardized_all_ages_rate_per_1000": 0.28331761600632027
+    },
+    "0/all/all/block:I20-I25": {
+      "count": 118884,
+      "denominator": 212583750,
+      "garwood95": [
+        0.5560592505753639,
+        0.5624218052294303
+      ],
+      "percent": 7.783580784996945,
+      "rate_per_1000": 0.5592337137716311,
+      "standardized_age_unknown_count": 60,
+      "standardized_age_unknown_sensitivity": [
+        0.5295290331748569,
+        0.5295730048426864
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.5262647670201964,
+        0.5322905502703745
+      ],
+      "standardized_all_ages_rate_per_1000": 0.5292709114343688
+    },
+    "0/all/all/block:I60-I69": {
+      "count": 105155,
+      "denominator": 212583750,
+      "garwood95": [
+        0.4916668285905706,
+        0.4976510159137291
+      ],
+      "percent": 6.884714826607061,
+      "rate_per_1000": 0.49465210769873047,
+      "standardized_age_unknown_count": 21,
+      "standardized_age_unknown_sensitivity": [
+        0.46701699944737,
+        0.46703238953111037
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.4641075249900704,
+        0.46975925928289763
+      ],
+      "standardized_all_ages_rate_per_1000": 0.46692665683819917
+    },
+    "0/all/all/chapter:II": {
+      "count": 262692,
+      "denominator": 212583750,
+      "garwood95": [
+        1.2309896574348835,
+        1.2404452298384412
+      ],
+      "percent": 17.19898727812336,
+      "rate_per_1000": 1.2357106316922153,
+      "standardized_age_unknown_count": 18,
+      "standardized_age_unknown_sensitivity": [
+        1.1737585364597645,
+        1.1737717279601132
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.1691950889147464,
+        1.178180627885623
+      ],
+      "standardized_all_ages_rate_per_1000": 1.173681099937618
+    },
+    "0/all/all/chapter:IX": {
+      "count": 397555,
+      "denominator": 212583750,
+      "garwood95": [
+        1.8643012538121264,
+        1.8759323993235542
+      ],
+      "percent": 26.028746164155486,
+      "rate_per_1000": 1.8701100154644934,
+      "standardized_age_unknown_count": 129,
+      "standardized_age_unknown_sensitivity": [
+        1.7682503702647634,
+        1.768344909350597
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.7622020198935442,
+        1.773202272181134
+      ],
+      "standardized_all_ages_rate_per_1000": 1.767695408522714
+    },
+    "0/all/all/chapter:X": {
+      "count": 194590,
+      "denominator": 212583750,
+      "garwood95": [
+        0.9112943074971277,
+        0.9194330953581592
+      ],
+      "percent": 12.740208816599,
+      "rate_per_1000": 0.9153568887556081,
+      "standardized_age_unknown_count": 87,
+      "standardized_age_unknown_sensitivity": [
+        0.8651210105653142,
+        0.8651847694836671
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.860906291908728,
+        0.868600652815798
+      ],
+      "standardized_all_ages_rate_per_1000": 0.8647467340416064
+    },
+    "0/female/all/block:C00-C97": {
+      "count": 125314,
+      "denominator": 108921464,
+      "garwood95": [
+        1.1441374486509308,
+        1.1568864989625793
+      ],
+      "percent": 18.087004214537266,
+      "rate_per_1000": 1.1504986748984571,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        1.0111022157009943,
+        1.0111059678593646
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.0054820252369538,
+        1.0167350470246306
+      ],
+      "standardized_all_ages_rate_per_1000": 1.0110956566810914
+    },
+    "0/female/all/block:E10-E14": {
+      "count": 37467,
+      "denominator": 108921464,
+      "garwood95": [
+        0.3405074474823523,
+        0.3474827485092914
+      ],
+      "percent": 5.407742047225911,
+      "rate_per_1000": 0.3439817885664849,
+      "standardized_age_unknown_count": 2,
+      "standardized_age_unknown_sensitivity": [
+        0.28899514293819917,
+        0.28900264725493974
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.286050535289059,
+        0.2919386333646961
+      ],
+      "standardized_all_ages_rate_per_1000": 0.28898202489839336
+    },
+    "0/female/all/block:I10-I15": {
+      "count": 33547,
+      "denominator": 108921464,
+      "garwood95": [
+        0.30470545474473737,
+        0.3113062769030878
+      ],
+      "percent": 4.841954852491195,
+      "rate_per_1000": 0.30799255507619694,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        0.2505233475265183,
+        0.25052709968488857
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.2478304555824459,
+        0.25322778904467286
+      ],
+      "standardized_all_ages_rate_per_1000": 0.25051678850661535
+    },
+    "0/female/all/block:I20-I25": {
+      "count": 48043,
+      "denominator": 108921464,
+      "garwood95": [
+        0.43714385849842224,
+        0.44504129808388015
+      ],
+      "percent": 6.934212805265285,
+      "rate_per_1000": 0.4410792715749763,
+      "standardized_age_unknown_count": 9,
+      "standardized_age_unknown_sensitivity": [
+        0.37155652069394896,
+        0.3715902901192816
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.36816859316950634,
+        0.37485153322735904
+      ],
+      "standardized_all_ages_rate_per_1000": 0.3714974895148228
+    },
+    "0/female/all/block:I60-I69": {
+      "count": 51359,
+      "denominator": 108921464,
+      "garwood95": [
+        0.46745396847993925,
+        0.4756190940291652
+      ],
+      "percent": 7.41282258530108,
+      "rate_per_1000": 0.4715232252111485,
+      "standardized_age_unknown_count": 5,
+      "standardized_age_unknown_sensitivity": [
+        0.39315970303148867,
+        0.3931784638233401
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.3897181257641746,
+        0.39656069918010634
+      ],
+      "standardized_all_ages_rate_per_1000": 0.39312690793197413
+    },
+    "0/female/all/chapter:II": {
+      "count": 128243,
+      "denominator": 108921464,
+      "garwood95": [
+        1.1709543704484202,
+        1.1838514467167949
+      ],
+      "percent": 18.509756942439815,
+      "rate_per_1000": 1.1773896098201546,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        1.0344329760935689,
+        1.034436728251939
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.0287489957824751,
+        1.0401295930745171
+      ],
+      "standardized_all_ages_rate_per_1000": 1.034426417073666
+    },
+    "0/female/all/chapter:IX": {
+      "count": 186863,
+      "denominator": 108921464,
+      "garwood95": [
+        1.707805737137045,
+        1.7233719467414539
+      ],
+      "percent": 26.970584839212517,
+      "rate_per_1000": 1.7155755453305328,
+      "standardized_age_unknown_count": 30,
+      "standardized_age_unknown_sensitivity": [
+        1.4278463557518482,
+        1.4279589205029568
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.4211520368988197,
+        1.4341720913063287
+      ],
+      "standardized_all_ages_rate_per_1000": 1.4276495851547608
+    },
+    "0/female/all/chapter:X": {
+      "count": 96793,
+      "denominator": 108921464,
+      "garwood95": [
+        0.8830598537595543,
+        0.8942656645089423
+      ],
+      "percent": 13.970469372438082,
+      "rate_per_1000": 0.8886494584758795,
+      "standardized_age_unknown_count": 13,
+      "standardized_age_unknown_sensitivity": [
+        0.7286106414804537,
+        0.7286594195392675
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.7239161715652688,
+        0.7331593574487346
+      ],
+      "standardized_all_ages_rate_per_1000": 0.7285253742217159
+    },
+    "0/male/all/block:C00-C97": {
+      "count": 131648,
+      "denominator": 103662286,
+      "garwood95": [
+        1.2631190424998489,
+        1.2768490323481037
+      ],
+      "percent": 15.784999406479802,
+      "rate_per_1000": 1.2699700641369225,
+      "standardized_age_unknown_count": 17,
+      "standardized_age_unknown_sensitivity": [
+        1.345843981280275,
+        1.3459206392287195
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.3383952247176996,
+        1.3530099258948074
+      ],
+      "standardized_all_ages_rate_per_1000": 1.345685880440294
+    },
+    "0/male/all/block:E10-E14": {
+      "count": 32943,
+      "denominator": 103662286,
+      "garwood95": [
+        0.3143690134869435,
+        0.32124208716935354
+      ],
+      "percent": 3.949966846801046,
+      "rate_per_1000": 0.3177915640409474,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        0.3402940243100613,
+        0.34029853360114626
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.33660107457903027,
+        0.34400205214570473
+      ],
+      "standardized_all_ages_rate_per_1000": 0.34028472426065065
+    },
+    "0/male/all/block:I10-I15": {
+      "count": 30325,
+      "denominator": 103662286,
+      "garwood95": [
+        0.28925310931785236,
+        0.29584782053128683
+      ],
+      "percent": 3.6360606086040046,
+      "rate_per_1000": 0.2925364775382245,
+      "standardized_age_unknown_count": 4,
+      "standardized_age_unknown_sensitivity": [
+        0.3232244874104804,
+        0.32324252457482033
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.31953156942217714,
+        0.3268774202914236
+      ],
+      "standardized_all_ages_rate_per_1000": 0.32318728721283785
+    },
+    "0/male/all/block:I20-I25": {
+      "count": 70831,
+      "denominator": 103662286,
+      "garwood95": [
+        0.6782632706044148,
+        0.688336902443486
+      ],
+      "percent": 8.49285437652202,
+      "rate_per_1000": 0.6832861085081608,
+      "standardized_age_unknown_count": 47,
+      "standardized_age_unknown_sensitivity": [
+        0.7246648019255827,
+        0.724876738606577
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.7188771429374665,
+        0.7296116982853939
+      ],
+      "standardized_all_ages_rate_per_1000": 0.7242276996032827
+    },
+    "0/male/all/block:I60-I69": {
+      "count": 53784,
+      "denominator": 103662286,
+      "garwood95": [
+        0.5144629479091777,
+        0.5232423032461573
+      ],
+      "percent": 6.448866736130512,
+      "rate_per_1000": 0.5188386449436394,
+      "standardized_age_unknown_count": 16,
+      "standardized_age_unknown_sensitivity": [
+        0.5626113707849685,
+        0.5626835194423282
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.5576902894171102,
+        0.5672687875696985
+      ],
+      "standardized_all_ages_rate_per_1000": 0.5624625699943983
+    },
+    "0/male/all/chapter:II": {
+      "count": 134439,
+      "denominator": 103662286,
+      "garwood95": [
+        1.2899706718007977,
+        1.30384533740429
+      ],
+      "percent": 16.119648875848764,
+      "rate_per_1000": 1.2968940314513226,
+      "standardized_age_unknown_count": 17,
+      "standardized_age_unknown_sensitivity": [
+        1.3746241959769891,
+        1.3747008539254337
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.3670970098951167,
+        1.381868573692576
+      ],
+      "standardized_all_ages_rate_per_1000": 1.3744660951370082
+    },
+    "0/male/all/chapter:IX": {
+      "count": 210662,
+      "denominator": 103662286,
+      "garwood95": [
+        2.023526324945142,
+        2.040892015591605
+      ],
+      "percent": 25.259020607740702,
+      "rate_per_1000": 2.032195199708407,
+      "standardized_age_unknown_count": 95,
+      "standardized_age_unknown_sensitivity": [
+        2.191704970525904,
+        2.1921333531789777
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        2.1814178249712874,
+        2.2002589011506477
+      ],
+      "standardized_all_ages_rate_per_1000": 2.1908214658318936
+    },
+    "0/male/all/chapter:X": {
+      "count": 97779,
+      "denominator": 103662286,
+      "garwood95": [
+        0.9373425754952612,
+        0.9491766687210558
+      ],
+      "percent": 11.724002316527319,
+      "rate_per_1000": 0.9432456467340495,
+      "standardized_age_unknown_count": 69,
+      "standardized_age_unknown_sensitivity": [
+        1.0498159899710489,
+        1.0501271310559128
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.042553918642606,
+        1.0558291836273255
+      ],
+      "standardized_all_ages_rate_per_1000": 1.0491742865617149
+    },
+    "0/original/all/block:C00-C97": {
+      "count": 256972,
+      "denominator": 212583750,
+      "garwood95": [
+        1.2041343451531166,
+        1.2134864571826318
+      ],
+      "percent": 16.824487075487326,
+      "rate_per_1000": 1.2088035891736786,
+      "standardized_age_unknown_count": 18,
+      "standardized_age_unknown_sensitivity": [
+        1.1481968477609195,
+        1.1482100392612682
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.143682581060462,
+        1.152569758405227
+      ],
+      "standardized_all_ages_rate_per_1000": 1.148119411238773
+    },
+    "0/original/all/block:E10-E14": {
+      "count": 70415,
+      "denominator": 212583750,
+      "garwood95": [
+        0.32879208871854393,
+        0.33368986485029845
+      ],
+      "percent": 4.610215344163722,
+      "rate_per_1000": 0.33123416065433037,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        0.3129074839856477,
+        0.31290968256903917
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.3105869280477543,
+        0.31521570696856405
+      ],
+      "standardized_all_ages_rate_per_1000": 0.3128945778986233
+    },
+    "0/original/all/block:I10-I15": {
+      "count": 63874,
+      "denominator": 212583750,
+      "garwood95": [
+        0.29813943979957613,
+        0.3028044149460293
+      ],
+      "percent": 4.181962577478003,
+      "rate_per_1000": 0.3004651108092693,
+      "standardized_age_unknown_count": 5,
+      "standardized_age_unknown_sensitivity": [
+        0.283339126151361,
+        0.28334279045701344
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.28112403573355815,
+        0.28552466052654135
+      ],
+      "standardized_all_ages_rate_per_1000": 0.28331761600632027
+    },
+    "0/original/all/block:I20-I25": {
+      "count": 118884,
+      "denominator": 212583750,
+      "garwood95": [
+        0.5560592505753639,
+        0.5624218052294303
+      ],
+      "percent": 7.783580784996945,
+      "rate_per_1000": 0.5592337137716311,
+      "standardized_age_unknown_count": 60,
+      "standardized_age_unknown_sensitivity": [
+        0.5295290331748569,
+        0.5295730048426864
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.5262647670201964,
+        0.5322905502703745
+      ],
+      "standardized_all_ages_rate_per_1000": 0.5292709114343688
+    },
+    "0/original/all/block:I60-I69": {
+      "count": 105155,
+      "denominator": 212583750,
+      "garwood95": [
+        0.4916668285905706,
+        0.4976510159137291
+      ],
+      "percent": 6.884714826607061,
+      "rate_per_1000": 0.49465210769873047,
+      "standardized_age_unknown_count": 21,
+      "standardized_age_unknown_sensitivity": [
+        0.46701699944737,
+        0.46703238953111037
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.4641075249900704,
+        0.46975925928289763
+      ],
+      "standardized_all_ages_rate_per_1000": 0.46692665683819917
+    },
+    "0/original/all/chapter:II": {
+      "count": 262692,
+      "denominator": 212583750,
+      "garwood95": [
+        1.2309896574348835,
+        1.2404452298384412
+      ],
+      "percent": 17.19898727812336,
+      "rate_per_1000": 1.2357106316922153,
+      "standardized_age_unknown_count": 18,
+      "standardized_age_unknown_sensitivity": [
+        1.1737585364597645,
+        1.1737717279601132
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.1691950889147464,
+        1.178180627885623
+      ],
+      "standardized_all_ages_rate_per_1000": 1.173681099937618
+    },
+    "0/original/all/chapter:IX": {
+      "count": 397555,
+      "denominator": 212583750,
+      "garwood95": [
+        1.8643012538121264,
+        1.8759323993235542
+      ],
+      "percent": 26.028746164155486,
+      "rate_per_1000": 1.8701100154644934,
+      "standardized_age_unknown_count": 129,
+      "standardized_age_unknown_sensitivity": [
+        1.7682503702647634,
+        1.768344909350597
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.7622020198935442,
+        1.773202272181134
+      ],
+      "standardized_all_ages_rate_per_1000": 1.767695408522714
+    },
+    "0/original/all/chapter:X": {
+      "count": 194590,
+      "denominator": 212583750,
+      "garwood95": [
+        0.9112943074971277,
+        0.9194330953581592
+      ],
+      "percent": 12.740208816599,
+      "rate_per_1000": 0.9153568887556081,
+      "standardized_age_unknown_count": 87,
+      "standardized_age_unknown_sensitivity": [
+        0.8651210105653142,
+        0.8651847694836671
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.860906291908728,
+        0.868600652815798
+      ],
+      "standardized_all_ages_rate_per_1000": 0.8647467340416064
+    },
+    "35/all/60+/block:C00-C97": {
+      "count": 46856,
+      "denominator": 7919357,
+      "garwood95": [
+        5.863189310048276,
+        5.970460673178719
+      ],
+      "percent": 17.896948168519156,
+      "rate_per_1000": 5.916641969796285,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        1.2113988573322731,
+        1.2114186321582912
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.2018250148124414,
+        1.2209231832885894
+      ],
+      "standardized_all_ages_rate_per_1000": 1.2113429023379034
+    },
+    "35/all/60+/block:E10-E14": {
+      "count": 10834,
+      "denominator": 7919357,
+      "garwood95": [
+        1.3423997683874522,
+        1.3940476108935813
+      ],
+      "percent": 4.138115427218212,
+      "rate_per_1000": 1.3680403598423456,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        0.24961756324869638,
+        0.24962415485736902
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.2452961587877222,
+        0.2539640826665657
+      ],
+      "standardized_all_ages_rate_per_1000": 0.24959891158390646
+    },
+    "35/all/60+/block:I10-I15": {
+      "count": 8675,
+      "denominator": 7919357,
+      "garwood95": [
+        1.0724858814793845,
+        1.118715350087987
+      ],
+      "percent": 3.3134716015431036,
+      "rate_per_1000": 1.0954172163219817,
+      "standardized_age_unknown_count": 0,
+      "standardized_age_unknown_sensitivity": [
+        0.1958106271845845,
+        0.1958106271845845
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.1919951888068242,
+        0.19968864688083937
+      ],
+      "standardized_all_ages_rate_per_1000": 0.1958106271845845
+    },
+    "35/all/60+/block:I20-I25": {
+      "count": 25992,
+      "denominator": 7919357,
+      "garwood95": [
+        3.242303907373606,
+        3.3222316198324595
+      ],
+      "percent": 9.927810244070127,
+      "rate_per_1000": 3.2820846439931928,
+      "standardized_age_unknown_count": 19,
+      "standardized_age_unknown_sensitivity": [
+        0.6575026172812709,
+        0.6576278578460509
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.6501435253095091,
+        0.6642153775772287
+      ],
+      "standardized_all_ages_rate_per_1000": 0.6571482356502623
+    },
+    "35/all/60+/block:I60-I69": {
+      "count": 18211,
+      "denominator": 7919357,
+      "garwood95": [
+        2.266276786466565,
+        2.3332003630359113
+      ],
+      "percent": 6.955807646766739,
+      "rate_per_1000": 2.2995553805694073,
+      "standardized_age_unknown_count": 6,
+      "standardized_age_unknown_sensitivity": [
+        0.4297261287478581,
+        0.4297656783998939
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.42395888441212265,
+        0.43533196346824105
+      ],
+      "standardized_all_ages_rate_per_1000": 0.42961421875911854
+    },
+    "35/all/60+/chapter:II": {
+      "count": 47996,
+      "denominator": 7919357,
+      "garwood95": [
+        6.0064926021478495,
+        6.115059536011772
+      ],
+      "percent": 18.33237844238188,
+      "rate_per_1000": 6.060593050673179,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        1.2396862771296282,
+        1.2397060519556462
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.2300012418162016,
+        1.2493217981549751
+      ],
+      "standardized_all_ages_rate_per_1000": 1.2396303221352585
+    },
+    "35/all/60+/chapter:IX": {
+      "count": 79235,
+      "denominator": 7919357,
+      "garwood95": [
+        9.93568583172049,
+        10.075143050674837
+      ],
+      "percent": 30.264313815362286,
+      "rate_per_1000": 10.005231485333972,
+      "standardized_age_unknown_count": 41,
+      "standardized_age_unknown_sensitivity": [
+        1.9290524427311717,
+        1.9293226986867498
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.9162673694787236,
+        1.9403704887302917
+      ],
+      "standardized_all_ages_rate_per_1000": 1.9282877244747847
+    },
+    "35/all/60+/chapter:X": {
+      "count": 42097,
+      "denominator": 7919357,
+      "garwood95": [
+        5.265050095747271,
+        5.366734666441991
+      ],
+      "percent": 16.079217753332568,
+      "rate_per_1000": 5.315709343574232,
+      "standardized_age_unknown_count": 35,
+      "standardized_age_unknown_sensitivity": [
+        0.9756524808406419,
+        0.9758831871441841
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.9664277814154423,
+        0.9836342739962048
+      ],
+      "standardized_all_ages_rate_per_1000": 0.9749996725729945
+    },
+    "35/female/60+/block:C00-C97": {
+      "count": 22242,
+      "denominator": 4526524,
+      "garwood95": [
+        4.849337843812146,
+        4.978711421077351
+      ],
+      "percent": 16.702837875385807,
+      "rate_per_1000": 4.91370420216484,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        1.0530730719234749,
+        1.0530957781475905
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.0412016299438784,
+        1.0650047010441677
+      ],
+      "standardized_all_ages_rate_per_1000": 1.0530440792602642
+    },
+    "35/female/60+/block:E10-E14": {
+      "count": 5908,
+      "denominator": 4526524,
+      "garwood95": [
+        1.2721239645829412,
+        1.3389098070518628
+      ],
+      "percent": 4.43666784316965,
+      "rate_per_1000": 1.3051957749478407,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        0.22235299989576957,
+        0.22237570611988508
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.2170368652210736,
+        0.22772655883079243
+      ],
+      "standardized_all_ages_rate_per_1000": 0.22232400723255882
+    },
+    "35/female/60+/block:I10-I15": {
+      "count": 4909,
+      "denominator": 4526524,
+      "garwood95": [
+        1.0543689096782016,
+        1.1152668339028984
+      ],
+      "percent": 3.686459451949866,
+      "rate_per_1000": 1.0844966247831669,
+      "standardized_age_unknown_count": 0,
+      "standardized_age_unknown_sensitivity": [
+        0.17455938816939368,
+        0.17455938816939368
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.1699348386171248,
+        0.17929796394514916
+      ],
+      "standardized_all_ages_rate_per_1000": 0.17455938816939368
+    },
+    "35/female/60+/block:I20-I25": {
+      "count": 11659,
+      "denominator": 4526524,
+      "garwood95": [
+        2.5291632174538576,
+        2.6228923929715426
+      ],
+      "percent": 8.755435068299754,
+      "rate_per_1000": 2.5757070988688007,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        0.45599364163595196,
+        0.4560617603082984
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.448290314131595,
+        0.4636386519109803
+      ],
+      "standardized_all_ages_rate_per_1000": 0.4559066636463197
+    },
+    "35/female/60+/block:I60-I69": {
+      "count": 9230,
+      "denominator": 4526524,
+      "garwood95": [
+        1.9977027699645278,
+        2.0811233870040935
+      ],
+      "percent": 6.931354805764364,
+      "rate_per_1000": 2.0390922482682075,
+      "standardized_age_unknown_count": 2,
+      "standardized_age_unknown_sensitivity": [
+        0.35733954197833,
+        0.35738495442656104
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.35056061395832905,
+        0.3641178920238115
+      ],
+      "standardized_all_ages_rate_per_1000": 0.3572815566519085
+    },
+    "35/female/60+/chapter:II": {
+      "count": 22804,
+      "denominator": 4526524,
+      "garwood95": [
+        4.972684173954047,
+        5.103679231913632
+      ],
+      "percent": 17.124877030406346,
+      "rate_per_1000": 5.037861281636859,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        1.0782326311204773,
+        1.078255337344593
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.0662214236417786,
+        1.0903040067332057
+      ],
+      "standardized_all_ages_rate_per_1000": 1.0782036384572666
+    },
+    "35/female/60+/chapter:IX": {
+      "count": 40040,
+      "denominator": 4526524,
+      "garwood95": [
+        8.759206681834229,
+        8.932713034027412
+      ],
+      "percent": 30.06841239683696,
+      "rate_per_1000": 8.845639612205746,
+      "standardized_age_unknown_count": 11,
+      "standardized_age_unknown_sensitivity": [
+        1.5321730516200944,
+        1.5324228200853647
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.5179186419477366,
+        1.5459044864383302
+      ],
+      "standardized_all_ages_rate_per_1000": 1.531854132324776
+    },
+    "35/female/60+/chapter:X": {
+      "count": 21518,
+      "denominator": 4526524,
+      "garwood95": [
+        4.690451417439126,
+        4.817705609923667
+      ],
+      "percent": 16.15914330557287,
+      "rate_per_1000": 4.753758071314766,
+      "standardized_age_unknown_count": 4,
+      "standardized_age_unknown_sensitivity": [
+        0.78737542096976,
+        0.787466245866222
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.7773169597737233,
+        0.7973164638972456
+      ],
+      "standardized_all_ages_rate_per_1000": 0.787259450316917
+    },
+    "35/male/60+/block:C00-C97": {
+      "count": 24612,
+      "denominator": 3392833,
+      "garwood95": [
+        7.163766957765691,
+        7.3453174996535395
+      ],
+      "percent": 19.133503844270134,
+      "rate_per_1000": 7.254114776648305,
+      "standardized_age_unknown_count": 2,
+      "standardized_age_unknown_sensitivity": [
+        1.4519118771142414,
+        1.4519711535335413
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.4357199121932138,
+        1.4680985944535596
+      ],
+      "standardized_all_ages_rate_per_1000": 1.4518291335765792
+    },
+    "35/male/60+/block:E10-E14": {
+      "count": 4924,
+      "denominator": 3392833,
+      "garwood95": [
+        1.4110380697446818,
+        1.4924081780794496
+      ],
+      "percent": 3.8279446176331113,
+      "rate_per_1000": 1.4512945376327098,
+      "standardized_age_unknown_count": 0,
+      "standardized_age_unknown_sensitivity": [
+        0.28456850644503734,
+        0.28456850644503734
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.27737186552449167,
+        0.29192838699061696
+      ],
+      "standardized_all_ages_rate_per_1000": 0.28456850644503734
+    },
+    "35/male/60+/block:I10-I15": {
+      "count": 3766,
+      "denominator": 3392833,
+      "garwood95": [
+        1.0748160516201046,
+        1.146015400454401
+      ],
+      "percent": 2.927709063770572,
+      "rate_per_1000": 1.1099868458011344,
+      "standardized_age_unknown_count": 0,
+      "standardized_age_unknown_sensitivity": [
+        0.22118166593990402,
+        0.22118166593990402
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.21473790564319178,
+        0.22779186401422274
+      ],
+      "standardized_all_ages_rate_per_1000": 0.22118166593990402
+    },
+    "35/male/60+/block:I20-I25": {
+      "count": 14332,
+      "denominator": 3392833,
+      "garwood95": [
+        4.15532060867893,
+        4.293931824951593
+      ],
+      "percent": 11.141775438651045,
+      "rate_per_1000": 4.224198479559707,
+      "standardized_age_unknown_count": 15,
+      "standardized_age_unknown_sensitivity": [
+        0.9150761939910854,
+        0.9155207671358339
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.901685213184441,
+        0.9273863434626702
+      ],
+      "standardized_all_ages_rate_per_1000": 0.9144556174586178
+    },
+    "35/male/60+/block:I60-I69": {
+      "count": 8979,
+      "denominator": 3392833,
+      "garwood95": [
+        2.5920012878116947,
+        2.701776694339236
+      ],
+      "percent": 6.980323867125854,
+      "rate_per_1000": 2.6464609369220353,
+      "standardized_age_unknown_count": 4,
+      "standardized_age_unknown_sensitivity": [
+        0.528701477990282,
+        0.5288200308288816
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.5186794257007643,
+        0.5385560333695785
+      ],
+      "standardized_all_ages_rate_per_1000": 0.5285359909149573
+    },
+    "35/male/60+/chapter:II": {
+      "count": 25190,
+      "denominator": 3392833,
+      "garwood95": [
+        7.333068069069496,
+        7.516734581094942
+      ],
+      "percent": 19.582844215714474,
+      "rate_per_1000": 7.424473883624687,
+      "standardized_age_unknown_count": 2,
+      "standardized_age_unknown_sensitivity": [
+        1.4850327237392624,
+        1.4850920001585624
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.4686533979150682,
+        1.50140684027953
+      ],
+      "standardized_all_ages_rate_per_1000": 1.4849499802016002
+    },
+    "35/male/60+/chapter:IX": {
+      "count": 39192,
+      "denominator": 3392833,
+      "garwood95": [
+        11.437325252460132,
+        11.666346296521636
+      ],
+      "percent": 30.468075843679305,
+      "rate_per_1000": 11.551408513180577,
+      "standardized_age_unknown_count": 29,
+      "standardized_age_unknown_sensitivity": [
+        2.438171534764759,
+        2.439031042844606
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        2.4158473923998667,
+        2.4582582673140796
+      ],
+      "standardized_all_ages_rate_per_1000": 2.436971753468655
+    },
+    "35/male/60+/chapter:X": {
+      "count": 20576,
+      "denominator": 3392833,
+      "garwood95": [
+        5.981963896284706,
+        6.147988014418314
+      ],
+      "percent": 15.995895299029021,
+      "rate_per_1000": 6.064548417207685,
+      "standardized_age_unknown_count": 31,
+      "standardized_age_unknown_sensitivity": [
+        1.2477858082286986,
+        1.2487045927278453
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.2309687202569901,
+        1.262205538950103
+      ],
+      "standardized_all_ages_rate_per_1000": 1.246503283394932
+    },
+    "35/original/60+/block:C00-C97": {
+      "count": 46856,
+      "denominator": 7919357,
+      "garwood95": [
+        5.863189310048276,
+        5.970460673178719
+      ],
+      "percent": 17.896948168519156,
+      "rate_per_1000": 5.916641969796285,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        1.2113988573322731,
+        1.2114186321582912
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.2018250148124414,
+        1.2209231832885894
+      ],
+      "standardized_all_ages_rate_per_1000": 1.2113429023379034
+    },
+    "35/original/60+/block:E10-E14": {
+      "count": 10834,
+      "denominator": 7919357,
+      "garwood95": [
+        1.3423997683874522,
+        1.3940476108935813
+      ],
+      "percent": 4.138115427218212,
+      "rate_per_1000": 1.3680403598423456,
+      "standardized_age_unknown_count": 1,
+      "standardized_age_unknown_sensitivity": [
+        0.24961756324869638,
+        0.24962415485736902
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.2452961587877222,
+        0.2539640826665657
+      ],
+      "standardized_all_ages_rate_per_1000": 0.24959891158390646
+    },
+    "35/original/60+/block:I10-I15": {
+      "count": 8675,
+      "denominator": 7919357,
+      "garwood95": [
+        1.0724858814793845,
+        1.118715350087987
+      ],
+      "percent": 3.3134716015431036,
+      "rate_per_1000": 1.0954172163219817,
+      "standardized_age_unknown_count": 0,
+      "standardized_age_unknown_sensitivity": [
+        0.1958106271845845,
+        0.1958106271845845
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.1919951888068242,
+        0.19968864688083937
+      ],
+      "standardized_all_ages_rate_per_1000": 0.1958106271845845
+    },
+    "35/original/60+/block:I20-I25": {
+      "count": 25992,
+      "denominator": 7919357,
+      "garwood95": [
+        3.242303907373606,
+        3.3222316198324595
+      ],
+      "percent": 9.927810244070127,
+      "rate_per_1000": 3.2820846439931928,
+      "standardized_age_unknown_count": 19,
+      "standardized_age_unknown_sensitivity": [
+        0.6575026172812709,
+        0.6576278578460509
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.6501435253095091,
+        0.6642153775772287
+      ],
+      "standardized_all_ages_rate_per_1000": 0.6571482356502623
+    },
+    "35/original/60+/block:I60-I69": {
+      "count": 18211,
+      "denominator": 7919357,
+      "garwood95": [
+        2.266276786466565,
+        2.3332003630359113
+      ],
+      "percent": 6.955807646766739,
+      "rate_per_1000": 2.2995553805694073,
+      "standardized_age_unknown_count": 6,
+      "standardized_age_unknown_sensitivity": [
+        0.4297261287478581,
+        0.4297656783998939
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.42395888441212265,
+        0.43533196346824105
+      ],
+      "standardized_all_ages_rate_per_1000": 0.42961421875911854
+    },
+    "35/original/60+/chapter:II": {
+      "count": 47996,
+      "denominator": 7919357,
+      "garwood95": [
+        6.0064926021478495,
+        6.115059536011772
+      ],
+      "percent": 18.33237844238188,
+      "rate_per_1000": 6.060593050673179,
+      "standardized_age_unknown_count": 3,
+      "standardized_age_unknown_sensitivity": [
+        1.2396862771296282,
+        1.2397060519556462
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.2300012418162016,
+        1.2493217981549751
+      ],
+      "standardized_all_ages_rate_per_1000": 1.2396303221352585
+    },
+    "35/original/60+/chapter:IX": {
+      "count": 79235,
+      "denominator": 7919357,
+      "garwood95": [
+        9.93568583172049,
+        10.075143050674837
+      ],
+      "percent": 30.264313815362286,
+      "rate_per_1000": 10.005231485333972,
+      "standardized_age_unknown_count": 41,
+      "standardized_age_unknown_sensitivity": [
+        1.9290524427311717,
+        1.9293226986867498
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        1.9162673694787236,
+        1.9403704887302917
+      ],
+      "standardized_all_ages_rate_per_1000": 1.9282877244747847
+    },
+    "35/original/60+/chapter:X": {
+      "count": 42097,
+      "denominator": 7919357,
+      "garwood95": [
+        5.265050095747271,
+        5.366734666441991
+      ],
+      "percent": 16.079217753332568,
+      "rate_per_1000": 5.315709343574232,
+      "standardized_age_unknown_count": 35,
+      "standardized_age_unknown_sensitivity": [
+        0.9756524808406419,
+        0.9758831871441841
+      ],
+      "standardized_all_ages_fay_feuer95": [
+        0.9664277814154423,
+        0.9836342739962048
+      ],
+      "standardized_all_ages_rate_per_1000": 0.9749996725729945
+    }
+  },
+  "geographic_group_reconciliations": 209496,
+  "geographic_profile_reconciliations": 696,
+  "group_measures_per_row_including_total": 301,
+  "manifest_sha256": {
+    "60plus_r1": "828819a4cf6894032c9645cd56644c7d9bc92cbbe60493ba12dca98235119213",
+    "sex_candidate_r2": "7e2b758d07e258ca659dbc4ffdfacbae62e167711097569ec603296aed4b16b1",
+    "v1": "d94d4a2e65167f3b04cde98d2093003cd7109e7e2ece08e17ac4656d0d314a28"
+  },
+  "max_garwood_quantile_absolute_difference": 0.0,
+  "missing_denominator_cells": 119196,
+  "modes": [
+    "original",
+    "all",
+    "male",
+    "female"
+  ],
+  "nonterminal_blocks": 11,
+  "numpy": "2.3.5",
+  "observed_codes": 1392,
+  "overlapping_categories": 455,
+  "profile_cross_edition_cause_reconciliations": 957,
+  "profile_mode_rows": 3828,
+  "profiles_per_mode": 29,
+  "proportion_cells": 1152228,
+  "rate_cells": 1033032,
+  "raw_sha256": {
+    "60plus_r1/0": "09f36411c24c976554de0c54a197ebe055f5330d8da05d19e7b6333ef3f4ca03",
+    "60plus_r1/1": "4aaa6e661a4144bbd26b7f081f4ccb0eb203916efe5513facccd9440eaed4991",
+    "60plus_r1/11": "91bc9248a6079254329a34796029820771fae1e5901aa7f39aec8d6dbde8f605",
+    "60plus_r1/12": "a3a7db7f5ba375e822c42aa5999d255c0e5716e686b24e38459231b2c4fb4df4",
+    "60plus_r1/13": "ca860962b60b8343f26ddd3139c557d972b8bc9ffb5afbd305f8008e39d6150c",
+    "60plus_r1/14": "c4073060d56a7c01d146836fb5f34612adcd3e681086550a7a97426a90c0f5c9",
+    "60plus_r1/15": "274f581ae82e0b884914691eb19fdf90d7e824eafd7e8ed15f7f3eb15e2503be",
+    "60plus_r1/16": "9e35ad4df00f31b9e3f8eb3e22d0ea0e3dbc0a4a476ceea79acdbe07dfa7e200",
+    "60plus_r1/17": "37178c42b18ce672f86921d4d45b9c45dd1c34d67c071ff1660babf4d003bd4f",
+    "60plus_r1/2": "42af29cf9110f2344680f16c6b7293ff4417921b402870658b84d2b92554b2ec",
+    "60plus_r1/21": "a38c0ce515c33ce8382a0ed48ecb43b4b67fa7f72acbeb9c1b8cf9e5a0c1d82b",
+    "60plus_r1/22": "1b722979ea9a002f927cf62986b41d4877693f41180b722fa0143978da9378eb",
+    "60plus_r1/23": "c3f68a1a38a5f5357f93f195659ac35600c02c8a7b0848fc0ad3cf56848b2226",
+    "60plus_r1/24": "c4b2680ec493d70fee683a46095983eb913cc526baf8a0772de3a81cdee5858a",
+    "60plus_r1/25": "b31f7dec9176a38d989a2fd1a4cda58719b92702149dae4fc86e3ddc9c2cc104",
+    "60plus_r1/26": "e2e2b45b62f04679c17d16b377ea30ea1096fa57b053f2aaa9dc5f0f19db09ff",
+    "60plus_r1/27": "16cc68bfe488579faf1664543b3fe037ba9131d0c9f945b3efb17f6ff459b0b7",
+    "60plus_r1/28": "9008531243e5906a8a52f41f2b377371c393ee547f815c0ebf9eaa470aa5ae6a",
+    "60plus_r1/29": "acda73aaec0eb2136e8bc982e9c6dea126c69e3ff37bb62703f27cff8d26e38e",
+    "60plus_r1/3": "968efa6c3432d77b3aaa3bca90b02beea65b7f8c9968144985fa25b3802e4fc7",
+    "60plus_r1/31": "39079d7d25dfb5908982e75bc328718142aafb31c0d3422be9564c7805d9f917",
+    "60plus_r1/32": "d2fbf805ba852ea97ad116450bd18b7427a3022a20fc1de2bcff6e7daa733369",
+    "60plus_r1/33": "37803a10ef59b0ebf732a7fc51163f54951452e35f7d9132a762beab5e6564b5",
+    "60plus_r1/35": "4bbbc624abf37ccf5b2746ec1fb7a789d45903a2d264ad8b64691a305d5176a4",
+    "60plus_r1/4": "f3d4ef302800dd976d50bc03fa9e4565e9cbb724f97c5138781c0b2abd16ac4b",
+    "60plus_r1/41": "376e538a53ed8dd05e80b962b89f64bee895ed4c9403ab67ad6e715bee5558ab",
+    "60plus_r1/42": "1906a7111c74f87015647b5dfb7d49fbbd56a88e5d0af8c903f6d96060fc389f",
+    "60plus_r1/43": "2ebbe1f2fac796af65553b0785d3af9427c4de18ec1b16f413a81e10b583b36b",
+    "60plus_r1/5": "b4fe3ec8fcecc87db62a92bc9a46ad97fc91efed93691cb4d0e2cf2f576a2293",
+    "60plus_r1/50": "4279fd032c8f37c44f8f6c064e82eb9eb0156e703786da2aca646c30f2deb672",
+    "60plus_r1/51": "6a4ff2bcd605842ed4c41083d0e01ca8132c7cdfe533b309fd84989eecaaf7ce",
+    "60plus_r1/52": "713bd8235852ab5e1533286fb28ae606540b9262885492247a3d3e343ffd03e3",
+    "60plus_r1/53": "a6e3f5267436333a55da859e9085cdf96194d087dbc4d9f50d1e34698354f342",
+    "sex_candidate_r2/0": "dc69c62ade261b9ccba805c9c1a97668852fe849bc9efbb42b45456f3d5730d8",
+    "sex_candidate_r2/1": "ab87c07a4ba42d84396759dacf7373ebb935360399f7a5e28ac653605aa7d7b3",
+    "sex_candidate_r2/11": "b82ac4459ac5b3edaecd96293431ae8a4bd4dbae92cc4bf85781a0774859a667",
+    "sex_candidate_r2/12": "2baae743d085129a5e8eccfb830b61fde32d20f7e1d757124ebcbf5abefd606f",
+    "sex_candidate_r2/13": "b339548111d9402244004cc4e78282dae96450f08cc808a20d9609ef41c1645a",
+    "sex_candidate_r2/14": "36e4d5c88794abea31cc813b5a59b46eb450873d49d1fb06e765c5f05bc36935",
+    "sex_candidate_r2/15": "749c4b451ed41516af6c0d63320b1544eeee0638c5fc0d22dec5742d0af5b412",
+    "sex_candidate_r2/16": "b8d3166697ae7a1447a42ca47dd5e3f8bd8aed55807dfa48ef1c43575e067d86",
+    "sex_candidate_r2/17": "f85a451b29725f3abbcde5e39579e235a1c0de704a9ddbcc3bceab03f93391ee",
+    "sex_candidate_r2/2": "2faed30ee965abf95019e68e5e5bc5b81c51543655828bdf6041e13b7afc5fe7",
+    "sex_candidate_r2/21": "6b13e5d691605d605e5d71150fd7cbb851fa268756011ec01d5bc163fd40f467",
+    "sex_candidate_r2/22": "38ba4a6b7fd41eed57eb7ebdbba9c9b04e0ad752003beeb67d3a9cf98176dfff",
+    "sex_candidate_r2/23": "4b356f888ea03b09ec81f68ecf3b8491e121f03c38bfa66be5a67d61b622307f",
+    "sex_candidate_r2/24": "c101ad8a3921ab675f868158c60b71f5a386caedcc64dc1b1b8de43421bd8007",
+    "sex_candidate_r2/25": "93a220eaaaf13adaf81ec8f52222c68070d9bf7a7c86c2bbfa18d79de4708e8b",
+    "sex_candidate_r2/26": "f46827aa633930b7d4936a7f9bd57eaaca3fbcb5e10da6faabb2519348d72562",
+    "sex_candidate_r2/27": "68031fbcd7e60762c06c5caecbfd9ad4dda73443c1b1307447982c2f45559e69",
+    "sex_candidate_r2/28": "19fec75f68164901e8f4909761a4c0278ce7f324d1c7b55c8b68aaaaac318fbb",
+    "sex_candidate_r2/29": "1db1add308161272c49148261a9bc60e588390bfd2043e21a12429dc84d2a80f",
+    "sex_candidate_r2/3": "346f75a6f9f78b8b261f9851509cef05fd232f1026d0682a712bb015da7056e7",
+    "sex_candidate_r2/31": "bc391bc12bcde36cb1409f6e07fd0809d8b86bc28f87958dea537f41c436fcb6",
+    "sex_candidate_r2/32": "4ea6df4ee5dbccb0954d680174438006ddc3d660996d1974d5e9fc5401855c23",
+    "sex_candidate_r2/33": "8cdc9f8d21ff116bb0a9cba3ce4a05966c4d58b7d301f67dff463d688a93fad8",
+    "sex_candidate_r2/35": "9c9a9a7c09ed4294706ecabdf8831b10dc7751b63bbc505359aa8cda76b45eaf",
+    "sex_candidate_r2/4": "0cf19d84b1ea72cfe09da2cc0570f3bc52f629c252ba3e4d0b27ba77d157a54b",
+    "sex_candidate_r2/41": "e6b699e4d7d0d5acee3a9508a9a92975604c35ea0e86d4f9e633f4e8bf9f28ca",
+    "sex_candidate_r2/42": "65fc595a6f062d280d9b472330826b41665b010d07b6baf792c27245cf419d88",
+    "sex_candidate_r2/43": "e94008a2f63c521c71890b769d1173405e8efa49c7f91126f35e48459e579958",
+    "sex_candidate_r2/5": "ca33112018543c869fbe1859df5cdd7e229aa04ae4065de30d8a64d8409a225b",
+    "sex_candidate_r2/50": "99c3e0568639b4f9b5e1bbed16375749be8fd3d74d47ae43465069496c596516",
+    "sex_candidate_r2/51": "44eafe44d86b29f2c50ac8502e4ce1822d395250b575acc5895553e3cb737f09",
+    "sex_candidate_r2/52": "6c93f91a3bb8485c8b5dca5b9dbb52b180da5b9ff5b919e5eab707fab0837b8a",
+    "sex_candidate_r2/53": "c17213da631b6a00fca0eccc2f83aa6f82a71410ef56f418cf82bc7f2e943454",
+    "v1/0": "012fc48d86726a3a6d2635b169574ad045e2a39d5c9cf5b3b1978f1a3b906b50",
+    "v1/1": "0d4695faa01759afb24549625cefe7e79cac69073e5fc1479f5799dec8ac39bc",
+    "v1/11": "34f447d9e9092576ec8937d205f2a8f4df28d4cbfeb9215e6296270e624ce137",
+    "v1/12": "180a33de85cbb524c7b2dd81d670c3a3341c8e7c42d664f3be3813837d756571",
+    "v1/13": "6237141b081aa493a014cac69dc474eae9e167e1175b6784be93cbc4ba6096f4",
+    "v1/14": "3d5f77fb4ca540617c0b077352e11c643b4a77a852a13b6cf3cfd06841f877a8",
+    "v1/15": "468815e6af815939ce545873c78ca3100603025aed0c453d5a53ab826d1a0b90",
+    "v1/16": "9e501ce23a69f95b203c74cfb31e6e2e0af23bcc99fc94bcd5d2b37ca45340f8",
+    "v1/17": "575df407b1fc4eb3849741b9218861ecd140c99c6ac5c52e39b57dd9099a8671",
+    "v1/2": "84f1d74827b6bbd72401b4522fe00ee95a2702d255ca1b6e3b46d94fdd99f787",
+    "v1/21": "3c13b5115022dc43b2628340abc135b165aaec559e62f60faf683e71788c96fd",
+    "v1/22": "28cebbaf16e72bf64a18903eb1165ca2accdd580a8b617f84bc7af0290968eba",
+    "v1/23": "1bdfbaabcc5307273599fb7d45c9cbda3420443e1f71f96478c15e3db15d1f98",
+    "v1/24": "1367ac8557ee90423e7b4cbe70031b795261f8e2106af5df8740e28061797fd6",
+    "v1/25": "dc237e988b0a9bc63b45bd21b6a45ca2604ada175b4033c27218dc993a329214",
+    "v1/26": "a00a1a3d082d75d3a29ba9c939e911a515bd58941bf9713ee2958155956c3103",
+    "v1/27": "e4020d9cd9c57a40dde3e28bf9a5fe20ef41cd23890ce72484613a914a642a24",
+    "v1/28": "80d8962f44a51bcdaee5e00adacfb2b4a1fd8537964ad8f6cb18b156551192fd",
+    "v1/29": "1b9121a44d5fc56f0ced821436e19b9b657bd666af05248a3570480bca662eed",
+    "v1/3": "b6a180c3df52e98941a75b5852cc9eaec0876d30f9fe05e2defc4a889f692fc3",
+    "v1/31": "a13cd229a0f015db7904cdae0d37d1e80fa4b12a1b1c725a27e49dd1fee62c25",
+    "v1/32": "ef3807f760121c2781fb05b51a146a59e8a4a3808ae6dcdd6ae740049d9093c7",
+    "v1/33": "fd7ddb37e6a8e3b86be6eafecf5d24ea94e0d7f566cd9ee54967538b643f79a0",
+    "v1/35": "460c926a5629207ce6e0a58147d40f5e3ae0ccff0eed4c098808b810891b89a3",
+    "v1/4": "72161723c23ae8cfacad37a4e2727e4361a10f89dd08f100d2a48ac96b70dc5a",
+    "v1/41": "56f64de5e22438014189ee9de8169c512b3157355faf788d028b95dfd725eee6",
+    "v1/42": "d05ee5cc38172cbf49fddf80ca7efe2c6f360c2746f08fa4c3b9baeebb02aa1a",
+    "v1/43": "430a598f59c57a892c92c087907e8b0a27d55cec4ca5ef902d228fd0cc306c9d",
+    "v1/5": "aa89c85a6f1aabc86ea6c44ceb5d41f27f46fc3524f80ecffa12e89f0bd79e40",
+    "v1/50": "0381a9da1acec5cb707a044cc89759105b6b74eb85da5194e9903d40537fe0fc",
+    "v1/51": "d0583469b13f7618a835ca561af6f311551340cbc08e6cc101571d2d9c514f51",
+    "v1/52": "aa03aadaabb382549187f2f98a0e53877f16f88f74a2bbcd9c3d28ea8bc7ca7c",
+    "v1/53": "47f6723e39dc239c7d7ec72f4cfc8f8c2fc830b46941bd79189cdf566d59e47b"
+  },
+  "scipy": "1.17.0",
+  "sex_specific_age_and_infant_identities": 495,
+  "source_hashes_latin1": {
+    "CID-10-CAPITULOS.CSV": "8989adc28a080701ee4819199808bb247b12abdc18df8a90f766f4153bec02df",
+    "CID-10-CATEGORIAS.CSV": "173e82ac3075b88da286f5bf3ca12621ef657ec1a2423490388a259188e403c9",
+    "CID-10-GRUPOS.CSV": "32a9857b3610eb9306c9aed04f78b430f4f9d844a8f8c10ead0c52eadd7f7d0a"
+  },
+  "standard_population": "BR2022_IBGE2024_19",
+  "standard_population_js_sha256": "06045a045d7ef9b8b8131e18f5745fb7edeb4e65f64a34580884973ad38b379a",
+  "standardized_cells": 39732,
+  "standardized_reference_formula_checks": 39732,
+  "standardized_zero_cells": 12053,
+  "status": "pilot_experimental",
+  "taxonomy": "rd0402-br2008-a97-pilot-r1",
+  "terminal_blocks": 264,
+  "territories": 33,
+  "unmapped_codes": [
+    "D96",
+    "J48",
+    "K39"
+  ],
+  "verified_payloads": 99,
+  "year": 2024,
+  "zero_count_with_exposure_cells": 649393
+}

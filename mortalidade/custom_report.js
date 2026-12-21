@@ -85,7 +85,7 @@
   function open(){
    const payload=report.payload();if(!payload)return;
    opened={payload,group:report.group(),url:w.location.href,geo:w.MortalidadeGeography.catalogue(lang).find(x=>x.code===payload.code)?.name||el('geoSelect').selectedOptions[0].textContent,enabled:modules.filter(moduleReady)};
-   context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.supplement?.version||t.base);
+   context.textContent=opened.geo+' · '+payload.year+' · '+i.status(payload)+' · '+(payload.analysisEdition||payload.supplement?.version||t.base)+R.analysisLabel(payload,lang);
    warning.hidden=!payload.supplementUnavailable;warning.textContent=t.missing60;
    ageGrid.replaceChildren();modGrid.replaceChildren();feedback.hidden=true;rank.input.checked=true;
    const ordered=R.profiles(payload),priority=[opened.group,'all','60+','90+','infantil','neonatal','precoce','tardia','pos'];
@@ -120,9 +120,11 @@
    if(sel.modules.includes('standard'))groups.add('all');
    const section=node('section',null,'om-custom-section om-custom-provenance');
    section.append(node('h3',t.citation));
+   if(p.analysisEdition){section.append(node('p',R.analysisLabel(p,lang)));section.append(node('p',C.EXP[lang].note));for(const [j,h] of R.analysisFields(p).entries())section.append(node('p',R.analysisColumns[j]+': '+h,'tr-hashes'));}
    const addLink=(label,url)=>{const row=node('p');row.append(node('strong',label+': '));const a=node('a',url);a.href=url;row.append(a);section.append(row);};
    for(const group of groups){
     const params=new URLSearchParams({ano:String(p.year),uf:p.code,grupo:group});
+    if(p.analysisEdition){params.set('edicao',p.analysisEdition);params.set('sexo',p.analysisSex);}
     const source=new URL(opened.url).searchParams;
     if(group===opened.group)for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind']){
      const include=k.startsWith('cmp')?sel.modules.includes('comparison'):sel.modules.includes('trend');
@@ -133,7 +135,8 @@
     const ref=C.references(record)[lang==='pt'?'abnt':'apa'];
     section.append(node('p',ref.before+ref.title+ref.after));
     section.append(node('p','SHA-256 ('+i.title(group)+'): '+record.selectedDataSHA256,'tr-hashes'));
-    if(record.baseSelectedDataSHA256)section.append(node('p','SHA-256 (v1): '+record.baseSelectedDataSHA256,'tr-hashes'));
+    if(record.baseSelectedDataSHA256)section.append(node('p','SHA-256 ('+(record.versioned?'base':'v1')+'): '+record.baseSelectedDataSHA256,'tr-hashes'));
+    if(record.versioned){section.append(node('p','SHA-256 (60+): '+record.supplementarySelectedDataSHA256,'tr-hashes'));section.append(node('p','Query: '+record.reproductionQuery,'tr-hashes'));section.append(node('p','Git commit: '+record.archivedDataCommit,'tr-hashes'));}
     // Archive and manifest are repeated only when the edition changes.
     if(!section.querySelector('[data-edition="'+record.version+'"]')){
      const h=node('p','SHA-256 ('+t.manifest+'): '+record.dataManifestSHA256,'tr-hashes');h.dataset.edition=record.version;section.append(h);
@@ -164,7 +167,7 @@
    const methods=node('section',null,'om-custom-section');methods.dataset.customModule='methods';methods.innerHTML=R.methodsHTML(p,lang);body.append(methods);
    provenance(body,sel);
    const bar=node('div',null,'om-custom-toolbar screen-only'),back=button(t.back,'omCustomBack'),print=button(t.print,'omCustomPrint','btn primary');bar.append(back,print);
-   output.replaceChildren(bar,body);dialog.close();priorTitle=d.title;priorFocus=trigger;scroll=w.scrollY;output.hidden=false;d.documentElement.classList.add('om-custom-preview');d.title=t.title+' — '+opened.geo+' — '+p.year;w.scrollTo({top:0,left:0,behavior:'instant'});back.focus({preventScroll:true});
+   if(p.analysisEdition)output.dataset.analysisEdition=p.analysisEdition;else delete output.dataset.analysisEdition;output.replaceChildren(bar,body);dialog.close();priorTitle=d.title;priorFocus=trigger;scroll=w.scrollY;output.hidden=false;d.documentElement.classList.add('om-custom-preview');d.title=t.title+' — '+opened.geo+' — '+p.year;w.scrollTo({top:0,left:0,behavior:'instant'});back.focus({preventScroll:true});
    back.addEventListener('click',leave);print.addEventListener('click',()=>w.print());
   }
   function leave(){

@@ -30,12 +30,13 @@
   summary.append(label,value,action);
   const body=d.createElement('div');body.className='om-context-body';
   const fields=d.createElement('div');fields.className='om-context-fields';
-  const slots=['year','geo','group'].map(k=>{const x=d.createElement('div');x.className='om-context-field om-context-'+k;fields.append(x);return x;});
+  const extra=['sexSelect','editionSelect'].map(el).filter(Boolean);if(extra.length)fields.classList.add('om-context-sex-fields');
+  const slots=['year','geo','group',...extra.map(x=>x.id)].map(k=>{const x=d.createElement('div');x.className='om-context-field om-context-'+k;fields.append(x);return x;});
   const scope=d.createElement('p');scope.className='om-context-scope';scope.textContent=t.scope;
   body.append(fields,scope);bar.append(summary,body);host.prepend(bar);
   // The original controls, labels, options and installed listeners are moved,
   // not cloned. Comment anchors identify their exact positions in legacy mode.
-  const placements=[[yearLabel,slots[0]],[year,slots[0]],[geo.parentElement,slots[1]],[group.parentElement,slots[2]]].map(([node,slot])=>{
+  const placements=[[yearLabel,slots[0]],[year,slots[0]],[geo.parentElement,slots[1]],[group.parentElement,slots[2]],...extra.map((x,j)=>[x.parentElement,slots[j+3]])].map(([node,slot])=>{
    const anchor=d.createComment('OM-CR-005 control position');node.parentNode.insertBefore(anchor,node);return {node,slot,anchor};
   });
   let active=false,phase='loading';
@@ -47,7 +48,7 @@
   }
   function refresh(){
    if(!active)return;
-   const text=describe(phase,selectedLabel(year),selectedLabel(geo),selectedLabel(group),lang);
+   const text=describe(phase,selectedLabel(year),selectedLabel(geo),selectedLabel(group),lang)+(extra.length?' · '+extra.map(selectedLabel).join(' · '):'');
    if(value.textContent!==text)value.textContent=text;
    group.disabled=phase!=='ready';measure();
   }

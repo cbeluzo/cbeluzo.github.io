@@ -52,13 +52,13 @@ def render(lang):
  fallback='index.html?ano=2025&amp;uf=0&amp;grupo=all'
  secondary=f'''<nav class="om-global-context-links" aria-label="{LOCAL_LABEL[lang]}"><a href="{fallback}" data-glossary-back data-guide-label="{tr('guideback')}">{tr('back')}</a><a href="guia.html#passo-4" data-glossary-guide>{tr('guide')}</a><a href="{fallback}#territorialMethods" data-glossary-method>{tr('method')}</a></nav>'''
  return f'''<!doctype html>
-<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{tr('title')} · {he('name')}</title><meta name="description" content="{tr('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}glossary.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head>
+<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{tr('title')} · {he('name')}</title><meta name="description" content="{tr('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}glossary.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261221-sexo-r2-sidebar"></head>
 <body class="om-home om-glossary"><a class="om-skip" href="#conteudo">{he('skip')}</a>{render_header(lang, "glossary", secondary)}
 <main id="conteudo" class="om-wrap om-main"><h1>{tr('title')}</h1><p class="om-glossary-lead">{tr('lead')}</p><p id="omGlossaryContext" class="om-glossary-context" data-valid="{tr('valid')}" data-invalid="{tr('invalid')}" hidden></p>
 <div id="omGlossaryFilters" class="om-panel om-glossary-filters" hidden><div><label for="omGlossarySearch">{tr('search')}</label><input id="omGlossarySearch" type="search" placeholder="{tr('placeholder')}" autocomplete="off"></div><div><label for="omGlossaryCategory">{tr('filter')}</label><select id="omGlossaryCategory"><option value="">{tr('all')}</option>{options}</select></div><button id="omGlossaryClear" type="button">{tr('clear')}</button><p id="omGlossaryCount" role="status" aria-live="polite" data-template="{tr('count')}" data-empty="{tr('empty')}"></p></div>
 <nav class="om-glossary-nav" aria-label="{tr('nav')}">{nav}</nav>
 {sections}
-</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}glossary.js"></script><script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script></body></html>'''
+</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}glossary.js"></script><script src="{prefix}project_navigation.js?v=20261221-sexo-r2-sidebar"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in LANGS:

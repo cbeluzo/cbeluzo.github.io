@@ -29,7 +29,7 @@
   const edition=year=>Number(year)===2025?'preliminary':'published';
   function assertHistorical(base,other,year,id){
     const a=profile(base,id),b=other&&profile(other,id);
-    if(!other||!a||!b||!YEARS.includes(Number(year))||Number(other.year)!==Number(year)||other.code!==base.code||
+    if(!R.analysisSame(base,other)||!other||!a||!b||!YEARS.includes(Number(year))||Number(other.year)!==Number(year)||other.code!==base.code||
       other.schema_version!==base.schema_version||other.schema_version!==1||other.territory.metadata.code!==base.code||
       other.territory.metadata.kind!==base.territory.metadata.kind||other.data_status!==edition(year)||
       other.population_reference_date!==String(year)+'-07-01'||a.unit!==b.unit||
@@ -42,7 +42,7 @@
     if(!payload)return {...meta,status:'unavailable'};
     try{
       const p=assertHistorical(base,payload,year,group);
-      return {...meta,status:'verified',...C.measure(p,cause,limits),sourceHashes:payload.source_hashes,populationReference:payload.population_reference_date,...(group==='60+'?{supplement:payload.supplement}:{})};
+      return {...meta,status:'verified',...C.measure(p,cause,limits),analysis:payload,sourceHashes:payload.source_hashes,populationReference:payload.population_reference_date,...(group==='60+'?{supplement:payload.supplement}:{})};
     }catch{return {...meta,status:'unavailable'};}
   }
   function value(row,metric){
@@ -73,7 +73,7 @@
   }
   function contextTitle(payload,group,cause,dict,metric,lang,geo){
     const m=locale(lang),i=R.locale(lang),p=profile(payload,group);
-    return [geo,i.title(group),cause==='total'?m.total:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])].join(' · ');
+    return [geo,i.title(group),cause==='total'?m.total:cause+' — '+dict[cause],metric==='rate'?i.unit(p.unit):m[metric],...(group==='60+'?[payload.supplement.version]:[])] .join(' · ')+R.analysisLabel(payload,lang);
   }
   function rowDescription(row,metric,lang,unit){
     const m=locale(lang),i=R.locale(lang),v=value(row,metric);
@@ -125,7 +125,7 @@
   const columns=['ano','territorio_codigo','territorio_nome','grupo_id','grupo','causa_cid10','descricao_causa','edicao','estado','indicador_visualizado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV({payload,group,cause,dict,metric,rows,lang,geo}){
     const i=R.locale(lang),m=locale(lang),p=profile(payload,group),desc=cause==='total'?m.total:dict[cause];
-    const senior=group==='60+',out=[senior?[...columns,...R.supplementColumns]:columns,...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[])])];
+    const senior=group==='60+',out=[[...columns,...(senior?R.supplementColumns:[]),...(payload.analysisEdition?R.analysisColumns:[])],...rows.map(r=>[r.year,payload.code,geo,group,i.title(group),cause,desc,r.edition,r.status,metric,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.precision,r.denominatorReason,r.populationReference,r.sourceHashes?.sim,r.sourceHashes?.sinasc,r.sourceHashes?.ibge,r.lookupUsed?(r.lookupSHA||C.LOOKUP_SHA):null,...R.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?R.supplementFields(r.supplement):[]),...(payload.analysisEdition?R.analysisFields(r.analysis):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -185,7 +185,7 @@
     }
     function changed(){onChange?.();return refresh();}
     function show(payload,group,geo){
-      if(cacheCode!==payload.code){cache.clear();cacheCode=payload.code;}
+      const key=[payload.code,payload.analysisEdition,payload.analysisSex].join('/');if(cacheCode!==key){cache.clear();cacheCode=key;}
       context={payload,group,geo};cache.set(Number(payload.year),payload);el('trendHost').hidden=false;return refresh();
     }
     function clear(){cancel();clearResult();context=null;el('trendHost').hidden=true;}

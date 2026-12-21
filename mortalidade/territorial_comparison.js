@@ -49,7 +49,7 @@
     }
   }
   function assertComparable(base,other,id,code){
-    if(!other||other.code!==code||base.schema_version!==other.schema_version||String(base.year)!==String(other.year)||base.data_status!==other.data_status||base.population_reference_date!==other.population_reference_date||
+    if(!reportAPI.analysisSame(base,other)||!other||other.code!==code||base.schema_version!==other.schema_version||String(base.year)!==String(other.year)||base.data_status!==other.data_status||base.population_reference_date!==other.population_reference_date||
        ['sim','sinasc','ibge'].some(k=>base.source_hashes?.[k]!==other.source_hashes?.[k]))throw new Error('Incompatible territorial edition');
     if(id==='60+'&&!sameSupplement(base,other))throw new Error('Incompatible 60+ supplement');
     const a=findProfile(base,id),b=findProfile(other,id);
@@ -57,7 +57,7 @@
     return b;
   }
   function sameSupplement(a,b){
-    return [a,b].every(p=>p?.supplement?.version===SUPPLEMENT.version&&p.supplement.manifest_sha256===SUPPLEMENT.manifestSHA&&/^[a-f0-9]{64}$/.test(p.supplement.raw_sha256));
+    return reportAPI.analysisSame(a,b)&&[a,b].every(p=>p?.supplement?.version===(p.analysisEdition&&Number(p.year)===2025?'territorial-2025-revision-candidate-r1-60plus':SUPPLEMENT.version)&&p.supplement.manifest_sha256===(p.analysisEdition&&Number(p.year)===2025?reportAPI.analysisAPI.PLUS:SUPPLEMENT.manifestSHA)&&/^[a-f0-9]{64}$/.test(p.supplement.raw_sha256));
   }
   function needsLimits(p,cause){return cause!=='total'&&p.denominator!==null&&!p.top.some(r=>r.code===cause);}
   function measure(p,cause,limits){
@@ -78,7 +78,7 @@
     }
     return {count,denominator:den,rate,ci95,share:p.total?100*count/p.total:null,unit:p.unit,
       precision:den===null?'no_denominator':count===0?'zero_count':count<20?'small_count':'none',
-      denominatorReason:p.denominator_unavailable_reason??null,lookupUsed,...(lookupUsed&&limits?.supplementCounts?.has(count)?{lookupSHA:SUPPLEMENT.lookupSHA}:{})};
+      denominatorReason:p.denominator_unavailable_reason??null,lookupUsed,...(lookupUsed?{lookupSHA:limits?.lookupSHA||(limits?.revisedCounts?.has(count)?limits.revisedLookupSHA:limits?.supplementCounts?.has(count)?SUPPLEMENT.lookupSHA:LOOKUP_SHA)}:{})};
   }
   function relativeToBrazil(rows){
     const ref=rows.find(r=>r.code==='0'&&r.status==='verified')?.rate??null;
@@ -132,7 +132,7 @@
   const role=(code,base)=>code===base?'selected':code==='0'?'brazil':defaults(base).includes(code)?'region':'additional';
   function contextLabel(payload,group,cause,dict,lang){
     const i=reportAPI.locale(lang);
-    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)})+(group==='60+'?' · '+payload.supplement.version:'');
+    return message(lang,'context',{year:payload.year,group:i.title(group),cause:cause==='total'?message(lang,'total'):cause+' — '+dict[cause],unit:i.unit(findProfile(payload,group).unit)})+(group==='60+'?' · '+payload.supplement.version:'')+reportAPI.analysisLabel(payload,lang);
   }
   function displayNumber(n,lang){
     if(n==null)return message(lang,'nd');
@@ -161,7 +161,7 @@
   const columns=['ano','territorio_base_codigo','grupo_id','grupo','causa_cid10','descricao_causa','territorio_codigo','territorio_nome','papel','edicao','estado','unidade_taxa','obitos','denominador','percentual_grupo','taxa_por_mil','ic95_li','ic95_ls','diferenca_vs_brasil','razao_vs_brasil','flag_precisao','motivo_denominador_ausente','data_referencia_populacao','sha256_sim','sha256_sinasc','sha256_ibge','sha256_limites_poisson','fonte_descricao_cid10','sha256_fonte_descricao_cid10','idioma'];
   function exportCSV(payload,group,cause,dict,rows,lang='pt'){
     const i=reportAPI.locale(lang),p=findProfile(payload,group),d=cause==='total'?message(lang,'total'):dict[cause],h=payload.source_hashes;
-    const senior=group==='60+',out=[senior?[...columns,...reportAPI.supplementColumns]:columns,...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?(r.lookupSHA||LOOKUP_SHA):null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?reportAPI.supplementFields(r.supplement):[])])];
+    const senior=group==='60+',out=[[...columns,...(senior?reportAPI.supplementColumns:[]),...(payload.analysisEdition?reportAPI.analysisColumns:[])],...rows.map(r=>[payload.year,payload.code,group,i.title(group),cause,d,r.code,r.name,r.role,payload.data_status,r.status,p.unit,r.count,r.denominator,r.share,r.rate,r.ci95?.[0],r.ci95?.[1],r.difference,r.ratio,r.precision,r.denominatorReason,payload.population_reference_date,h.sim,h.sinasc,h.ibge,r.lookupUsed?(r.lookupSHA||LOOKUP_SHA):null,...reportAPI.labelSource(cause==='total'?null:cause,dict,lang),lang,...(senior?reportAPI.supplementFields(r.supplement):[]),...(payload.analysisEdition?reportAPI.analysisFields(r.analysis):[])])];
     return '\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
   }
   async function parallel(items,limit,fn){
@@ -217,7 +217,7 @@
             if(!data||group==='60+'&&!data.territory.older60plus)data=await getLoader().load(payload.year,code,{signal:abort.signal,include60plus:group==='60+'});
             if(abort.signal.aborted)return {code,error:true};
             const p=assertComparable(payload,data,group,code);cache.set(code,data);
-            return {code,p,supplement:group==='60+'?data.supplement:undefined};
+            return {code,p,analysis:data,supplement:group==='60+'?data.supplement:undefined};
           }catch{return {code,error:true};}
         });
         if(current!==sequence||abort.signal.aborted)return [];
@@ -229,7 +229,7 @@
         const raw=packets.map(x=>{
           const meta={code:x.code,name:byCode[x.code].name,role:role(x.code,payload.code)};
           if(x.error)return {...meta,status:'unavailable'};
-          try{return {...meta,status:'verified',...measure(x.p,cause,limits),...(x.supplement?{supplement:x.supplement}:{})};}catch{return {...meta,status:'unavailable'};}
+          try{return {...meta,status:'verified',...measure(x.p,cause,limits),analysis:x.analysis,...(x.supplement?{supplement:x.supplement}:{})};}catch{return {...meta,status:'unavailable'};}
         });
         rows=relativeToBrazil(raw);
         const failed=rows.filter(x=>x.status!=='verified').length;
@@ -246,7 +246,7 @@
     }
     function changed(){onChange?.();return refresh();}
     function show(payload,group){
-      if(cacheYear!==payload.year){cache.clear();cacheYear=payload.year;}
+      const key=[payload.year,payload.analysisEdition,payload.analysisSex].join('/');if(cacheYear!==key){cache.clear();cacheYear=key;}
       context={payload,group};cache.set(payload.code,payload);
       el('comparisonHost').hidden=false;return refresh();
     }

@@ -8,6 +8,14 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(C,N){
  'use strict';
  const fields={share_edition:'version',share_manifest:'dataManifestSHA256',share_payload:'selectedDataSHA256'};
+ const candidateFields={share_sex:'sex',share_base:'baseSelectedDataSHA256',share_60plus:'supplementarySelectedDataSHA256',share_archive:'archivedDataCommit',share_context:'reproductionQuery'};
+ const allShareKeys=[...Object.keys(fields),...Object.keys(candidateFields)];
+ const candidateText={
+  pt:{note:'Link interativo da edição por sexo. Para citar ou reproduzir posteriormente, utilize o arquivo imutável, os parâmetros e os hashes. 2025 revisado permanece preliminar.',matched:'Os parâmetros e hashes correspondem ao catálogo versionado arquivado; aguarde a verificação dos dados do relatório.',mismatch:'Os parâmetros, sexo ou hashes não correspondem ao catálogo versionado arquivado. Não trate esta consulta como reprodução da referência original.',sex:'Sexo',plus:'SHA-256 do recorte 60+',commit:'Commit do arquivo'},
+  en:{note:'Interactive link for the sex-stratified edition. For citation and later reproduction, use the immutable archive, parameters and hashes. Revised 2025 remains preliminary.',matched:'Parameters and hashes match the archived versioned catalogue; wait for the report data verification.',mismatch:'Parameters, sex or hashes do not match the archived versioned catalogue. Do not treat this query as a reproduction of the original reference.',sex:'Sex',plus:'60+ payload SHA-256',commit:'Archive commit'},
+  es:{note:'Enlace interactivo de la edición por sexo. Para citar o reproducir posteriormente, utilice el archivo inmutable, los parámetros y los hashes. 2025 revisado sigue siendo preliminar.',matched:'Los parámetros y hashes coinciden con el catálogo experimental archivado; espere la verificación de datos del informe.',mismatch:'Los parámetros, sexo o hashes no coinciden con el catálogo experimental archivado. No trate esta consulta como reproducción de la referencia original.',sex:'Sexo',plus:'SHA-256 del recorte 60+',commit:'Commit del archivo'}
+ };
+ function assertions(s,r){return {...Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,r[f]])),...(s.experimental?Object.fromEntries(Object.entries(candidateFields).map(([k,f])=>[k,f==='sex'?s.sex:r[f]])): {})};}
  const anchors={national:['visao','infantil','perfis','metodo','discussao','fontes'],territorial:['territorialMain','territorialOverview','territorialProfile','territorialMethods','comparisonHost','mapHost','trendHost','stdHost']};
  const requires={comparisonHost:'cmp',mapHost:'cmp_map',trendHost:'serie',stdHost:'pad'};
  const L={
@@ -24,23 +32,24 @@
   if(!selection.valid)return null;
   const record=C.makeRecord(selection,'selection',lang,date),u=new URL('index.html',href);
   u.search=selection.params.toString();
-  for(const [key,field] of Object.entries(fields))u.searchParams.set(key,record[field]);
+  for(const [key,value] of Object.entries(assertions(selection,record)))u.searchParams.set(key,value);
   u.hash=anchorFor(anchor??new URL(href).hash,selection);
   const citation=new URL(lang==='en'?'cite.html':'citar.html',href);
   citation.search=selection.params.toString();
   return {url:u.href,record,selection,citation:citation.href};
  }
  function checkIncoming(input){
-  const q=new URLSearchParams(input),keys=Object.keys(fields);
-  if(!keys.some(k=>q.has(k)))return 'none';
+  const q=new URLSearchParams(input);
+  if(!allShareKeys.some(k=>q.has(k)))return 'none';
   try{
    const s=C.normalizeSelection(q);
    if(!s.valid)return 'mismatch';
    const r=C.makeRecord(s,'selection','pt','2026-12-20');
-   return keys.every(k=>q.getAll(k).length===1&&q.get(k)===r[fields[k]])?'matched':'mismatch';
+   const expected=assertions(s,r);return allShareKeys.every(k=>Object.hasOwn(expected,k)?q.getAll(k).length===1&&q.get(k)===expected[k]:!q.has(k))?'matched':'mismatch';
   }catch{return 'mismatch';}
  }
  function effective(w,d){
+  const query=new URLSearchParams(w.location.search);
   const el=id=>d.getElementById(id),year=el('yearSelect');
   if(!year||year.disabled||!year.value)return null;
   const territorial=!el('territorialMain').hidden;
@@ -53,7 +62,7 @@
    for(const [key,value] of N.context(w.location.search))if(!p.has(key))p.set(key,value);
   }else{
    const group=el('profileSelect');
-   if(el('nationalMain').hidden||!group.value)return null;
+   if(el('nationalMain').hidden||!group.value||query.has('edicao')||query.has('sexo'))return null;
    p.set('grupo',group.value);
   }
   return C.normalizeSelection(p).valid?p:null;
@@ -75,10 +84,11 @@
   // change year/UF/group. Sharing again always reconstructs the complete link.
   const incoming=new URL(w.location.href),check=checkIncoming(incoming.search);
   if(check!=='none'){
-   const notice=node('p',t[check],'om-share-notice screen-only'+(check==='mismatch'?' om-share-warning':''));
+   const candidate=incoming.searchParams.has('edicao')||incoming.searchParams.has('sexo')||incoming.searchParams.has('share_sex');
+   const notice=node('p',candidate?(candidateText[lang]||candidateText.pt)[check]:t[check],'om-share-notice screen-only'+(check==='mismatch'?' om-share-warning':''));
    notice.id='omShareNotice';notice.setAttribute('role',check==='mismatch'?'alert':'status');
    d.querySelector('.hero .shell').append(notice);
-   for(const k of Object.keys(fields))incoming.searchParams.delete(k);
+   for(const k of allShareKeys)incoming.searchParams.delete(k);
    w.history.replaceState(w.history.state,'',incoming.pathname+incoming.search+incoming.hash);
   }
   const dialog=node('dialog',null,'om-share-dialog screen-only');dialog.id='omShareDialog';dialog.setAttribute('aria-labelledby','omShareTitle');
@@ -112,11 +122,12 @@
     summary.textContent=t.unavailable;input.value='';label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=true;
    }else{
     label.hidden=input.hidden=copyButton.hidden=links.hidden=note.hidden=provenance.hidden=false;
-    const {record:r,selection:s}=result;
+    const {record:r,selection:s}=result,ct=candidateText[lang]||candidateText.pt;note.textContent=s.experimental?ct.note:t.note;
     summary.textContent=C.describe(s,lang);provenanceLabel.textContent=t.edition+': '+r.version+' · '+t.provenance;input.value=result.url;cite.href=result.citation;archive.href=r.archivedDataURL;
     for(const [key,value] of [['edition',r.version],['manifest',r.dataManifestSHA256],['payload',r.selectedDataSHA256],['baseManifest',r.baseDataManifestSHA256],['basePayload',r.baseSelectedDataSHA256]]){
      if(value){const dt=node('dt',t[key]),dd=node('dd',value);metadata.append(dt,dd);}
     }
+    if(s.experimental)for(const [title,value] of [[ct.sex,C.EXP[lang][s.sex]],[ct.plus,r.supplementarySelectedDataSHA256],[ct.commit,r.archivedDataCommit]])metadata.append(node('dt',title),node('dd',value));
    }
    if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
    if(result)copyButton.focus();else close.focus();

@@ -35,7 +35,7 @@ def render(lang):
  el=lambda x:escape(t[x])
  label='pt-BR' if lang=='pt' else lang
  return f'''<!doctype html>
-<html lang="{label}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{el('intro')}"><title>{el('name')}</title><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head>
+<html lang="{label}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{el('intro')}"><title>{el('name')}</title><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261221-sexo-r2-sidebar"></head>
 <body class="om-home"><a class="om-skip" href="#conteudo">{el('skip')}</a>
 {render_header(lang, "home")}
 <section class="om-hero"><div class="om-wrap"><h1>{el('hero')}</h1><p>{el('intro')}</p><p class="om-meta">SIM · SINASC · IBGE &nbsp; | &nbsp; 2010–2025 &nbsp; | &nbsp; {el('prelim')}</p></div></section>
@@ -47,7 +47,7 @@ def render(lang):
 <section class="om-panel om-access"><div><h3>{el('historic')}</h3><p>{el('histdesc')}</p></div><a class="om-btn om-btn-alt" href="{dest('legacy')}" data-task="legacy">{el('historic')}</a></section>
 <details id="guia" class="om-panel om-guide om-tone-guide"><summary>{el('guide')}</summary><ul>{''.join('<li>'+escape(v)+'</li>' for v in t['guideitems'])}</ul></details>
 </main><footer class="om-footer"><div class="om-wrap"><span>{el('independent')}</span><a href="{prefix}../">{el('personal')}</a></div></footer>
-<script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}journey_home.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script></body></html>'''
+<script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}journey_home.js?v=20261220-60plus-r1"></script><script src="{prefix}project_navigation.js?v=20261221-sexo-r2-sidebar"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in T:

@@ -32,7 +32,7 @@ for(const [lang,prefix] of [['pt',''],['en','en/'],['es','es/']]){
   const p=new URLSearchParams({ano:year,grupo}),obj=S.makeLink({href,params:p,lang,date:dates,anchor:'perfis'}),x=new URL(obj.url);
   assert.equal(obj.record.version,'2.5');assert.equal(obj.record.selectedDataSHA256,M.national[year]);assert(!x.searchParams.has('uf'));assert.equal(x.hash,'#perfis');assert.equal(S.checkIncoming(x.search),'matched');checked++;
  }
- const html=fs.readFileSync(prefix+'index.html','utf8');assert(html.includes((prefix?'../':'')+'query_share.css?v=20261220-share-r1'));
+ const html=fs.readFileSync(prefix+'index.html','utf8');assert(html.includes((prefix?'../':'')+'query_share.css?v=20261221-sexo-r2-share'));
 }
 for(const raw of ['','ano=bogus&uf=35&grupo=all','ano=2024&uf=99&grupo=60%2B','ano=2024&uf=35&grupo=all&cmp_cid=I21','ano=2024&grupo=60%2B','ano=2024&uf=35&grupo=all&cmp=1&cmp_cid=%3Cscript%3E']){
  assert.equal(S.makeLink({href:base,params:raw,date:dates}),null,raw);

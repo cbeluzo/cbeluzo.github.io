@@ -15,7 +15,7 @@ for(let a=0;a<16;a++)for(let b=0;b<32;b++)for(let c=0;c<32;c++){
 for(const [lang,l] of Object.entries(R.L)){
  assert.deepEqual(Object.keys(l),Object.keys(R.L.pt));
  const prefix=lang==='pt'?'':lang+'/';
- assert(fs.readFileSync(prefix+'index.html','utf8').includes((prefix?'../':'')+'custom_report.css?v=20261220-custom-report-r1'));
+ assert(fs.readFileSync(prefix+'index.html','utf8').includes((prefix?'../':'')+'custom_report.css?v=20261221-sexo-r2-custom'));
 }
 assert(J.files.after.indexOf('custom_report.js')<J.files.after.indexOf('territorial_filter.js'));
 console.log('OK: '+cases+' combinations, profile/module allowlists, map/chart dependencies, three languages.');

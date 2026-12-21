@@ -100,12 +100,12 @@ def render(lang):
   sections+=f'<section id="passo-{i}" class="om-panel om-guide-step" data-guide-panel="{i}" aria-labelledby="om-step-heading-{i}"><h2 tabindex="-1" id="om-step-heading-{i}">{e(t["steps"][i-1])}</h2>{body}<div class="om-guide-controls">{prev}{nxt}</div></section>\n'
  secondary=f'''<nav class="om-global-context-links" aria-label="{LOCAL_LABEL[lang]}"><a href="inicio.html" data-guide-home>{esc('home')}</a><a href="index.html?ano=2025&amp;uf=0&amp;grupo=all" data-guide-resume data-default="{esc('report')}" data-resume="{esc('resume')}">{esc('report')}</a></nav>'''
  return f'''<!doctype html>
-<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc('title')} · {he('name')}</title><meta name="description" content="{esc('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}getting_started.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head>
+<html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc('title')} · {he('name')}</title><meta name="description" content="{esc('lead')}"><link rel="stylesheet" href="{prefix}journey.css"><link rel="stylesheet" href="{prefix}getting_started.css"><link rel="stylesheet" href="{prefix}global_navigation.css?v=20261221-sexo-r2-sidebar"></head>
 <body class="om-home om-getting-started"><a class="om-skip" href="#conteudo">{he('skip')}</a>{render_header(lang, "guide", secondary)}
 <main class="om-wrap om-main" id="conteudo"><div class="om-guide-head"><h1>{esc('title')}</h1><p>{esc('lead')}</p><p class="om-guide-context" id="omGuideContext" data-valid="{esc('context')}" data-invalid="{esc('invalid')}" hidden></p></div>
 <nav aria-label="{esc('guide_nav')}"><ol class="om-guide-steps">{tabs}</ol></nav>
 {sections}
-</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}getting_started.js"></script><script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script></body></html>'''
+</main><footer class="om-footer"><div class="om-wrap"><span>{he('independent')}</span><a href="{prefix}../">{he('personal')}</a></div></footer><script src="{prefix}journey_entry.js?v=20261220-60plus-r1"></script><script src="{prefix}getting_started.js"></script><script src="{prefix}project_navigation.js?v=20261221-sexo-r2-sidebar"></script></body></html>'''
 if __name__=='__main__':
  import sys
  for lang in TEXT:

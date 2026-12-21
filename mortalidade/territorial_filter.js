@@ -69,19 +69,35 @@
     const hideIds=['nationalMain','nationalNav','nationalActions','nationalFooter'];
     const showNational=visible=>{hideIds.forEach(id=>{el(id).hidden=!visible;});el('territorialMain').hidden=visible;d.documentElement.classList?.remove('territory-pending');};
     let loader=null,generation=0,lastCode=null,desiredGroup=new URL(w.location.href).searchParams.get('grupo')||w.MortalidadeNational?.profile()||'0';
+    const S=w.MortalidadeSex, sl=S?.L[lang]||S?.L.pt;
+    let choice=S?S.selection(new URL(w.location.href).searchParams):{valid:true,edition:null,sex:'all'},originalLimits=S&&w.MortalidadeComparison?.createLimitsLoader();
+    let sexSelect,editionSelect;
+    function newControl(id,title,options){
+      const box=d.createElement('div'),label=d.createElement('label'),input=d.createElement('select');
+      input.id=id;label.htmlFor=id;label.textContent=title;
+      for(const [value,text] of options){const o=d.createElement('option');o.value=value;o.textContent=text;input.append(o);}
+      box.hidden=true;box.append(label,input);select.parentElement.parentElement.append(box);return input;
+    }
+    if(S){sexSelect=newControl('sexSelect',sl.sex,[['all',sl.all],['male',sl.male],['female',sl.female]]);
+      editionSelect=newControl('editionSelect',sl.edition,[['original',sl.original],[S.EDITION,sl.revised]]);}
+    function syncChoice(){if(S){sexSelect.value=choice.sex||'all';editionSelect.value=choice.edition||'original';}}
+    function changeChoice(next){loader?.cancel();loader=null;choice=next;syncChoice();return apply(lastCode??'0');}
+    if(S){syncChoice();sexSelect.addEventListener('change',()=>changeChoice({valid:true,edition:sexSelect.value==='all'?choice.edition:S.EDITION,sex:sexSelect.value}));
+      editionSelect.addEventListener('change',()=>changeChoice({valid:true,edition:editionSelect.value==='original'?null:S.EDITION,sex:editionSelect.value==='original'?'all':choice.sex||'all'}));}
     const report=reportFactory({window:w,document:d,initialGroup:desiredGroup,onProfile:id=>{desiredGroup=id;persist(yearSelect.value,lastCode);comparison?.updateGroup(id);trend?.updateGroup(id);}});
-    const comparison=comparisonFactory?.({window:w,document:d,getLoader,catalogue,onSelectTerritory:code=>apply(code),onChange:()=>persist(yearSelect.value,lastCode)});
+    const comparison=comparisonFactory?.({window:w,document:d,getLoader,...(S&&originalLimits?{loadLimits:g=>getLoader().loadLimits?getLoader().loadLimits(g):originalLimits(g)}:{}),catalogue,onSelectTerritory:code=>apply(code),onChange:()=>persist(yearSelect.value,lastCode)});
     const trend=trendFactory?.({window:w,document:d,getLoader,loadLimits:comparison?.loadLimits,onChange:()=>persist(yearSelect.value,lastCode),
       onSelectYear:year=>{if(Array.from(yearSelect.options).some(o=>o.value===year)){yearSelect.value=year;w.MortalidadeNational?.refresh();return apply(lastCode);}}});
     const standard=standardFactory?.({window:w,document:d,getLoader,catalogue,onChange:()=>persist(yearSelect.value,lastCode),
       onSelectTerritory:code=>apply(code),onSelectYear:year=>{if(Array.from(yearSelect.options).some(o=>o.value===year)){yearSelect.value=year;w.MortalidadeNational?.refresh();return apply(lastCode);}}});
     select.innerHTML=optionHTML(lang);
     const contextBar=w.MortalidadeIntegratedContext?.mount(w,d);
-    function getLoader(){return loader||(loader=loaderFactory());}
+    function getLoader(){return loader||(loader=choice.edition?S.createLoader({original:loaderFactory(),sex:choice.sex,originalLimits}):loaderFactory());}
     function query(){return new URL(w.location.href);}
+    function writeChoice(p,code){if(code!==null&&choice.edition){p.set('edicao',choice.edition);p.set('sexo',choice.sex);}else{p.delete('edicao');p.delete('sexo');}}
     function persist(year,code){
       const u=query();
-      u.searchParams.set('ano',String(year));
+      u.searchParams.set('ano',String(year));writeChoice(u.searchParams,code);
       if(code===null)u.searchParams.delete('uf');else u.searchParams.set('uf',code);
       const group=code===null?(w.MortalidadeNational?.profile()||el('profileSelect')?.value):desiredGroup;
       if(group)u.searchParams.set('grupo',group);
@@ -91,7 +107,7 @@
       contextBar?.refresh();
       for(const id of ['langPt','langEn','langEs']){
         const a=el(id),target=new URL(a.href,w.location.href);
-        target.searchParams.set('ano',String(year));if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
+        target.searchParams.set('ano',String(year));writeChoice(target.searchParams,code);if(code===null)target.searchParams.delete('uf');else target.searchParams.set('uf',code);
         if(group)target.searchParams.set('grupo',group);
         comparison?.appendParams(target.searchParams,code!==null);trend?.appendParams(target.searchParams,code!==null);standard?.appendParams(target.searchParams,code!==null);
         a.href=target.href;
@@ -122,9 +138,10 @@
       const geo=Object.prototype.hasOwnProperty.call(byCode,code)?byCode[code]:null;
       select.value=code===null?'0':geo?code:'';
       contextBar?.setMode(code!==null,'loading');
-      if(write)persist(year,code);
+      if(S){sexSelect.parentElement.hidden=code===null;editionSelect.parentElement.hidden=code===null;}
+      if(write&&choice.valid)persist(year,code);
       if(code===null){
-        if(loader)loader.cancel();
+        if(loader)loader.cancel();loader=null;choice={valid:true,edition:null,sex:'all'};syncChoice();
         clearPreview();comparison?.reset();trend?.reset();standard?.reset();showNational(true);
         w.MortalidadeNational?.refresh();
         w.MortalidadeNational?.selectProfile(['all','90+','60+'].includes(desiredGroup)?'0':desiredGroup);
@@ -134,6 +151,7 @@
         return null;
       }
       showNational(false);clearPreview();previewContext(year,geo);
+      if(!choice.valid){status(sl.invalid,true);contextBar?.setMode(true,'invalid');return null;}
       if(!geo){
         if(loader)loader.cancel();
         status(l.invalid,true);contextBar?.setMode(true,'invalid');
@@ -145,6 +163,7 @@
         if(request!==generation)return null;
         if(String(payload.year)!==year||payload.code!==code)throw new Error('Incorrect territorial identity');
         if(desiredGroup==='60+'&&!payload.territory.older60plus)throw new Error('Missing 60+ profile');
+        if(payload.analysisEdition){el('yearStatus').textContent=(Number(year)===2025?l.preliminary:({pt:'Dados históricos publicados',en:'Published historical source data',es:'Datos históricos publicados'}[lang]||l.published))+S.label(payload,lang);el('territorialTitle').textContent+=S.label(payload,lang);}
         const t=payload.territory,profiles=Object.fromEntries(t.profiles.map(p=>[p.id,p]));
         el('territorialDeaths').textContent=fmt(t.deaths);
         el('territorialBirths').textContent=fmt(t.births);
@@ -174,11 +193,12 @@
       }
       const group=u.searchParams.get('grupo');
       if(group){desiredGroup=group;w.MortalidadeNational?.selectProfile(group);}
-      lastCode=u.searchParams.get('uf');
+      loader?.cancel();loader=null;choice=S?S.selection(u.searchParams):choice;syncChoice();
+      lastCode=u.searchParams.get('uf')||(choice.edition||!choice.valid?'0':null);
       apply(lastCode,{write:false});
     });
     w.MortalidadeCustomReport?.mount({window:w,document:d,report,comparison,trend,standard});
-    const initial=query().searchParams.get('uf');
+    const initial=query().searchParams.get('uf')||(choice.edition||!choice.valid?'0':null);
     // Preserve the legacy national URL when no UF parameter was supplied.
     if(initial!==null)lastCode=initial; // retain explicitly requested supplemental profile
     const ready=apply(initial,{write:initial!==null||query().searchParams.get('grupo')==='60+'});

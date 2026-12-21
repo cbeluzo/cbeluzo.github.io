@@ -1,0 +1,49 @@
+name: Validate mortality sex edition
+on:
+  push:
+    branches: ['feature/mortalidade-sex-ui', 'release/mortalidade-sex-r2', 'master']
+    paths: ['mortalidade/**', '.github/workflows/mortality-sex-ui-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4ba2cdcd3bd68e38d4f2b43dbbac3a08486e36
+          path: _sex_archive
+          sparse-checkout: mortalidade/dados/territorial/sex_candidate_r2
+      - run: |
+          python mortalidade/materialize_sex_candidate.py _sex_archive/mortalidade/dados/territorial/sex_candidate_r2 --destination "${{ runner.temp }}/verified-sex-data"
+          if test -d mortalidade/dados/territorial/sex_candidate_r2; then
+            diff -qr "${{ runner.temp }}/verified-sex-data" mortalidade/dados/territorial/sex_candidate_r2
+          else
+            cp -a "${{ runner.temp }}/verified-sex-data" mortalidade/dados/territorial/sex_candidate_r2
+          fi
+      - run: python mortalidade/build_sex_citation_catalog.py --archive 9f4ba2cdcd3bd68e38d4f2b43dbbac3a08486e36 --check
+      - run: python mortalidade/build_citation.py --verify
+      - run: node mortalidade/test_sex_citation.cjs
+      - run: FULL_CANDIDATE=1 node mortalidade/test_sex_candidate.cjs
+      - run: |
+          npm install --no-save --prefix "${{ runner.temp }}/browser" playwright
+          "${{ runner.temp }}/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: NODE_PATH="${{ runner.temp }}/browser/node_modules" CANDIDATE_PDF_DIR="${{ runner.temp }}/sex-pdfs" node mortalidade/test_sex_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mortality-sex-r2-pdfs
+          path: ${{ runner.temp }}/sex-pdfs/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mortality-sex-r2-site
+          path: mortalidade/
+          retention-days: 30

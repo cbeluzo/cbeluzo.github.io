@@ -10,7 +10,7 @@
   }
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  const keys=['ano','uf','grupo','cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'];
+  const keys=['ano','uf','grupo','edicao','sexo','cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'];
   function context(input=''){
     const source=new URLSearchParams(input),out=new URLSearchParams();
     for(const key of keys){

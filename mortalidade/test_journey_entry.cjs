@@ -19,8 +19,8 @@ for(const l of ['','en/','es/']){
  assert.equal(scripts.filter(s=>s.includes('locale_data.js')).length,l?1:0);
  assert(scripts.filter(s=>s.includes('dados/')).every(s=>!s.includes('?v=')));
  scripts=[];J.reportScripts('after',{readyState:'loading',documentElement:{lang:l?l.slice(0,-1):'pt-BR'},write(x){scripts.push(x)}},{MortalidadeJourneyHome:false});
- assert.equal(scripts.length,J.files.after.length);assert(scripts.every(s=>s.includes('?v=20261220-cid-search-r1')||s.includes('?v=20261220-share-r1')||s.includes('?v=20261220-custom-report-r1')));assert.equal(scripts.filter(s=>s.includes('?v=20261220-share-r1')).length,3);
- const report=fs.readFileSync(path.join(root,l,'index.html'),'utf8');assert(report.includes('journey_entry.js?v=20261220-custom-report-r1'));
+ assert.equal(scripts.length,J.files.after.length);assert(scripts.every(s=>s.includes('?v=20261221-sexo-r2-cid')||s.includes('?v=20261221-sexo-r2-share')||s.includes('?v=20261221-sexo-r2-custom')));assert.equal(scripts.filter(s=>s.includes('?v=20261221-sexo-r2-share')).length,4);
+ const report=fs.readFileSync(path.join(root,l,'index.html'),'utf8');assert(report.includes('journey_entry.js?v=20261221-sexo-r2-custom'));
 }
 for(const k of ['causes','infant','comparison','map','series','standard','report','method']){
  const r=J.analysis(k),q=new URLSearchParams(r.query);

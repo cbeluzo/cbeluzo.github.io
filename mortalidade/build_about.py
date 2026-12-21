@@ -408,7 +408,7 @@ def render(lang):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{BASE}{PATHS["pt"]}">
 <link rel="stylesheet" href="{prefix}project.css">
-<link rel="stylesheet" href="{prefix}global_navigation.css?v=20261220-sidebar-r1"></head><body class="editorial">
+<link rel="stylesheet" href="{prefix}global_navigation.css?v=20261221-sexo-r2-sidebar"></head><body class="editorial">
 {render_header(lang, "about")}
 <main>
 <header class="editorial-hero"><div class="shell">
@@ -432,7 +432,7 @@ def render(lang):
 <div class="actions">{link("index.html",c["back"],True,"btn primary")}{link(SOURCES["method"],c["method"],cls="btn")}{link(SOURCES["audit"],c["audit"],cls="btn")}{link(SOURCES["repo"],c["repo"],cls="btn")}</div>
 </section></div></main>
 <footer class="footer"><div class="shell"><span>{escape(c["footer"])}</span>{link("index.html",c["back"],True)}</div></footer>
-<script src="{prefix}project_navigation.js?v=20261220-sidebar-r1"></script>
+<script src="{prefix}project_navigation.js?v=20261221-sexo-r2-sidebar"></script>
 </body></html>
 '''
 

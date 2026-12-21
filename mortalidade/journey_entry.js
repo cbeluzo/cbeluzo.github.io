@@ -24,7 +24,7 @@
   if(!empty&&!explicit)return {home:false};
   const out=new URL('inicio.html',u);out.search=context(u.search).toString();return {home:true,destination:out.href};
  }
- const files=Object.freeze({before:[...Array.from({length:16},(_,i)=>'dados/'+(2010+i)+'.js'),'project_navigation.js'],after:['territorial_loader.js','territorial_sex.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','cid_search.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','standard_population.js','territorial_standardized.js','integrated_context.js','citation_metadata.js','sex_citation_catalog.js','citation.js','query_share.js','custom_report.js','territorial_filter.js','journey_navigation.js']});
+ const files=Object.freeze({before:[...Array.from({length:16},(_,i)=>'dados/'+(2010+i)+'.js'),'project_navigation.js'],after:['territorial_loader.js','sex_citation_catalog.js','territorial_sex.js','territorial_cid_pt.js','territorial_cid_locales.js','territorial_texts.js','territorial_report.js','cid_search.js','territorial_map.js','territorial_comparison.js','territorial_trends.js','standard_population.js','territorial_standardized.js','integrated_context.js','citation_metadata.js','citation.js','query_share.js','custom_report.js','territorial_filter.js','journey_navigation.js']});
  /* Synchronous parser-inserted fixed, same-origin scripts preserve the existing
     load order and VM/browser test semantics. Never interpolate query values. */
  function reportScripts(phase,doc=typeof document!=='undefined'?document:null,win=typeof window!=='undefined'?window:null){

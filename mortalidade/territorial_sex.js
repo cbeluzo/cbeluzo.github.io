@@ -1,9 +1,9 @@
 /* Experimental edition. No fallback to either sex or the original 2025 release. */
 (function(root,factory){
  const browser=typeof module!=='object'||!module.exports;
- const api=factory(browser?root.MortalidadeTerritorial:require('./territorial_loader.js'),browser?new URL('dados/territorial/sex_candidate_r2/',document.currentScript.src).href:null);
+ const api=factory(browser?root.MortalidadeTerritorial:require('./territorial_loader.js'),browser?new URL('dados/territorial/sex_candidate_r2/',document.currentScript.src).href:null,browser?root.MortalidadeSexCitation:require('./sex_citation_catalog.js'));
  if(browser)root.MortalidadeSex=api;else module.exports=api;
-})(globalThis,function(T,defaultBase){
+})(globalThis,function(T,defaultBase,X){
  'use strict';
  const EDITION='sexo-r2',MANIFEST='7e2b758d07e258ca659dbc4ffdfacbae62e167711097569ec603296aed4b16b1',
  BASE='b4c6136f2dcdbf455862cd334108689aabc6e0e6c49ecd86b4faad844c2a06c8',PLUS='688effe8d82cf32397d339f19e8291defa77ec37267558adc6ce48051bcbf625',
@@ -14,8 +14,9 @@
  const fail=m=>{throw new Error(m);},check=(x,m)=>{if(!x)fail(m);},sum=c=>Object.values(c||{}).reduce((a,b)=>a+b,0);
  const same=(a,b)=>['analysisEdition','analysisSex'].every(k=>a?.[k]===b?.[k]);
  const label=(p,lang='pt')=>p?.analysisEdition===EDITION?' · '+(L[lang]||L.pt)[p.analysisSex]+' · '+(L[lang]||L.pt).revised:'';
- const columns=['sexo_selecionado','edicao_analitica','sha256_manifesto_analitico','sha256_payload_analitico','sha256_payload_base_analitico','sha256_payload_60plus_analitico'];
- const fields=p=>p?.analysisEdition?[p.analysisSex,p.analysisEdition,p.analysisManifestSHA,p.analysisPayloadSHA,p.analysisBaseSHA,p.analysisPlusSHA]:columns.map(()=>null);
+ const ARCHIVE=X?.manifestHash===MANIFEST?X.archive:null,MANIFEST_URL=ARCHIVE?'https://github.com/cbeluzo/cbeluzo.github.io/blob/'+ARCHIVE+'/mortalidade/dados/territorial/sex_candidate_r2/manifest.json':null;
+ const columns=['sexo_selecionado','edicao_analitica','sha256_manifesto_analitico','sha256_payload_analitico','sha256_payload_base_analitico','sha256_payload_60plus_analitico','git_commit_arquivo_analitico','url_manifesto_analitico'];
+ const fields=p=>p?.analysisEdition?[p.analysisSex,p.analysisEdition,p.analysisManifestSHA,p.analysisPayloadSHA,p.analysisBaseSHA,p.analysisPlusSHA,ARCHIVE,MANIFEST_URL]:columns.map(()=>null);
  function selection(params){
   const e=params.get('edicao'),s=params.get('sexo');
   if(params.getAll('edicao').length>1||params.getAll('sexo').length>1||e!==null&&e!==EDITION||s!==null&&!['all','male','female'].includes(s))return {valid:false};
@@ -101,5 +102,5 @@
   async function select(y,c){active?.abort();const a=new AbortController();active=a;try{return await load(y,c,{signal:a.signal});}finally{if(active===a)active=null;}}
   return {load,select,loadLimits,cancel(){active?.abort();},clearCache(){cache.clear();}};
  }
- return {createLoader,selection,project,estimate,same,label,columns,fields,L,EDITION,MANIFEST,BASE,PLUS,LOOKUP,AGG};
+ return {createLoader,selection,project,estimate,same,label,columns,fields,L,EDITION,MANIFEST,BASE,PLUS,LOOKUP,AGG,ARCHIVE,MANIFEST_URL};
 });

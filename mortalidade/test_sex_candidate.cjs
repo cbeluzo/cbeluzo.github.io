@@ -19,7 +19,7 @@ const loaders=Object.fromEntries(['male','female','all'].map(sex=>[sex,S.createL
   }
   for(const p of [m,f,a]){const ref=Cite.makeRecord(Cite.normalizeSelection(new URLSearchParams({ano:String(year),uf:code,grupo:'60+',edicao:S.EDITION,sexo:p.analysisSex})),'selection','pt','2026-12-21');assert.equal(ref.selectedDataSHA256,p.analysisPayloadSHA);assert.equal(ref.baseSelectedDataSHA256,p.analysisBaseSHA);assert.equal(ref.supplementarySelectedDataSHA256,p.analysisPlusSHA);const x=STD.measure(p);assert(Number.isFinite(x.rate));assert.equal(C.assertComparable(p,p,'60+',code).id,'60+');}
   if(code==='0'&&year==='2025'){assert.equal(m.territory.deaths,837977);assert.equal(f.territory.deaths,698926);assert.equal(a.territory.deaths,1537397);
-    for(const lang of ['pt','en','es']){const dict=R.labels({},lang),p=m.territory.older60plus;assert(R.profileHTML(m,p,dict,'BR',lang).includes(S.L[lang].male));assert(R.methodsHTML(m,lang).includes(S.MANIFEST));assert(R.exportCSV(m,[p],dict,lang).includes(S.MANIFEST));}
+    for(const lang of ['pt','en','es']){const dict=R.labels({},lang),p=m.territory.older60plus;assert(R.profileHTML(m,p,dict,'BR',lang).includes(S.L[lang].male));assert(R.methodsHTML(m,lang).includes(S.MANIFEST));assert(R.methodsHTML(m,lang).includes(S.ARCHIVE));assert(R.exportCSV(m,[p],dict,lang).includes(S.MANIFEST));assert(R.exportCSV(m,[p],dict,lang).includes(S.ARCHIVE));}
     assert.throws(()=>C.assertComparable(m,f,'all','0'));assert.throws(()=>H.assertHistorical(m,f,2025,'all'));
     const limits=await loaders.male.loadLimits('all');assert(limits.has(0));assert.equal(C.measure(m.territory.overall,'ZZZ',limits).count,0);
   }

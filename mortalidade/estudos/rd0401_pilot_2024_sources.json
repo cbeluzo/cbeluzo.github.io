@@ -1,0 +1,36 @@
+{
+  "year": 2024,
+  "passed": true,
+  "sources": [
+    {
+      "filename": "SIM_2024.zip",
+      "system": "SIM",
+      "source": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_2024_csv.zip",
+      "expected_sha256": "a68437fc88d7e3be42466aa14d8d766b9855c360f121afc1392ac9f1ff7a795d",
+      "actual_sha256": "a68437fc88d7e3be42466aa14d8d766b9855c360f121afc1392ac9f1ff7a795d",
+      "bytes": 95388395,
+      "origin": "official_url",
+      "status": "verified"
+    },
+    {
+      "filename": "SINASC_2024.zip",
+      "system": "SINASC",
+      "source": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINASC/csv/SINASC_2024_csv.zip",
+      "expected_sha256": "27e55de6359e1b1914301dc1d752d78e9535a7a52cc0640931dd94876aca6027",
+      "actual_sha256": "27e55de6359e1b1914301dc1d752d78e9535a7a52cc0640931dd94876aca6027",
+      "bytes": 92289354,
+      "origin": "official_url",
+      "status": "verified"
+    },
+    {
+      "filename": "ibge_2024_quinquenal.xlsx",
+      "system": "IBGE",
+      "source": "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab2_grupo_quinquenal.xlsx",
+      "expected_sha256": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+      "actual_sha256": "57f997f1ee003fb1138b1016805d0b5dc452f15073b875ef4e6ab0943023a1bb",
+      "bytes": 1030533,
+      "origin": "official_url",
+      "status": "verified"
+    }
+  ]
+}

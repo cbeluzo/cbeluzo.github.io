@@ -1,9 +1,9 @@
 /* Bibliographic templates and reproducibility metadata for the frozen Observatory editions. */
 (function(root,factory){
   const node=typeof module==='object'&&module.exports;
-  const api=factory(node?require('./citation_metadata.js'):root.MortalidadeCitationMetadata,node?require('./project_navigation.js'):root.MortalidadeProjectNav);
+  const api=factory(node?require('./citation_metadata.js'):root.MortalidadeCitationMetadata,node?require('./project_navigation.js'):root.MortalidadeProjectNav,node?require('./sex_citation_catalog.js'):root.MortalidadeSexCitation);
   if(node)module.exports=api;else{root.MortalidadeCitation=api;api.mount(root,root.document);}
-})(typeof globalThis!=='undefined'?globalThis:this,function(M,NAV){
+})(typeof globalThis!=='undefined'?globalThis:this,function(M,NAV,X){
   'use strict';
   const BASE='https://cbeluzo.github.io/mortalidade/', REPO='https://github.com/cbeluzo/cbeluzo.github.io/';
   const paths={pt:'index.html',en:'en/index.html',es:'es/index.html'};
@@ -13,6 +13,9 @@
     en:{site:'Mortality Observatory',territorial:'Brazil, Major Regions and Federative Units, 2010–2025',national:'Brazil, 2010–2025',edition:'Edition',type:'Interactive report',preliminary:'preliminary 2025 data',groupAll:'All ages',group90:'Ages 90+ (aggregate)',group60:'Ages 60+ (aggregate)',age:(a,b)=>'Ages '+a+'–'+b,age100:'Ages 100+',infantil:'Infant mortality (under 1 year)',neonatal:'Neonatal mortality (0–27 days)',precoce:'Early neonatal (0–6 days)',tardia:'Late neonatal (7–27 days)',pos:'Post-neonatal (28 days to under 1 year)',regions:['Brazil','North','Northeast','Southeast','South','Central-West'],retrieve:d=>'Retrieved '+d.enFull+' '+d.day+', '+d.year+', from ',modules:{cmp:'territorial comparison',cmp_map:'map',serie:'2010–2025 time series',pad:'age standardization (all ages)'}},
     es:{site:'Observatorio de la Mortalidad',territorial:'Brasil, Grandes Regiones y Unidades de la Federación, 2010–2025',national:'Brasil, 2010–2025',edition:'Edición',type:'Informe interactivo',preliminary:'datos preliminares de 2025',groupAll:'Todas las edades',group90:'90 años o más (agregado)',group60:'60 años o más (agregado)',age:(a,b)=>a+' a '+b+' años',age100:'100 años o más',infantil:'Mortalidad infantil (menores de 1 año)',neonatal:'Mortalidad neonatal (0–27 días)',precoce:'Neonatal precoz (0–6 días)',tardia:'Neonatal tardía (7–27 días)',pos:'Posneonatal (28 días a menos de 1 año)',regions:['Brasil','Norte','Nordeste','Sudeste','Sur','Centro-Oeste'],retrieve:d=>'Recuperado el '+d.day+' de '+d.esFull+' de '+d.year+', de ',modules:{cmp:'comparación territorial',cmp_map:'mapa',serie:'serie histórica 2010–2025',pad:'estandarización por edad (todas las edades)'}}
   };
+  const EXP={pt:{name:'Edição experimental (2025 revisado)',all:'Todos os sexos',male:'Masculino',female:'Feminino',archive:'Arquivo de dados experimentais (versão não homologada)',note:'Referência a dados experimentais arquivados; 2025 revisado permanece preliminar. O link interativo requer a instalação desta edição. Não é uma publicação oficial do Observatório.'},
+    en:{name:'Experimental edition (revised 2025)',all:'All sexes',male:'Male',female:'Female',archive:'Experimental data archive (not an approved release)',note:'Reference to archived experimental data; revised 2025 remains preliminary. Interactive links require this edition to be installed. This is not an official Observatory release.'},
+    es:{name:'Edición experimental (2025 revisado)',all:'Todos los sexos',male:'Masculino',female:'Femenino',archive:'Archivo de datos experimentales (versión no homologada)',note:'Referencia a datos experimentales archivados; 2025 revisado sigue siendo preliminar. Los enlaces interactivos requieren esta edición instalada. No es una publicación oficial del Observatorio.'}};
   const groups=new Set(M.groups),territorialGroups=new Set([...M.groups,'all','90+','60+']),causes=new Set(M.causes);
   function language(raw){return Object.hasOwn(texts,raw)?raw:'pt';}
   function localDate(date=new Date()){
@@ -33,19 +36,20 @@
     const original=new URLSearchParams(input),p=NAV.context(original);
     // Direct access without report context cites the territorial edition. The national
     // edition is selected only for an actual legacy report (no uf, explicit context).
-    if(original.has('edicao')||original.has('sexo'))return {edition:'territorial',valid:false,reason:'experimental',params:p};
-    const supplied=original.has('ano')||original.has('uf')||original.has('grupo')||['cmp','serie','pad'].some(k=>original.has(k));
-    const territorial=!supplied||original.has('uf'),edition=territorial?'territorial':'national';
+    const experimental=original.has('edicao')||original.has('sexo'),sex=p.get('sexo')||'all';
+    const supplied=experimental||original.has('ano')||original.has('uf')||original.has('grupo')||['cmp','serie','pad'].some(k=>original.has(k));
+    const territorial=experimental||!supplied||original.has('uf'),edition=territorial?'territorial':'national';
     if(!supplied)return {edition,valid:false,reason:'none',params:new URLSearchParams()};
     const year=p.get('ano'),uf=p.get('uf'),group=p.get('grupo');
-    const invalid=()=>({edition,valid:false,reason:'invalid',params:p});
-    for(const k of ['ano','uf','grupo',...['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope']]){
+    const invalid=()=>({edition,experimental,valid:false,reason:'invalid',params:p});
+    if(experimental&&(!X||!uf||p.has('edicao')&&p.get('edicao')!==X.version||!['all','male','female'].includes(sex)))return invalid();
+    for(const k of ['ano','uf','grupo','edicao','sexo',...['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope']]){
       if(original.getAll(k).length>1||(original.has(k)&&!p.has(k)))return invalid();
     }
     if(!year||!Object.hasOwn(M.national,year)||!group||!(territorial?territorialGroups:groups).has(group)||territorial&&(!uf||!Object.hasOwn(M.territories,uf)))return invalid();
     const q=new URLSearchParams({ano:year});
     if(territorial)q.set('uf',uf);
-    q.set('grupo',group);
+    q.set('grupo',group);if(experimental){q.set('edicao',X.version);q.set('sexo',sex);}
     const allowed={cmp:['1'],serie:['1'],pad:['1'],cmp_map:['1'],cmp_metric:['count','rate'],serie_ind:['rate','count','share'],pad_view:['geo','series'],pad_scope:['default','all']};
     for(const [k,vals] of Object.entries(allowed))if(p.has(k)&&(!territorial||!vals.includes(p.get(k))))return invalid();
     for(const k of ['cmp_cid','serie_cid','pad_cid'])if(p.has(k)&&(!territorial||!causes.has(p.get(k))))return invalid();
@@ -56,7 +60,7 @@
     }
     if(p.has('cmp_metric')&&p.get('cmp_map')!=='1')return invalid();
     for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind','pad','pad_cid','pad_view','pad_scope'])if(p.has(k))q.set(k,p.get(k));
-    return {edition,valid:true,year,uf:territorial?uf:null,group,params:q};
+    return {edition,valid:true,year,uf:territorial?uf:null,group,params:q,...(experimental?{experimental:true,sex}: {})};
   }
   function groupName(group,t){
     if(group==='all')return t.groupAll;if(group==='90+')return t.group90;if(group==='60+')return t.group60;if(group==='100')return t.age100;
@@ -73,10 +77,45 @@
   function describe(selection,lang){
     if(!selection.valid)return '';
     const t=texts[language(lang)],module=moduleNames(selection,t);
-    return [geoName(selection.uf,t),selection.year,groupName(selection.group,t),...module].join(' · ');
+    return [geoName(selection.uf,t),selection.year,groupName(selection.group,t),...(selection.experimental?[EXP[language(lang)][selection.sex],EXP[language(lang)].name]:[]),...module].join(' · ');
+  }
+  function candidateRecut(year,uf,sex){
+    const y=X.years[year],hashes=y?.files[uf];if(!hashes)throw Error('Unknown archived selection');
+    const [envelope,base,plus]=hashes,root='mortalidade/dados/territorial/',candidate=root+'sex_candidate_r2/';
+    const revised=String(year)==='2025',baseDir=revised?candidate+'revised_base/':root+'v1/',plusDir=revised?candidate+'revised_60plus/':root+'60plus_r1/';
+    const basePath=baseDir+year+'/'+uf+'.json',plusPath=plusDir+year+'/'+uf+'.json',payloadPath=sex==='all'?basePath:candidate+'payloads/'+year+'/'+uf+'.json';
+    return {year:Number(year),territory:uf,sex,dataStatus:y.status,revision:y.revision,payloadSHA256:sex==='all'?base:envelope,baseSHA256:base,plusSHA256:plus,
+      baseManifestSHA256:y.baseManifest,plusManifestSHA256:y.plusManifest,payloadPath,basePath,plusPath,sourceHashes:y.sources};
+  }
+  function candidateRecuts(selection){
+    const {year,uf,sex,params}=selection,items=new Map(),add=(y,c)=>items.set(y+'/'+c,candidateRecut(y,c,sex));
+    const stateCodes=Object.keys(M.territories).filter(c=>c.length===2);
+    const defaults=uf==='0'?['0','1','2','3','4','5']:uf.length===2?[uf,uf[0],'0']:[uf,'0'];
+    add(year,uf);
+    if(params.get('cmp')==='1')for(const c of [...defaults,...(params.get('cmp_uf')||'').split(',').filter(Boolean),...(params.get('cmp_map')==='1'?stateCodes:[])])add(year,c);
+    if(params.get('serie')==='1'||params.get('pad_view')==='series')for(const y of Object.keys(X.years))add(y,uf);
+    if(params.get('pad')==='1'&&params.get('pad_view')!=='series')for(const c of [...defaults,...(params.get('pad_scope')==='all'?stateCodes:[])])add(year,c);
+    return [...items.values()];
+  }
+  function experimentalRecord(s,scope,lang,iso){
+    if(!X||!s.valid)throw Error('Invalid experimental reference');
+    const t=texts[lang],e=EXP[lang],specific=scope==='selection',archive=REPO+'tree/'+X.archive+'/mortalidade/dados/territorial/sex_candidate_r2',manifest=REPO+'blob/'+X.archive+'/mortalidade/dados/territorial/sex_candidate_r2/manifest.json',
+      recut=specific?candidateRecut(s.year,s.uf,s.sex):null,recuts=specific?candidateRecuts(s):[],prelim=!specific||recuts.some(r=>r.dataStatus==='preliminary'),
+      desc=specific?describe(s,lang):t.territorial+' · '+e.name,title=t.site+': '+desc+(prelim?' ('+t.preliminary+')':''),
+      params=specific?s.params:new URLSearchParams({ano:'2025',uf:'0',grupo:'all',edicao:X.version,sexo:'all'});
+    return {author:M.author,orcid:'https://orcid.org/0000-0003-1760-5121',title,site:t.site,version:X.version,dataVersion:X.dataVersion,editionYear:2026,scope,language:lang,type:e.archive,url:archive,accessDate:iso,
+      description:desc,experimental:true,releaseStatus:X.status,preliminary2025:prelim,parameters:Object.fromEntries(params),query:specific?{year:Number(s.year),territory:s.uf,group:s.group,sex:s.sex,modules:moduleNames(s,t)}:null,
+      selectedDataSHA256:recut?.payloadSHA256??null,hashKind:specific?'uncompressed JSON payload (sex envelope contains all recorded sex categories; selected sex is a query parameter)':null,
+      dataManifestSHA256:X.manifestHash,dataManifestURL:manifest,archivedDataCommit:X.archive,archivedDataURL:archive,nationalBaselineCommit:null,
+      baseSelectedDataSHA256:recut?.baseSHA256??null,baseDataManifestSHA256:recut?.baseManifestSHA256??null,
+      supplementarySelectedDataSHA256:recut?.plusSHA256??null,supplementaryManifestSHA256:recut?.plusManifestSHA256??null,
+      selectedDataURL:recut?REPO+'blob/'+X.archive+'/'+recut.payloadPath:null,
+      standardPopulationSHA256:X.standardPopulationHash,sexGarwoodSHA256:X.lookupHash,aggregateGarwoodSHA256:X.aggregateLookupHash,
+      originalGarwoodSHA256:'b33277acc5f545c48a442de892ba3a82b157d7947ece79c30babfd25d80126f5',originalSupplementaryGarwoodSHA256:M.supplement.lookupHash,
+      referencedRecuts:recuts,reproductionQuery:params.toString(),note:e.note};
   }
   function makeRecord(selection,scope,lang,iso){
-    lang=language(lang);dateParts(iso);if(selection.reason==='experimental')throw Error('Experimental edition is not archived for citation');
+    lang=language(lang);dateParts(iso);if(selection.experimental){if(!['edition','selection'].includes(scope))throw Error('Invalid reference scope');return experimentalRecord(selection,scope,lang,iso);}
     if(!['edition','selection'].includes(scope)||scope==='selection'&&!selection.valid)throw Error('Invalid reference scope');
     const t=texts[lang],ed=selection.edition,specific=scope==='selection',senior=ed==='territorial'&&selection.valid&&selection.group==='60+',version=senior?M.supplement.version:M.versions[ed];
     const project=t.site+': '+t[ed];
@@ -113,13 +152,13 @@
   const plain=r=>r.before+r.title+r.after;
   function safeBib(s){return String(s).replace(/[{}\\]/g,c=>({'{':'\\{','}':'\\}','\\':'\\textbackslash{}'}[c]));}
   function exportReference(r,format){
-    const key='beluzo'+r.editionYear+(r.scope==='edition'?'_'+r.version.replace(/[^a-z0-9]/gi,'_'):'_'+r.query.year+'_'+(r.query.territory??'br')+'_'+r.query.group.replace('+','plus'));
+    const key='beluzo'+r.editionYear+(r.scope==='edition'?'_'+r.version.replace(/[^a-z0-9]/gi,'_'):'_'+r.query.year+'_'+(r.query.territory??'br')+'_'+r.query.group.replace('+','plus')+(r.experimental?'_'+r.query.sex+'_'+r.version.replace(/[^a-z0-9]/gi,'_'):''));
     if(format==='bib'){
-      const fields={author:'Beluzo, Carlos Eduardo',title:r.title,year:r.editionYear,howpublished:r.type,version:r.version,url:r.url,urldate:r.accessDate,note:'Accessed '+r.accessDate+'; edition '+r.version};
+      const fields={author:'Beluzo, Carlos Eduardo',title:r.title,year:r.editionYear,howpublished:r.type,version:r.version,url:r.url,urldate:r.accessDate,note:'Accessed '+r.accessDate+'; edition '+r.version+(r.experimental?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:'')};
       return '@misc{'+key+',\n'+Object.entries(fields).map(([k,v])=>'  '+k+' = {'+safeBib(v)+'}').join(',\n')+'\n}\n';
     }
     if(format==='ris'){
-      return ['TY  - ELEC','AU  - Beluzo, Carlos Eduardo','TI  - '+r.title,'PY  - '+r.editionYear,'ET  - '+r.version,'T2  - '+r.site,'UR  - '+r.url,'Y2  - '+r.accessDate.replace(/-/g,'/')+'/','N1  - '+r.type+'; accessed '+r.accessDate,'ER  - ',''].join('\r\n');
+      return ['TY  - ELEC','AU  - Beluzo, Carlos Eduardo','TI  - '+r.title,'PY  - '+r.editionYear,'ET  - '+r.version,'T2  - '+r.site,'UR  - '+r.url,'Y2  - '+r.accessDate.replace(/-/g,'/')+'/','N1  - '+r.type+'; accessed '+r.accessDate+(r.experimental?'; SHA-256 '+r.dataManifestSHA256+'; '+r.reproductionQuery+'; '+r.note:''),'ER  - ',''].join('\r\n');
     }
     if(format==='json')return JSON.stringify({schema_version:1,...r},null,2)+'\n';
     throw Error('Unknown export format');
@@ -129,15 +168,14 @@
     const messages=JSON.parse(el('citationMessages').textContent),lang=language(d.documentElement.lang.split('-')[0]);
     const q=new URLSearchParams(w.location.search),selection=normalizeSelection(q);
     const scope=el('citeScope'),date=el('citeDate'),results=el('citationResults'),warning=el('citeWarning'),feedback=el('citeFeedback');
-    if(selection.reason==='experimental'){
-      const message={pt:'A edição experimental ainda não possui uma referência pública arquivada. Consulte os hashes no relatório exportado.',en:'The experimental edition does not yet have an archived public reference. See the hashes in the exported report.',es:'La edición experimental todavía no cuenta con una referencia pública archivada. Consulte los hashes en el informe exportado.'}[lang];
-      el('citeEdition').textContent='sexo-r2';el('citeContext').textContent=message;results.hidden=true;warning.hidden=false;warning.textContent=message;scope.disabled=date.disabled=true;app.hidden=false;return;
+    if(selection.experimental&&!selection.valid){
+      el('citeEdition').textContent='sexo-r2';el('citeContext').textContent=messages.invalid;results.hidden=true;warning.hidden=false;warning.textContent=messages.invalid;scope.disabled=date.disabled=true;app.hidden=false;return;
     }
     scope.options[1].disabled=!selection.valid;
     scope.value=selection.valid&&q.get('cite_scope')!=='edition'?'selection':'edition';
     const today=localDate();
     try{dateParts(q.get('cite_access')||today);date.value=q.get('cite_access')||today;}catch{date.value=today;}
-    el('citeEdition').textContent=(selection.valid&&selection.group==='60+'?M.supplement.version:M.versions[selection.edition])+' · '+M.editionYear;
+    el('citeEdition').textContent=selection.experimental?X.version+' · '+EXP[lang].name:(selection.valid&&selection.group==='60+'?M.supplement.version:M.versions[selection.edition])+' · '+M.editionYear;
     el('citeContext').textContent=selection.valid?describe(selection,lang):(selection.reason==='none'?messages.none:messages.invalid);
     let current=null,formatted=null;
     function refreshFlags(){
@@ -149,8 +187,8 @@
     }
     function render(){
       current=null;formatted=null;feedback.textContent='';
-      warning.hidden=selection.valid||selection.reason==='none';
-      warning.textContent=selection.reason==='invalid'?messages.invalid:'';
+      warning.hidden=!selection.experimental&&(selection.valid||selection.reason==='none');
+      warning.textContent=selection.experimental?EXP[lang].note:selection.reason==='invalid'?messages.invalid:'';
       try{
         current=makeRecord(selection,scope.value,lang,date.value);
       }catch{
@@ -165,6 +203,11 @@
       }
       const a=el('citeUrl');a.href=current.url;a.textContent=current.url;
       el('citeHash').textContent=current.selectedDataSHA256||messages.notApplicable;
+      if(current.experimental){
+        let box=el('citeExperimentalProvenance');if(!box){box=d.createElement('div');box.id='citeExperimentalProvenance';el('citeHash').parentElement.after(box);}
+        box.replaceChildren();for(const [key,value] of [['SHA-256 (manifest)',current.dataManifestSHA256],['SHA-256 (base)',current.baseSelectedDataSHA256],['SHA-256 (60+)',current.supplementarySelectedDataSHA256],['Git commit',current.archivedDataCommit],['Query',current.reproductionQuery]]){if(value){const line=d.createElement('p');line.textContent=key+': '+value;box.append(line);}}
+        const link=d.createElement('a');link.href=current.dataManifestURL;link.textContent=EXP[lang].archive;box.append(link);
+      }
       refreshFlags();
     }
     scope.addEventListener('change',render);date.addEventListener('input',render);
@@ -176,9 +219,9 @@
     for(const b of d.querySelectorAll('[data-export]'))b.addEventListener('click',()=>{
       if(!current)return;
       const format=b.dataset.export,blob=new Blob([exportReference(current,format)],{type:format==='json'?'application/json;charset=utf-8':'text/plain;charset=utf-8'});
-      const u=w.URL.createObjectURL(blob),a=d.createElement('a');a.href=u;a.download='observatorio-mortalidade-'+current.version+(current.query?'-'+current.query.year+'-'+(current.query.territory??'br')+'-'+current.query.group.replace('+','plus'):'')+'.'+format;d.body.append(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(u),1000);
+      const u=w.URL.createObjectURL(blob),a=d.createElement('a');a.href=u;a.download='observatorio-mortalidade-'+current.version+(current.query?'-'+current.query.year+'-'+(current.query.territory??'br')+'-'+current.query.group.replace('+','plus')+(current.experimental?'-'+current.query.sex:''):'')+'.'+format;d.body.append(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(u),1000);
     });
     app.hidden=false;render();
   }
-  return {normalizeSelection,makeRecord,references,plain,dateParts,localDate,describe,exportReference,mount};
+  return {normalizeSelection,makeRecord,references,plain,dateParts,localDate,describe,exportReference,mount,candidateRecut,candidateRecuts,EXP};
 });

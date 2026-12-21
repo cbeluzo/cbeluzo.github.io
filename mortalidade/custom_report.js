@@ -120,10 +120,11 @@
    if(sel.modules.includes('standard'))groups.add('all');
    const section=node('section',null,'om-custom-section om-custom-provenance');
    section.append(node('h3',t.citation));
-   if(p.analysisEdition){section.append(node('p',R.analysisLabel(p,lang)));for(const [j,h] of R.analysisFields(p).entries())section.append(node('p',R.analysisColumns[j]+': '+h,'tr-hashes'));root.append(section);return;}
+   if(p.analysisEdition){section.append(node('p',R.analysisLabel(p,lang)));section.append(node('p',C.EXP[lang].note));for(const [j,h] of R.analysisFields(p).entries())section.append(node('p',R.analysisColumns[j]+': '+h,'tr-hashes'));}
    const addLink=(label,url)=>{const row=node('p');row.append(node('strong',label+': '));const a=node('a',url);a.href=url;row.append(a);section.append(row);};
    for(const group of groups){
     const params=new URLSearchParams({ano:String(p.year),uf:p.code,grupo:group});
+    if(p.analysisEdition){params.set('edicao',p.analysisEdition);params.set('sexo',p.analysisSex);}
     const source=new URL(opened.url).searchParams;
     if(group===opened.group)for(const k of ['cmp','cmp_uf','cmp_cid','cmp_map','cmp_metric','serie','serie_cid','serie_ind']){
      const include=k.startsWith('cmp')?sel.modules.includes('comparison'):sel.modules.includes('trend');
@@ -134,7 +135,8 @@
     const ref=C.references(record)[lang==='pt'?'abnt':'apa'];
     section.append(node('p',ref.before+ref.title+ref.after));
     section.append(node('p','SHA-256 ('+i.title(group)+'): '+record.selectedDataSHA256,'tr-hashes'));
-    if(record.baseSelectedDataSHA256)section.append(node('p','SHA-256 (v1): '+record.baseSelectedDataSHA256,'tr-hashes'));
+    if(record.baseSelectedDataSHA256)section.append(node('p','SHA-256 (base): '+record.baseSelectedDataSHA256,'tr-hashes'));
+    if(record.experimental){section.append(node('p','SHA-256 (60+): '+record.supplementarySelectedDataSHA256,'tr-hashes'));section.append(node('p','Query: '+record.reproductionQuery,'tr-hashes'));section.append(node('p','Git commit: '+record.archivedDataCommit,'tr-hashes'));}
     // Archive and manifest are repeated only when the edition changes.
     if(!section.querySelector('[data-edition="'+record.version+'"]')){
      const h=node('p','SHA-256 ('+t.manifest+'): '+record.dataManifestSHA256,'tr-hashes');h.dataset.edition=record.version;section.append(h);

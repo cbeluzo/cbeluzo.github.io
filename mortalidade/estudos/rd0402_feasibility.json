@@ -1,0 +1,317 @@
+{
+  "catalog_size": 506,
+  "cross_edition_profiles": 56,
+  "distinct_observed_codes": 1424,
+  "distinct_outside_catalog_codes": 919,
+  "examples": {
+    "2024_35_60+": {
+      "all": {
+        "INV": 2,
+        "SEM": 0,
+        "chapter_II": 47996,
+        "chapter_IX": 79235,
+        "chapter_IX_garwood95": [
+          9.93568583172049,
+          10.075143050674837
+        ],
+        "chapter_IX_per_1000": 10.005231485333974,
+        "chapter_IX_percent": 30.264313815362286,
+        "chapter_X": 42097,
+        "chapter_XVIII": 8399,
+        "denominator": 7919357,
+        "outside": 0,
+        "total": 261810
+      },
+      "female": {
+        "INV": 2,
+        "SEM": 0,
+        "chapter_II": 22804,
+        "chapter_IX": 40040,
+        "chapter_IX_garwood95": [
+          8.759206681834229,
+          8.932713034027412
+        ],
+        "chapter_IX_per_1000": 8.845639612205746,
+        "chapter_IX_percent": 30.06841239683696,
+        "chapter_X": 21518,
+        "chapter_XVIII": 3959,
+        "denominator": 4526524,
+        "outside": 0,
+        "total": 133163
+      },
+      "male": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 25190,
+        "chapter_IX": 39192,
+        "chapter_IX_garwood95": [
+          11.437325252460132,
+          11.666346296521636
+        ],
+        "chapter_IX_per_1000": 11.551408513180577,
+        "chapter_IX_percent": 30.468075843679305,
+        "chapter_X": 20576,
+        "chapter_XVIII": 4440,
+        "denominator": 3392833,
+        "outside": 0,
+        "total": 128633
+      }
+    },
+    "2024_35_neonatal": {
+      "all": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 2,
+        "chapter_IX": 5,
+        "chapter_IX_garwood95": [
+          0.003447719707952058,
+          0.024779473800131815
+        ],
+        "chapter_IX_per_1000": 0.010618258732986895,
+        "chapter_IX_percent": 0.14112334180073385,
+        "chapter_X": 14,
+        "chapter_XVIII": 13,
+        "denominator": 470887,
+        "outside": 0,
+        "total": 3543
+      },
+      "female": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 0,
+        "chapter_IX": 1,
+        "chapter_IX_garwood95": [
+          0.00011017754387373691,
+          0.024246569234386454
+        ],
+        "chapter_IX_per_1000": 0.00435178053100426,
+        "chapter_IX_percent": 0.06472491909385113,
+        "chapter_X": 6,
+        "chapter_XVIII": 7,
+        "denominator": 229791,
+        "outside": 0,
+        "total": 1545
+      },
+      "male": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 2,
+        "chapter_IX": 4,
+        "chapter_IX_garwood95": [
+          0.004521625055495593,
+          0.0424902240986902
+        ],
+        "chapter_IX_per_1000": 0.016595169146261524,
+        "chapter_IX_percent": 0.20202020202020202,
+        "chapter_X": 8,
+        "chapter_XVIII": 6,
+        "denominator": 241034,
+        "outside": 0,
+        "total": 1980
+      }
+    },
+    "2025_0_all": {
+      "all": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 270579,
+        "chapter_IX": 400307,
+        "chapter_IX_garwood95": [
+          1.8698619750334329,
+          1.8814875034832181
+        ],
+        "chapter_IX_per_1000": 1.875667954888627,
+        "chapter_IX_percent": 26.0379719747079,
+        "chapter_X": 198746,
+        "chapter_XVIII": 65622,
+        "denominator": 213421037,
+        "outside": 0,
+        "total": 1537397
+      },
+      "female": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 131919,
+        "chapter_IX": 187360,
+        "chapter_IX_garwood95": [
+          1.7052669818897068,
+          1.7207893167545514
+        ],
+        "chapter_IX_per_1000": 1.713014907792008,
+        "chapter_IX_percent": 26.80684364296077,
+        "chapter_X": 99329,
+        "chapter_XVIII": 26881,
+        "denominator": 109374413,
+        "outside": 0,
+        "total": 698926
+      },
+      "male": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 138647,
+        "chapter_IX": 212918,
+        "chapter_IX_garwood95": [
+          2.037688032912498,
+          2.0550819201907458
+        ],
+        "chapter_IX_per_1000": 2.0463710576520002,
+        "chapter_IX_percent": 25.4085732663307,
+        "chapter_X": 99397,
+        "chapter_XVIII": 38610,
+        "denominator": 104046624,
+        "outside": 0,
+        "total": 837977
+      }
+    }
+  },
+  "observed_outside_ranges": [],
+  "profile_checks": 177,
+  "profile_partitions": 456,
+  "samples": {
+    "sex_candidate_r2_2010_12": {
+      "count_partitions": 124,
+      "outside_codes": {},
+      "outside_label_catalog_count": 106,
+      "overall": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 331,
+        "chapter_IX": 606,
+        "chapter_IX_garwood95": [
+          0.7303138847764876,
+          0.8577913823607467
+        ],
+        "chapter_IX_per_1000": 0.7921351178595097,
+        "chapter_IX_percent": 20.139581256231306,
+        "chapter_X": 309,
+        "chapter_XVIII": 409,
+        "denominator": 765021,
+        "outside": 0,
+        "total": 3009
+      },
+      "profiles": 31,
+      "sha256": "9187d6d7eee757e004ef2fc18af788b9b3e9e5ab745b843ac1dfedc2bc995688"
+    },
+    "sex_candidate_r2_2024_35": {
+      "count_partitions": 124,
+      "outside_codes": {},
+      "outside_label_catalog_count": 20614,
+      "overall": {
+        "INV": 2,
+        "SEM": 0,
+        "chapter_II": 63592,
+        "chapter_IX": 98841,
+        "chapter_IX_garwood95": [
+          2.136587569853487,
+          2.1634159805108566
+        ],
+        "chapter_IX_per_1000": 2.149970263105931,
+        "chapter_IX_percent": 28.162878032379574,
+        "chapter_X": 49697,
+        "chapter_XVIII": 13524,
+        "denominator": 45973194,
+        "outside": 0,
+        "total": 350962
+      },
+      "profiles": 31,
+      "sha256": "9c9a9a7c09ed4294706ecabdf8831b10dc7751b63bbc505359aa8cda76b45eaf"
+    },
+    "sex_candidate_r2_2025_0": {
+      "count_partitions": 124,
+      "outside_codes": {},
+      "outside_label_catalog_count": 87057,
+      "overall": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 270579,
+        "chapter_IX": 400307,
+        "chapter_IX_garwood95": [
+          1.8698619750334329,
+          1.8814875034832181
+        ],
+        "chapter_IX_per_1000": 1.875667954888627,
+        "chapter_IX_percent": 26.0379719747079,
+        "chapter_X": 198746,
+        "chapter_XVIII": 65622,
+        "denominator": 213421037,
+        "outside": 0,
+        "total": 1537397
+      },
+      "profiles": 31,
+      "sha256": "8db6abe3836738a5b7cc8df9f77ceec38000568a9d2c7da8ab30dbe3dd4e66d1"
+    },
+    "v1_2010_12": {
+      "count_partitions": 28,
+      "outside_codes": {},
+      "outside_label_catalog_count": 106,
+      "overall": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 331,
+        "chapter_IX": 606,
+        "chapter_IX_garwood95": [
+          0.7303138847764876,
+          0.8577913823607467
+        ],
+        "chapter_IX_per_1000": 0.7921351178595097,
+        "chapter_IX_percent": 20.139581256231306,
+        "chapter_X": 309,
+        "chapter_XVIII": 409,
+        "denominator": 765021,
+        "outside": 0,
+        "total": 3009
+      },
+      "profiles": 28,
+      "sha256": "0b7c1b6a799223ff4103ecc32f556fd8af90b118d37170a6efdf4809c1cc126c"
+    },
+    "v1_2024_35": {
+      "count_partitions": 28,
+      "outside_codes": {},
+      "outside_label_catalog_count": 20614,
+      "overall": {
+        "INV": 2,
+        "SEM": 0,
+        "chapter_II": 63592,
+        "chapter_IX": 98841,
+        "chapter_IX_garwood95": [
+          2.136587569853487,
+          2.1634159805108566
+        ],
+        "chapter_IX_per_1000": 2.149970263105931,
+        "chapter_IX_percent": 28.162878032379574,
+        "chapter_X": 49697,
+        "chapter_XVIII": 13524,
+        "denominator": 45973194,
+        "outside": 0,
+        "total": 350962
+      },
+      "profiles": 28,
+      "sha256": "460c926a5629207ce6e0a58147d40f5e3ae0ccff0eed4c098808b810891b89a3"
+    },
+    "v1_2025_0": {
+      "count_partitions": 28,
+      "outside_codes": {},
+      "outside_label_catalog_count": 86192,
+      "overall": {
+        "INV": 0,
+        "SEM": 0,
+        "chapter_II": 269404,
+        "chapter_IX": 398122,
+        "chapter_IX_garwood95": [
+          1.8596398757164394,
+          1.8712336457100145
+        ],
+        "chapter_IX_per_1000": 1.8654299763335889,
+        "chapter_IX_percent": 25.943249914635068,
+        "chapter_X": 199150,
+        "chapter_XVIII": 69172,
+        "denominator": 213421037,
+        "outside": 0,
+        "total": 1534588
+      },
+      "profiles": 28,
+      "sha256": "a24ef16ede1de87092f764c1960fee41911960446368275f0b8344edb33526f1"
+    }
+  },
+  "scope": "sample only; range classification, not exact category validation"
+}

@@ -1,0 +1,64 @@
+name: RD-04.01 controlled 2025 revision and full sex candidate
+on:
+  push:
+    branches: [feature/mortalidade-sex-revision-2025]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - run: python -m unittest discover -s estudos -p 'test_rd0401_*.py' -v
+      - name: Authenticate revised source and compare to frozen edition
+        run: python estudos/rd0401_revision_2025.py --inputs "$RUNNER_TEMP/rd0401_inputs" --output "$RUNNER_TEMP/revision"
+      - if: always()
+        run: git diff --exit-code -- dados territorial_sim.py territorial_sinasc.py territorial_ibge.py territorial_indicators.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rd0401-revision-2025
+          path: ${{ runner.temp }}/revision
+          retention-days: 30
+          if-no-files-found: warn
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/rd0401_inputs"
+  collect:
+    needs: revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mortalidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scipy==1.17.0 openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50708056539
+          name: rd0401-reconciled-candidate
+          path: ${{ runner.temp }}/partial
+      - uses: actions/download-artifact@v4
+        with:
+          name: rd0401-revision-2025
+          path: ${{ runner.temp }}/revision
+      - name: Validate complete candidate with explicit year-specific data lineage
+        run: python estudos/rd0401_revision_collect.py --partial "$RUNNER_TEMP/partial" --revised "$RUNNER_TEMP/revision" --output "$RUNNER_TEMP/complete"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rd0401-complete-revised-candidate
+          path: ${{ runner.temp }}/complete
+          retention-days: 30

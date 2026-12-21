@@ -96,14 +96,15 @@ def one_csv(z,ctx):
     must(len(files)==1,ctx+' CSV member count')
     return files[0]
 
-def parse_sim(path, baseline, YEAR):
+def parse_sim(path, baseline, YEAR, *, revised=False):
+    must((baseline is None)==revised and (not revised or YEAR==2025), "revision mode restricted to 2025; explicit bypass of prior edition equality")
     cube={uf:Counter() for uf in sim.UFS}; domains={uf:Counter() for uf in sim.UFS};aux={uf:Counter() for uf in sim.UFS}
     with zipfile.ZipFile(path) as z, z.open(one_csv(z,'SIM')) as f:
         header=[k.upper() for k in next(csv.reader([f.readline().decode('latin1')],delimiter=';'))]
         rows=(next(csv.reader([line.decode('latin1')],delimiter=';')) for line in f)
         original=sim.count_records(observe_sim(rows,header,YEAR,cube,domains,aux),header,YEAR)
     original.update(schema_version=1,sha256=digest(path))
-    sim.validate_internal(original);summary=sim.validate_national(original,baseline)
+    sim.validate_internal(original);summary=original if revised else sim.validate_national(original,baseline)
     checks=0
     for uf,st in original['states'].items():
         must(sum(domains[uf].values())==st['totals']['eligible'],f'{uf} SIM domain margin')
@@ -127,13 +128,14 @@ def parse_sim(path, baseline, YEAR):
                     checks+=1
     return cube,domains,aux,summary,checks
 
-def parse_births(path, baseline, YEAR):
+def parse_births(path, baseline, YEAR, *, revised=False):
+    must((baseline is None)==revised and (not revised or YEAR==2025), "revision mode restricted to 2025; explicit bypass of prior edition equality")
     domains={uf:Counter() for uf in sinasc.UFS}
     with zipfile.ZipFile(path) as z, z.open(one_csv(z,'SINASC')) as f, io.TextIOWrapper(f,encoding='latin1',newline='') as txt:
         delimiter,header=sinasc.identify_header(txt.readline())
         original=sinasc.count_records(observe_births(csv.reader(txt,delimiter=delimiter),header,YEAR,domains),header,YEAR)
     original.update(schema_version=1,sha256=digest(path),delimiter=delimiter)
-    sinasc.validate_internal(original);summary=sinasc.validate_national(original,baseline)
+    sinasc.validate_internal(original);summary=original if revised else sinasc.validate_national(original,baseline)
     for uf,st in original['states'].items():
         must(sum(domains[uf].values())==st['eligible'],f'{uf} SINASC original birth margin')
     return domains,summary

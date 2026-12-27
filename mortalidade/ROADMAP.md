@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.63 (diagnóstico reconciliado OPAS; auditoria integral aprovada; homologação ainda bloqueada) |
+| Revisão | 0.64 (migração experimental OPAS autorizada; preparação da geração; homologação bloqueada) |
 | Data | 21/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -249,3 +249,5 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 
 
 **Complementação curricular — 20/12/2026:** incluídos o vínculo de pesquisador colaborador IFCH/Unicamp e o plano trienal de pesquisa, o Observatório de Nascidos Vivos com três frentes descritivas (engenharia de dados, consulta em linguagem natural, indicadores e modelagem preditiva), SaMI e Malária (Co-PI), entrevista IFCH de 18/04/2024, artigo IJPS (v. 5, n. 2, 2019, DOI 10.18063/ijps.v5i2.1130) e trabalho CoBICET 2026. O total passa a 12 produções bibliográficas e quatro registros de projetos/plataformas em PT/EN/ES. A entrada PAA 2023 continua removida. Os títulos formais dos demais trabalhos IFSP aguardam confirmação; não são inferidos das frentes de desenvolvimento. O endereço informado para Malária não teve funcionamento confirmado; há links institucionais alternativos. Sem alteração de dados, estimadores, requisitos ou escopo das funcionalidades.
+
+**Continuação 0.64 (27/12/2026):** responsável autorizou migração experimental para OPAS reconciliada, sem publicação. Contrato, versionamento e critérios de aceitação em [Migração OPAS OM-CR-014](MIGRACAO_OPAS_OM_CR_014.md). Gerador e CI de geração determinística em preparação/validação; interface e dados ainda inalterados. OM-ET-001 v1.12 permanece vigente.

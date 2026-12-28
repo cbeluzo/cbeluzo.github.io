@@ -7,6 +7,8 @@ on:
       - 'mortalidade/estudos/build_rd0402_opas_catalog.py'
       - 'mortalidade/estudos/rd0402_opas_diagnostic.py'
       - 'mortalidade/estudos/extract_opas_pt.py'
+      - 'mortalidade/estudos/rd0402_opas_candidate/**'
+      - 'mortalidade/estudos/test_rd0402_opas_candidate.cjs'
 permissions:
   contents: read
 jobs:
@@ -29,6 +31,10 @@ jobs:
           python3 mortalidade/estudos/build_rd0402_opas_catalog.py --pdf /tmp/opas.pdf --domain /tmp/opas-candidate/territorial_cid_pt.js --output-dir /tmp/opas-repeat
           diff -r /tmp/opas-candidate /tmp/opas-repeat
           sha256sum /tmp/opas-candidate/*
+      - name: Verify staged candidate and independent structural checks
+        run: |
+          diff -r /tmp/opas-candidate mortalidade/estudos/rd0402_opas_candidate
+          node mortalidade/estudos/test_rd0402_opas_candidate.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: rd0402-opas-reconciled-candidate

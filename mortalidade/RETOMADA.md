@@ -1,6 +1,6 @@
 # Ponto de retomada — Observ-Mortalidade
 
-**Atualizado em 27/12/2026.** Revisão documental OM-RD-001 0.63; especificação OM-ET-001 v1.12 (107 IDs). Registro para retomada em novo chat sem depender do histórico anterior.
+**Atualizado em 28/12/2026.** Revisão documental OM-RD-001 0.65; especificação OM-ET-001 v1.12 (107 IDs). Registro para retomada em novo chat sem depender do histórico anterior.
 
 ## Estado confirmado
 
@@ -12,11 +12,19 @@
 
 ## Migração autorizada em 27/12/2026
 
-O responsável autorizou explicitamente a implementação experimental da referência reconciliada, preservando a versão publicada. [Contrato e critérios de aceitação da migração](MIGRACAO_OPAS_OM_CR_014.md). Etapa A: gerador OPAS-only e workflow de reprodução determinística; aguardar artefatos verificados antes de substituir o catálogo em uso. Nenhuma homologação ou implantação autorizada.
+O responsável autorizou explicitamente a implementação experimental da referência reconciliada, preservando a versão publicada. [Contrato e critérios de aceitação da migração](MIGRACAO_OPAS_OM_CR_014.md). Etapa A concluída: gerador OPAS-only e reprodução determinística verificados. Etapa B1: artefatos incorporados em estudos, ainda sem ativação da interface. Etapa B2 (troca coordenada do catálogo e guarda de consultas) pendente. Nenhuma homologação ou implantação autorizada.
+
+## Retomada técnica em 28/12/2026 — etapa B1
+
+- O chat anterior deixou o HEAD [a376309](https://github.com/cbeluzo/cbeluzo.github.io/commit/a3763099f980a90069b31c5b3e2797aa72271c73), gerador e contrato completos; a master permaneceu em `f6c934f4374ce3a48f934f1dadea5135159d22e0`. A [CI de geração 52153728994](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52153728994) concluiu com sucesso e confirmou o PDF fixado e duas gerações idênticas byte a byte. Validate Portal (52153728897) e CI do candidato histórico (52153728932) igualmente aprovadas nesse HEAD.
+- Artefato 17993404052 recuperado e conferido contra a CI (ZIP SHA-256 `e143678d6085010cfb40dd2f58ad9c9414f17baa8afe24773647db294634e81f`). Os três arquivos OPAS-only estão em [estudos/rd0402_opas_candidate](estudos/rd0402_opas_candidate/), separados dos arquivos ativos. JSON canônico: `90b9ad60052b065a477b204806c19b5fa4dd7f9b364384e5351f844bdf45b35a`; projeção JS: `54f7114704eb3971818f1c746f17eabb879fadd908fa8ee39806b7fbe80564a0`; dicionário PT: `6edbed39856d4607c62157dd126900e9c4253fa3ddb1c3ca140f80f401b96822`.
+- Teste local Node [test_rd0402_opas_candidate.cjs](estudos/test_rd0402_opas_candidate.cjs) aprovado: integridade dos três arquivos, igualdade das projeções, 2.053 categorias, 22 capítulos, 274 blocos/263 diretos, 269 conjuntos históricos equivalentes por faixa e composição, mesmas 506 chaves de nomenclatura do seletor e reconciliação de partições sintéticas com três residuais separados. O workflow agora confronta o artefato versionado com a nova geração e executa o teste.
+- Atenção para B2: confirmar efetivamente a consultabilidade individual de A90/A91/B59/I84; as 506 chaves de nomenclatura preservadas incluem A90/A91 como códigos, mas não B59/I84. Não inferir impossibilidade de consulta a partir do dicionário apenas; verificar o seletor e o domínio real. Não ampliar o domínio silenciosamente. Guarda atual em `cid_groups.js` permite consulta agrupada sem hash; corrigir antes de ativar OPAS. Exigir versão e hash compatíveis, preservar parâmetros não agrupados, adequar citação/link, rótulos, cache e testes; usar referência histórica fixada para a regressão B1 após a troca. Não fazer merge na master.
+- Este checkpoint conclui a reprodução (A) e incorpora os candidatos inativos (B1), não a migração funcional B2 nem a auditoria C. A CI integral anterior é evidência do diagnóstico, não da interface reconciliada.
 
 ## Próxima decisão e etapas pendentes
 
-1. **Autorização e contrato registrados** em 27/12/2026; executar etapas A–C do documento de migração. A interface continua com a referência anterior até que a fonte OPAS seja reproduzida e verificada.
+1. **Autorização e contrato registrados** em 27/12/2026; executar B2 e C do documento de migração. A fonte já foi reproduzida, verificada e incorporada de forma inativa em B1; a interface continua com a referência histórica até a troca coordenada.
 2. Criar catálogo derivado da edição OPAS com fonte, licença CC BY-NC-SA 3.0 IGO, atribuição e aviso de adaptação; manter códigos originais e categorias consultáveis, com residual explícito para códigos fora da edição. Separar SEM, INV e residual de catálogo. Investigar transição A90/A91/A97 em documentos brasileiros antes de propor um indicador epidemiológico transversal. Nenhuma recodificação automática.
 3. Validar integralmente partições, estimadores, rankings, comparações, mapas, séries, 60+, sexo, padronização, CSV/PDF, citações/links, cache e PT/EN/ES. Comparar com a evidência reconciliada. Não modificar dados congelados ou a versão pública.
 4. Resolver avaliação de direitos da composição híbrida e dos artefatos previamente acessíveis nas branches públicas (a licença da OPAS não relicencia retroativamente o híbrido); avaliar institucionalmente condições de reutilização e eventual medida proporcional. Uso acadêmico gratuito não comercial confirmado em 21/12/2026. Não remover branches/reescrever histórico sem autorização específica.

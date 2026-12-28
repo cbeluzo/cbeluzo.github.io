@@ -17,3 +17,9 @@
 - C — executar CI integral científica e de navegador, conferir resultados e documentar o próximo portão (homologação expressa e avaliação de direitos).
 
 Fonte e licenciamento: [diagnóstico reconciliado](DIAGNOSTICO_CATALOGO_OPAS_RD_04_02.md#5-reconciliação-com-a-lista-tabular-detalhada--conclusão-atual-063), [nomenclatura](NOMENCLATURA_PT_OPAS_OM_CR_014.md), [parecer](REVISAO_NOMENCLATURA_LICENCA_RD_04_02.md).
+
+## Checkpoint 28/12/2026 — A concluída; B1 incorporada
+
+A execução [52153728994](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52153728994), no commit a3763099f980a90069b31c5b3e2797aa72271c73, verificou a fonte e duas gerações idênticas. Os três artefatos conferidos foram incorporados em `estudos/rd0402_opas_candidate/`, sem substituir o catálogo ativo. Teste independente de projeções, cobertura, partições, equivalência por faixa/composição e chaves do dicionário aprovado localmente. O workflow passa a comparar a versão staged com a regeneração. Hashes completos e ponto de retomada: [RETOMADA.md](RETOMADA.md).
+
+B2: ativação coordenada na branch experimental, não nesta incorporação isolada. Corrigir a guarda que aceita consulta agrupada sem hash; exigir versão + hash e testar incompatibilidade. Verificar consulta individual B59/I84 no seletor real (ausentes das 506 chaves do dicionário), sem ampliar domínio automaticamente. Atualizar teste B1 para comparar com a referência histórica pinada ao migrar a projeção ativa. B2/C e homologação permanecem pendentes.

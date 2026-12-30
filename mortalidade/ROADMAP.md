@@ -3,7 +3,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | OM-RD-001 |
-| Revisão | 0.65 (geração OPAS verificada; artefatos B1 incorporados; ativação e homologação pendentes) |
+| Revisão | 0.66 (B1 validada; microentregas B2/C planejadas; ativação e homologação pendentes) |
 | Data | 21/12/2026 |
 | Responsável | Prof. Dr. Carlos Eduardo Beluzo |
 | Situação | Plano de evolução registrado para revisão incremental; não autoriza implementação automática das fases. |
@@ -253,3 +253,5 @@ Propor pelo menos três perfis para avaliação futura: iniciante sem familiarid
 **Continuação 0.64 (27/12/2026):** responsável autorizou migração experimental para OPAS reconciliada, sem publicação. Contrato, versionamento e critérios de aceitação em [Migração OPAS OM-CR-014](MIGRACAO_OPAS_OM_CR_014.md). Gerador e CI de geração determinística em preparação/validação; interface e dados ainda inalterados. OM-ET-001 v1.12 permanece vigente.
 
 **Continuação 0.65 (28/12/2026):** geração determinística OPAS aprovada na CI 52153728994; artefatos verificados e incorporados em área experimental inativa (B1), com teste independente local. B2 (ativação coordenada, guarda, proveniência, cache e regressões) e C (auditoria integral científica/navegador) pendentes. Ver [RETOMADA.md](RETOMADA.md). Nenhuma mudança na master, nos dados ou na especificação normativa.
+
+**Continuação 0.66 (30/12/2026):** [CI de geração B1](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [CI científica/navegador do candidato ainda híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754) e [Validate Portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770) aprovadas em cc27dae. Após relatos de deadlock nos chats, B2 e C de RD-04.02 foram divididas em [microentregas](PLANO_MICROETAPAS_RD_04_02.md) com um chat por ID, escopo limitado, teste focal e checkpoint sem espera prolongada de CI. Próxima B2.01: diagnóstico individual A90/A91/B59/I84; não reexecutar A/B1. [RETOMADA](RETOMADA.md) atualizada. Nenhuma modificação de interface, dados, master ou especificação.

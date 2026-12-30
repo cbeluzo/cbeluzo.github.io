@@ -23,8 +23,8 @@
 |---|---|---|---|
 | A | Geração determinística do catálogo OPAS | CI 52153728994; PDF fixado, duas gerações idênticas | CONCLUÍDO |
 | B1 | Candidatos inativos e verificação independente | cc27dae; CI 52411238852 aprovada | CONCLUÍDO |
-| B2.01 | **Diagnóstico da consulta individual** A90/A91/B59/I84, somente leitura do código e teste focal. Não modificar JS, domínio ou catálogo. | Matriz 4×: presença no dicionário ativo/candidato, possibilidade real nos seletores de comparação/série/padronização, aceitação por parâmetro/link (se verificável), evidência arquivo/linha ou teste. Se houver limitação, indicar causa exata e decisão necessária. | NÃO INICIADO — PRÓXIMO |
-| B2.02 | Se B2.01 revelar falta de acesso, propor a correção mínima e solicitar aprovação explícita se mudar as 506 chaves/domínio. Implementar em chat próprio só após decisão; se todos consultáveis, marcar dispensada. | Quatro códigos individualmente consultáveis sem recodificação; domínio original e comportamento restantes preservados ou alteração especificamente autorizada e testada. | CONDICIONAL |
+| B2.01 | **Diagnóstico da consulta individual** A90/A91/B59/I84, somente leitura do código e teste focal. Não modificar JS, domínio ou catálogo. | Matriz 4×: presença no dicionário ativo/candidato, possibilidade real nos seletores de comparação/série/padronização, aceitação por parâmetro/link (se verificável), evidência arquivo/linha ou teste. Se houver limitação, indicar causa exata e decisão necessária. | CONCLUÍDO — limitação B59/I84; ver checkpoint em RETOMADA.md |
+| B2.02 | Se B2.01 revelar falta de acesso, propor a correção mínima e solicitar aprovação explícita se mudar as 506 chaves/domínio. Implementar em chat próprio só após decisão; se todos consultáveis, marcar dispensada. | Quatro códigos individualmente consultáveis sem recodificação; domínio original e comportamento restantes preservados ou alteração especificamente autorizada e testada. | PRÓXIMO — decisão explícita necessária; B59/I84 ausentes |
 | B2.03 | Fixar a referência histórica do teste B1, hoje dependente de `cid_groups_catalog.js` ativo. | Teste usa referência imutável do commit histórico (hash verificado, sem nova cópia integral no repositório público); funciona independentemente do futuro catálogo ativo. Teste focal aprovado. | NÃO INICIADO |
 | B2.04 | Preparar contrato puro de validação de parâmetros agrupados e teste unitário (sem ativar catálogo OPAS). | Versão+SHA compatíveis obrigatórios; rejeição de hash/versão ausente, duplicata, incompatibilidade e ID agrupado removido; parâmetro de categoria e filtros não agrupados preservados. Casos sintéticos explícitos, nome de parâmetro documentado. | NÃO INICIADO |
 | B2.05 | Integrar guarda e emissão de parâmetros em `cid_groups.js`, com teste focal de URL. | Links agrupados novos recebem versão+hash; links agrupados antigos/incompatíveis são explicitamente sinalizados e removidos sem reinterpretar; links por categoria não mudam. Se integração depender de consumidores, preparar código sem ativá-lo e registrar dependência para B2.10. | NÃO INICIADO |
@@ -39,16 +39,12 @@
 
 A investigação documental brasileira de A90/A91/A97, caso necessária para propor indicador transversal de dengue, constitui estudo separado e não determina recodificação no B2. A próxima RD-04.03 não é iniciada antes de concluir ou adiar formalmente RD-04.02.
 
-## 4. Prompt para o próximo chat (apenas B2.01)
+## 4. Prompt para o próximo chat (apenas B2.02)
 
 ```text
-OM — RD-04.02 — B2.01 — Consulta individual
+OM — RD-04.02 — B2.02 — Decisão sobre acesso individual
 
-No repositório cbeluzo/cbeluzo.github.io, branch feature/mortalidade-cid-groups, pasta mortalidade, leia RETOMADA.md e PLANO_MICROETAPAS_RD_04_02.md. Confira o HEAD e o último CI uma única vez; A e B1 já passaram e não devem ser refeitos.
-
-Execute SOMENTE B2.01: verifique se A90, A91, B59 e I84 são efetivamente consultáveis individualmente nos seletores de comparação, série e padronização e por parâmetros de URL, distinguindo ausência de descrição de ausência de opção. Consulte apenas os arquivos necessários e, se viável, faça um teste focal curto, sem baixar dados completos, regenerar o catálogo ou rodar navegador/CI integral. Registre uma matriz por código com evidência (arquivo/linha ou teste) e eventual impedimento. Não altere JS, catálogo, dados, domínio de seleção ou master.
-
-Registre o resultado e o próximo ID em RETOMADA.md e no plano, em um único commit documental na branch, se possível. Se a verificação falhar ou exigir espera longa, registre BLOQUEADO/PENDENTE e pare; não faça polling de CI nem prossiga para outra microetapa. Responda com resumo, link do commit (se gravado) e prompt do próximo chat. Encerre esta conversa após B2.01.
+Consulte mortalidade/RETOMADA.md e mortalidade/PLANO_MICROETAPAS_RD_04_02.md no repositório cbeluzo/cbeluzo.github.io, branch feature/mortalidade-cid-groups. Confira HEAD e CI relevante uma única vez. Execute somente B2.02: proponha a correção mínima para tornar B59 e I84 consultáveis individualmente nos três seletores e nos parâmetros de URL, preservando A90/A91, códigos originais, dados e demais comportamentos. Explicite o impacto sobre as 506 chaves/domínio e solicite autorização específica antes de implementar qualquer mudança de domínio. Não altere JS, catálogo, dados ou master sem a decisão exigida. Não refaça A, B1 ou B2.01; não prossiga para B2.03. Registre proposta/estado/próximo ID no GitHub e encerre, sem polling de CI.
 ```
 
 ## 5. Modelo para próximos chats
@@ -59,4 +55,4 @@ OM — RD-04.02 — [ID] — [título da microentrega]
 Consulte somente mortalidade/RETOMADA.md e mortalidade/PLANO_MICROETAPAS_RD_04_02.md na branch feature/mortalidade-cid-groups do repositório cbeluzo/cbeluzo.github.io. Verifique HEAD e CI relevante uma vez. Execute somente [ID], conforme escopo e critério registrados. Não refaça etapas concluídas, não altere master/dados e não execute próxima etapa automaticamente. Faça teste focal, registre evidência/bloqueio, um commit pequeno e o próximo ID. Não aguarde CI em loop. Encerre com resumo, link do commit e próximo prompt.
 ```
 
-**Estado inicial:** B2.01 a executar; nenhum código funcional alterado por este replanejamento.
+**Estado em 30/12/2026:** B2.01 CONCLUÍDO; base funcional cc27dae, base documental ac6f05e. Teste focal: 8 combinações código/dicionário e 24 verificações de parâmetros PASS. B59/I84 indisponíveis; B2.02 exige decisão explícita. Matriz e evidência detalhadas em [RETOMADA.md](RETOMADA.md#b201--diagnóstico-da-consulta-individual-30122026). Nenhum código funcional alterado.

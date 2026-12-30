@@ -4,7 +4,29 @@
 
 ## Próxima ação — protocolo de microentregas (30/12/2026)
 
-**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **próximo ID B2.01, apenas diagnóstico da consulta individual A90/A91/B59/I84**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A eventual correção do domínio exige decisão explícita. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
+**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.01 concluída; próximo ID B2.02 (decisão explícita sobre acesso individual B59/I84)**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A eventual correção do domínio exige decisão explícita. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
+
+### B2.01 — Diagnóstico da consulta individual (30/12/2026)
+
+**CONCLUÍDO — limitação identificada; próximo ID B2.02, condicionado à decisão explícita.** Base documental `ac6f05eef078e4ddb7068d5c5e35b8b9017cf643`; base funcional `cc27daeaf31ed86defae1c3cffdf38239bb66176`. Compare: somente quatro documentos alterados entre as bases (replanejamento). CI do commit funcional conferida uma única vez: 52411238852, 52411238754 e 52411238770, todas success.
+
+| Código | Dicionário ativo | Dicionário candidato (inativo) | Comparação | Série | Padronização | Parâmetros individuais `cmp_cid`, `serie_cid`, `pad_cid` |
+|---|---|---|---|---|---|---|
+| A90 | Chave, valor A90 (sem descrição) | Chave, valor A90 | Sim | Sim | Sim | Preservam A90 |
+| A91 | Chave, valor A91 (sem descrição) | Chave, valor A91 | Sim | Sim | Sim | Preservam A91 |
+| B59 | Ausente das chaves (apenas metadado histórico) | Ausente das chaves | Não | Não | Não | Retornam total |
+| I84 | Ausente das chaves (apenas metadado histórico) | Ausente das chaves | Não | Não | Não | Retornam total |
+
+Evidências (linhas na base funcional, idênticas na base documental):
+- `territorial_cid_pt.js` L4–511 (506 chaves; L31–32 A90/A91), L518–521 (code_only), L540–544 (metadado histórico, não opções), L860–862 (metadados não enumeráveis); candidato `estudos/rd0402_opas_candidate/territorial_cid_pt.js` L2–509 (506 chaves; L29–30 A90/A91), L516–519 (code_only), L850–852.
+- `territorial_report.js` L35–41: labels copia as chaves enumeráveis e acrescenta SEM/INV; causeLabel apresenta código quando a descrição é idêntica. `cid_groups.js` L39: extend só acrescenta IDs de grupos/residual; L130–155 preserva o nível categoria.
+- `territorial_comparison.js` L35–51, L177–181, L197–201, L269: parâmetros, domínio base/estendido, opções (inclusive top condicionado à presença no dicionário) e change.
+- `territorial_trends.js` L18–29, L139–143, L151–154, L206: mesmos critérios para série.
+- `territorial_standardized.js` L103–113, L165–169, L178–180, L220: mesmos critérios para padronização. L73–91 aceita categoria sintaticamente válida no cálculo, mas isso não gera opção nem acesso por URL.
+
+Teste focal em memória (JavaScript/V8, sem instalação, navegador, catálogo integral ou dados): extraídas as duas declarações JSON de `data` e as três funções `readParams` originais, executadas com objetos Map que implementam o método get usado pelos parsers, flags `cmp=1`, `serie=1`, `pad=1` e respectivo parâmetro CID. Domínio reproduzido por chaves enumeráveis + SEM/INV e IDs exclusivamente agrupados (análise de labels/extend). 8 combinações código/dicionário, 24 verificações de readParams e 8 verificações de inclusão no conjunto de opções: PASS; esperado e observado A90/A91 preservados e B59/I84 retornando total. O candidato foi avaliado isoladamente, não ativado. Não se testaram navegador real, estimadores ou valores empíricos; a disponibilidade de opção é demonstrada pela lógica do código e o teste focal, não por clique real.
+
+Causa exata: B59 e I84 não são apenas códigos sem descrição; são chaves ausentes do domínio de seleção de 506 categorias. Nenhum top, busca por categoria ou URL individual pode suprir essa ausência pela lógica acima. A presença nos dados historicamente observados não confere acesso pela interface. Próxima microentrega B2.02: propor solução mínima para incluir B59/I84 individualmente sem recodificação, avaliar impacto do domínio e solicitar aprovação específica antes de qualquer alteração das 506 chaves; não implementar automaticamente. A90/A91 devem permanecer selecionáveis. Nenhum JS, catálogo, dado ou master alterado; nenhuma etapa A/B1 refeita. CI deste registro documental não aguardada.
 
 ## Estado confirmado
 
@@ -36,6 +58,6 @@ O responsável autorizou explicitamente a implementação experimental da refer�
 
 ## Instrução para o novo chat
 
-> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.01**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
+> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.02**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
 
 Este registro documenta a autorização experimental de 27/12/2026; a especificação normativa e a publicação não estão autorizadas.

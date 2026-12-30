@@ -4,7 +4,7 @@
 
 ## Próxima ação — protocolo de microentregas (30/12/2026)
 
-**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.01 concluída; próximo ID B2.02 (decisão explícita sobre acesso individual B59/I84)**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A eventual correção do domínio exige decisão explícita. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
+**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.01 concluída; proposta B2.02 concluída, implementação B2.02b bloqueada até autorização explícita**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A eventual correção do domínio exige decisão explícita. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
 
 ### B2.01 — Diagnóstico da consulta individual (30/12/2026)
 
@@ -27,6 +27,30 @@ Evidências (linhas na base funcional, idênticas na base documental):
 Teste focal em memória (JavaScript/V8, sem instalação, navegador, catálogo integral ou dados): extraídas as duas declarações JSON de `data` e as três funções `readParams` originais, executadas com objetos Map que implementam o método get usado pelos parsers, flags `cmp=1`, `serie=1`, `pad=1` e respectivo parâmetro CID. Domínio reproduzido por chaves enumeráveis + SEM/INV e IDs exclusivamente agrupados (análise de labels/extend). 8 combinações código/dicionário, 24 verificações de readParams e 8 verificações de inclusão no conjunto de opções: PASS; esperado e observado A90/A91 preservados e B59/I84 retornando total. O candidato foi avaliado isoladamente, não ativado. Não se testaram navegador real, estimadores ou valores empíricos; a disponibilidade de opção é demonstrada pela lógica do código e o teste focal, não por clique real.
 
 Causa exata: B59 e I84 não são apenas códigos sem descrição; são chaves ausentes do domínio de seleção de 506 categorias. Nenhum top, busca por categoria ou URL individual pode suprir essa ausência pela lógica acima. A presença nos dados historicamente observados não confere acesso pela interface. Próxima microentrega B2.02: propor solução mínima para incluir B59/I84 individualmente sem recodificação, avaliar impacto do domínio e solicitar aprovação específica antes de qualquer alteração das 506 chaves; não implementar automaticamente. A90/A91 devem permanecer selecionáveis. Nenhum JS, catálogo, dado ou master alterado; nenhuma etapa A/B1 refeita. CI deste registro documental não aguardada.
+
+### B2.02 — Proposta e decisão sobre acesso individual (30/12/2026)
+
+**Proposta CONCLUÍDA; implementação BLOQUEADA por autorização explícita. Próximo ID B2.02b (implementação autorizada).** HEAD de partida `27106588b6044990eb0cf49f41708ccecd63fd2b`; base funcional `cc27daeaf31ed86defae1c3cffdf38239bb66176`, compare confirma dois commits exclusivamente documentais. CI relevante consultada uma vez: 52411238852, 52411238754 e 52411238770, todas success. Nenhuma CI nova aguardada.
+
+Recomendação: **não modificar os três artefatos OPAS verificados, nem o dicionário ativo de 506 chaves**. Separar o domínio operacional de consulta da nomenclatura oficial. Na camada de execução, acrescentar estritamente B59→B59 e I84→I84, apenas se ausentes, em lista explícita de códigos históricos individualmente consultáveis. Preservar A90/A91 sem descrição, as outras 504 entradas e SEM/INV. Não usar correspondências clínicas, sinônimos, recodificação ou mapeamento novo de capítulos/blocos. Os quatro códigos continuam excluídos da taxonomia reconciliada OPAS e contabilizados no residual de catálogo quando se tratar de agrupamentos; sua consulta individual usa a contagem de seu próprio código, sem alterar totais.
+
+| Domínio | Antes | Proposto |
+|---|---:|---:|
+| Dicionários de nomenclatura ativo/candidato (chaves enumeráveis) | 506 | 506 |
+| Categorias individuais no domínio operacional | 506 | 508 |
+| Domínio base com SEM/INV (sem total) | 508 | 510 |
+| Lista operacional de causas aceitas na citação (inclui total e residuais) | 509 | 511 |
+| Categorias da taxonomia OPAS | 2053 | 2053 |
+
+Evidência focal e proposta de implementação (não executada):
+- `territorial_report.js` L35–49: labels é compartilhada pelos três seletores e acrescenta SEM/INV. Inserir somente as duas chaves em cópia operacional, preservando o objeto-fonte. L158 valida exatamente 506 chaves de nomenclatura; essa verificação continua válida e inalterada. causeLabel devolve o próprio código; description retorna null; labelSource será historical_code_only porque os códigos não são descritos por OPAS. A ampliação repercute também nas opções de busca por código (cid_search.js L46–59, L60–87).
+- `citation.js` L19 e L55: causes deriva de M.causes, com validação independente; `citation_metadata.js` L2: lista de 509 entradas contém A90/A91, não B59/I84. Ampliar apenas o conjunto operacional de validação de citação, sem editar metadados congelados, para não produzir consultas individualmente acessíveis mas não citáveis. `query_share.js` L30–49 deriva de normalizeSelection; verificar round-trip de citação/compartilhamento. Preferir uma única lista de exceções explícitas compartilhada pela interface e citação, por exemplo constante exportada por `cid_groups.js` (já dependência comum), sem tocar em regras de grupos, somas, classificação, hash ou versão. Se a camada compartilhada exigir escopo maior, registrar antes de implementar.
+- `estudos/test_rd0402_opas_candidate.cjs` L53–56: preserva igualdade e hash das 506 chaves; manter esse teste e os hashes intactos. Não alterar gerador, catálogo reconciliado, projeção, dicionário, dados ou master. Revisar somente texto de testes que distingam nomenclatura do domínio operacional quando necessário, sem enfraquecer asserções.
+- Teste conceitual em V8, com dicionário sintético de 506 chaves congelado: nove asserções PASS (506 nomes intactos, 508 categorias consultáveis, 510 com SEM/INV, entradas preexistentes inalteradas, somente B59/I84 novas, quatro códigos sem descrição aceitos, 511 causas de citação, lista original preservada, código externo não aceito). Não foram executados código funcional alterado, navegador, estimadores ou dados reais; teste de proposta, não de implementação.
+
+Critérios de B2.02b após autorização: teste focal com o código efetivamente alterado; três seletores e busca por código em PT/EN/ES; quatro parâmetros individuais nos três módulos preservados ao ler/escrever o estado; citação e link compartilhado válidos e reproduzíveis; categoria inválida não aceita; domínio original rigorosamente igual mais as duas inclusões; residual e regras de grupos intactos; sem novas descrições, sem modificar artefatos B1. Não executar B2.03 antes de concluir B2.02b. Estimadores e contagens reais serão verificados nos cenários já planejados B2.08/C; não carregar dados integrais nesta microetapa.
+
+Decisão solicitada ao responsável: **autoriza ampliar exclusivamente o domínio operacional individual de 506 para 508 categorias (B59/I84, apenas código), mantendo inalterados os 506 nomes originais, a taxonomia OPAS, os dados e a master?** Sem resposta explícita, não implementar.
 
 ## Estado confirmado
 
@@ -58,6 +82,6 @@ O responsável autorizou explicitamente a implementação experimental da refer�
 
 ## Instrução para o novo chat
 
-> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.02**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
+> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.02b após autorização explícita**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
 
 Este registro documenta a autorização experimental de 27/12/2026; a especificação normativa e a publicação não estão autorizadas.

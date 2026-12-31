@@ -25,16 +25,24 @@ jobs:
           fi
           curl --fail --location --retry 2 --max-time 120 'https://dive.saude.sc.gov.br/phocadownload/06-sistemas-informacoes/sim/manuais-protocolos/CID%2010%20volume%201.pdf' -o /tmp/opas.pdf
           echo '119c21c82e8087e16267f9166d4cc654dee89e7f7e5d59035e235684aae7e54f  /tmp/opas.pdf' | sha256sum -c -
+      - name: Obtain pinned historical B1 references (temporary files only)
+        run: |
+          mkdir -p "$RUNNER_TEMP/rd0402-historical"
+          for file in cid_groups_catalog.js territorial_cid_pt.js; do
+            curl --fail --location --retry 1 --max-time 30 "https://raw.githubusercontent.com/cbeluzo/cbeluzo.github.io/cc27daeaf31ed86defae1c3cffdf38239bb66176/mortalidade/$file" -o "$RUNNER_TEMP/rd0402-historical/$file"
+          done
+          echo "b32c337bb62c23e43a54aa5f5e5f88d72a56b244c49e42e32b384b28d6c61f6d  $RUNNER_TEMP/rd0402-historical/cid_groups_catalog.js" | sha256sum -c -
+          echo "a8da6346e5d24c0e8f0dbaa00aeac5da83e968b7c27153e504495e39e6a008ac  $RUNNER_TEMP/rd0402-historical/territorial_cid_pt.js" | sha256sum -c -
       - name: Generate twice and verify byte identity
         run: |
-          python3 mortalidade/estudos/build_rd0402_opas_catalog.py --pdf /tmp/opas.pdf --domain mortalidade/territorial_cid_pt.js --output-dir /tmp/opas-candidate
+          python3 mortalidade/estudos/build_rd0402_opas_catalog.py --pdf /tmp/opas.pdf --domain "$RUNNER_TEMP/rd0402-historical/territorial_cid_pt.js" --output-dir /tmp/opas-candidate
           python3 mortalidade/estudos/build_rd0402_opas_catalog.py --pdf /tmp/opas.pdf --domain /tmp/opas-candidate/territorial_cid_pt.js --output-dir /tmp/opas-repeat
           diff -r /tmp/opas-candidate /tmp/opas-repeat
           sha256sum /tmp/opas-candidate/*
       - name: Verify staged candidate and independent structural checks
         run: |
           diff -r /tmp/opas-candidate mortalidade/estudos/rd0402_opas_candidate
-          node mortalidade/estudos/test_rd0402_opas_candidate.cjs
+          node mortalidade/estudos/test_rd0402_opas_candidate.cjs mortalidade/estudos/rd0402_opas_candidate "$RUNNER_TEMP/rd0402-historical/cid_groups_catalog.js" "$RUNNER_TEMP/rd0402-historical/territorial_cid_pt.js"
       - uses: actions/upload-artifact@v4
         with:
           name: rd0402-opas-reconciled-candidate

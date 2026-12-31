@@ -4,7 +4,7 @@
 
 ## Próxima ação — protocolo de microentregas (30/12/2026)
 
-**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.02b implementada com testes focais; PENDENTE CI; próximo ID B2.03 após conferência única da CI**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A ampliação operacional específica de B59/I84 foi autorizada em 31/12/2026. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
+**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.02b concluída (CI aprovada); B2.03 implementada e teste focal aprovado, PENDENTE CI; próximo ID B2.04 após conferência única**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A ampliação operacional específica de B59/I84 foi autorizada em 31/12/2026. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
 
 ### B2.01 — Diagnóstico da consulta individual (30/12/2026)
 
@@ -62,6 +62,18 @@ Testes focais registrados em `test_cid_search.cjs` e `test_cid_search_browser.cj
 
 B2.03: conferir uma vez a CI relevante deste commit; se falhar, registrar e corrigir apenas a falha focal antes de avançar; se pendente, encerrar sem polling conforme protocolo. Se aprovada, fixar referência histórica do teste B1 conforme plano. A atualização coordenada de cache das páginas fica em B2.09/B2.10, como previsto. Não refazer A/B1 nem antecipar a troca de catálogo.
 
+### B2.03 — Referência histórica imutável do teste B1 (31/12/2026)
+
+**Implementação e teste focal CONCLUÍDOS; PENDENTE CI do novo commit. Próximo ID B2.04, após conferência única da CI relevante.** HEAD funcional de partida `c07072a320e870cdcf90c58e76234bd514a1b66e` (B2.02b); CI consultada exatamente uma vez: [candidato](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52975638634) e [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52975638661), ambas success. B2.02b portanto CONCLUÍDA, sem repetir UI ou dados.
+
+Em `estudos/test_rd0402_opas_candidate.cjs`, fixada a referência em `cc27daeaf31ed86defae1c3cffdf38239bb66176`, com SHA-256 de bytes exatos (distinto do hash canônico interno do catálogo):
+- `mortalidade/cid_groups_catalog.js`: `b32c337bb62c23e43a54aa5f5e5f88d72a56b244c49e42e32b384b28d6c61f6d` (blob Git `9847ddbd4a73a81970d3653014c50a34f5337e93`).
+- `mortalidade/territorial_cid_pt.js`: `a8da6346e5d24c0e8f0dbaa00aeac5da83e968b7c27153e504495e39e6a008ac` (blob Git `aa81b9530b47dd6956289d374c903cb059011e8c`).
+- Teste aceita arquivos explícitos, verifica ambos SHA-256 antes de executar seus bytes CommonJS; em checkout com o commit disponível, usa exclusivamente `git show <SHA>:mortalidade/<arquivo>` na ausência dos argumentos. Sem fallback para catálogo ativo; referência ausente ou divergente falha fechada. Verifica versão histórica e SHA canônico interno `88402c2dece5fd1861dc6cd528548e16f4f530af7a5e116babb88f20354375bb`. Todas as asserções B1 mantidas (506 chaves são de nomenclatura, não domínio operacional).
+- Workflow `.github/workflows/rd0402-opas-catalog-candidate.yml`: obtém os dois arquivos em RUNNER_TEMP por URL raw fixada ao commit, com timeout e checagem SHA-256, fornece a nomenclatura histórica ao gerador e os dois arquivos ao teste. Evita checkout integral/histórico profundo, nova cópia pública ou dependência da nomenclatura ativa. Mantém os demais passos/asserções da CI; não executada a geração nesta conversa.
+
+Teste focal local, Node v24, em diretório temporário **sem arquivos ativos**: recuperados os dois blobs fixados e três artefatos B1 pelos bytes base64 do GitHub, Git blob SHA e SHA-256 conferidos; `timeout 60s node test_rd0402_opas_candidate.cjs candidate historic/cid_groups_catalog.js historic/territorial_cid_pt.js` PASS: hashes, projeções, 2053 categorias, 22 capítulos, 274 blocos/263 terminais, 269 equivalências, 506 nomes, partições sintéticas. Duas verificações negativas (adulteração separada de cada referência) PASS, rejeitadas antes de executar conteúdo; `node --check` e parse YAML PASS. O caminho local padrão via git show não foi exercitado neste diretório sem checkout; o teste com arquivos explícitos é o caminho usado na CI. Não houve nova geração/auditoria de dados. Workflow remoto e obtenção raw serão verificados na CI assíncrona, sem polling. Catálogos, nomenclatura, dados, estimadores, artefatos B1 e master intactos.
+
 ## Estado confirmado
 
 - Repositório `cbeluzo/cbeluzo.github.io`, pasta `mortalidade/`. Produção na `master`, último HEAD verificado `f6c934f4374ce3a48f934f1dadea5135159d22e0`, revisão 0.55, RD-04.01 (sexo) publicada. 60+ (RD-04.05) também publicado.
@@ -92,6 +104,6 @@ O responsável autorizou explicitamente a implementação experimental da refer�
 
 ## Instrução para o novo chat
 
-> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.03 após conferir uma vez a CI de B2.02b**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
+> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.04 após conferir uma vez a CI de B2.03**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
 
 Este registro documenta a autorização experimental de 27/12/2026; a especificação normativa e a publicação não estão autorizadas.

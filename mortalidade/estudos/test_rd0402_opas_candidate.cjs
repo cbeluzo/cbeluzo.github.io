@@ -4,11 +4,33 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const {execFileSync}=require('node:child_process');
 const dir=process.argv[2]||path.join(__dirname,'rd0402_opas_candidate');
-const historic=process.argv[3]||path.join(__dirname,'..','cid_groups_catalog.js');
-const oldDict=process.argv[4]||path.join(__dirname,'..','territorial_cid_pt.js');
 const read=(p)=>fs.readFileSync(path.join(dir,p));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+// Immutable B1 baseline. Never read the active catalogue or active dictionary.
+// A full local checkout can use git show; shallow CI supplies two exact files.
+const historicCommit='cc27daeaf31ed86defae1c3cffdf38239bb66176';
+const historicalHashes={
+  'cid_groups_catalog.js':'b32c337bb62c23e43a54aa5f5e5f88d72a56b244c49e42e32b384b28d6c61f6d',
+  'territorial_cid_pt.js':'a8da6346e5d24c0e8f0dbaa00aeac5da83e968b7c27153e504495e39e6a008ac'
+};
+function loadHistorical(file,explicitPath){
+  let bytes;
+  if(explicitPath)bytes=fs.readFileSync(explicitPath);
+  else {
+    try {
+      bytes=execFileSync('git',['show',historicCommit+':mortalidade/'+file],{cwd:__dirname,timeout:10000,maxBuffer:1024*1024});
+    } catch(err) {
+      throw new Error('Pinned historical reference unavailable; supply the two verified historical files as arguments 3 and 4: '+file,{cause:err});
+    }
+  }
+  assert.equal(sha(bytes),historicalHashes[file],'Historical SHA-256 mismatch: '+file);
+  // Evaluate only the exact, verified CommonJS bytes, in the current realm.
+  const m={exports:{}};
+  new Function('module','exports',bytes.toString('utf8'))(m,m.exports);
+  return m.exports;
+}
 const hashes={
   'cid_groups_catalog.js':'54f7114704eb3971818f1c746f17eabb879fadd908fa8ee39806b7fbe80564a0',
   'rd0402_catalog_opas_reconciled.json':'90b9ad60052b065a477b204806c19b5fa4dd7f9b364384e5351f844bdf45b35a',
@@ -18,8 +40,10 @@ for(const [file,digest] of Object.entries(hashes))assert.equal(sha(read(file)),d
 const c=JSON.parse(read('rd0402_catalog_opas_reconciled.json'));
 const js=require(path.resolve(dir,'cid_groups_catalog.js'));
 const pt=require(path.resolve(dir,'territorial_cid_pt.js'));
-const h=require(path.resolve(historic));
-const dict=require(path.resolve(oldDict));
+const h=loadHistorical('cid_groups_catalog.js',process.argv[3]);
+const dict=loadHistorical('territorial_cid_pt.js',process.argv[4]);
+assert.equal(h.version,'rd0402-historical-union-series-r3');
+assert.equal(h.sha256,'88402c2dece5fd1861dc6cd528548e16f4f530af7a5e116babb88f20354375bb');
 assert.deepEqual(js,{...c,sha256:hashes['rd0402_catalog_opas_reconciled.json']});
 assert.equal(c.version,'rd0402-opas-2019-pt-reconciled-r1');
 assert.equal(c.source.pdf_sha256,'119c21c82e8087e16267f9166d4cc654dee89e7f7e5d59035e235684aae7e54f');
@@ -67,4 +91,4 @@ assert(!res.includes('SEM')&&!res.includes('INV'));
 for(const partition of [chapters,c.terminal_blocks.map(k=>c.block_members[k])]){
   assert.equal(partition.reduce((a,b)=>a+sum(b),0)+sum(res)+counts.SEM+counts.INV,Object.values(counts).reduce((a,b)=>a+b,0));
 }
-console.log('OPAS B1: hashes, projections, 2053 categories, 22 chapters, 274 blocks, 263 terminal, 269 equivalent historical ranges, 506 unchanged selector keys and residual partitions OK');
+console.log('OPAS B1: pinned historical SHA-256, candidate hashes, projections, 2053 categories, 22 chapters, 274 blocks, 263 terminal, 269 equivalent historical ranges, 506 unchanged nomenclature keys and residual partitions OK');

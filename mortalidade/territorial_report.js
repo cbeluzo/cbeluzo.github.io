@@ -34,7 +34,10 @@
   const small=n=>n===0?'zero':n<20?'low_count':'none';
   function labels(territorialNames,lang='pt'){
     const {t}=locale(lang);
-    return Object.assign(Object.create(null),territorialNames||{},{SEM:t('sem'),INV:t('inv')});
+    const dict=Object.assign(Object.create(null),territorialNames||{},{SEM:t('sem'),INV:t('inv')});
+    // Operational exceptions do not modify the frozen nomenclature or grouping catalogue.
+    for(const code of G?.historicalIndividualCodes||[])if(!Object.hasOwn(dict,code))dict[code]=code;
+    return dict;
   }
   const label=(code,dict,i)=>Object.hasOwn(dict,code)?dict[code]:code;
   const causeLabel=(code,dict)=>G?.isGroup(code)?dict[code]||code:!dict[code]||dict[code]===code?code:code+' — '+dict[code];

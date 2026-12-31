@@ -27,12 +27,17 @@ const server=http.createServer(async(req,res)=>{try{
    await allReady();assert.equal(await p.locator('#territorialProfileSelect').inputValue(),'60+');
    const originalURL=p.url(),before=await visibleText('cmp'),trendBefore=await visibleText('trend'),stdBefore=await visibleText('std'),requests=dataFetches;
    for(const prefix of ['cmp','trend','std']){
-    assert.equal((await options(prefix)).length,509);
+    assert.equal((await options(prefix)).length,511);
     assert.equal(await cause(prefix).locator('optgroup').filter({has: p.locator('option[value="SEM"]')}).count(),1);
+    for(const code of ['A90','A91','B59','I84'])assert.equal(await cause(prefix).locator('option[value="'+code+'"]').textContent(),code);
     assert.equal(await chapter(prefix).locator('option').count(),19); // 17 chapters, residual, all
     assert.equal(await panel(prefix).getAttribute('open'),null);
     await panel(prefix).locator('summary').click();
     assert(await input(prefix).isVisible());
+    for(const code of ['A90','A91','B59','I84']){
+     await input(prefix).fill(code);assert((await options(prefix)).includes(code));
+    }
+    await input(prefix).fill('');
    }
    await input('cmp').fill(word);
    assert((await options('cmp')).includes('I21'));
@@ -48,7 +53,7 @@ const server=http.createServer(async(req,res)=>{try{
    assert.equal(dataFetches,requests,'searching must not fetch data');
    await clear('cmp').focus();await p.keyboard.press('Enter');
    assert.equal(await input('cmp').inputValue(),'');assert.equal(await chapter('cmp').inputValue(),'');
-   assert.equal((await options('cmp')).length,509);assert.equal(await cause('cmp').inputValue(),'C18');
+   assert.equal((await options('cmp')).length,511);assert.equal(await cause('cmp').inputValue(),'C18');
    for(const width of [320,390,1280]){
     await p.setViewportSize({width,height:900});
     for(const prefix of ['cmp','trend','std']){
@@ -73,7 +78,7 @@ const server=http.createServer(async(req,res)=>{try{
    // Canonical URL restores only actual cause; search is ephemeral. Numerical and export outputs identical.
    assert.equal(p.url(),selectedURL);
    for(const prefix of ['cmp','trend','std']){
-    assert.equal((await options(prefix)).length,509);
+    assert.equal((await options(prefix)).length,511);
     assert.equal(await input(prefix).inputValue(),'');
     assert.equal(await visibleText(prefix),values[prefix].text);assert.equal(await csv(prefix),values[prefix].csv);
    }

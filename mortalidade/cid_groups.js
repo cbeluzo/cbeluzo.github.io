@@ -12,6 +12,8 @@
  const universe=new Set(chapters.flatMap(k=>[...members.get(k)]));
  if(universe.size!==2059||chapters.length!==22||blocks.length!==276||terminal.length!==265)throw Error('Unexpected catalogue dimensions');
  for(const code of universe)if(chapters.filter(k=>members.get(k).has(code)).length!==1||terminal.filter(k=>members.get(k).has(code)).length!==1)throw Error('Non-disjoint catalogue');
+ // Approved historical individual consultation exceptions, do not extend catalogue membership or descriptions.
+ const historicalIndividualCodes=Object.freeze(['B59','I84']);
  const RES='residual:UNMAPPED',residuals=['SEM','INV',RES],isGroup=id=>members.has(id)||id===RES;
  const groupType=id=>id?.startsWith('chapter:')||id===RES?'chapter':id?.startsWith('block:')||id?.startsWith('supplement:')?'block':'category';
  const L={
@@ -174,5 +176,5 @@
   notice.textContent=text(lang).mismatch;
  }
  function stamp(params,enabled=true){if(enabled&&uses(params))params.set('cid_catalog',C.sha256);else params.delete('cid_catalog');}
- return {C,source,groupTitles,named,descriptionColumns,descriptionFields,chapters,blocks,terminal,residuals,isGroup,groupType,extend,label,sum,measure,garwood,rank,rankHTML,rankCSV,selector,provenanceColumns,fields,noteHTML,uses,invalid,guardURL,stamp,text,RES};
+ return {C,source,groupTitles,historicalIndividualCodes,named,descriptionColumns,descriptionFields,chapters,blocks,terminal,residuals,isGroup,groupType,extend,label,sum,measure,garwood,rank,rankHTML,rankCSV,selector,provenanceColumns,fields,noteHTML,uses,invalid,guardURL,stamp,text,RES};
 });

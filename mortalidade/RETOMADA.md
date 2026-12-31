@@ -1,10 +1,10 @@
 # Ponto de retomada — Observ-Mortalidade
 
-**Atualizado em 30/12/2026.** Revisão documental OM-RD-001 0.66; especificação OM-ET-001 v1.12 (107 IDs). Registro para retomada em novo chat sem depender do histórico anterior.
+**Atualizado em 31/12/2026.** Revisão documental OM-RD-001 0.66; especificação OM-ET-001 v1.12 (107 IDs). Registro para retomada em novo chat sem depender do histórico anterior.
 
 ## Próxima ação — protocolo de microentregas (30/12/2026)
 
-**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.01 concluída; proposta B2.02 concluída, implementação B2.02b bloqueada até autorização explícita**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A eventual correção do domínio exige decisão explícita. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
+**Não retomar B2/C como uma tarefa única.** As três CIs do commit [cc27dae](https://github.com/cbeluzo/cbeluzo.github.io/commit/cc27daeaf31ed86defae1c3cffdf38239bb66176) passaram ([geração/integridade](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238852), [candidato híbrido](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238754), [portal](https://github.com/cbeluzo/cbeluzo.github.io/actions/runs/52411238770)). A e B1 concluídas. A referência OPAS está staged em estudos, não ativa na interface. O plano [PLANO_MICROETAPAS_RD_04_02.md](PLANO_MICROETAPAS_RD_04_02.md) controla as microentregas: **B2.02b implementada com testes focais; PENDENTE CI; próximo ID B2.03 após conferência única da CI**. Um chat por ID; registrar resultados, encerrar, não aguardar CI em loop. A ampliação operacional específica de B59/I84 foi autorizada em 31/12/2026. A master e os dados permanecem congelados. As seções históricas abaixo são evidência; não repetem tarefas já concluídas.
 
 ### B2.01 — Diagnóstico da consulta individual (30/12/2026)
 
@@ -52,6 +52,16 @@ Critérios de B2.02b após autorização: teste focal com o código efetivamente
 
 Decisão solicitada ao responsável: **autoriza ampliar exclusivamente o domínio operacional individual de 506 para 508 categorias (B59/I84, apenas código), mantendo inalterados os 506 nomes originais, a taxonomia OPAS, os dados e a master?** Sem resposta explícita, não implementar.
 
+### B2.02b — Implementação autorizada do acesso individual (31/12/2026)
+
+**Implementação e teste focal CONCLUÍDOS; PENDENTE CI (navegador). Próximo ID B2.03, condicionado à conferência única da CI relevante.** Autorização explícita do responsável em 31/12/2026: ampliar exclusivamente o domínio operacional de 506 para 508 categorias, B59/I84 somente como códigos. Base documental `0cc4c8b3fa708c9175efc542fa1cbaf1b76a9ac3`; base funcional `cc27daeaf31ed86defae1c3cffdf38239bb66176`. Compare confirmou apenas documentos entre bases; CI funcional 52411238852, 52411238754 e 52411238770 success, consultada uma vez.
+
+Implementação mínima: `cid_groups.js` exporta lista congelada historicalIndividualCodes (B59/I84) sem alterar catálogo/membros/hash/versão, classificação, estimadores ou residual; `territorial_report.js` labels acrescenta as duas exceções apenas em cópia operacional, sem modificar as 506 entradas-fonte ou SEM/INV; `citation.js` amplia somente o Set operacional de causas aceitas, preservando citation_metadata.js. A90/A91 continuam sem descrição; B59/I84 são historical_code_only. O catálogo híbrido segue ativo; a referência OPAS candidata permanece inativa. Não foram alterados artefatos B1/hashes, nomenclatura, catálogo, dados, estimadores, agrupamentos ou master.
+
+Testes focais registrados em `test_cid_search.cjs` e `test_cid_search_browser.cjs`: atualizadas apenas expectativas de domínio (510 com SEM/INV; 511 opções com total; capítulos históricos I e IX com +1 cada, sem alterar regras do filtro). Em diretório temporário, arquivos reais do HEAD com as alterações, Node v24.24.0: `timeout 60s node test_cid_search.cjs` PASS (3.114 verificações busca/catálogo em PT/EN/ES; 36 round-trips URL/citação/compartilhamento; 36 casos dos controladores reais de comparação/série/padronização com DOM simplificado, perfil sintético e sem carregar dados; rejeição A00 fora do domínio, rótulos/proveniência sem descrição, preservação 506 chaves e somas sintéticas de categorias, capítulos, SEM/INV/residual). `node --check test_cid_search_browser.cjs` PASS. Teste de navegador ampliado para verificar as quatro opções e busca nos três seletores. Tentativa focal em Chromium local falhou na inicialização (executável /usr/lib/chromium/chromium ausente; exit 127); não repetir nem instalar navegador. A validação do DOM real e CI do novo commit estão PENDENTES: não foi feito polling, não declarar homologação. A CI de candidato continua sendo da estrutura híbrida, não valida integração OPAS.
+
+B2.03: conferir uma vez a CI relevante deste commit; se falhar, registrar e corrigir apenas a falha focal antes de avançar; se pendente, encerrar sem polling conforme protocolo. Se aprovada, fixar referência histórica do teste B1 conforme plano. A atualização coordenada de cache das páginas fica em B2.09/B2.10, como previsto. Não refazer A/B1 nem antecipar a troca de catálogo.
+
 ## Estado confirmado
 
 - Repositório `cbeluzo/cbeluzo.github.io`, pasta `mortalidade/`. Produção na `master`, último HEAD verificado `f6c934f4374ce3a48f934f1dadea5135159d22e0`, revisão 0.55, RD-04.01 (sexo) publicada. 60+ (RD-04.05) também publicado.
@@ -82,6 +92,6 @@ O responsável autorizou explicitamente a implementação experimental da refer�
 
 ## Instrução para o novo chat
 
-> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.02b após autorização explícita**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
+> Abra um novo chat com o prompt da seção 4 do [plano de microentregas](PLANO_MICROETAPAS_RD_04_02.md). Execute **somente B2.03 após conferir uma vez a CI de B2.02b**; após cada ID, registre o checkpoint e o próximo ID. Não retome B2/C integralmente.
 
 Este registro documenta a autorização experimental de 27/12/2026; a especificação normativa e a publicação não estão autorizadas.

@@ -16,7 +16,7 @@
   const EXP={pt:{name:'Edição por sexo (2025 revisado)',all:'Todos os sexos',male:'Masculino',female:'Feminino',archive:'Arquivo versionado de dados',note:'Edição homologada; 2025 revisado permanece preliminar e 2010–2024 foram preservados. A referência aponta ao arquivo imutável; o endereço interativo reproduz os filtros.'},
     en:{name:'Sex-stratified edition (revised 2025)',all:'All sexes',male:'Male',female:'Female',archive:'Versioned data archive',note:'Approved edition; revised 2025 remains preliminary and 2010–2024 were preserved. The reference points to the immutable archive; the interactive URL reproduces the filters.'},
     es:{name:'Edición por sexo (2025 revisado)',all:'Todos los sexos',male:'Masculino',female:'Femenino',archive:'Archivo versionado de datos',note:'Edición homologada; 2025 revisado sigue siendo preliminar y 2010–2024 se conservaron. La referencia apunta al archivo inmutable; la URL interactiva reproduce los filtros.'}};
-  const groups=new Set(M.groups),territorialGroups=new Set([...M.groups,'all','90+','60+']),causes=new Set(M.causes);
+  const groups=new Set(M.groups),territorialGroups=new Set([...M.groups,'all','90+','60+']),causes=new Set([...M.causes,...(G?.historicalIndividualCodes||[])]);
   function language(raw){return Object.hasOwn(texts,raw)?raw:'pt';}
   function localDate(date=new Date()){
     return String(date.getFullYear()).padStart(4,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');

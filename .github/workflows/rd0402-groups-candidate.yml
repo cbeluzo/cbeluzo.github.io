@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Pure grouped query contract
+        run: node mortalidade/test_cid_group_query.cjs
       - name: Exact membership, estimators and reproducibility
         run: OM_FULL=1 node mortalidade/tests/rd0402_groups_test.js
       - name: Original selector contract and all territorial locale regressions
